@@ -1221,20 +1221,22 @@ import VisitorNotify from '../components/VisitorNotify.astro';
 
     function submitDiscovery() {
       var nm = (answers.contact || 'Mike Fulcher');
+      var summary = buildSummary();
 
-      // Instant heads-up via Pushover (fire-and-forget; never gates success)
+      // Land the answers in the CRM dashboard as a new lead (fire-and-forget;
+      // never gates success). This endpoint owns the deep-linked Pushover ping.
       try {
-        fetch('/api/notify', {
+        fetch('https://dash.bertrandbrands.ca/api/discovery', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            type: 'intake',
-            source: 'discovery-ncp',
             name: nm,
             email: answers.email || '',
             phone: answers.phone || '',
             business: answers.biz || 'NCP Electrical',
-            service: 'Discovery Session'
+            website: answers.website || '',
+            summary: summary,
+            answers: answers
           })
         }).catch(function () {});
       } catch (e) {}
@@ -1251,7 +1253,7 @@ import VisitorNotify from '../components/VisitorNotify.astro';
           email: answers.email || '',
           phone: answers.phone || '',
           business: answers.biz || 'NCP Electrical',
-          summary: buildSummary()
+          summary: summary
         })
       }).then(function (res) {
         return { ok: !!(res && res.ok) };
