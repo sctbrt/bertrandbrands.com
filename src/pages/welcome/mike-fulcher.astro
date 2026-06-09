@@ -1,0 +1,373 @@
+---
+/**
+ * Private welcome page for Mike Fulcher.
+ *
+ * - Unlisted: noindex, nofollow, not in sitemap, not linked from any nav.
+ * - Self-contained styles (no shared.css). First V14 surface — clean slate.
+ *
+ * Placeholders to swap before sending:
+ *   [Business Name]     — Mike's business name (appears once in opening paragraph)
+ *   {{CALENDLY_URL}}    — Calendly intro-call URL (appears once in the CTA)
+ */
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VisitorNotify from '../../components/VisitorNotify.astro';
+---
+
+<BaseLayout
+    title="A note for Mike — Bertrand Brands"
+    description="A short note from Scott Bertrand about how we'd work together on a website for your business."
+    robots="noindex, nofollow"
+>
+    <div class="welcome">
+        <div class="welcome__glow" aria-hidden="true"></div>
+
+        <header class="welcome__header">
+            <a href="https://bertrandbrands.ca" class="welcome__mark" aria-label="Bertrand Brands">
+                <img src="/assets/dot-logomark.svg" alt="" width="28" height="28" loading="eager" fetchpriority="high" />
+            </a>
+        </header>
+
+        <main class="welcome__main">
+            <h1 class="welcome__greeting">Hey Mike,</h1>
+
+            <p class="welcome__lede">
+                Made this page for you instead of sending you the regular site —
+                the site's built for cold strangers, and you're definitely not that.
+            </p>
+
+            <p class="welcome__lede">
+                You need a website for <strong>[Business Name]</strong>. I do
+                websites for a living. This part isn't complicated.
+            </p>
+
+            <section class="welcome__section">
+                <p>
+                    Here's how I'd run it: we hop on a quick call (20 min, tops),
+                    I ask you what you actually need, and I send back a clear
+                    scope with a real price and a real timeline. No tier picker,
+                    no "starting from $X." Just a number, a date, and a yes/no.
+                </p>
+            </section>
+
+            <section class="welcome__section">
+                <p>
+                    Week one is me listening — about you, about your customers,
+                    about what the site has to do. Week two I come back with the
+                    plan: structure, look and feel, the shape of it. You either
+                    say "yes, do it" or "let's adjust." If we adjust, we adjust.
+                </p>
+                <p>
+                    Then I build it. You don't pay for revisions. You don't pay
+                    for "hourly time." You pay the number we agreed on, you get
+                    the thing we agreed on.
+                </p>
+            </section>
+
+            <section class="welcome__section">
+                <p>A few things worth knowing:</p>
+                <ul class="welcome__list">
+                    <li>You'd have a direct line to me — no project manager, no handoff.</li>
+                    <li>Async by default. I don't love meetings either.</li>
+                    <li>Whatever I build, you can run yourself after. I won't gatekeep your own site.</li>
+                </ul>
+            </section>
+
+            <section class="welcome__cta">
+                <a href="{{CALENDLY_URL}}" class="welcome__button">
+                    Grab a time
+                    <span aria-hidden="true" class="welcome__button-arrow">&rarr;</span>
+                </a>
+                <p class="welcome__cta-alt">
+                    Or just text me — <a href="tel:+17054133705">(705) 413-3705</a>.
+                    Email if it's longer — <a href="mailto:hello@bertrandgroup.ca">hello@bertrandgroup.ca</a>.
+                </p>
+            </section>
+
+            <p class="welcome__signoff">&mdash; Scott</p>
+        </main>
+
+        <footer class="welcome__footer">
+            <p>This page was made for you, Mike. It isn't linked from our site.</p>
+        </footer>
+    </div>
+
+    <VisitorNotify />
+</BaseLayout>
+
+<style is:inline>
+    /* ============================================================
+       Welcome page — V14 surface, self-contained.
+       Single column, generous whitespace, single amber accent.
+       ============================================================ */
+
+    .welcome {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        line-height: 1.7;
+        overflow-x: clip;
+        padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem) clamp(3rem, 8vw, 6rem);
+        opacity: 0;
+        animation: welcomeFadeIn 600ms var(--ease-out) 100ms forwards;
+    }
+
+    @keyframes welcomeFadeIn {
+        to { opacity: 1; }
+    }
+
+    /* Ambient amber glow — top right, very subtle */
+    .welcome__glow {
+        position: absolute;
+        top: -10vh;
+        right: -10vw;
+        width: 60vw;
+        height: 60vw;
+        max-width: 720px;
+        max-height: 720px;
+        background: radial-gradient(circle at center,
+            rgba(var(--build-rgb), 0.10) 0%,
+            rgba(var(--build-rgb), 0.04) 35%,
+            transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(40px);
+    }
+
+    /* Header — just the mark */
+    .welcome__header {
+        position: relative;
+        z-index: 1;
+        max-width: 640px;
+        margin: 0 auto var(--space-lg);
+    }
+
+    .welcome__mark {
+        display: inline-flex;
+        opacity: 0.85;
+        transition: opacity 300ms var(--ease-out);
+    }
+
+    .welcome__mark:hover,
+    .welcome__mark:focus-visible {
+        opacity: 1;
+    }
+
+    .welcome__mark img {
+        filter: brightness(0) invert(1);
+        width: 28px;
+        height: auto;
+        display: block;
+    }
+
+    /* Main letter */
+    .welcome__main {
+        position: relative;
+        z-index: 1;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .welcome__eyebrow {
+        font-family: var(--font-body);
+        font-size: var(--text-xs);
+        font-weight: var(--font-normal);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+        margin-bottom: var(--space-6);
+    }
+
+    .welcome__greeting {
+        font-family: var(--font-display);
+        font-size: clamp(3rem, 8vw, 4.5rem);
+        font-weight: var(--font-light);
+        letter-spacing: -0.02em;
+        line-height: 1;
+        color: var(--text);
+        margin-bottom: var(--space-12);
+    }
+
+    .welcome__lede {
+        font-size: clamp(var(--text-lg), 2.4vw, var(--text-xl));
+        color: var(--text);
+        margin-bottom: var(--space-6);
+        line-height: 1.6;
+    }
+
+    .welcome__lede:last-of-type {
+        margin-bottom: var(--space-lg);
+    }
+
+    .welcome__lede strong {
+        font-weight: var(--font-medium);
+        color: var(--build-accent);
+    }
+
+    /* Sections */
+    .welcome__section {
+        margin-bottom: var(--space-lg);
+    }
+
+    .welcome__label {
+        font-family: var(--font-body);
+        font-size: var(--text-xs);
+        font-weight: var(--font-medium);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--build-accent);
+        margin-bottom: var(--space-4);
+    }
+
+    .welcome__section p {
+        color: var(--text);
+        margin-bottom: var(--space-4);
+    }
+
+    .welcome__section p:last-child {
+        margin-bottom: 0;
+    }
+
+    .welcome__list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .welcome__list li {
+        position: relative;
+        padding-left: 1.5rem;
+        margin-bottom: var(--space-3);
+        color: var(--text);
+    }
+
+    .welcome__list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .welcome__list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.75rem;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--build-accent);
+        opacity: 0.6;
+    }
+
+    /* CTA */
+    .welcome__cta {
+        margin-top: var(--space-lg);
+        margin-bottom: var(--space-lg);
+        padding-top: var(--space-lg);
+        border-top: 1px solid var(--border);
+    }
+
+    .welcome__button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 0.95rem 1.5rem;
+        background: var(--build-accent);
+        color: #fff;
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        font-weight: var(--font-medium);
+        letter-spacing: 0.01em;
+        border-radius: var(--radius-pill);
+        text-decoration: none;
+        transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out), background 250ms var(--ease-out);
+        box-shadow: 0 4px 16px rgba(var(--build-rgb), 0.25);
+    }
+
+    .welcome__button:hover,
+    .welcome__button:focus-visible {
+        transform: translateY(-2px);
+        background: var(--build-accent-hover);
+        box-shadow: 0 8px 24px rgba(var(--build-rgb), 0.35);
+    }
+
+    .welcome__button-arrow {
+        transition: transform 250ms var(--ease-out);
+    }
+
+    .welcome__button:hover .welcome__button-arrow,
+    .welcome__button:focus-visible .welcome__button-arrow {
+        transform: translateX(3px);
+    }
+
+    .welcome__cta-alt {
+        margin-top: var(--space-6);
+        font-size: var(--text-sm);
+        color: var(--text-muted);
+        line-height: 1.8;
+    }
+
+    .welcome__cta-alt a {
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid var(--border);
+        transition: border-color 250ms var(--ease-out);
+    }
+
+    .welcome__cta-alt a:hover,
+    .welcome__cta-alt a:focus-visible {
+        border-bottom-color: var(--build-accent);
+    }
+
+    /* Sign-off */
+    .welcome__signoff {
+        margin-top: var(--space-lg);
+        font-family: var(--font-display);
+        font-size: var(--text-xl);
+        font-weight: var(--font-light);
+        font-style: italic;
+        color: var(--text);
+        line-height: 1.4;
+    }
+
+    .welcome__signoff-sub {
+        font-size: var(--text-sm);
+        font-style: normal;
+        font-family: var(--font-body);
+        font-weight: var(--font-normal);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+    }
+
+    /* Footer */
+    .welcome__footer {
+        position: relative;
+        z-index: 1;
+        max-width: 640px;
+        margin: var(--space-xl) auto 0;
+        padding-top: var(--space-6);
+        border-top: 1px solid var(--border);
+    }
+
+    .welcome__footer p {
+        font-size: var(--text-xs);
+        color: var(--text-subtle);
+        letter-spacing: 0.04em;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .welcome { animation: none; opacity: 1; }
+        .welcome__button { transition: none; }
+        .welcome__button-arrow { transition: none; }
+    }
+
+    /* Narrow screens */
+    @media (max-width: 480px) {
+        .welcome { padding-top: 2rem; }
+        .welcome__greeting { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+        .welcome__lede { font-size: var(--text-lg); }
+    }
+</style>

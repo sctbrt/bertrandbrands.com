@@ -18,6 +18,18 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8090", "--directory", "/Users/scottbertrand/Sites/canvas.bertrandbrands.ca"],
       "port": 8090
+    },
+    {
+      "name": "ncp",
+      "runtimeExecutable": "/Users/scottbertrand/Sites/bertrandbrands.ca/.claude/run-dev-ncp.sh",
+      "runtimeArgs": [],
+      "port": 4330
+    },
+    {
+      "name": "ncp-inv",
+      "runtimeExecutable": "/Users/scottbertrand/Sites/bertrandbrands.ca/.claude/run-dev-inv.sh",
+      "runtimeArgs": [],
+      "port": 3334
     }
   ]
 }
