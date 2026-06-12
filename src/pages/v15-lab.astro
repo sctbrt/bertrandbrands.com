@@ -179,6 +179,32 @@ import GesturePrevention from '../components/GesturePrevention.astro';
                 </div>
             </section>
 
+            <section class="device">
+                <p class="device__label">DEVICE 07 · TYPE DIRECTION — "PLOTTER" <span class="device__note">— upgrade pass: Fraunces retired (overused); the distinct layer is custom</span></p>
+                <div class="sheet" style="padding: 1.6rem 2rem 1.8rem;">
+                    <p class="type-note">The ownable layer — dot-matrix numerals generated from the same grid as the logomark. Not a font; can't be downloaded or copied from a library:</p>
+                    <div class="dotstamp-row">
+                        <span class="dotstamp dotstamp--display" data-dotstamp="26-04" aria-label="26-04"></span>
+                        <span class="stamp-chip"><span class="dotstamp dotstamp--small" data-dotstamp="26-04" aria-label="Job 26-04"></span><span class="stamp-chip__word">CLIENT WORK</span></span>
+                    </div>
+                    <div class="cand">
+                        <p class="cand__tag">CANDIDATE A · TANKER <span class="cand__src">— Fontshare, self-hosted</span></p>
+                        <p class="cand__wordmark" style="font-family: 'LabTanker', sans-serif; font-weight: 400;">Bertrand Brands</p>
+                        <p class="cand__headline" style="font-family: 'LabTanker', sans-serif; font-weight: 400;">Digital foundations, properly built.</p>
+                    </div>
+                    <div class="cand">
+                        <p class="cand__tag">CANDIDATE B · ZODIAK BOLD <span class="cand__src">— Fontshare, self-hosted</span></p>
+                        <p class="cand__wordmark" style="font-family: 'LabZodiak', serif; font-weight: 700;">Bertrand Brands</p>
+                        <p class="cand__headline" style="font-family: 'LabZodiak', serif; font-weight: 700;">Digital foundations, properly built.</p>
+                    </div>
+                    <div class="cand">
+                        <p class="cand__tag">CANDIDATE C · CLASH DISPLAY <span class="cand__src">— Fontshare, self-hosted</span></p>
+                        <p class="cand__wordmark" style="font-family: 'LabClash', sans-serif; font-weight: 600;">Bertrand Brands</p>
+                        <p class="cand__headline" style="font-family: 'LabClash', sans-serif; font-weight: 600;">Digital foundations, properly built.</p>
+                    </div>
+                </div>
+            </section>
+
             <p class="labfoot">Internal direction page — unlinked, noindex. Exhibits shown with client permission. Production images will be optimized via astro:assets before anything ships.</p>
 
         </main>
@@ -580,6 +606,29 @@ import GesturePrevention from '../components/GesturePrevention.astro';
     .mark__sample--mixed { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.01em; color: var(--m-ink); }
     .mark__sample--serif { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--m-ink); }
 
+    /* ---------- Device 07: type direction ---------- */
+    @font-face { font-family: 'LabTanker'; src: url('/fonts/lab/fs-637dd7e5.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'LabZodiak'; src: url('/fonts/lab/fs-4e52ba41.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'LabZodiak'; src: url('/fonts/lab/fs-75438fb9.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'LabClash'; src: url('/fonts/lab/fs-173c70fe.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'LabClash'; src: url('/fonts/lab/fs-3c600f23.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+    .type-note { font-size: 0.8125rem; color: var(--m-muted); line-height: 1.6; margin: 0 0 1rem; max-width: 520px; }
+    .dotstamp-row { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding-bottom: 1.4rem; border-bottom: 1px solid var(--m-line); margin-bottom: 0.4rem; }
+    .dotstamp { display: inline-flex; color: var(--m-accent); }
+    .dotstamp--display { height: 44px; }
+    .dotstamp--display svg { height: 44px; width: auto; }
+    .dotstamp--small { height: 13px; }
+    .dotstamp--small svg { height: 13px; width: auto; }
+    .stamp-chip { display: inline-flex; align-items: center; gap: 0.7rem; border: 1.5px solid var(--m-accent); border-radius: 3px; padding: 0.45rem 0.8rem; }
+    .stamp-chip__word { font-size: 0.6875rem; letter-spacing: 0.12em; font-weight: 500; color: var(--m-accent-deep); }
+    .cand { padding: 1.2rem 0; border-bottom: 1px solid var(--m-line); }
+    .cand:last-child { border-bottom: none; padding-bottom: 0.4rem; }
+    .cand__tag { font-size: 0.625rem; letter-spacing: 0.12em; color: var(--m-meta); margin: 0 0 0.6rem; }
+    .cand__src { letter-spacing: 0.04em; color: var(--m-muted); }
+    .cand__wordmark { font-size: 1.375rem; color: var(--m-ink); margin: 0 0 0.45rem; }
+    .cand__headline { font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.16; color: var(--m-ink); margin: 0; }
+
     .labfoot { font-size: 0.75rem; color: var(--m-muted); border-top: 1px solid var(--m-line); padding-top: 1.5rem; margin-top: 1rem; line-height: 1.6; }
 
     /* ---------- Responsive ---------- */
@@ -621,5 +670,36 @@ import GesturePrevention from '../components/GesturePrevention.astro';
         function sync() {
             toggle.setAttribute('aria-pressed', lab.getAttribute('data-mode') === 'night' ? 'true' : 'false');
         }
+    })();
+
+    /* DotStamp — custom dot-matrix numerals on the logomark's grid (5×7). */
+    (function () {
+        var MAPS = {
+            '0': ['01110','10001','10011','10101','11001','10001','01110'],
+            '2': ['01110','10001','00001','00110','01000','10000','11111'],
+            '4': ['00010','00110','01010','10010','11111','00010','00010'],
+            '6': ['00110','01000','10000','11110','10001','10001','01110'],
+            '-': ['00000','00000','00000','11111','00000','00000','00000']
+        };
+        var CELL = 10, R = 3.6, GAP = 2;
+        document.querySelectorAll('[data-dotstamp]').forEach(function (el) {
+            var text = el.getAttribute('data-dotstamp') || '';
+            var dots = [];
+            var xOff = 0;
+            for (var i = 0; i < text.length; i++) {
+                var map = MAPS[text[i]];
+                if (!map) { xOff += (5 + GAP) * CELL; continue; }
+                for (var row = 0; row < 7; row++) {
+                    for (var col = 0; col < 5; col++) {
+                        if (map[row][col] === '1') {
+                            dots.push('<circle cx="' + (xOff + col * CELL + CELL / 2) + '" cy="' + (row * CELL + CELL / 2) + '" r="' + R + '"/>');
+                        }
+                    }
+                }
+                xOff += (5 + GAP) * CELL;
+            }
+            var width = xOff - GAP * CELL;
+            el.innerHTML = '<svg viewBox="0 0 ' + width + ' 70" xmlns="http://www.w3.org/2000/svg" fill="currentColor" role="img" aria-hidden="true">' + dots.join('') + '</svg>';
+        });
     })();
 </script>
