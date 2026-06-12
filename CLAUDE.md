@@ -1,8 +1,10 @@
 # CLAUDE.md - Bertrand Brands
 
-## Version 13.12.0 (Current)
+## Version 14.1.0 (Current)
 
-This document is the **Bertrand Brands** studio site guide. For full ecosystem context, see `/Users/scottbertrand/Sites/scottbertrand.com/CLAUDE.md`.
+This document is the **Bertrand Brands** studio site guide. For full ecosystem context, see `/Users/scottbertrand/Sites/Personal/scottbertrand.com/CLAUDE.md` (note: the ecosystem doc is several versions stale — where the two conflict, THIS document wins for this repo).
+
+> **V15 direction adopted (Jun 12, 2026):** the visual language is being reset — mixed-case wordmark, dual light/dark theme, real material textures. V14 remains the deployed/operational truth of this document; **§27 governs all V15 work.** Read §27 before making visual-language decisions.
 
 ---
 
@@ -175,37 +177,41 @@ Claude must not add tiers, invent offers, or exceed these limits.
 
 **Never invent new services, pricing, or scopes.**
 
-### 1.5 Visual Hierarchy (V11)
+### 1.5 Visual Hierarchy (V14)
 
 **Homepage Section Order (Top to Bottom):**
 1. **Intro** — Cinematic brand signature (4-second animation)
-2. **Header** — Fixed glass header with nav
-3. **Hero** — "Brands & Web Systems" with spotlights
-4. **Services (#packages)** — Tri-Colour intake CTA, then 3 tier groups:
-   - B Build (Amber) — 3 OfferCards
-   - B Transform (Violet) — 3 OfferCards
-   - B Care (Blue) — 3 OfferCards
-5. **Process (#process)** — 5-step journey + tier-specific workflows
-6. **About (#about)** — Founder section with dot grid
-7. **Trust Stack** — Social proof
-8. **Phone CTA** — Phone-first conversion block with Beside AI
-9. **FAQ** — Accordion with Schema.org
-10. **Contact (#contact)** — Email + phone + link to /intake
-11. **Footer**
+2. **Header** — Fixed glass header: Menu dropdown + responsive CTA
+3. **Hero** — "Digital foundations for businesses ready to operate better." with spotlights
+4. **What We Build (#packages)** — 2×2 hairline pillar grid:
+   - Brand & Web Foundation
+   - Intake & Customer Flow
+   - Operations & Internal Systems
+   - Growth Partnership
+5. **Case Study (#work)** — NCP Electrical flagship, labeled "Job 26-04 · Client Work" (lede → scope chips → before/after exhibit images → Before / The Foundation / The Growth Path)
+6. **About (#about)** — Founder section (moved up from position 8 in v14.1 — proof → person → process)
+7. **Process (#process)** — 5-step journey: Diagnose, Design, Build, Systemize, Improve
+8. **Engagement Paths (#paths)** — 3 pathway cards into the tiers:
+   - Foundation Build (→ /build, from $750)
+   - Launch + Intake (→ /transform, scoped)
+   - Systems & Growth Partnership (→ /care, from $249/mo)
+9. **Phone CTA** — Phone-first conversion block with Beside AI
+10. **FAQ** — Accordion with Schema.org
+11. **B·POS / TheraKeep teasers** — Product cross-promos
+12. **Contact (#contact)** — "Start with a foundation review" + phone + intake
+13. **Footer**
 
 **Tier Color System:**
 - Build uses amber accent (#D97706)
 - Transform uses violet accent (#8B5CF6)
 - Care uses blue accent (#2563EB)
 - Conversation uses tri-colour gradient (amber → violet → blue)
+- V14 adds slate (`--slate` #8b94a7) for technical/meta details and warm off-white (`--text-warm` #f3efe8) for editorial headings
 
-**Navigation Order (V11):**
-1. Services
-2. How It Works
-3. About
-4. CTA: Mobile = "Call Now" (tel:), Desktop = "Get a Quote" (→ /intake)
-5. Divider
-6. Client Portal
+**Navigation (V14 — Menu dropdown):**
+1. Menu dropdown: Services (#packages), Work (#work), How It Works (#process), About (#about), Compare (/compare)
+2. CTA: Mobile = "Call Now" (tel:), Desktop = "Get a Quote" (→ /intake)
+3. Client Portal lives in the footer utility row (since v13.10)
 
 ### 1.6 AI Positioning (Critical)
 
@@ -278,7 +284,9 @@ A successful implementation:
 ├── src/                           # Astro source
 │   ├── env.d.ts                   # Astro environment types
 │   ├── layouts/
-│   │   └── BaseLayout.astro       # Shared HTML shell (<head>, fonts, CSS, OG, Schema.org)
+│   │   ├── BaseLayout.astro       # Shared HTML shell (<head>, fonts, CSS, OG, Schema.org)
+│   │   ├── ServiceDetailLayout.astro # Shared shell for the 9 offer detail pages (includes VisitorNotify)
+│   │   └── IntakeLayout.astro     # Shared shell for the intake form (includes VisitorNotify)
 │   ├── components/
 │   │   ├── HeaderCanonical.astro  # Homepage header (HTML only, scripts in index.astro)
 │   │   ├── HeaderUniversal.astro  # Sub-page header (nav + mobile menu + ambient lighting)
@@ -291,14 +299,12 @@ A successful implementation:
 │   │   ├── VisitorNotify.astro    # Silent Pushover notification on page load (skips owner visits)
 │   │   ├── AnnouncementBanner.astro # Dismissible announcement banner
 │   │   ├── GesturePrevention.astro # iOS gesture prevention (shared across all pages)
-│   │   ├── OfferCard.astro        # V11 offer card (used in homepage tier groups)
-│   │   ├── TierGroupHeader.astro  # B logomark + tier name header for homepage
 │   │   ├── InlineIntakeForm.astro # 2-step inline intake form (used on detail pages)
 │   │   ├── StickyMobileCTA.astro  # Mobile-only sticky CTA bar
 │   │   ├── PhoneFirstCTA.astro    # Phone-first conversion block with Beside AI
 │   │   └── FAQ.astro              # FAQ accordion with optional Schema.org
 │   ├── pages/
-│   │   ├── index.astro            # Homepage (V11 — 3 tier groups + FAQ + phone CTA)
+│   │   ├── index.astro            # Homepage (V14 — pillar grid, NCP case study, process, paths, FAQ, phone CTA)
 │   │   ├── 404.astro              # Error page
 │   │   ├── thanks.astro           # Formspree redirect
 │   │   ├── sitemapX.astro         # Ecosystem sitemap
@@ -326,8 +332,18 @@ A successful implementation:
 │   │   ├── snapshot-confirmed.astro     # Post-snapshot confirmation
 │   │   ├── booking/
 │   │   │   └── schedule.astro     # Calendly booking widget
-│   │   └── group/
-│   │       └── index.astro        # Group hub page
+│   │   ├── group/
+│   │   │   └── index.astro        # Group hub page
+│   │   ├── bpos.astro             # B·POS product one-pager
+│   │   ├── therakeep.astro        # TheraKeep product one-pager
+│   │   ├── ncp.astro              # Private NCP discovery questionnaire (noindex, unlinked)
+│   │   ├── questionnaire.astro    # Magic-link Brand Discovery Questionnaire (noindex)
+│   │   ├── questionnaire-confirmed.astro # Questionnaire confirmation (noindex)
+│   │   ├── privacy.astro          # Privacy policy
+│   │   ├── maintenance.astro      # Maintenance fallback page
+│   │   ├── test-toggle.astro      # Toggle-animation lab (noindex, unlinked)
+│   │   └── welcome/
+│   │       └── mike-fulcher.astro # Private welcome note (noindex, unlinked)
 │   └── _legacy/                   # Archived pre-Astro HTML files (not built)
 ├── public/                        # Static assets (served as-is at /)
 │   ├── styles/
@@ -393,11 +409,13 @@ This site is **more expressive** than scottbertrand.com:
 - Ethereal text glow on hover states
 - Three RGB spotlights (mobile hero only)
 
-### 5.3 Organic Dynamic Lighting (LOCKED)
+### 5.3 Organic Dynamic Lighting (LOCKED — dark mode)
 
 Ambient spotlights throughout the site use **organic breathing animations** to create a living, ethereal feel without distraction.
 
 **Hard Rule: All background ambient light must be living (animated).** No static radial-gradients as ambient lighting. Every glow, spotlight, or ambient light element must breathe, drift, or morph. If a page has background lighting, it must move. Static glows feel dead and break the site's organic quality.
+
+> **V15 scope note:** this hard rule governs **dark mode** ("the studio at night"). The V15 light mode deliberately has no glow-based ambient light — depth comes from shadow, grain, and material edges instead. See §27.2. Do not port glow animations onto light surfaces.
 
 **Core Principles:**
 - Spotlights should feel alive but never demand attention
@@ -491,6 +509,8 @@ Ambient spotlights throughout the site use **organic breathing animations** to c
 --glass-border: rgba(255, 255, 255, 0.08);
 --glass-edge-highlight: rgba(255, 255, 255, 0.12);
 ```
+
+> **V15 note:** these values become the **dark half** of the V15 token pairs (§27.2). Do not add light-mode colors ad hoc — light values land as paired tokens in V15 Phase 2, with the darkened accent ramp defined in §27.2.
 
 ### 6.2 Typography
 
@@ -604,7 +624,7 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 1. Direct import: `import VisitorNotify from '../components/VisitorNotify.astro';` + `<VisitorNotify />` before `</BaseLayout>`
 2. Shared layout: `ServiceDetailLayout.astro` and `IntakeLayout.astro` include it automatically
 
-**Current coverage (27/27 pages):**
+**Current coverage (35/35 pages, verified Jun 12 2026):**
 
 | Page | Source |
 |------|--------|
@@ -635,6 +655,14 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 | `group/index.astro` | Direct |
 | `sitemapX.astro` | Direct |
 | `maintenance.astro` | Direct |
+| `bpos.astro` | Direct |
+| `therakeep.astro` | Direct |
+| `ncp.astro` | Direct |
+| `questionnaire.astro` | Direct |
+| `questionnaire-confirmed.astro` | Direct |
+| `test-toggle.astro` | Direct |
+| `v15-lab.astro` | Direct |
+| `welcome/mike-fulcher.astro` | Direct |
 
 **Rule:** When adding a new page, include `<VisitorNotify />` or use a layout that includes it. If a page is missing visitor tracking, it is a bug.
 
@@ -755,16 +783,16 @@ APP_URL               # CORS origin (defaults to https://bertrandbrands.ca)
 
 ## 13. Related Systems (system-build)
 
-The **Internal System** at `/Users/scottbertrand/Sites/scottbertrand.com/system-build/` powers:
+The **Internal System** at `/Users/scottbertrand/Sites/Bertrand Group/Bertrand Brands/system-build/` powers:
 
-- **dashboard.bertrandgroup.ca** — Admin CRM dashboard
-- **clients.bertrandgroup.ca** — Client portal ("Delivery Room")
+- **dash.bertrandbrands.ca** — Admin CRM dashboard (the older `dash.bertrandgroup.ca` was corrected in v13.12)
+- **clients.bertrandbrands.ca** — Client portal ("Delivery Room") — this is the domain used by all footer links site-wide
 
-See main CLAUDE.md sections 14–16 for locked specs:
+See the ecosystem CLAUDE.md (`/Users/scottbertrand/Sites/Personal/scottbertrand.com/CLAUDE.md`) sections 13–15 for locked specs:
 
-- **Section 14**: Client Portal v1 ("Delivery Room")
-- **Section 15**: Admin / CRM Dashboard v1
-- **Section 16**: Payment Integration v1 (Stripe Payment Links)
+- **Section 13**: Client Portal v1 ("Delivery Room")
+- **Section 14**: Admin / CRM Dashboard v1
+- **Section 15**: Payment Integration v1 (Stripe Payment Links)
 
 **Launched**: Feb 3, 2026
 
@@ -859,7 +887,7 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 ## 16. Routes Reference (V11)
 
 ### Active Pages (File-based routes)
-- `/` → Homepage (3 tier groups, FAQ, phone CTA)
+- `/` → Homepage (V14: pillar grid, NCP case study, process, engagement paths, FAQ, phone CTA)
 - `/intake` → **Simple 6-field intake form** (default, ~10-second fill). Accepts `?tier=amber|violet|blue&offer=<slug>` to pre-select the "What do you need help with?" radio.
 - `/intake?full=1` → Detailed tier-aware intake wizard (3-step, previous default). Tier params still honoured. Accessed via "Switch to the detailed form" link on the simple view.
 - `/care` → B Care hub page (Bronze/Silver/Gold plans)
@@ -880,6 +908,17 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 - `/questionnaire` → Magic-link-gated Brand Discovery Questionnaire (client onboarding, `noindex, nofollow`)
 - `/questionnaire-confirmed` → Post-submission confirmation for the questionnaire (`noindex, nofollow`)
 - `/ncp` → Private client discovery questionnaire — standalone, tap-driven, sent directly to the client (`noindex, nofollow`, unlinked, not in sitemap; first build: Mike Fulcher / NCP Electrical)
+
+### Product, Utility & Private Routes
+- `/bpos` → B·POS product one-pager (linked from homepage teaser)
+- `/therakeep` → TheraKeep product one-pager (linked from homepage teaser)
+- `/group` → Group hub page
+- `/privacy` → Privacy policy
+- `/sitemapX` → Ecosystem sitemap page
+- `/maintenance` → Maintenance fallback
+- `/test-toggle` → Toggle-animation lab (noindex, unlinked — internal A/B reference)
+- `/v15-lab` → V15 "Shop Drawings" direction lab — Phase 0 of §27 (noindex, unlinked; Day/Night token-pair toggle, real NCP exhibits)
+- `/welcome/mike-fulcher` → Private welcome note for Mike Fulcher (noindex, unlinked; predates `/ncp`, distinct page)
 
 ### Booking & Confirmation Routes
 - `/booking/schedule` → Calendly inline widget
@@ -1028,11 +1067,11 @@ Old page-specific class names (`.focused-studio__card`, `.fs-offering`, `.cs-off
 
 | Page | Elements | Tier Class |
 |------|----------|-----------|
-| `index.astro` | `OfferCard` (×9 via `.offer-grid` in 3 `.tier-group` sections) | `tier-card--build`, `tier-card--transform`, `tier-card--care` |
+| `index.astro` | `.path-card` (×3 engagement paths) + `.pillar` grid (×4) | V14 custom systems (`--path-rgb` tier tinting; not `.tier-card`) |
 | `sudbury.astro` | `.sb-other__card` (×2) | `tier-card--transform tier-card--compact`, `tier-card--care tier-card--compact` |
 | `care.astro` | `.care-plan-card` (×3) | Uses `.care-plan-card` system (not `.tier-card`) |
 
-**V11 Offer Card System:** The `.offer-card__*` classes in homepage.css handle offer card internals (best-for chip, name, headline, price, timeline, features, revisions, meeting policy, exclusions, CTAs). These are used by `OfferCard.astro` and sit inside `.tier-card` wrappers.
+**V11 Offer Card System (removed):** The `.offer-card__*` classes and `OfferCard.astro` were deleted in v14.0.1 along with the homepage tier groups. `.tier-card` base styles remain in shared.css (still used by `sudbury.astro`).
 
 ### 18.6 Mobile & Touch Behavior
 
@@ -1200,25 +1239,28 @@ Added `contain: layout style` to:
 | 13.10.0 | May 2026 | **V14 prelude — header declutter + magnetic-snap hamburger.** First incremental visible step toward the V14 visual foundation pass. (1) **Header trimmed to 2 items** on desktop: replaced 5 inline links + divider + Client Portal pill with a single `Menu` dropdown (Services / How It Works / About / Compare) plus `Get a Quote` CTA. The dropdown reuses the inert `.header__dropdown-*` CSS infrastructure left behind from v13.9.0's Showcase removal — no new CSS surface. (2) **Client Portal moved to footer** parent-line utility row (`FooterMain.astro` + `FooterMinimal.astro` + the inline footer on `index.astro`). Existing clients still find it; prospect-facing CTAs no longer compete with portal-link weight. (3) **Magnetic-snap toggle animation** replaces the 2014-era rotate-and-translate trick on `.header__toggle`. Three lines slide vertically to collide at center (`translateY(±11px)`), middle vanishes (`scale(0)` + opacity 0), outer two rotate ±45° to form X. Heavy under-/over-shoot bezier `cubic-bezier(0.9, -0.4, 0.1, 1.4)` over 0.46s gives the kinetic "snap" feel. Selected from a 15-variant lab at `/test-toggle` (noindex). (4) Restored `:not(.header__dropdown-trigger)` exclusion in mobile-menu navLinks selectors so the trigger doesn't auto-close the drawer; added dropdown toggle JS (IIFE) to both `HeaderUniversal.astro` and `index.astro`. Files touched: `HeaderCanonical.astro`, `HeaderUniversal.astro`, `FooterMain.astro`, `FooterMinimal.astro`, `index.astro` (mobile-menu selector + dropdown JS + inline footer), `BaseLayout.astro` (toggle CSS), `shared.css` (toggle CSS, kept in sync). Lab page `/test-toggle` added for the V14 toggle-animation A/B; noindex, unlinked. |
 | 13.11.0 | May 2026 | **Private client discovery questionnaire shipped at `/ncp`.** New standalone, tap-driven discovery questionnaire for prospect / early-stage clients, served at the vanity URL `bertrandbrands.ca/ncp` (sent directly to the client; `noindex, nofollow`, unlinked, not in sitemap). First bespoke build is for Mike Fulcher / NCP Electrical. Self-contained Astro page (no `shared.css` deps) — a V14 surface using the locked tri-colour "gradient chrome only" palette (gradient on progress bar / primary buttons / hero accent word / ambient glow; amber retained on functional accents). On finish, answers POST to Formspree (`xnjjgoay`) + `/api/notify` (`source: 'discovery-ncp'`, label "NCP Discovery Session" — see §25.4), then a copy / download / print export is offered. Created by moving the form from its prior path under `src/pages/welcome/mike-fulcher/` to `src/pages/ncp.astro` (relative imports repointed; stale "no backend" header comments corrected). This deploy also carries the previously-uncommitted v13.10.0 header work (it had never been pushed). Files: `src/pages/ncp.astro` (new), `api/notify.ts`, `VersionStamp.astro`, `CLAUDE.md`. |
 | 13.12.0 | May 2026 | **Discovery answers now flow into the CRM dashboard.** `/ncp`'s `submitDiscovery()` now fire-and-forgets a POST to a new `system-build` endpoint (`/api/discovery` on `dash.bertrandbrands.ca`) that creates a NEW lead (status `NEW`, source `discovery-ncp`) — readable summary in the lead's `message`, raw structured answers in `formData` — and fires a Pushover ping deep-linking straight to the lead (`/leads/{id}`, priority 1, sound `cashregister`). No client/user is created and no DB migration is needed; Scott reviews the answers and clicks "Convert to Client" manually from the dashboard. Replaces the old `/api/notify` Pushover call, which pinged the wrong domain (`dash.bertrandgroup.ca`) with no lead record behind it (the "ping says leads but no data" problem). Formspree (`xnjjgoay`) is preserved as the gating email backup; it is NOT webhooked to the CRM, so there is no double-lead. The new endpoint (in `system-build`, not governed by this VersionStamp) mirrors the proven Formspree intake route: input sanitization, encryption parity (`isEncryptionConfigured()`/`encrypt()`), `activity_logs` entry, spam-pattern check, 100 KB body cap, rate limit (`INTAKE`/`discovery`), and a CORS allow-list (`bertrandbrands.ca`, `www`, localhost) with an `OPTIONS` preflight handler. §25.4 already documents the `discovery-ncp` source label. Files: `src/pages/ncp.astro`, `VersionStamp.astro`, `CLAUDE.md` (this repo); `src/app/api/discovery/route.ts` (system-build, new). |
+| 14.0.0 | Jun 2026 | **V14 — Business Foundations repositioning.** Homepage restructured around the business-development-and-systems-studio positioning (post-NCP Electrical). New narrative order: Hero → What We Build → Case Study → Process → Engagement Paths → About → Phone CTA → FAQ → teasers → consultative Contact. (1) **Hero**: "Digital foundations for businesses ready to operate better." — Inter 500 decisive weight, amber flicker on "operate better"; subtitle names websites / intake systems / operational tools; secondary CTA "What we build". (2) **Services section replaced**: tier selector + 9 OfferCards removed from the homepage in favour of a 2×2 hairline **pillar grid** at `#packages` (Brand & Web Foundation / Intake & Customer Flow / Operations & Internal Systems / Growth Partnership) — amber indices, dot-matrix list markers, slab hover. (3) **NCP Electrical flagship case study** at `#work`: editorial lede, slate scope chips, Before → The Foundation → The Growth Path columns (amber-accented middle), honest no-metrics Fraunces footnote, living amber glow (22s breathe). (4) **Process journey renamed** Diagnose / Design / Build / Systemize / Improve with new icons, tooltips, and one-liners; process CTA now "Start a foundation review →". Also fixes a long-standing production bug: literal `—` escape text rendered visibly in process labels/tooltips (Astro interprets JS escapes in component props but not in HTML text) — all visible copy now uses real UTF-8 characters. (5) **Engagement Paths** section at `#paths`: Foundation Build (→ /build, from $750), Launch + Intake (→ /transform, scoped), Systems & Growth Partnership (→ /care, from $249/mo) — pathways into the unchanged V11 tier pages and `/intake?tier=` params; **no pricing or offers invented**; tier hub/detail pages, /intake, /compare untouched. (6) Contact reframed to consultative "Start with a foundation review"; About copy rewritten to systems-studio positioning; FAQ gains "Do you only build websites?"; footer CTA → "Start a foundation review →"; homepage meta/OG/Schema.org descriptions updated. (7) **Nav**: "Work" added to Menu dropdown in `HeaderCanonical` (`#work`) and `HeaderUniversal` (`/?skip#work`). (8) New tokens `--text-warm` (#f3efe8), `--slate`/`--slate-rgb` (#8b94a7); V14 CSS block appended to `homepage.css` (pillars, case frame, path cards; responsive 1024/768/480, touch + reduced-motion handling). JS: removed tier-selector and offer-card click IIFEs; rewrote process one-liners. `OfferCard.astro`/`TierGroupHeader.astro` now unused (kept on disk — reap with dead `.offer-grid`/`.tier-group`/`.intake-prompt`/`.tier-selector` CSS in a follow-up cleanup patch). Fixed stale pre-reorg dev path in `.claude/launch.json`. Files: `index.astro`, `HeaderCanonical.astro`, `HeaderUniversal.astro`, `VersionStamp.astro`, `homepage.css`, `tokens.css`, `launch.json`, `CLAUDE.md`. Not deployed — local preview verified desktop + mobile. |
+| 14.0.1 | Jun 2026 | **V14 dead-code reap (PATCH).** Removed everything orphaned by the v14.0.0 homepage repositioning. (1) `homepage.css`: deleted the entire V11 SERVICE TIER SYSTEM block (~1,125 lines / 35 KB) — `.tier-group` + amber/violet/blue ambient-glow keyframes, `.tier-group__header`, `.offer-grid`, all `.offer-card__*` internals, `.intake-prompt*` + `intakeGradientDrift`, `.tier-selector*` (incl. breathing/arrival/responsive/touch/reduced-motion rules), a stray `.offer-card__exclusions` focus rule in the FAQ block, and all `data-scroll="cascade"` rules (base + scroll-complete + mobile + reduced-motion children). Preserved the `#packages` ≤480px section-spacing rules by relocating them into the V14 responsive block. `.tier-card` base styles in **shared.css untouched** — still used by `sudbury.astro`. (2) Deleted three zero-importer components: `OfferCard.astro`, `TierGroupHeader.astro`, and `BPOSSection.astro` (orphaned since the v13.2.1 B·POS one-pager redesign — verified `/bpos` doesn't import it and uses no `data-scroll`). (3) `index.astro`: removed the three cascade branches from the scroll-reveal IIFE (reduced-motion, already-scrolled-past, and per-frame `update()` stagger loop). (4) `.claude/launch.json`: removed dead `ncp`, `ncp-inv` (pre-reorg script paths), and `canvas-dev` (directory no longer exists) entries — `dev` + `vercel-dev` remain; file re-validated as JSON. Verified: zero references to removed class families across `src/`; `npm run build` green (34 pages); homepage (pillars/case study/paths render identically, 15 scroll reveals active) and `/sudbury` (tier-cards styled from shared.css) checked in preview with clean consoles. Not deployed. |
+| 14.0.2 | Jun 2026 | **CLAUDE.md redefinition for V15 (PATCH, docs).** Adopted the V15 Visual Language Reset as governing direction — new §27 (thesis: "one studio, two lighting conditions"; three moves: mixed-case wordmark, dual light/dark theme, material textures; material roles table; light-mode accent ramp; phase plan + pre-V15 bug gate). Scoped §5.3's living-light hard rule to dark mode only; marked §6.1 tokens as the dark half of future V15 pairs. Accuracy fixes: §22 rewritten to the actual v13.10/V14 header (Menu dropdown pill, dot-logomark.svg, single-span wordmark, portal in footer at `clients.bertrandbrands.ca` — doc previously showed the pre-v13.10 7-link nav and the wrong portal domain); §13 system-build domains corrected to `dash.bertrandbrands.ca`/`clients.bertrandbrands.ca` and ecosystem cross-refs fixed (sections 13–15, not 14–16); §4 tree updated (removed deleted `OfferCard`/`TierGroupHeader`/`BPOSSection`, added `ServiceDetailLayout`/`IntakeLayout` + 9 undocumented pages); §7.4 coverage table 27→34 pages (all verified); §16 gained Product/Utility/Private routes block; §18.5 offer-card note marked removed. Header banner now flags the stale ecosystem CLAUDE.md. `VersionStamp.astro` bumped. Docs-only — no site changes, not deployed. |
+| 14.1.0 | Jun 2026 | **Track A — conversion + proof batch (MINOR).** First batch of the V15 relaunch strategy ("make the site produce clients"). (1) **Phone CTAs fixed**: all five desktop `phone-link__desktop` spans (hero, process CTA, paths footer, contact, footer) converted to real `tel:` anchors; misleading `aria-label="Phone number"` removed (screen readers now hear the digits); `cursor: default; user-select: all` → `cursor: pointer`. (2) **Mobile drawer**: scrim 0.5 → 0.72, glass pill alpha 0.65 → 0.92 (blur no longer load-bearing), and the nested Menu dropdown **flattened** — trigger hidden ≤1024px, section links render directly in the drawer (BaseLayout + shared.css in sync). (3) **Contrast floor**: `--text-subtle` → `--text-muted` on `.phone-cta__note`, `.case-foot__note`, `.process-journey__hint` (also dropped its 0.6 opacity), and the contact mailto (also xs → sm). (4) **44px touch targets**: `.path-card__cta`, `.path-card__detail`, mobile + desktop `.header__dropdown-item`. (5) **NCP proof**: before/after exhibit images added to the case study (`.case-exhibits` grid, `public/assets/work/`, lazy-loaded; consent granted Jun 2026 — see projects/NCP Electrical/showcase/README); case label "Case Study — 001" → **"Job 26-04 · Client Work"** (year-coded job numbering standard — no lifetime-count tell). (6) **About moved up** from position 8 → directly after the case study (proof → person → process). (7) Intro deliberately untouched (Scott: keep once-per-session). Also: discreet "Site by Bertrand Brands" credit added to ncpelectrical.ca footer legal line (NCP repo, deploys with Mike's site). Clears the §27.3 pre-V15 bug gate. Not yet deployed. |
 
 ---
 
-## 22. Header Navigation Standard (LOCKED)
+## 22. Header Navigation Standard (LOCKED — V14, updated v13.10)
 
 The homepage header (`src/pages/index.astro` via `HeaderCanonical.astro`) is the canonical reference for all pages. All landing pages and sub-pages must match this structure.
 
-### 22.1 HTML Structure
+> **V15 note:** Phase 1 of the V15 reset (§27) changes the wordmark from `BERTRAND BRANDS` to mixed-case `Bertrand Brands`. Structure below stays; the wordmark text, tracking, and weight change when Phase 1 lands.
+
+### 22.1 HTML Structure (v13.10+ — Menu dropdown)
 
 ```html
 <header class="header">
     <div class="header__glass">
         <div class="header__inner">
-            <a href="/?skip" class="header__logo">
-                <img src="/assets/bg-brands-logomark.png" alt="" class="header__logo-icon">
-                <span class="header__wordmark" aria-label="Bertrand Brands | Brand &amp; Web Systems">
-                    <span class="header__wordmark-short" aria-hidden="true">BERTRAND BRANDS</span>
-                    <span class="header__wordmark-full" aria-hidden="true">BERTRAND BRANDS <span class="header__wordmark-sep">|</span> <span class="header__wordmark-sub">Brand &amp; Web Systems</span></span>
-                </span>
+            <a href="/?skip" class="header__logo" data-astro-reload>
+                <img src="/assets/dot-logomark.svg" alt="" class="header__logo-icon" width="40" height="40" loading="eager" fetchpriority="high" />
+                <span class="header__wordmark" aria-label="Bertrand Brands">BERTRAND BRANDS</span>
             </a>
             <button class="header__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
                 <span></span>
@@ -1226,30 +1268,41 @@ The homepage header (`src/pages/index.astro` via `HeaderCanonical.astro`) is the
                 <span></span>
             </button>
             <nav class="header__nav" id="mainNav">
-                <a href="/?skip#packages" class="header__link">Services</a>
-                <a href="/?skip#process" class="header__link">How It Works</a>
-                <a href="/?skip#about" class="header__link">About</a>
+              <div class="header__nav-pill">
+                <div class="header__dropdown">
+                  <button class="header__dropdown-trigger header__link" type="button" aria-controls="mainMenu" aria-expanded="false">
+                    Menu
+                    <svg class="header__dropdown-chevron" ...>...</svg>
+                  </button>
+                  <div class="header__dropdown-menu" id="mainMenu" role="menu">
+                    <a href="#packages" class="header__dropdown-item" role="menuitem">Services</a>
+                    <a href="#work" class="header__dropdown-item" role="menuitem">Work</a>
+                    <a href="#process" class="header__dropdown-item" role="menuitem">How It Works</a>
+                    <a href="#about" class="header__dropdown-item" role="menuitem">About</a>
+                    <a href="/compare" class="header__dropdown-item" role="menuitem">Compare</a>
+                  </div>
+                </div>
                 <a href="tel:+17054133705" class="header__link header__link--cta header__link--cta-call">Call Now</a>
                 <a href="/intake" class="header__link header__link--cta header__link--cta-form">Get a Quote</a>
-                <span class="header__divider" aria-hidden="true"></span>
-                <a href="https://clients.bertrandgroup.ca" class="header__link header__link--portal">Client Portal</a>
+              </div>
             </nav>
         </div>
     </div>
 </header>
 ```
 
-### 22.2 Nav Link Order (V11 — LOCKED)
+### 22.2 Nav Structure (V14 — LOCKED)
 
 | Order | Element | Href (Universal) | Href (Canonical) | Class |
 |-------|---------|-------------------|------------------|-------|
-| 1 | Services | `/?skip#packages` | `#packages` | `header__link` |
-| 2 | How It Works | `/?skip#process` | `#process` | `header__link` |
-| 3 | About | `/?skip#about` | `#about` | `header__link` |
-| 4 | Call Now (mobile) | `tel:+17054133705` | `tel:+17054133705` | `header__link header__link--cta header__link--cta-call` |
-| 5 | Get a Quote (desktop) | `/intake` | `/intake` | `header__link header__link--cta header__link--cta-form` |
-| 6 | Divider | — | — | `header__divider` (span) |
-| 7 | Client Portal | `https://clients.bertrandgroup.ca` | same | `header__link header__link--portal` |
+| 1 | Menu dropdown trigger | — (button) | — (button) | `header__dropdown-trigger header__link` |
+| 1a | → Services | `/?skip#packages` | `#packages` | `header__dropdown-item` |
+| 1b | → Work | `/?skip#work` | `#work` | `header__dropdown-item` |
+| 1c | → How It Works | `/?skip#process` | `#process` | `header__dropdown-item` |
+| 1d | → About | `/?skip#about` | `#about` | `header__dropdown-item` |
+| 1e | → Compare | `/compare` | `/compare` | `header__dropdown-item` |
+| 2 | Call Now (mobile) | `tel:+17054133705` | same | `header__link header__link--cta header__link--cta-call` |
+| 3 | Get a Quote (desktop) | `/intake` | same | `header__link header__link--cta header__link--cta-form` |
 
 **CTA is responsive:**
 - Mobile: "Call Now" (tel: link) via `.header__link--cta-call` (hidden on desktop)
@@ -1257,16 +1310,17 @@ The homepage header (`src/pages/index.astro` via `HeaderCanonical.astro`) is the
 - In mobile menu (`.is-open`), both CTAs are visible
 
 **Rules:**
-- Homepage (`index.astro` via `HeaderCanonical.astro`) uses bare anchor links (`#packages`, `#process`, `#about`)
+- Homepage (`index.astro` via `HeaderCanonical.astro`) uses bare anchor links (`#packages`, `#work`, `#process`, `#about`)
 - Sub-pages use `HeaderUniversal.astro` with `/?skip#section` links to bypass the intro animation
-- "Client Portal" always uses `header__link--portal` modifier (subtle styling)
+- **Client Portal is NOT in the header** (since v13.10) — it lives in the footer utility row, pointing to `https://clients.bertrandbrands.ca`
+- Mobile-drawer caveat: the desktop dropdown pattern currently nests inside the mobile drawer (two taps to reach section links) and the drawer panel is `rgba(0,0,0,0.5)` with no backdrop blur — both flagged in the Jun 2026 design critique as pre-V15 fixes (flatten links into the drawer on mobile; raise panel alpha to ~0.92)
 
 ### 22.3 Logo Configuration
 
-- **Logomark**: `/assets/bg-brands-logomark.png` — always present
-- **Wordmark**: Text-based animated span (Inter font). Shows "BERTRAND BRANDS" (collapsed) or "BERTRAND BRANDS | Brand & Web Systems" (expanded). Collapses after 2s, expands on hover.
+- **Logomark**: `/assets/dot-logomark.svg` (dot-matrix B, since v13.0.1) — always present
+- **Wordmark**: single static span, Inter, `white-space: nowrap`; hidden entirely ≤360px (icon-only, since v13.6). The v8-era collapse/expand animation and `| Brand & Web Systems` suffix are retired.
 - **Link**: `/?skip` — returns to homepage, bypassing intro
-- **Alt text**: Logomark has empty alt (decorative), wordmark has aria-label "Bertrand Brands | Brand & Web Systems"
+- **Alt text**: Logomark has empty alt (decorative), wordmark has `aria-label="Bertrand Brands"`
 
 ### 22.4 Mobile Menu Toggle
 
@@ -1353,7 +1407,7 @@ Required on all pages with mobile menu:
         if (header) header.classList.toggle('nav-open', isOpen);
     });
 
-    nav.querySelectorAll('a').forEach(link => {
+    nav.querySelectorAll('a:not(.header__dropdown-trigger)').forEach(link => {
         link.addEventListener('click', () => {
             nav.classList.remove('is-open');
             toggle.classList.remove('is-open');
@@ -1363,6 +1417,8 @@ Required on all pages with mobile menu:
     });
 })();
 ```
+
+**Note (v13.10):** the `:not(.header__dropdown-trigger)` exclusion keeps the Menu trigger from auto-closing the drawer. The dropdown open/close itself is a separate IIFE (present in both `HeaderUniversal.astro` and `index.astro`).
 
 ### 22.8 Header Astro Components
 
@@ -1386,12 +1442,10 @@ import HeaderUniversal from '../components/HeaderUniversal.astro';
 <HeaderUniversal />
 ```
 
-**Wordmark behavior** (HeaderUniversal + HeaderCanonical):
-- On load: Shows full "BERTRAND BRANDS | Brand & Web Systems"
-- After 2s: Collapses to "BERTRAND BRANDS" via `.is-collapsed` class
-- On hover: Expands back to full name
-- Mobile (≤768px): Always shows collapsed form
-- Respects `prefers-reduced-motion`
+**Wordmark behavior** (all header variants, since v13.6):
+- Single static span: `BERTRAND BRANDS` (mixed-case `Bertrand Brands` arrives with V15 Phase 1 — §27)
+- `white-space: nowrap` — never wraps; ≤360px the wordmark hides and only the dot-B logomark remains
+- No collapse/expand animation (retired with the `| Brand & Web Systems` suffix)
 
 ### 22.9 Pages with Intentional Custom Headers
 
@@ -1735,6 +1789,68 @@ To issue against a project with an addendum, first insert the project row (via `
 - Client-facing thank-you email on completion (optional v13.4.1 addition).
 - Admin-editable addendum questions (would require a `questionnaire_addendum_fields` table + admin UI).
 - Admin-side full list + filter across clients/projects (belongs in `system-build`).
+
+---
+
+## 27. V15 Visual Language Reset (DIRECTION — adopted Jun 12, 2026)
+
+**Status: direction locked, nothing built.** V14 remains the deployed/operational truth of every section above. This section governs all V15 work. As each phase ships, fold its rules into the body sections (§5, §6, §22) and update the phase table here.
+
+### 27.1 Thesis — One Studio, Two Lighting Conditions
+
+V15 moves the brand from "dark digital-native site" to **a physical studio rendered in two states**:
+
+- **Dark mode — the studio at night.** Light is additive: breathing spotlights, ambient glows, glass. This is today's system, kept as-is.
+- **Light mode — the workshop in daylight.** Light is ambient: soft shadows, paper grain, material edges. **Not an inversion** — glows do not translate to light surfaces; depth comes from shadow and texture instead.
+
+Strategic ground: clients are trades businesses — people who work in wood, metal, and conduit. Physical material in the visual language literalizes "foundations" and differentiates from the flat dark AI-studio look. Lineage: the ecosystem CLAUDE.md (§3.1 light tokens, §5 time-based theming) has specified light/time-aware theming since V4 and never rescinded it; V15 finally implements it properly. The v11.2.0-reaped graphite/light prototype is the cautionary precedent — it failed because it was bolt-on CSS, not token architecture.
+
+### 27.2 The Three Moves
+
+**Move 1 — Wordmark case: `BERTRAND BRANDS` → `Bertrand Brands`**
+- Mixed case, Inter 500, near-zero tracking (the current 0.12em letterspacing is a caps-only convention; do not carry it over)
+- Uppercase survives **only** in utility contexts: section eyebrows, scope chips, footer meta
+- Test the pair against the dot-matrix B before locking; a Fraunces editorial variant is reserved for footer/intro moments, not the header
+- This is Phase 1 — the first visible V15 change
+
+**Move 2 — Dual theme (light + dark)**
+- **Tokens-first.** Every color token becomes a light/dark pair in `tokens.css`. No bolt-on theme stylesheets, no ad hoc light values.
+- §6.1 values are the dark half. Light starting palette: warm paper bg (~`#F7F4EE` range), elevated `#FFFDF8`, ink text (~`#1F1C18`), muted `#5C564E`
+- **Light-mode accent ramp (AA on paper):** amber → `#B45309` (= existing `--accent-hover`, 4.7:1), violet → ~`#6D28D9`, blue `#2563EB` passes as-is. Tier identity is preserved; only luminance shifts.
+- **Switching stack:** `prefers-color-scheme` respected first → manual toggle (persisted in `localStorage`) → time-of-day (Canada/Eastern) as the default only when no explicit preference exists
+- §5.3's living-light hard rule applies to **dark mode only**. Light mode's equivalent: depth must come from material (grain, shadow, edge); any light-mode ambient motion must be even subtler than dark mode's
+
+**Move 3 — Real textures (glass, paper, wood, metal)**
+- **Texture is substrate, never wallpaper:** grain at 2–4% opacity, material reads at edges and moments, never behind body text
+- **Materials get roles, not tiers** (amber/violet/blue keep coding the tiers):
+
+| Material | Role |
+|----------|------|
+| Glass | Navigation chrome — keeps its current job |
+| Paper grain | Light-mode surfaces |
+| Wood | Editorial/human moments (About, case-study footnotes) |
+| Brushed metal | Technical meta — hairlines, dividers (the chromatic role `--slate` plays today, materialized) |
+
+- **Performance budget:** SVG turbulence noise + CSS gradients first; at most 1–2 small tiling AVIF/WebP textures; no photographic backgrounds; §5.3 mobile GPU rules unchanged
+
+### 27.3 Phases & Gates
+
+| Phase | Scope | Version | Status |
+|-------|-------|---------|--------|
+| 0 | `/v15-lab` direction page — wordmark treatments in the real header, light palette on a real section, textures at scale (noindex, unlinked; `/test-toggle` precedent) | — | **Built (Jun 12) — in review.** Six devices under the "Shop Drawings" concept: title-block hero, sheet index, Job Record 001 (real NCP exhibits, consent granted), drawing set, substrates, wordmark triptych; Day/Night token-pair toggle. Exhibits in `public/assets/v15-lab/` (raw JPEGs, lab only). Concept itself awaiting Scott's call. |
+| 1 | Wordmark case change (headers, footers, intro animation) | 15.0.0 | Not started |
+| 2 | Dual-theme token architecture; pilot on one sub-page, then homepage | 15.x | Not started |
+| 3 | Texture layer (light mode first — paper grain is mostly a light-mode material) | 15.x | Not started |
+
+**Pre-V15 gate — CLEARED in v14.1.0 (pending deploy):** mobile drawer (scrim 0.72, pill 0.92, nested Menu flattened to direct drawer links), desktop phone CTAs (real `tel:` anchors, aria-label fixed), `--text-subtle` body-size contrast failures (bumped to `--text-muted`), 44px touch targets (path CTAs, Details links, dropdown items). Identified in the Jun 2026 design critique; shipped as the first batch of the relaunch strategy alongside the NCP exhibits and About reorder.
+
+### 27.4 What V15 Does NOT Change
+
+- Service tiers, offers, pricing, intake architecture (§1.4, §16) — untouched
+- Phone-first conversion strategy and Beside AI policy
+- BRIGHTS, "Structure Reduces Anxiety," "if an effect is noticeable, it is wrong" — these now constrain *texture* too
+- AI positioning rules (§1.6) and language standards (§23)
+- The dot-matrix B logomark (pairing is re-tested, the mark itself stays)
 
 ---
 

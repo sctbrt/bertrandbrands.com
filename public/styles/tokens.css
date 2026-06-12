@@ -17,6 +17,11 @@
   --text: #fafafa;
   --text-muted: #a3a3a3;
   --text-subtle: #737373;
+  --text-warm: #f3efe8;            /* V14 — warm off-white for editorial headings */
+
+  /* Slate — cool blue-grey for technical/meta details (V14) */
+  --slate: #8b94a7;
+  --slate-rgb: 139, 148, 167;
 
   /* Accent — Amber (Primary Brand) */
   --accent: #D97706;

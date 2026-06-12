@@ -28,3 +28,7 @@ npm-debug.log*
 # Playwright
 test-results/
 playwright-report/
+
+# Claude session worktrees (orphaned by 2026-06 Sites reorg; gitdir pointers are dead)
+.claude/worktrees/
+.playwright-mcp/

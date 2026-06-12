@@ -6,7 +6,7 @@ Truthful read-only audit of the Bertrand-Brand-System stack (this repo + `system
 - **PARTIAL** — feature exists but has identifiable gaps; the gaps are named explicitly.
 - **SCAFFOLD** — UI or routes exist but the feature isn't actually wired to do what it appears to do.
 
-All claims below have file:line citations. Scope covers both `/Users/scottbertrand/Sites/bertrandbrands.ca/` and `/Users/scottbertrand/Sites/scottbertrand.com/system-build/`.
+All claims below have file:line citations. Scope covers both `/Users/scottbertrand/Sites/Bertrand Group/Bertrand Brands/website/` (this repo) and `/Users/scottbertrand/Sites/Bertrand Group/Bertrand Brands/system-build/`.
 
 ---
 

@@ -1,0 +1,625 @@
+---
+/**
+ * V15 Lab — "Shop Drawings" direction page (Phase 0 of the V15 reset, CLAUDE.md §27).
+ *
+ * - Unlisted: noindex, nofollow, not in sitemap, not linked from any nav
+ *   (same precedent as /test-toggle).
+ * - Fully self-contained: includeMainCss={false}, all styles inline, scoped under .lab.
+ * - Demonstrates the proposed system as clickable devices:
+ *   title-block hero, sheet index, Job Record 001 (real NCP exhibits),
+ *   drawing set, material substrates, wordmark treatments —
+ *   in BOTH lighting conditions via the Day/Night toggle.
+ * - Exhibits in /assets/v15-lab/ are raw JPEGs (lab only — production goes
+ *   through astro:assets).
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VisitorNotify from '../components/VisitorNotify.astro';
+import GesturePrevention from '../components/GesturePrevention.astro';
+---
+
+<BaseLayout
+    title="V15 Lab — Shop Drawings — Bertrand Brands"
+    description="Internal direction lab for the Bertrand Brands V15 visual language reset."
+    robots="noindex, nofollow"
+    includeMainCss={false}
+>
+    <div class="lab" id="lab" data-mode="day">
+        <div class="lab__glow" aria-hidden="true"></div>
+
+        <header class="labbar">
+            <div class="labbar__inner">
+                <span class="labbar__brand">
+                    <img src="/assets/dot-logomark.svg" alt="" width="26" height="26" loading="eager" />
+                    <span class="labbar__wordmark">Bertrand Brands</span>
+                </span>
+                <span class="labbar__right">
+                    <span class="labbar__tag">V15 LAB</span>
+                    <button class="labbar__toggle" id="modeToggle" type="button" aria-pressed="false">
+                        <span class="labbar__toggle-day">Day</span>
+                        <span class="labbar__toggle-sep">/</span>
+                        <span class="labbar__toggle-night">Night</span>
+                    </button>
+                </span>
+            </div>
+        </header>
+
+        <main class="labwrap">
+
+            <section class="intro">
+                <p class="intro__eyebrow">V15 CONCEPT · SHOP DRAWINGS · INTERNAL</p>
+                <h1 class="intro__title">The studio's own documentation.</h1>
+                <p class="intro__note">Each block below is one device from the proposed system, shown at real scale with real assets. Use the Day / Night toggle — same documents, two lighting conditions.</p>
+            </section>
+
+            <section class="device">
+                <p class="device__label">DEVICE 01 · TITLE BLOCK + EDITORIAL HEADLINE</p>
+                <div class="sheet sheet--hero">
+                    <div class="tblock">
+                        <span class="tblock__cell tblock__cell--brand">Bertrand Brands</span>
+                        <span class="tblock__cell">SUDBURY, ON</span>
+                        <span class="tblock__cell">REV 15.0</span>
+                        <span class="tblock__cell tblock__cell--accent">JUN 2026</span>
+                    </div>
+                    <h2 class="hero__headline">Digital foundations,<br />properly built.</h2>
+                    <p class="hero__sub">Websites, intake systems, and operational tools for local businesses and trades. Fixed scope, documented, revised like a real job.</p>
+                    <div class="hero__ctas">
+                        <a href="tel:+17054133705" class="pill pill--primary">Call (705) 413-3705</a>
+                        <span class="pill pill--ghost">The drawing set</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="device">
+                <p class="device__label">DEVICE 02 · SHEET INDEX <span class="device__note">— What We Build as a drawing list</span></p>
+                <div class="sheet sheet--index">
+                    <div class="srow"><span class="srow__num">01</span><span class="srow__name">Brand &amp; Web Foundation</span><span class="srow__ref">SHEET A-01</span></div>
+                    <div class="srow"><span class="srow__num">02</span><span class="srow__name">Intake &amp; Customer Flow</span><span class="srow__ref">SHEET A-02</span></div>
+                    <div class="srow"><span class="srow__num">03</span><span class="srow__name">Operations &amp; Internal Systems</span><span class="srow__ref">SHEET A-03</span></div>
+                    <div class="srow"><span class="srow__num">04</span><span class="srow__name">Growth Partnership</span><span class="srow__ref">SHEET A-04</span></div>
+                </div>
+            </section>
+
+            <section class="device">
+                <p class="device__label">DEVICE 03 · JOB RECORD 001 <span class="device__note">— the case study as a work order, with exhibits</span></p>
+                <div class="sheet sheet--job">
+                    <div class="job__stamps">
+                        <span class="stamp stamp--accent">JOB 001</span>
+                        <span class="job__client">NCP Electrical</span>
+                        <span class="stamp stamp--meta">FOUNDATION COMPLETE</span>
+                    </div>
+                    <div class="job__tags">
+                        <span class="tag">Marketing site</span>
+                        <span class="tag">Brand refinement</span>
+                        <span class="tag">Google presence</span>
+                        <span class="tag">Intake &amp; call-flow</span>
+                        <span class="tag">Operational systems</span>
+                    </div>
+
+                    <div class="exhibits">
+                        <figure class="exhibit">
+                            <div class="exhibit__frame"><img src="/assets/v15-lab/before.jpeg" alt="The previous NCP Electrical site: a dark coming-soon page with only the logo." loading="lazy" /></div>
+                            <figcaption class="exhibit__cap">EXHIBIT A · EXISTING CONDITIONS — COMING-SOON PAGE</figcaption>
+                        </figure>
+                        <figure class="exhibit">
+                            <div class="exhibit__frame"><img src="/assets/v15-lab/after-hero.jpeg" alt="The launched NCP Electrical homepage: 'From homes to underground mines' with a field operations panel." loading="lazy" /></div>
+                            <figcaption class="exhibit__cap">EXHIBIT B · COMPLETED WORK — LIVE AT NCPELECTRICAL.CA</figcaption>
+                        </figure>
+                        <figure class="exhibit exhibit--wide">
+                            <div class="exhibit__frame exhibit__frame--crop"><img src="/assets/v15-lab/quote-form.jpeg" alt="The NCP quote request flow: a structured four-step intake form titled 'What needs power?'" loading="lazy" /></div>
+                            <figcaption class="exhibit__cap">EXHIBIT C · INTAKE SYSTEM — STRUCTURED QUOTE REQUEST FLOW</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="job__cols">
+                        <div class="jcol">
+                            <p class="jcol__head">BEFORE CONDITION</p>
+                            <p class="jcol__body">No formal web presence. A personal phone doubling as the business line. Growth without a system behind it.</p>
+                        </div>
+                        <div class="jcol">
+                            <p class="jcol__head jcol__head--accent">WORK PERFORMED</p>
+                            <p class="jcol__body">Marketing site designed and launched. Brand refined. Google and local-search groundwork set. Intake and call-flow mapped.</p>
+                        </div>
+                        <div class="jcol">
+                            <p class="jcol__head">NEXT PHASE</p>
+                            <p class="jcol__body">Dedicated phone and intake systems. A base for Google visibility and inbound demand.</p>
+                        </div>
+                    </div>
+
+                    <div class="job__foot">
+                        <p class="job__note">Inspector's note: the foundation is new — numbers get published when they exist, not before.</p>
+                        <span class="job__cta">Start your foundation review →</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="device">
+                <p class="device__label">DEVICE 04 · DRAWING SET <span class="device__note">— the process as numbered sheets</span></p>
+                <div class="sheet sheet--index">
+                    <div class="srow"><span class="srow__num">D-01</span><span class="srow__name">Diagnose</span><span class="srow__desc">We review how the business runs today and find what's missing</span></div>
+                    <div class="srow"><span class="srow__num">D-02</span><span class="srow__name">Design</span><span class="srow__desc">You get a written plan: what to build, what to fix, in what order</span></div>
+                    <div class="srow"><span class="srow__num">D-03</span><span class="srow__name">Build</span><span class="srow__desc">Site, intake, and tools, built and launched on a fixed scope</span></div>
+                    <div class="srow"><span class="srow__num">D-04</span><span class="srow__name">Systemize</span><span class="srow__desc">Leads, calls, and admin start flowing through one working system</span></div>
+                    <div class="srow"><span class="srow__num">D-05</span><span class="srow__name">Improve</span><span class="srow__desc">We measure, maintain, and improve as the business grows</span></div>
+                </div>
+            </section>
+
+            <section class="device">
+                <p class="device__label">DEVICE 05 · SUBSTRATES <span class="device__note">— materials get roles, not tiers</span></p>
+                <div class="mats">
+                    <div class="mat">
+                        <div class="mat__swatch mat__swatch--paper"></div>
+                        <p class="mat__name">Paper grain</p>
+                        <p class="mat__role">Light-mode surfaces</p>
+                    </div>
+                    <div class="mat">
+                        <div class="mat__swatch mat__swatch--wood"></div>
+                        <p class="mat__name">Wood</p>
+                        <p class="mat__role">Editorial, human moments</p>
+                    </div>
+                    <div class="mat">
+                        <div class="mat__swatch mat__swatch--metal"></div>
+                        <p class="mat__name">Brushed metal</p>
+                        <p class="mat__role">Technical meta, hairlines</p>
+                    </div>
+                    <div class="mat">
+                        <div class="mat__swatch mat__swatch--glass"><span class="mat__glasschip"></span></div>
+                        <p class="mat__name">Glass</p>
+                        <p class="mat__role">Navigation chrome</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="device">
+                <p class="device__label">DEVICE 06 · WORDMARK <span class="device__note">— case change, three temperatures</span></p>
+                <div class="sheet sheet--marks">
+                    <div class="mark"><span class="mark__tag">TODAY (V14)</span><span class="mark__sample mark__sample--caps">BERTRAND BRANDS</span></div>
+                    <div class="mark"><span class="mark__tag">PROPOSED · HEADER</span><span class="mark__sample mark__sample--mixed">Bertrand Brands</span></div>
+                    <div class="mark"><span class="mark__tag">EDITORIAL MOMENTS</span><span class="mark__sample mark__sample--serif">Bertrand Brands</span></div>
+                </div>
+            </section>
+
+            <p class="labfoot">Internal direction page — unlinked, noindex. Exhibits shown with client permission. Production images will be optimized via astro:assets before anything ships.</p>
+
+        </main>
+    </div>
+
+    <GesturePrevention />
+    <VisitorNotify />
+</BaseLayout>
+
+<style is:inline>
+    /* ============================================================
+       V15 LAB — Shop Drawings concept (Phase 0)
+       Self-contained; everything scoped under .lab.
+       Token PAIRS live on [data-mode] — the miniature of the
+       V15 dual-theme architecture (§27.2 Move 2).
+       ============================================================ */
+
+    .lab {
+        /* Day — the workshop in daylight */
+        --m-bg: #ece7dc;
+        --m-sheet: #f8f5ee;
+        --m-sheet-2: #fffdf8;
+        --m-ink: #1f1c18;
+        --m-muted: #5c564e;
+        --m-meta: #5f6675;
+        --m-line: rgba(31, 28, 24, 0.16);
+        --m-line-strong: #2a261f;
+        --m-accent: #b45309;
+        --m-accent-deep: #8a4006;
+        --m-frame: rgba(31, 28, 24, 0.22);
+        --m-sheet-shadow: 0 1px 2px rgba(31, 28, 24, 0.05), 0 8px 28px -18px rgba(31, 28, 24, 0.35);
+        --m-grain-opacity: 1;
+
+        min-height: 100vh;
+        background: var(--m-bg);
+        color: var(--m-ink);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        transition: background 0.45s ease, color 0.45s ease;
+        overflow-x: clip;
+        position: relative;
+    }
+
+    .lab[data-mode='night'] {
+        /* Night — the studio after dark */
+        --m-bg: #0a0a0a;
+        --m-sheet: #141416;
+        --m-sheet-2: #1c1c1e;
+        --m-ink: #fafafa;
+        --m-muted: #a3a3a3;
+        --m-meta: #8b94a7;
+        --m-line: rgba(255, 255, 255, 0.12);
+        --m-line-strong: rgba(255, 255, 255, 0.32);
+        --m-accent: #d97706;
+        --m-accent-deep: #d97706;
+        --m-frame: rgba(255, 255, 255, 0.18);
+        --m-sheet-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+        --m-grain-opacity: 0;
+    }
+
+    /* Night ambient — living light (per §5.3, dark mode only) */
+    .lab__glow {
+        position: fixed;
+        top: -180px;
+        right: -160px;
+        width: 560px;
+        height: 560px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(217, 119, 6, 0.13) 0%, transparent 65%);
+        filter: blur(60px);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+        z-index: 0;
+    }
+    .lab[data-mode='night'] .lab__glow {
+        opacity: 1;
+        animation: labBreathe 19s ease-in-out infinite;
+    }
+    @keyframes labBreathe {
+        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.85; border-radius: 50% 50% 50% 50%; }
+        18% { transform: translate(14px, -18px) scale(1.05); opacity: 0.95; border-radius: 58% 42% 54% 46%; }
+        42% { transform: translate(-10px, 12px) scale(0.95); opacity: 0.75; border-radius: 46% 54% 42% 58%; }
+        64% { transform: translate(16px, 6px) scale(1.03); opacity: 0.9; border-radius: 54% 46% 58% 42%; }
+        84% { transform: translate(-6px, -12px) scale(0.97); opacity: 0.8; border-radius: 42% 58% 46% 54%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .lab[data-mode='night'] .lab__glow { animation: none; }
+        .lab, .lab * { transition-duration: 0.01ms !important; }
+    }
+
+    /* ---------- Lab bar ---------- */
+    .labbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--m-sheet) 86%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--m-line);
+    }
+    .labbar__inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0.8rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    .labbar__brand { display: flex; align-items: center; gap: 0.7rem; }
+    .lab[data-mode='day'] .labbar__brand img { filter: invert(1) brightness(0.2); }
+    .labbar__wordmark {
+        font-size: 1rem;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--m-ink);
+        white-space: nowrap;
+    }
+    .labbar__right { display: flex; align-items: center; gap: 0.75rem; }
+    .labbar__tag {
+        font-size: 0.6875rem;
+        letter-spacing: 0.12em;
+        color: var(--m-meta);
+        border: 1px solid var(--m-line);
+        padding: 0.25rem 0.55rem;
+        border-radius: 3px;
+        white-space: nowrap;
+    }
+    .labbar__toggle {
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--m-accent);
+        background: transparent;
+        color: var(--m-ink);
+        cursor: pointer;
+        min-height: 36px;
+    }
+    .labbar__toggle-sep { color: var(--m-muted); }
+    .lab[data-mode='day'] .labbar__toggle-day,
+    .lab[data-mode='night'] .labbar__toggle-night { color: var(--m-accent-deep); }
+    .lab[data-mode='day'] .labbar__toggle-night,
+    .lab[data-mode='night'] .labbar__toggle-day { color: var(--m-muted); }
+
+    /* ---------- Layout ---------- */
+    .labwrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 5rem;
+    }
+
+    .intro { margin-bottom: 3.5rem; max-width: 620px; }
+    .intro__eyebrow { font-size: 0.6875rem; letter-spacing: 0.14em; color: var(--m-accent-deep); margin: 0 0 1rem; }
+    .intro__title {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 300;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.15;
+        margin: 0 0 1rem;
+        color: var(--m-ink);
+    }
+    .intro__note { font-size: 0.9375rem; line-height: 1.65; color: var(--m-muted); margin: 0; }
+
+    .device { margin-bottom: 3.5rem; }
+    .device__label { font-size: 0.6875rem; letter-spacing: 0.13em; color: var(--m-meta); margin: 0 0 0.8rem; }
+    .device__note { letter-spacing: 0.02em; text-transform: none; color: var(--m-muted); font-size: 0.75rem; }
+
+    /* ---------- Sheets (paper surfaces) ---------- */
+    .sheet {
+        position: relative;
+        background-color: var(--m-sheet);
+        border: 1px solid var(--m-line);
+        border-radius: 10px;
+        box-shadow: var(--m-sheet-shadow);
+        padding: 2rem;
+        transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+    .sheet::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.12'/></svg>");
+        opacity: var(--m-grain-opacity);
+        pointer-events: none;
+        transition: opacity 0.45s ease;
+    }
+    .sheet > * { position: relative; }
+
+    /* ---------- Device 01: title block hero ---------- */
+    .sheet--hero { padding: 2rem 2rem 2.5rem; }
+    .tblock {
+        display: flex;
+        flex-wrap: wrap;
+        border: 1px solid var(--m-line-strong);
+        background: color-mix(in srgb, var(--m-sheet-2) 60%, transparent);
+        margin-bottom: 2.25rem;
+    }
+    .tblock__cell {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.6875rem;
+        letter-spacing: 0.1em;
+        color: var(--m-muted);
+        border-right: 1px solid var(--m-line-strong);
+        white-space: nowrap;
+    }
+    .tblock__cell:last-child { border-right: none; }
+    .tblock__cell--brand {
+        flex: 1;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        color: var(--m-ink);
+        min-width: 150px;
+    }
+    .tblock__cell--accent { color: var(--m-accent-deep); font-weight: 500; }
+
+    .hero__headline {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 300;
+        font-size: clamp(2.4rem, 6vw, 3.9rem);
+        line-height: 1.12;
+        margin: 0 0 1.25rem;
+        color: var(--m-ink);
+    }
+    .hero__sub { font-size: 0.9375rem; line-height: 1.65; color: var(--m-muted); max-width: 460px; margin: 0 0 1.75rem; }
+    .hero__ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.65rem 1.4rem;
+        border-radius: 999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .pill--primary { border: 1px solid var(--m-accent); color: var(--m-accent-deep); background: color-mix(in srgb, var(--m-sheet-2) 70%, transparent); }
+    .lab[data-mode='night'] .pill--primary { color: #fafafa; box-shadow: 0 0 22px -8px rgba(217, 119, 6, 0.5); }
+    .pill--ghost { border: 1px solid var(--m-line); color: var(--m-muted); }
+
+    /* ---------- Devices 02 + 04: sheet index rows ---------- */
+    .sheet--index { padding: 0.6rem 2rem; }
+    .srow {
+        display: flex;
+        align-items: baseline;
+        gap: 1.1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--m-line);
+    }
+    .srow:last-child { border-bottom: none; }
+    .srow__num { font-size: 0.8125rem; font-weight: 500; color: var(--m-accent-deep); min-width: 2.6rem; letter-spacing: 0.04em; }
+    .srow__name { font-size: 1rem; font-weight: 500; color: var(--m-ink); flex-shrink: 0; }
+    .srow__ref { margin-left: auto; font-size: 0.6875rem; letter-spacing: 0.1em; color: var(--m-meta); }
+    .srow__desc { font-size: 0.875rem; color: var(--m-muted); line-height: 1.55; }
+
+    /* ---------- Device 03: job record ---------- */
+    .sheet--job { padding: 1.75rem 2rem 2rem; }
+    .job__stamps { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+    .stamp {
+        display: inline-block;
+        border: 1.5px solid;
+        font-size: 0.6875rem;
+        letter-spacing: 0.12em;
+        font-weight: 500;
+        padding: 0.3rem 0.7rem;
+        border-radius: 3px;
+        white-space: nowrap;
+    }
+    .stamp--accent { border-color: var(--m-accent); color: var(--m-accent-deep); }
+    .stamp--meta { border-color: var(--m-meta); color: var(--m-meta); margin-left: auto; }
+    .job__client { font-size: 1.0625rem; font-weight: 500; color: var(--m-ink); }
+    .job__tags { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .tag {
+        border: 1px solid var(--m-line);
+        background: color-mix(in srgb, var(--m-sheet-2) 70%, transparent);
+        color: var(--m-muted);
+        font-size: 0.6875rem;
+        letter-spacing: 0.06em;
+        padding: 0.28rem 0.65rem;
+        border-radius: 3px;
+        white-space: nowrap;
+    }
+
+    .exhibits {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.1rem;
+        margin-bottom: 1.75rem;
+    }
+    .exhibit { margin: 0; }
+    .exhibit--wide { grid-column: 1 / -1; }
+    .exhibit__frame {
+        border: 1px solid var(--m-frame);
+        border-radius: 6px;
+        overflow: hidden;
+        background: #0a0a0a;
+    }
+    .exhibit__frame img { display: block; width: 100%; height: auto; }
+    .exhibit__frame--crop { aspect-ratio: 21 / 9; }
+    .exhibit__frame--crop img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .exhibit__cap {
+        font-size: 0.625rem;
+        letter-spacing: 0.12em;
+        color: var(--m-meta);
+        margin-top: 0.55rem;
+    }
+
+    .job__cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.4rem;
+        border-top: 1px solid var(--m-line);
+        padding-top: 1.4rem;
+        margin-bottom: 1.4rem;
+    }
+    .jcol__head { font-size: 0.6875rem; letter-spacing: 0.12em; color: var(--m-meta); margin: 0 0 0.5rem; }
+    .jcol__head--accent { color: var(--m-accent-deep); }
+    .jcol__body { font-size: 0.8125rem; line-height: 1.6; color: var(--m-muted); margin: 0; }
+
+    .job__foot {
+        border-top: 1px solid var(--m-line);
+        padding-top: 1.1rem;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    .job__note {
+        font-family: 'Fraunces', Georgia, serif;
+        font-style: italic;
+        font-weight: 300;
+        font-size: 0.9375rem;
+        color: var(--m-muted);
+        margin: 0;
+    }
+    .job__cta { font-size: 0.8125rem; font-weight: 500; color: var(--m-accent-deep); white-space: nowrap; }
+
+    /* ---------- Device 05: substrates ---------- */
+    .mats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.1rem; }
+    .mat__swatch {
+        height: 130px;
+        border-radius: 8px;
+        border: 1px solid var(--m-line);
+        position: relative;
+        overflow: hidden;
+    }
+    .mat__swatch--paper {
+        background-color: #f5f1e8;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.14'/></svg>");
+    }
+    .mat__swatch--wood {
+        background-color: #5e4128;
+        background-image:
+            url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.2'/></svg>"),
+            linear-gradient(100deg, #66482c 0%, #593d25 16%, #684a2e 31%, #553a23 49%, #634528 66%, #583e26 84%, #66482c 100%);
+    }
+    .mat__swatch--metal {
+        background-image: repeating-linear-gradient(180deg, #c0c5cd 0px, #c0c5cd 1px, #aeb4be 1px, #aeb4be 2px);
+    }
+    .lab[data-mode='night'] .mat__swatch--metal {
+        background-image: repeating-linear-gradient(180deg, #3a3f48 0px, #3a3f48 1px, #2e323a 1px, #2e323a 2px);
+    }
+    .mat__swatch--glass { background: #0e0e10; display: flex; align-items: center; justify-content: center; }
+    .mat__glasschip {
+        width: 72%;
+        height: 44px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-top-color: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(6px);
+    }
+    .mat__name { font-size: 0.875rem; font-weight: 500; color: var(--m-ink); margin: 0.7rem 0 0.15rem; }
+    .mat__role { font-size: 0.75rem; color: var(--m-muted); margin: 0; }
+
+    /* ---------- Device 06: wordmark ---------- */
+    .sheet--marks { padding: 0.6rem 2rem; }
+    .mark {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.3rem 0;
+        border-bottom: 1px solid var(--m-line);
+        flex-wrap: wrap;
+    }
+    .mark:last-child { border-bottom: none; }
+    .mark__tag { font-size: 0.625rem; letter-spacing: 0.12em; color: var(--m-meta); min-width: 150px; }
+    .mark__sample--caps { font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.14em; color: var(--m-ink); }
+    .mark__sample--mixed { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.01em; color: var(--m-ink); }
+    .mark__sample--serif { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--m-ink); }
+
+    .labfoot { font-size: 0.75rem; color: var(--m-muted); border-top: 1px solid var(--m-line); padding-top: 1.5rem; margin-top: 1rem; line-height: 1.6; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 768px) {
+        .labwrap { padding: 2rem 1rem 4rem; }
+        .sheet, .sheet--hero, .sheet--job { padding: 1.4rem 1.2rem 1.6rem; }
+        .sheet--index, .sheet--marks { padding: 0.4rem 1.2rem; }
+        .exhibits { grid-template-columns: 1fr; }
+        .job__cols { grid-template-columns: 1fr; gap: 1.1rem; }
+        .stamp--meta { margin-left: 0; }
+        .srow { flex-wrap: wrap; gap: 0.5rem 1.1rem; }
+        .srow__ref { margin-left: auto; }
+        .srow__desc { flex-basis: 100%; }
+        .tblock__cell--brand { min-width: 120px; }
+        .labbar__tag { display: none; }
+    }
+</style>
+
+<script is:inline>
+    (function () {
+        var lab = document.getElementById('lab');
+        var toggle = document.getElementById('modeToggle');
+        if (!lab || !toggle) return;
+
+        var stored = null;
+        try { stored = sessionStorage.getItem('bb_lab_mode'); } catch (e) { /* private mode */ }
+        if (stored === 'day' || stored === 'night') {
+            lab.setAttribute('data-mode', stored);
+        }
+        sync();
+
+        toggle.addEventListener('click', function () {
+            var next = lab.getAttribute('data-mode') === 'day' ? 'night' : 'day';
+            lab.setAttribute('data-mode', next);
+            try { sessionStorage.setItem('bb_lab_mode', next); } catch (e) { /* private mode */ }
+            sync();
+        });
+
+        function sync() {
+            toggle.setAttribute('aria-pressed', lab.getAttribute('data-mode') === 'night' ? 'true' : 'false');
+        }
+    })();
+</script>

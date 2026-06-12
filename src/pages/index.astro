@@ -5,8 +5,6 @@ import SkipLink from '../components/SkipLink.astro';
 import VisitorNotify from '../components/VisitorNotify.astro';
 import VersionStamp from '../components/VersionStamp.astro';
 import GesturePrevention from '../components/GesturePrevention.astro';
-import OfferCard from '../components/OfferCard.astro';
-import TierGroupHeader from '../components/TierGroupHeader.astro';
 import PhoneFirstCTA from '../components/PhoneFirstCTA.astro';
 import FAQ from '../components/FAQ.astro';
 import DotLogo from '../components/DotLogo.astro';
@@ -16,10 +14,11 @@ const currentYear = new Date().getFullYear();
 
 const homepageFAQ = [
     { question: "How much does a website cost?", answer: "Our Starter One-Page site is $750 CAD. Multi-page builds and Transform-tier projects are scoped to your needs \u2014 <a href='/intake'>fill out an intake form</a> or call us for a quote." },
+    { question: "Do you only build websites?", answer: "No. The website is usually the starting point, but most of our work is the system around it \u2014 intake and call flow, lead capture, CRM setup, dashboards and internal tools, and ongoing operational support as the business grows." },
     { question: "How long does a project take?", answer: "Build-tier sites launch in 7 days to 4 weeks depending on scope. Transform projects take 4\u201312+ weeks. Care plan requests are handled on a monthly cycle." },
     { question: "Do I need to attend meetings?", answer: "All meetings are optional. Build and Care projects are async by default \u2014 request a check-in any time. Transform projects suggest up to four structured check-ins (Discovery, Direction Approval, Pre-Launch QA), but you can skip any for fully async delivery." },
     { question: "How many revisions do I get?", answer: "Starter One-Page includes 1 revision round. Multi-Page and Full Site builds include 2 rounds. Transform revisions are tied to approval gates in the project timeline." },
-    { question: "What if I'm not sure what I need?", answer: "Call us at <a href='tel:+17054133705'>(705) 413-3705</a> or <a href='/intake'>fill out a general intake form</a>. Our intake process helps us understand your situation and route you to the right service." },
+    { question: "What if I'm not sure what I need?", answer: "Start with a foundation review. Call us at <a href='tel:+17054133705'>(705) 413-3705</a> or <a href='/intake'>fill out an intake form</a> — tell us where the business is at, and we'll reply with a clear read on what to fix first. No obligation, no meetings required." },
     { question: "Do you offer ongoing support?", answer: "Yes. Our <a href='/care'>Care plans</a> start at $249/month (Bronze) for scoped maintenance, updates, and conversion tuning. Silver and Gold plans offer more credits and faster response." },
     { question: "How do I get started?", answer: "Call us at <a href='tel:+17054133705'>(705) 413-3705</a> or fill out an <a href='/intake'>intake form</a>. We'll get back to you within one business day." },
 ];
@@ -30,8 +29,8 @@ const schemaJson = schemaGraph(
   ]),
   {
     "@type": "ProfessionalService",
-    "name": "Bertrand Brands \u2014 Brand & Web Systems",
-    "description": "Brand and web systems studio in Sudbury, Ontario. Starter sites, redesigns, and full platform builds. Fixed pricing, fast turnaround.",
+    "name": "Bertrand Brands \u2014 Business Development & Systems Studio",
+    "description": "Business development and systems studio in Sudbury, Ontario. Websites, intake systems, and operational tools for trades and local service businesses. Fixed pricing, fast turnaround.",
     "url": "https://bertrandbrands.ca",
     "email": "hello@bertrandgroup.ca",
     "telephone": "+17054133705",
@@ -76,11 +75,11 @@ const schemaJson = schemaGraph(
 ---
 
 <BaseLayout
-  title="Bertrand Brands \u2014 Brand & Web Systems \u2014 Sudbury, Ontario"
-  description="Brand and web systems studio in Sudbury, Ontario. Website builds, platform development, and monthly care plans. Fixed pricing, fast turnaround."
+  title="Bertrand Brands \u2014 Websites, Systems & Business Development \u2014 Sudbury, Ontario"
+  description="Business development and systems studio in Sudbury, Ontario. Websites, intake systems, and operational tools for trades and local service businesses. Fixed pricing, fast turnaround."
   canonical="https://bertrandbrands.ca/"
-  ogTitle="Bertrand Brands \u2014 Brand & Web Systems \u2014 Sudbury, Ontario"
-  ogDescription="Brand and web systems studio based in Greater Sudbury, Ontario. Clear scope, fixed pricing, fast turnaround. Serving Northern Ontario and across Canada."
+  ogTitle="Bertrand Brands \u2014 Websites, Systems & Business Development \u2014 Sudbury, Ontario"
+  ogDescription="Digital foundations for businesses ready to operate better. Websites, intake systems, and operational tools \u2014 built in Greater Sudbury for local operators across Canada."
   schemaJson={schemaJson}
 >
   <Fragment slot="head">
@@ -110,8 +109,10 @@ const schemaJson = schemaGraph(
         }
         .hero__title {
             font-size: clamp(2.25rem, 6vw, 4.25rem);
-            line-height: 1.15;
-            max-width: 780px;
+            font-weight: 500; /* V14: decisive, business-oriented headline weight */
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            max-width: 820px;
         }
         .hero__title span {
             display: inline;
@@ -155,380 +156,146 @@ const schemaJson = schemaGraph(
           <div class="hero__spotlight hero__spotlight--violet"></div>
 
           <div class="hero__content">
-              <h1 class="hero__title">We build brands and <span class="accent">web systems</span> for businesses that need clarity.</h1>
+              <h1 class="hero__title">Digital foundations for businesses ready to <span class="accent">operate better</span>.</h1>
               <p class="hero__subtitle">
-                  Sudbury-based studio. Fixed pricing, fast turnaround, no meetings unless you want one.
+                  Websites, intake systems, and operational tools for local businesses and trades. Sudbury-based. Fixed scope, fast turnaround, no meetings unless you want one.
               </p>
               <div style="display:flex;gap:0.625rem;flex-wrap:wrap;">
                   <a href="tel:+17054133705" class="hero__cta cta-glow phone-link__mobile">Call (705) 413-3705</a>
-                  <span class="hero__cta cta-glow phone-link__desktop" aria-label="Phone number">(705) 413-3705</span>
-                  <a href="#packages" class="hero__cta hero__cta--secondary" style="background:transparent;border:1px solid var(--border-hover);color:var(--text-muted);">See Services</a>
+                  <a href="tel:+17054133705" class="hero__cta cta-glow phone-link__desktop">(705) 413-3705</a>
+                  <a href="#packages" class="hero__cta hero__cta--secondary" style="background:transparent;border:1px solid var(--border-hover);color:var(--text-muted);">What we build</a>
               </div>
           </div>
       </section>
 
-      <!-- Services -->
+      <!-- What We Build — Four Pillars -->
       <section class="section section--alt" id="packages">
           <div class="container">
               <div class="section__header reveal" data-scroll="fade-up">
-                  <p class="section__label">Services</p>
-                  <h2 class="section__title">Choose your starting point<span class="title-dots" aria-hidden="true"><span class="title-dot title-dot--amber"></span><span class="title-dot title-dot--violet"></span><span class="title-dot title-dot--blue"></span></span></h2>
-                  <p class="section__scope">Fixed scope. Clear timelines. Defined revision rounds.</p>
+                  <p class="section__label">What We Build</p>
+                  <h2 class="section__title">More than a website.<br>A working <span class="text-spotlight">foundation</span>.</h2>
+                  <p class="section__scope">Four areas of work, one system — every engagement starts where the business actually needs it.</p>
               </div>
 
-              <!-- Intake Prompt with Tier Selector -->
-              <div class="intake-prompt reveal" id="tierSelector" data-scroll="fade-up">
-                  <p class="intake-prompt__text">Not sure which option fits? We'll help you figure it out.</p>
-
-                  <div class="tier-selector" role="group" aria-label="Choose by situation">
-                      <button class="tier-selector__option" data-target-tier="build" type="button">
-                          <span class="tier-selector__accent tier-selector__accent--build" aria-hidden="true"></span>
-                          <span class="tier-selector__content">
-                              <span class="tier-selector__label">I need a website</span>
-                              <span class="tier-selector__sub">New site from scratch</span>
-                          </span>
-                      </button>
-                      <button class="tier-selector__option" data-target-tier="transform" type="button">
-                          <span class="tier-selector__accent tier-selector__accent--transform" aria-hidden="true"></span>
-                          <span class="tier-selector__content">
-                              <span class="tier-selector__label">I need to rebuild or grow</span>
-                              <span class="tier-selector__sub">Redesign, rebrand, or scale</span>
-                          </span>
-                      </button>
-                      <button class="tier-selector__option" data-target-tier="care" type="button">
-                          <span class="tier-selector__accent tier-selector__accent--care" aria-hidden="true"></span>
-                          <span class="tier-selector__content">
-                              <span class="tier-selector__label">I have a site &amp; need support</span>
-                              <span class="tier-selector__sub">Ongoing updates &amp; maintenance</span>
-                          </span>
-                      </button>
-                  </div>
-
-                  <div class="intake-prompt__secondary">
-                      <a href="/intake" class="intake-prompt__secondary-link">Fill out an intake form</a>
-                      <span class="intake-prompt__sep" aria-hidden="true">&middot;</span>
-                      <a href="tel:+17054133705" class="intake-prompt__secondary-link intake-prompt__secondary-link--phone">Call (705) 413-3705</a>
-                      <span class="intake-prompt__sep" aria-hidden="true">&middot;</span>
-                      <a href="/compare" class="intake-prompt__secondary-link">Compare all services</a>
-                  </div>
-              </div>
-
-              <!-- B Build — Quick Builds (Amber) -->
-              <div class="tier-group reveal" data-scroll="cascade" data-tier="build">
-                  <TierGroupHeader tierName="Build" tierClass="build" subtitle="Quick Builds" />
-                  <div class="offer-grid">
-                      <OfferCard
-                          name="Starter Site"
-                          headline="One-Page + Contact"
-                          bestFor="First website"
-                          price="$750"
-                          timeline="7\u201310 business days"
-                          tierClass="build"
-                          ctaHref="/intake?tier=amber&offer=starter-onepage"
-                          detailHref="/build/starter-onepage"
-                          revisionRounds={1}
-                          meetingPolicy="Optional"
-                          features={[
-                              "One-page marketing website",
-                              "Mobile-first, fast-loading",
-                              "Single primary CTA",
-                              "Contact form",
-                              "Light brand cleanup",
-                              "Basic local SEO setup",
-                          ]}
-                          exclusions={[
-                              "Multi-page structure",
-                              "Booking integration",
-                              "Custom brand design",
-                              "Ongoing maintenance",
-                          ]}
-                      />
-                      <OfferCard
-                          name="Starter Site"
-                          headline="Multi-Page + Contact"
-                          bestFor="Multi-page site needed"
-                          timeline="2\u20133 weeks"
-                          tierClass="build"
-                          ctaText="Get started"
-                          ctaHref="/intake?tier=amber&offer=starter-multipage"
-                          detailHref="/build/starter-multipage"
-                          revisionRounds={2}
-                          meetingPolicy="Optional"
-                          features={[
-                              "3\u20135 page marketing website",
-                              "Mobile-first, fast-loading",
-                              "Service or product pages",
-                              "Contact form + CTAs",
-                              "Light brand cleanup",
-                              "SEO fundamentals",
-                          ]}
-                          exclusions={[
-                              "Booking or calendar integration",
-                              "Custom brand design",
-                              "E-commerce",
-                              "Ongoing maintenance",
-                          ]}
-                      />
-                      <OfferCard
-                          name="Full Site"
-                          headline="Multi-Page + Booking"
-                          bestFor="Ready for online booking"
-                          timeline="3\u20134 weeks"
-                          tierClass="build"
-                          ctaText="Get started"
-                          ctaHref="/intake?tier=amber&offer=fullsite-booking"
-                          detailHref="/build/fullsite-booking"
-                          revisionRounds={2}
-                          meetingPolicy="Optional"
-                          features={[
-                              "5\u201310 page website",
-                              "Booking or scheduling integration",
-                              "Service pages with conversion UX",
-                              "Reviews + testimonials section",
-                              "FAQ + sticky CTAs",
-                              "Analytics setup",
-                          ]}
-                          exclusions={[
-                              "Custom brand system",
-                              "CRM or portal build",
-                              "E-commerce",
-                              "Ongoing maintenance",
-                          ]}
-                      />
-                  </div>
-              </div>
-
-              <!-- B Transform — Bigger Commitments (Violet) -->
-              <div class="tier-group reveal" data-scroll="cascade" data-tier="transform">
-                  <TierGroupHeader tierName="Transform" tierClass="transform" subtitle="Bigger Commitments" />
-                  <div class="offer-grid">
-                      <OfferCard
-                          name="Website Foundation"
-                          headline="+ Growth System"
-                          bestFor="Outgrown your site"
-                          timeline="4\u20138 weeks"
-                          tierClass="transform"
-                          ctaText="Get started"
-                          ctaHref="/intake?tier=violet&offer=foundation-growth"
-                          detailHref="/transform/foundation-growth"
-                          meetingPolicy="Up to 4 optional"
-                          features={[
-                              "Full website rebuild",
-                              "Content strategy + IA",
-                              "Conversion UX throughout",
-                              "SEO + analytics foundation",
-                              "Growth playbook",
-                          ]}
-                          exclusions={[
-                              "Full brand system design",
-                              "CRM or portal build",
-                              "Custom application development",
-                          ]}
-                      />
-                      <OfferCard
-                          name="SMB Platform"
-                          headline="Development"
-                          bestFor="Multiple systems needed"
-                          timeline="6\u201312 weeks"
-                          tierClass="transform"
-                          ctaText="Get started"
-                          ctaHref="/intake?tier=violet&offer=smb-platform"
-                          detailHref="/transform/smb-platform"
-                          featured={true}
-                          meetingPolicy="Up to 4 optional"
-                          features={[
-                              "Multi-page website or application",
-                              "CRM, portals, or dashboards",
-                              "Booking + scheduling systems",
-                              "Automation + integration",
-                              "Analytics + conversion infrastructure",
-                          ]}
-                          exclusions={[
-                              "Full brand system design",
-                              "Ongoing maintenance included",
-                          ]}
-                      />
-                      <OfferCard
-                          name="Brand Design"
-                          headline="+ Platform Development"
-                          bestFor="Full rebrand + build"
-                          timeline="8\u201316 weeks"
-                          tierClass="transform"
-                          ctaText="Get started"
-                          ctaHref="/intake?tier=violet&offer=brand-platform"
-                          detailHref="/transform/brand-platform"
-                          meetingPolicy="Up to 4 optional"
-                          features={[
-                              "Brand strategy + identity system",
-                              "Logo, typography, color system",
-                              "Full website or platform build",
-                              "Brand guidelines document",
-                              "Launch support",
-                          ]}
-                          exclusions={[
-                              "Ongoing maintenance included",
-                              "Advertising or marketing services",
-                          ]}
-                      />
-                  </div>
-              </div>
-
-              <!-- B Care — Ongoing Care (Blue) -->
-              <div class="tier-group reveal" data-scroll="cascade" data-tier="care">
-                  <TierGroupHeader tierName="Care" tierClass="care" subtitle="Ongoing Care" />
-                  <div class="offer-grid">
-                      <OfferCard
-                          name="Bronze"
-                          headline="Essential maintenance"
-                          bestFor="Occasional updates"
-                          price="$249"
-                          priceNote="CAD / month"
-                          timeline="3\u20135 day turnaround"
-                          tierClass="care"
-                          ctaHref="/intake?tier=blue&offer=bronze"
-                          detailHref="/care/bronze"
-                          meetingPolicy="Optional"
-                          features={[
-                              "4 credits per month",
-                              "Response within 1 business day",
-                              "Text swaps, image updates, fixes",
-                              "Small CSS tweaks",
-                              "Metadata updates",
-                          ]}
-                      />
-                      <OfferCard
-                          name="Silver"
-                          headline="Active growth support"
-                          bestFor="Regular updates"
-                          price="$649"
-                          priceNote="CAD / month"
-                          timeline="1\u20133 day turnaround"
-                          tierClass="care"
-                          featured={true}
-                          ctaHref="/intake?tier=blue&offer=silver"
-                          detailHref="/care/silver"
-                          meetingPolicy="Monthly optional"
-                          features={[
-                              "10 credits per month",
-                              "Same or next business day response",
-                              "New sections, landing pages",
-                              "Form + integration changes",
-                              "Performance sweeps",
-                          ]}
-                      />
-                      <OfferCard
-                          name="Gold"
-                          headline="Premium partnership"
-                          bestFor="Always-on support"
-                          price="By application"
-                          timeline="24\u201372 hour target"
-                          tierClass="care"
-                          ctaText="Apply"
-                          ctaHref="/intake?tier=blue&offer=gold"
-                          detailHref="/care/gold"
-                          meetingPolicy="1\u20132 monthly"
-                          features={[
-                              "24 credits per month",
-                              "Same business day response",
-                              "New pages + layout work",
-                              "CRO passes + implementation",
-                              "Priority scheduling",
-                          ]}
-                      />
-                  </div>
-                  <p style="text-align:center;margin-top:1.5rem;font-size:var(--text-sm);color:var(--text-subtle);">
-                      <a href="/care" style="color:var(--text-muted);text-decoration:underline;">See full Care plan details &rarr;</a>
-                  </p>
+              <div class="pillar-grid reveal" data-scroll="fade-up">
+                  <article class="pillar">
+                      <p class="pillar__index">01</p>
+                      <h3 class="pillar__name">Brand &amp; Web Foundation</h3>
+                      <p class="pillar__for">For businesses that need to look credible and be found online.</p>
+                      <ul class="pillar__list">
+                          <li>Marketing websites</li>
+                          <li>Landing pages</li>
+                          <li>Brand refinement</li>
+                          <li>Domain &amp; email setup</li>
+                          <li>Google Business Profile</li>
+                          <li>Local SEO structure</li>
+                      </ul>
+                  </article>
+                  <article class="pillar">
+                      <p class="pillar__index">02</p>
+                      <h3 class="pillar__name">Intake &amp; Customer Flow</h3>
+                      <p class="pillar__for">For businesses expecting more inquiries, calls, and quote requests.</p>
+                      <ul class="pillar__list">
+                          <li>Contact &amp; quote forms</li>
+                          <li>Call routing strategy</li>
+                          <li>CRM setup</li>
+                          <li>Lead capture</li>
+                          <li>Booking pathways</li>
+                          <li>Review generation flows</li>
+                      </ul>
+                  </article>
+                  <article class="pillar">
+                      <p class="pillar__index">03</p>
+                      <h3 class="pillar__name">Operations &amp; Internal Systems</h3>
+                      <p class="pillar__for">For businesses where the inside of the operation is messier than the outside.</p>
+                      <ul class="pillar__list">
+                          <li>Admin dashboards</li>
+                          <li>Internal apps &amp; tools</li>
+                          <li>Inventory tools</li>
+                          <li>Workflow documentation</li>
+                          <li>Process design</li>
+                          <li>Automation opportunities</li>
+                      </ul>
+                  </article>
+                  <article class="pillar">
+                      <p class="pillar__index">04</p>
+                      <h3 class="pillar__name">Growth Partnership</h3>
+                      <p class="pillar__for">For businesses that want steady, structured development support every month.</p>
+                      <ul class="pillar__list">
+                          <li>Monthly advisory</li>
+                          <li>Systems improvement</li>
+                          <li>Content &amp; site updates</li>
+                          <li>Admin support</li>
+                          <li>Growth planning</li>
+                          <li>Operational cleanup</li>
+                      </ul>
+                  </article>
               </div>
           </div>
       </section>
 
-      <!-- Process (How It Works) -->
-      <section class="section section--alt section--process" id="process">
+      <!-- Case Study — NCP Electrical -->
+      <section class="section" id="work">
           <div class="container">
-              <div class="section__header section__header--process reveal" data-scroll="blur-in">
-                  <p class="section__label">How It Works</p>
-                  <h2 class="section__title section__title--clear-phrase"><span class="text-fade">A </span><span class="text-spotlight text-spotlight--clear">clear</span><span class="text-fade"> path</span><br><span class="text-fade">towards what's next</span></h2>
-                  <p class="section__scope">Regardless of where you're starting</p>
+              <div class="section__header reveal" data-scroll="fade-up">
+                  <p class="section__label">Job 26-04 · Client Work</p>
+                  <h2 class="section__title">NCP Electrical</h2>
+                  <p class="section__scope">Building a digital foundation for a growing trades business.</p>
+              </div>
 
-                  <!-- Process Journey Visual -->
-                  <div class="process-journey__track">
-                      <div class="process-journey" id="processJourney">
-                          <div class="process-journey__step is-active" data-step="0" data-tooltip="01 \u2014 You share context via a guided intake">
-                              <div class="process-journey__ring">
-                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                      <path d="M9 11V6a3 3 0 0 1 6 0v5"/>
-                                      <rect x="4" y="11" width="16" height="10" rx="2"/>
-                                  </svg>
-                              </div>
-                              <span class="process-journey__step-label">Lock</span>
-                              <span class="process-journey__label">01 \u2014 Share context</span>
-                          </div>
-                          <div class="process-journey__connector"></div>
-                          <div class="process-journey__step" data-step="1" data-tooltip="02 \u2014 We analyze your inputs across brand, web, and systems">
-                              <div class="process-journey__ring">
-                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                      <circle cx="11" cy="11" r="8"/>
-                                      <path d="m21 21-4.3-4.3"/>
-                                  </svg>
-                              </div>
-                              <span class="process-journey__step-label">Discover</span>
-                              <span class="process-journey__label">02 \u2014 Analyze</span>
-                          </div>
-                          <div class="process-journey__connector"></div>
-                          <div class="process-journey__step" data-step="2" data-tooltip="03 \u2014 You receive a written direction brief with priorities">
-                              <div class="process-journey__ring">
-                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                      <polyline points="14 2 14 8 20 8"/>
-                                      <line x1="16" y1="13" x2="8" y2="13"/>
-                                      <line x1="16" y1="17" x2="8" y2="17"/>
-                                  </svg>
-                              </div>
-                              <span class="process-journey__step-label">Plan</span>
-                              <span class="process-journey__label">03 \u2014 Direction brief</span>
-                          </div>
-                          <div class="process-journey__connector"></div>
-                          <div class="process-journey__step" data-step="3" data-tooltip="04 \u2014 Optional clarification call to walk through findings">
-                              <div class="process-journey__ring">
-                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                                  </svg>
-                              </div>
-                              <span class="process-journey__step-label">Align</span>
-                              <span class="process-journey__label">04 \u2014 Clarify</span>
-                          </div>
-                          <div class="process-journey__connector"></div>
-                          <div class="process-journey__step process-journey__step--final" data-step="4" data-tooltip="05 \u2014 You move forward with a clear next step">
-                              <div class="process-journey__ring">
-                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                      <polyline points="20 6 9 17 4 12"/>
-                                  </svg>
-                              </div>
-                              <span class="process-journey__step-label">Deliver</span>
-                              <span class="process-journey__label">05 \u2014 Move forward</span>
-                          </div>
-                      </div>
-                      <p class="process-journey__hint">Tap or hover each step for details</p>
-                  </div>
-
-                  <!-- Summary row: swaps on hover -->
-                  <p class="process-journey__summary" id="processSummary">We confirm scope, constraints, and what "done" means.</p>
-
-                  <ul class="process-journey__outcomes">
-                      <li>Written direction</li>
-                      <li>Clear next steps</li>
-                      <li>No scope creep</li>
+              <div class="case-frame reveal" data-scroll="fade-up">
+                  <div class="case-frame__glow" aria-hidden="true"></div>
+                  <p class="case-frame__lede">NCP Electrical was winning work the way most good trades businesses do — referrals, reputation, and a personal cell number. What it didn’t have was a digital foundation: no website, no formal intake, no system behind the growth. That’s what we built.</p>
+                  <ul class="case-chips" aria-label="Project scope">
+                      <li>Marketing site</li>
+                      <li>Brand refinement</li>
+                      <li>Google presence</li>
+                      <li>Intake &amp; call-flow strategy</li>
+                      <li>Operational systems</li>
                   </ul>
-
-                  <!-- Process CTA — closes the dead end -->
-                  <div class="process-cta">
-                      <p class="process-cta__text">Ready to start?</p>
-                      <div class="process-cta__actions">
-                          <a href="tel:+17054133705" class="process-cta__link process-cta__link--phone phone-link__mobile">Call (705) 413-3705</a>
-                          <span class="process-cta__link process-cta__link--phone phone-link__desktop" aria-label="Phone number">(705) 413-3705</span>
-                          <a href="/intake" class="process-cta__link process-cta__link--form">Fill out an intake form &rarr;</a>
+                  <div class="case-exhibits" aria-label="Project exhibits">
+                      <figure class="case-exhibit">
+                          <div class="case-exhibit__frame"><img src="/assets/work/ncp-before.jpeg" alt="Before: NCP Electrical's previous web presence — a coming-soon placeholder page." width="1440" height="900" loading="lazy" decoding="async" /></div>
+                          <figcaption class="case-exhibit__cap">Before — a coming-soon placeholder</figcaption>
+                      </figure>
+                      <figure class="case-exhibit">
+                          <div class="case-exhibit__frame"><img src="/assets/work/ncp-after.jpeg" alt="After: the launched NCP Electrical homepage — 'From homes to underground mines.'" width="1440" height="900" loading="lazy" decoding="async" /></div>
+                          <figcaption class="case-exhibit__cap">After — live at ncpelectrical.ca</figcaption>
+                      </figure>
+                  </div>
+                  <div class="case-cols">
+                      <div class="case-col">
+                          <p class="case-col__tag">Before</p>
+                          <ul class="case-col__list">
+                              <li>No formal web presence</li>
+                              <li>A personal phone doubling as the business line</li>
+                              <li>No structured intake for quotes or new work</li>
+                              <li>Growth happening without a system behind it</li>
+                          </ul>
                       </div>
+                      <div class="case-col">
+                          <p class="case-col__tag">The Foundation</p>
+                          <ul class="case-col__list">
+                              <li>Designed and launched the marketing site</li>
+                              <li>Refined the brand and positioning</li>
+                              <li>Set up the Google and local-search groundwork</li>
+                              <li>Mapped intake and call-flow improvements</li>
+                              <li>Built the operational thinking behind what’s next</li>
+                          </ul>
+                      </div>
+                      <div class="case-col">
+                          <p class="case-col__tag">The Growth Path</p>
+                          <ul class="case-col__list">
+                              <li>A professional, credible public presence</li>
+                              <li>A base for Google visibility and inbound demand</li>
+                              <li>A pathway to dedicated phone and intake systems</li>
+                              <li>A stronger foundation for deliberate growth</li>
+                          </ul>
+                      </div>
+                  </div>
+                  <div class="case-foot">
+                      <p class="case-foot__note">The foundation is new — we publish numbers when they exist, not before.</p>
+                      <a href="/intake" class="case-foot__cta">Start your foundation review &rarr;</a>
                   </div>
               </div>
           </div>
@@ -546,9 +313,9 @@ const schemaJson = schemaGraph(
 
               <div class="about reveal" data-scroll="fade-up">
                   <div class="about__content">
-                      <p class="about__text">Bertrand Brands is a design studio for businesses who know their brand or website needs work, but aren't sure where to start.</p>
-                      <p class="about__text">We create clarity. Through structured reviews, brand systems, and conversion-focused websites, we help you understand what's working, what isn't, and what to do next.</p>
-                      <p class="about__text">Based in Greater Sudbury, serving Northern Ontario and clients across Canada.</p>
+                      <p class="about__text">Bertrand Brands is a business development and systems studio for local businesses that have outgrown DIY tools, informal operations, and word of mouth alone.</p>
+                      <p class="about__text">We build the foundation underneath growth: a credible web presence, working intake, and organized systems. Structure first — so the business gets easier to find, easier to trust, and easier to run.</p>
+                      <p class="about__text">Based in Greater Sudbury. Built for trades, service businesses, and operators across Northern Ontario and Canada.</p>
                   </div>
                   <div class="about__cta">
                       <button type="button" class="about__cta-link cta-glow" data-founder-trigger aria-label="About the studio — meet the founders">
@@ -559,6 +326,176 @@ const schemaJson = schemaGraph(
               </div>
           </div>
       </section>
+
+      <!-- Process (How It Works) -->
+      <section class="section section--alt section--process" id="process">
+          <div class="container">
+              <div class="section__header section__header--process reveal" data-scroll="blur-in">
+                  <p class="section__label">How It Works</p>
+                  <h2 class="section__title section__title--clear-phrase"><span class="text-fade">A </span><span class="text-spotlight text-spotlight--clear">structured</span><span class="text-fade"> process,</span><br><span class="text-fade">from diagnosis to improvement</span></h2>
+                  <p class="section__scope">The same path whether you need a first website or a full operations rebuild</p>
+
+                  <!-- Process Journey Visual -->
+                  <div class="process-journey__track">
+                      <div class="process-journey" id="processJourney">
+                          <div class="process-journey__step is-active" data-step="0" data-tooltip="01 — We review how the business runs today and find what’s missing">
+                              <div class="process-journey__ring">
+                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                      <circle cx="11" cy="11" r="8"/>
+                                      <path d="m21 21-4.3-4.3"/>
+                                  </svg>
+                              </div>
+                              <span class="process-journey__step-label">Diagnose</span>
+                              <span class="process-journey__label">01 — Find the gaps</span>
+                          </div>
+                          <div class="process-journey__connector"></div>
+                          <div class="process-journey__step" data-step="1" data-tooltip="02 — You get a written plan: what to build, what to fix, in what order">
+                              <div class="process-journey__ring">
+                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                      <path d="M12 20h9"/>
+                                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                                  </svg>
+                              </div>
+                              <span class="process-journey__step-label">Design</span>
+                              <span class="process-journey__label">02 — Plan the foundation</span>
+                          </div>
+                          <div class="process-journey__connector"></div>
+                          <div class="process-journey__step" data-step="2" data-tooltip="03 — Site, intake, and tools, built and launched on a fixed scope">
+                              <div class="process-journey__ring">
+                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                      <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                      <polyline points="2 17 12 22 22 17"/>
+                                      <polyline points="2 12 12 17 22 12"/>
+                                  </svg>
+                              </div>
+                              <span class="process-journey__step-label">Build</span>
+                              <span class="process-journey__label">03 — Build and launch</span>
+                          </div>
+                          <div class="process-journey__connector"></div>
+                          <div class="process-journey__step" data-step="3" data-tooltip="04 — Leads, calls, and admin start flowing through one working system">
+                              <div class="process-journey__ring">
+                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                      <circle cx="18" cy="5" r="3"/>
+                                      <circle cx="6" cy="12" r="3"/>
+                                      <circle cx="18" cy="19" r="3"/>
+                                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                  </svg>
+                              </div>
+                              <span class="process-journey__step-label">Systemize</span>
+                              <span class="process-journey__label">04 — Connect the pieces</span>
+                          </div>
+                          <div class="process-journey__connector"></div>
+                          <div class="process-journey__step process-journey__step--final" data-step="4" data-tooltip="05 — We measure, maintain, and improve as the business grows">
+                              <div class="process-journey__ring">
+                                  <svg class="process-journey__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                                      <polyline points="16 7 22 7 22 13"/>
+                                  </svg>
+                              </div>
+                              <span class="process-journey__step-label">Improve</span>
+                              <span class="process-journey__label">05 — Refine as you grow</span>
+                          </div>
+                      </div>
+                      <p class="process-journey__hint">Tap or hover each step for details</p>
+                  </div>
+
+                  <!-- Summary row: swaps on hover -->
+                  <p class="process-journey__summary" id="processSummary">We review how the business runs today — web, intake, tools — and find the gaps.</p>
+
+                  <ul class="process-journey__outcomes">
+                      <li>Written direction</li>
+                      <li>Clear next steps</li>
+                      <li>No scope creep</li>
+                  </ul>
+
+                  <!-- Process CTA — closes the dead end -->
+                  <div class="process-cta">
+                      <p class="process-cta__text">Not sure where you stand?</p>
+                      <div class="process-cta__actions">
+                          <a href="tel:+17054133705" class="process-cta__link process-cta__link--phone phone-link__mobile">Call (705) 413-3705</a>
+                          <a href="tel:+17054133705" class="process-cta__link process-cta__link--phone phone-link__desktop">(705) 413-3705</a>
+                          <a href="/intake" class="process-cta__link process-cta__link--form">Start a foundation review &rarr;</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- Engagement Paths -->
+      <section class="section" id="paths">
+          <div class="container">
+              <div class="section__header reveal" data-scroll="fade-up">
+                  <p class="section__label">Engagement</p>
+                  <h2 class="section__title">Three ways to work together<span class="title-dots" aria-hidden="true"><span class="title-dot title-dot--amber"></span><span class="title-dot title-dot--violet"></span><span class="title-dot title-dot--blue"></span></span></h2>
+                  <p class="section__scope">Pathways, not menus — fixed scope, async-first, priced before work begins.</p>
+              </div>
+
+              <div class="path-grid reveal" data-scroll="fade-up">
+                  <article class="path-card path-card--build">
+                      <p class="path-card__meta"><span class="path-card__dot" aria-hidden="true"></span>Path 01 · Build tier</p>
+                      <h3 class="path-card__name">Foundation Build</h3>
+                      <p class="path-card__for">A credible web presence, properly launched — for businesses starting from zero or close to it.</p>
+                      <ul class="path-card__list">
+                          <li>Marketing site, built and launched</li>
+                          <li>Brand cleanup and Google setup</li>
+                          <li>7-day to 4-week timelines</li>
+                      </ul>
+                      <div class="path-card__foot">
+                          <p class="path-card__price">From $750 CAD</p>
+                          <div class="path-card__actions">
+                              <a href="/intake?tier=amber" class="path-card__cta">Get started</a>
+                              <a href="/build" class="path-card__detail">Details &rarr;</a>
+                          </div>
+                      </div>
+                  </article>
+                  <article class="path-card path-card--transform">
+                      <p class="path-card__meta"><span class="path-card__dot" aria-hidden="true"></span>Path 02 · Transform tier</p>
+                      <h3 class="path-card__name">Launch + Intake</h3>
+                      <p class="path-card__for">The foundation plus the systems that capture demand — rebuilds, intake flows, CRM, and platforms.</p>
+                      <ul class="path-card__list">
+                          <li>Site rebuild or platform development</li>
+                          <li>Intake, booking, and CRM systems</li>
+                          <li>Conversion and growth infrastructure</li>
+                      </ul>
+                      <div class="path-card__foot">
+                          <p class="path-card__price">Scoped per project</p>
+                          <div class="path-card__actions">
+                              <a href="/intake?tier=violet" class="path-card__cta">Get started</a>
+                              <a href="/transform" class="path-card__detail">Details &rarr;</a>
+                          </div>
+                      </div>
+                  </article>
+                  <article class="path-card path-card--care">
+                      <p class="path-card__meta"><span class="path-card__dot" aria-hidden="true"></span>Path 03 · Care plans</p>
+                      <h3 class="path-card__name">Systems &amp; Growth Partnership</h3>
+                      <p class="path-card__for">Scoped monthly support — the system maintained, improved, and quietly growing while you run the business.</p>
+                      <ul class="path-card__list">
+                          <li>Monthly scoped support credits</li>
+                          <li>Updates, improvements, advisory</li>
+                          <li>Bronze, Silver, and Gold plans</li>
+                      </ul>
+                      <div class="path-card__foot">
+                          <p class="path-card__price">From $249/mo CAD</p>
+                          <div class="path-card__actions">
+                              <a href="/intake?tier=blue" class="path-card__cta">Get started</a>
+                              <a href="/care" class="path-card__detail">Details &rarr;</a>
+                          </div>
+                      </div>
+                  </article>
+              </div>
+
+              <div class="paths-footer reveal" data-scroll="fade-up">
+                  <a href="tel:+17054133705" class="paths-footer__link phone-link__mobile">Call (705) 413-3705</a>
+                  <a href="tel:+17054133705" class="paths-footer__link phone-link__desktop">(705) 413-3705</a>
+                  <span class="paths-footer__sep" aria-hidden="true">&middot;</span>
+                  <a href="/intake" class="paths-footer__link">Start an intake</a>
+                  <span class="paths-footer__sep" aria-hidden="true">&middot;</span>
+                  <a href="/compare" class="paths-footer__link">Compare paths</a>
+              </div>
+          </div>
+      </section>
+
 
       <!-- Phone CTA -->
       <PhoneFirstCTA />
@@ -614,13 +551,13 @@ const schemaJson = schemaGraph(
                   <div class="contact__spotlight contact__spotlight--amber" aria-hidden="true"></div>
                   <div class="contact__spotlight contact__spotlight--violet" aria-hidden="true"></div>
                   <div class="contact__spotlight contact__spotlight--blue" aria-hidden="true"></div>
-                  <h2 class="contact__title">Get in touch</h2>
-                  <p class="contact__subtitle">Call us or fill out an intake form. We'll respond within one business day.</p>
+                  <h2 class="contact__title">Start with a foundation review</h2>
+                  <p class="contact__subtitle">Tell us where the business is at — how you show up online, how leads reach you, what’s working and what isn’t. We’ll reply within one business day with a clear read on what to fix first.</p>
                   <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-sm);margin-top:var(--space-md);">
                       <a href="tel:+17054133705" class="hero__cta cta-glow phone-link__mobile" style="font-size:var(--text-lg);">(705) 413-3705</a>
-                      <span class="hero__cta cta-glow phone-link__desktop" style="font-size:var(--text-lg);" aria-label="Phone number">(705) 413-3705</span>
+                      <a href="tel:+17054133705" class="hero__cta cta-glow phone-link__desktop" style="font-size:var(--text-lg);">(705) 413-3705</a>
                       <a href="/intake" style="color:var(--text-muted);font-size:var(--text-sm);text-decoration:underline;text-underline-offset:2px;">or fill out an intake form &rarr;</a>
-                      <a href="mailto:hello@bertrandgroup.ca" style="color:var(--text-subtle);font-size:var(--text-xs);margin-top:var(--space-xs);">hello@bertrandgroup.ca</a>
+                      <a href="mailto:hello@bertrandgroup.ca" style="color:var(--text-muted);font-size:var(--text-sm);margin-top:var(--space-xs);">hello@bertrandgroup.ca</a>
                   </div>
               </div>
           </div>
@@ -634,7 +571,7 @@ const schemaJson = schemaGraph(
               </div>
               <div class="footer__cta">
                   <p class="footer__cta-text">Not sure where to start?</p>
-                  <a href="/intake" class="footer__cta-link">Get a quote &rarr;</a>
+                  <a href="/intake" class="footer__cta-link">Start a foundation review &rarr;</a>
               </div>
               <div class="footer__inner">
                   <div class="footer__left">
@@ -644,7 +581,7 @@ const schemaJson = schemaGraph(
                   <div class="footer__contact">
                       <a href="mailto:hello@bertrandgroup.ca" class="footer__link">hello@bertrandgroup.ca</a>
                       <a href="tel:+17054133705" class="footer__link footer__link--phone phone-link__mobile">(705) 413-3705</a>
-                      <span class="footer__link footer__link--phone phone-link__desktop">705-413-3705</span>
+                      <a href="tel:+17054133705" class="footer__link footer__link--phone phone-link__desktop">705-413-3705</a>
                   </div>
               </div>
           </div>
@@ -710,12 +647,6 @@ const schemaJson = schemaGraph(
                   el.style.setProperty('--sp', '1');
                   el.classList.add('is-visible');
                   el.classList.add('scroll-complete');
-                  // Cascade children
-                  if (el.dataset.scroll === 'cascade') {
-                      var header = el.querySelector('.tier-group-header');
-                      if (header) header.style.setProperty('--sp', '1');
-                      el.querySelectorAll('.tier-card').forEach(function(c) { c.style.setProperty('--sp', '1'); });
-                  }
               });
               plainReveals.forEach(function(el) { el.classList.add('is-visible'); });
               document.querySelectorAll('.section--process').forEach(function(el) { el.classList.add('reveal-triggered'); });
@@ -756,11 +687,6 @@ const schemaJson = schemaGraph(
                   el.style.setProperty('--sp', '1');
                   el.classList.add('scroll-complete');
                   el.classList.add('is-visible');
-                  if (el.dataset.scroll === 'cascade') {
-                      var h = el.querySelector('.tier-group-header');
-                      if (h) h.style.setProperty('--sp', '1');
-                      el.querySelectorAll('.tier-card').forEach(function(c) { c.style.setProperty('--sp', '1'); });
-                  }
                   rangeObserver.unobserve(el);
               }
           });
@@ -780,27 +706,7 @@ const schemaJson = schemaGraph(
                   var progress = Math.min(Math.max(raw, 0), 1);
                   var eased = easeOutCubic(progress);
 
-                  var scrollType = el.dataset.scroll;
-
-                  if (scrollType === 'cascade') {
-                      // Header animates first, then cards stagger
-                      var header = el.querySelector('.tier-group-header');
-                      if (header) {
-                          var hp = Math.min(progress / 0.4, 1);
-                          header.style.setProperty('--sp', easeOutCubic(hp).toFixed(3));
-                      }
-                      var cards = el.querySelectorAll('.tier-card');
-                      for (var c = 0; c < cards.length; c++) {
-                          var offset = 0.15 + c * 0.18;
-                          var cRaw = (progress - offset) / 0.55;
-                          var cProgress = Math.min(Math.max(cRaw, 0), 1);
-                          cards[c].style.setProperty('--sp', easeOutCubic(cProgress).toFixed(3));
-                      }
-                      // Container still needs --sp for .reveal override
-                      el.style.setProperty('--sp', eased.toFixed(3));
-                  } else {
-                      el.style.setProperty('--sp', eased.toFixed(3));
-                  }
+                  el.style.setProperty('--sp', eased.toFixed(3));
 
                   // Mark complete when fully visible
                   if (progress >= 1) {
@@ -845,11 +751,11 @@ const schemaJson = schemaGraph(
           if (!journey || !summary) return;
 
           var oneLiners = [
-              'We confirm scope, constraints, and what \u201Cdone\u201D means.',
-              'We map goals, audience, and priorities\u2014fast and clearly.',
-              'You receive written direction and next-step recommendations.',
-              'We review together, decide, and lock the route forward.',
-              'We build\u2014or package a clean handoff if you\u2019re implementing elsewhere.'
+              'We review how the business runs today — web, intake, tools — and find the gaps.',
+              'You receive a written plan: what to build, what to fix, and in what order.',
+              'We build and launch — website, intake, tools — on a fixed scope with clear timelines.',
+              'We connect the pieces so leads, calls, and admin flow through one system.',
+              'We measure, maintain, and improve — through Care plans or a growth partnership.'
           ];
 
           var steps = journey.querySelectorAll('.process-journey__step');
@@ -892,84 +798,6 @@ const schemaJson = schemaGraph(
                   });
               }, { threshold: 0.3 });
               pulseObserver.observe(journey);
-          }
-      })();
-
-      // Tier Selector — scroll-to and highlight
-      (function() {
-          var selector = document.getElementById('tierSelector');
-          if (!selector) return;
-          var options = selector.querySelectorAll('.tier-selector__option');
-          var tierGroups = document.querySelectorAll('.tier-group');
-          var activeOption = null;
-
-          var tierMap = { build: 0, transform: 1, care: 2 };
-
-          function clearSelection() {
-              options.forEach(function(o) { o.classList.remove('is-active'); });
-              tierGroups.forEach(function(g) {
-                  g.classList.remove('is-dimmed', 'is-highlighted');
-              });
-              activeOption = null;
-          }
-
-          options.forEach(function(option) {
-              option.addEventListener('click', function() {
-                  var tier = option.getAttribute('data-target-tier');
-                  var targetIndex = tierMap[tier];
-                  if (targetIndex === undefined) return;
-
-                  // Toggle: if same option clicked, clear
-                  if (activeOption === option) {
-                      clearSelection();
-                      return;
-                  }
-
-                  // Set active
-                  clearSelection();
-                  activeOption = option;
-                  option.classList.add('is-active');
-
-                  // Dim/highlight tier groups
-                  tierGroups.forEach(function(g, i) {
-                      if (i === targetIndex) {
-                          g.classList.add('is-highlighted');
-                      } else {
-                          g.classList.add('is-dimmed');
-                      }
-                  });
-
-                  // Smooth-scroll to targeted tier group
-                  var target = tierGroups[targetIndex];
-                  if (target) {
-                      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }
-              });
-          });
-
-          // Clear selection when user scrolls away from services section
-          var servicesSection = document.getElementById('packages');
-          if (servicesSection) {
-              var clearObserver = new IntersectionObserver(function(entries) {
-                  if (!entries[0].isIntersecting && activeOption) {
-                      clearSelection();
-                  }
-              }, { threshold: 0 });
-              clearObserver.observe(servicesSection);
-          }
-
-          // Scroll-triggered arrival flare — one-time
-          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-              var arrivalObserver = new IntersectionObserver(function(entries) {
-                  if (entries[0].isIntersecting) {
-                      selector.classList.add('is-arriving');
-                      arrivalObserver.disconnect();
-                  }
-              }, { threshold: 0.4 });
-              arrivalObserver.observe(selector);
-          } else {
-              // No animation — just show buttons immediately
-              selector.classList.add('is-arriving');
           }
       })();
 
@@ -1127,29 +955,6 @@ const schemaJson = schemaGraph(
           document.addEventListener('keydown', function(e) {
               if (e.key !== 'Escape') return;
               closeAll(null);
-          });
-      })();
-
-      // Clickable offer cards — container navigates to detail page,
-      // but CTA links (a tags inside) work independently
-      (function() {
-          document.querySelectorAll('.tier-card[data-href]').forEach(function(card) {
-              card.addEventListener('click', function(e) {
-                  // Don't navigate if user clicked a link, button, details, or summary inside
-                  if (e.target.closest('a, button, details, summary')) return;
-                  // GA4: select_item when offer card is clicked
-                  if (typeof gtag === 'function') {
-                      var name = card.querySelector('.offer-card__name');
-                      var tier = card.classList.contains('tier-card--build') ? 'Build' :
-                                 card.classList.contains('tier-card--transform') ? 'Transform' : 'Care';
-                      gtag('event', 'select_item', {
-                          item_name: name ? name.textContent : '',
-                          item_category: tier,
-                          item_id: card.getAttribute('data-href')
-                      });
-                  }
-                  window.location.href = card.getAttribute('data-href');
-              });
           });
       })();
   </script>
