@@ -20,6 +20,41 @@
 }
 
 /* ==========================================================
+   CLASH DISPLAY — V15 display face (wordmark + headlines)
+   Self-hosted from Fontshare (ITF Free Font License)
+   ========================================================== */
+
+@font-face {
+  font-family: 'Clash Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/clash-display-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/clash-display-600.woff2') format('woff2');
+}
+
+/* ==========================================================
+   TANKER — V15 poster/stamp accent (caps-only display;
+   sanctioned situations only — see CLAUDE.md §27)
+   Self-hosted from Fontshare (ITF Free Font License)
+   ========================================================== */
+
+@font-face {
+  font-family: 'Tanker';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/tanker-400.woff2') format('woff2');
+}
+
+/* ==========================================================
    FRAUNCES — Display accent font (tier detail page wordmarks)
    ========================================================== */
 

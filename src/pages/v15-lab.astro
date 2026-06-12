@@ -174,33 +174,32 @@ import GesturePrevention from '../components/GesturePrevention.astro';
                 <p class="device__label">DEVICE 06 · WORDMARK <span class="device__note">— case change, three temperatures</span></p>
                 <div class="sheet sheet--marks">
                     <div class="mark"><span class="mark__tag">RETIRED — V14 CAPS</span><span class="mark__sample mark__sample--caps">BERTRAND BRANDS</span></div>
-                    <div class="mark"><span class="mark__tag">PROPOSED · HEADER</span><span class="mark__sample mark__sample--mixed">Bertrand Brands</span></div>
-                    <div class="mark"><span class="mark__tag">EDITORIAL MOMENTS</span><span class="mark__sample mark__sample--serif">Bertrand Brands</span></div>
+                    <div class="mark"><span class="mark__tag">SELECTED · CLASH DISPLAY</span><span class="mark__sample mark__sample--mixed">Bertrand Brands</span></div>
+                    <div class="mark"><span class="mark__tag">RESCINDED — FRAUNCES (OVERUSED)</span><span class="mark__sample mark__sample--serif">Bertrand Brands</span></div>
                 </div>
             </section>
 
             <section class="device">
                 <p class="device__label">DEVICE 07 · TYPE DIRECTION — "PLOTTER" <span class="device__note">— upgrade pass: Fraunces retired (overused); the distinct layer is custom</span></p>
                 <div class="sheet" style="padding: 1.6rem 2rem 1.8rem;">
-                    <p class="type-note">The ownable layer — dot-matrix numerals generated from the same grid as the logomark. Not a font; can't be downloaded or copied from a library:</p>
+                    <p class="type-note">The ownable layer — dot-matrix numerals generated from the same grid as the logomark. Not a font; can't be downloaded or copied from a library. Usage rule: job numbers and record indices only — never body text, one per view:</p>
                     <div class="dotstamp-row">
                         <span class="dotstamp dotstamp--display" data-dotstamp="26-04" aria-label="26-04"></span>
                         <span class="stamp-chip"><span class="dotstamp dotstamp--small" data-dotstamp="26-04" aria-label="Job 26-04"></span><span class="stamp-chip__word">CLIENT WORK</span></span>
                     </div>
                     <div class="cand">
-                        <p class="cand__tag">CANDIDATE A · TANKER <span class="cand__src">— Fontshare, self-hosted</span></p>
-                        <p class="cand__wordmark" style="font-family: 'LabTanker', sans-serif; font-weight: 400;">Bertrand Brands</p>
-                        <p class="cand__headline" style="font-family: 'LabTanker', sans-serif; font-weight: 400;">Digital foundations, properly built.</p>
+                        <p class="cand__tag">SELECTED · CLASH DISPLAY <span class="cand__src">— wordmark + headlines (in production fonts.css)</span></p>
+                        <p class="cand__wordmark" style="font-family: 'Clash Display', sans-serif; font-weight: 600;">Bertrand Brands</p>
+                        <p class="cand__headline" style="font-family: 'Clash Display', sans-serif; font-weight: 600;">Digital foundations, properly built.</p>
                     </div>
                     <div class="cand">
-                        <p class="cand__tag">CANDIDATE B · ZODIAK BOLD <span class="cand__src">— Fontshare, self-hosted</span></p>
+                        <p class="cand__tag">SANCTIONED · TANKER <span class="cand__src">— caps-only; poster + stamp moments only</span></p>
+                        <p class="cand__headline" style="font-family: 'Tanker', sans-serif; font-weight: 400; font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 0.7rem;">CALL THE SHOP</p>
+                        <span class="stamp-chip" style="border-width: 1.5px;"><span style="font-family: 'Tanker', sans-serif; font-size: 0.8125rem; letter-spacing: 0.1em; color: var(--m-accent-deep);">FOUNDATION COMPLETE</span></span>
+                    </div>
+                    <div class="cand">
+                        <p class="cand__tag">PASSED OVER · ZODIAK BOLD <span class="cand__src">— kept for reference</span></p>
                         <p class="cand__wordmark" style="font-family: 'LabZodiak', serif; font-weight: 700;">Bertrand Brands</p>
-                        <p class="cand__headline" style="font-family: 'LabZodiak', serif; font-weight: 700;">Digital foundations, properly built.</p>
-                    </div>
-                    <div class="cand">
-                        <p class="cand__tag">CANDIDATE C · CLASH DISPLAY <span class="cand__src">— Fontshare, self-hosted</span></p>
-                        <p class="cand__wordmark" style="font-family: 'LabClash', sans-serif; font-weight: 600;">Bertrand Brands</p>
-                        <p class="cand__headline" style="font-family: 'LabClash', sans-serif; font-weight: 600;">Digital foundations, properly built.</p>
                     </div>
                 </div>
             </section>
@@ -317,9 +316,10 @@ import GesturePrevention from '../components/GesturePrevention.astro';
     .labbar__brand { display: flex; align-items: center; gap: 0.7rem; }
     .lab[data-mode='day'] .labbar__brand img { filter: invert(1) brightness(0.2); }
     .labbar__wordmark {
-        font-size: 1rem;
-        font-weight: 500;
-        letter-spacing: -0.01em;
+        font-family: 'Clash Display', 'Inter', sans-serif;
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: 0;
         color: var(--m-ink);
         white-space: nowrap;
     }
@@ -603,7 +603,7 @@ import GesturePrevention from '../components/GesturePrevention.astro';
     .mark:last-child { border-bottom: none; }
     .mark__tag { font-size: 0.625rem; letter-spacing: 0.12em; color: var(--m-meta); min-width: 150px; }
     .mark__sample--caps { font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.14em; color: var(--m-ink); }
-    .mark__sample--mixed { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.01em; color: var(--m-ink); }
+    .mark__sample--mixed { font-family: 'Clash Display', sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 0; color: var(--m-ink); }
     .mark__sample--serif { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--m-ink); }
 
     /* ---------- Device 07: type direction ---------- */
@@ -676,9 +676,15 @@ import GesturePrevention from '../components/GesturePrevention.astro';
     (function () {
         var MAPS = {
             '0': ['01110','10001','10011','10101','11001','10001','01110'],
+            '1': ['00100','01100','00100','00100','00100','00100','01110'],
             '2': ['01110','10001','00001','00110','01000','10000','11111'],
+            '3': ['11111','00010','00100','00110','00001','10001','01110'],
             '4': ['00010','00110','01010','10010','11111','00010','00010'],
+            '5': ['11111','10000','11110','00001','00001','10001','01110'],
             '6': ['00110','01000','10000','11110','10001','10001','01110'],
+            '7': ['11111','00001','00010','00100','01000','01000','01000'],
+            '8': ['01110','10001','10001','01110','10001','10001','01110'],
+            '9': ['01110','10001','10001','01111','00001','00010','01100'],
             '-': ['00000','00000','00000','11111','00000','00000','00000']
         };
         var CELL = 10, R = 3.6, GAP = 2;

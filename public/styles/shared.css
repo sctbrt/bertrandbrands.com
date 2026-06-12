@@ -343,15 +343,15 @@
             opacity: 1;
         }
 
-        /* Static wordmark: Bertrand Brands (mixed case — V15 Phase 1) */
+        /* Static wordmark: Bertrand Brands (mixed case, Clash Display — V15 Plotter system) */
         .header__wordmark {
             position: relative;
             opacity: 0;
             transition: opacity 0.5s ease;
-            font-family: var(--font-body);
-            font-weight: var(--font-medium);
-            font-size: 1.0625rem;
-            letter-spacing: -0.01em;
+            font-family: 'Clash Display', var(--font-body);
+            font-weight: 600;
+            font-size: 1.125rem;
+            letter-spacing: 0;
             color: var(--text);
             white-space: nowrap;
         }

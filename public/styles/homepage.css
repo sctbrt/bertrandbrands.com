@@ -503,10 +503,10 @@
         }
 
         .intro__brand {
-            /* V15 Phase 1: Fraunces editorial wordmark (the intro is the serif's
-               reserved venue — §27); mixed case, lands at header-adjacent tracking.
+            /* V15 Plotter system: Clash Display wordmark (Fraunces rescinded —
+               Scott, Jun 12); mixed case, lands at header-adjacent tracking.
                halyard-display was never loaded; the old rule rendered fallback sans. */
-            font-family: 'Fraunces', Georgia, serif;
+            font-family: 'Clash Display', var(--font-body);
             font-size: clamp(1.75rem, 5.5vw, 3.75rem);
             font-weight: var(--font-light);
             letter-spacing: 0.01em;
@@ -524,7 +524,7 @@
         }
 
         .intro__brand-main {
-            font-weight: var(--font-normal);
+            font-weight: 600;
             letter-spacing: 0.01em;
             line-height: 1.1;
             white-space: nowrap;
