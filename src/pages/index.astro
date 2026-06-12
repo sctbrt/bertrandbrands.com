@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeaderCanonical from '../components/HeaderCanonical.astro';
 import SkipLink from '../components/SkipLink.astro';
@@ -9,6 +10,8 @@ import PhoneFirstCTA from '../components/PhoneFirstCTA.astro';
 import FAQ from '../components/FAQ.astro';
 import DotLogo from '../components/DotLogo.astro';
 import { breadcrumbList, schemaGraph, AREA_SERVED } from '../lib/schema';
+import ncpBefore from '../assets/work/ncp-before.jpeg';
+import ncpAfter from '../assets/work/ncp-after.jpeg';
 
 const currentYear = new Date().getFullYear();
 
@@ -255,11 +258,11 @@ const schemaJson = schemaGraph(
                   </ul>
                   <div class="case-exhibits" aria-label="Project exhibits">
                       <figure class="case-exhibit">
-                          <div class="case-exhibit__frame"><img src="/assets/work/ncp-before.jpeg" alt="Before: NCP Electrical's previous web presence — a coming-soon placeholder page." width="1440" height="900" loading="lazy" decoding="async" /></div>
+                          <div class="case-exhibit__frame"><Image src={ncpBefore} alt="Before: NCP Electrical's previous web presence — a coming-soon placeholder page." width={1152} height={720} format="webp" /></div>
                           <figcaption class="case-exhibit__cap">Before — a coming-soon placeholder</figcaption>
                       </figure>
                       <figure class="case-exhibit">
-                          <div class="case-exhibit__frame"><img src="/assets/work/ncp-after.jpeg" alt="After: the launched NCP Electrical homepage — 'From homes to underground mines.'" width="1440" height="900" loading="lazy" decoding="async" /></div>
+                          <div class="case-exhibit__frame"><Image src={ncpAfter} alt="After: the launched NCP Electrical homepage — 'From homes to underground mines.'" width={1152} height={720} format="webp" /></div>
                           <figcaption class="case-exhibit__cap">After — live at ncpelectrical.ca</figcaption>
                       </figure>
                   </div>

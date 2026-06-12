@@ -1,10 +1,10 @@
 # CLAUDE.md - Bertrand Brands
 
-## Version 14.1.0 (Current)
+## Version 15.0.0 (Current)
 
 This document is the **Bertrand Brands** studio site guide. For full ecosystem context, see `/Users/scottbertrand/Sites/Personal/scottbertrand.com/CLAUDE.md` (note: the ecosystem doc is several versions stale — where the two conflict, THIS document wins for this repo).
 
-> **V15 direction adopted (Jun 12, 2026):** the visual language is being reset — mixed-case wordmark, dual light/dark theme, real material textures. V14 remains the deployed/operational truth of this document; **§27 governs all V15 work.** Read §27 before making visual-language decisions.
+> **V15 RELAUNCH IN PROGRESS (since Jun 12, 2026):** goal — **make bertrandbrands.ca produce clients.** §27 is the governing constitution (strategy, locked verdicts, phase plan). Track A (conversion + proof) deployed as v14.1.0; Phase 1 (mixed-case wordmark) built as 15.0.0. Read §27 before making design, copy, or architecture decisions.
 
 ---
 
@@ -1242,7 +1242,8 @@ Added `contain: layout style` to:
 | 14.0.0 | Jun 2026 | **V14 — Business Foundations repositioning.** Homepage restructured around the business-development-and-systems-studio positioning (post-NCP Electrical). New narrative order: Hero → What We Build → Case Study → Process → Engagement Paths → About → Phone CTA → FAQ → teasers → consultative Contact. (1) **Hero**: "Digital foundations for businesses ready to operate better." — Inter 500 decisive weight, amber flicker on "operate better"; subtitle names websites / intake systems / operational tools; secondary CTA "What we build". (2) **Services section replaced**: tier selector + 9 OfferCards removed from the homepage in favour of a 2×2 hairline **pillar grid** at `#packages` (Brand & Web Foundation / Intake & Customer Flow / Operations & Internal Systems / Growth Partnership) — amber indices, dot-matrix list markers, slab hover. (3) **NCP Electrical flagship case study** at `#work`: editorial lede, slate scope chips, Before → The Foundation → The Growth Path columns (amber-accented middle), honest no-metrics Fraunces footnote, living amber glow (22s breathe). (4) **Process journey renamed** Diagnose / Design / Build / Systemize / Improve with new icons, tooltips, and one-liners; process CTA now "Start a foundation review →". Also fixes a long-standing production bug: literal `—` escape text rendered visibly in process labels/tooltips (Astro interprets JS escapes in component props but not in HTML text) — all visible copy now uses real UTF-8 characters. (5) **Engagement Paths** section at `#paths`: Foundation Build (→ /build, from $750), Launch + Intake (→ /transform, scoped), Systems & Growth Partnership (→ /care, from $249/mo) — pathways into the unchanged V11 tier pages and `/intake?tier=` params; **no pricing or offers invented**; tier hub/detail pages, /intake, /compare untouched. (6) Contact reframed to consultative "Start with a foundation review"; About copy rewritten to systems-studio positioning; FAQ gains "Do you only build websites?"; footer CTA → "Start a foundation review →"; homepage meta/OG/Schema.org descriptions updated. (7) **Nav**: "Work" added to Menu dropdown in `HeaderCanonical` (`#work`) and `HeaderUniversal` (`/?skip#work`). (8) New tokens `--text-warm` (#f3efe8), `--slate`/`--slate-rgb` (#8b94a7); V14 CSS block appended to `homepage.css` (pillars, case frame, path cards; responsive 1024/768/480, touch + reduced-motion handling). JS: removed tier-selector and offer-card click IIFEs; rewrote process one-liners. `OfferCard.astro`/`TierGroupHeader.astro` now unused (kept on disk — reap with dead `.offer-grid`/`.tier-group`/`.intake-prompt`/`.tier-selector` CSS in a follow-up cleanup patch). Fixed stale pre-reorg dev path in `.claude/launch.json`. Files: `index.astro`, `HeaderCanonical.astro`, `HeaderUniversal.astro`, `VersionStamp.astro`, `homepage.css`, `tokens.css`, `launch.json`, `CLAUDE.md`. Not deployed — local preview verified desktop + mobile. |
 | 14.0.1 | Jun 2026 | **V14 dead-code reap (PATCH).** Removed everything orphaned by the v14.0.0 homepage repositioning. (1) `homepage.css`: deleted the entire V11 SERVICE TIER SYSTEM block (~1,125 lines / 35 KB) — `.tier-group` + amber/violet/blue ambient-glow keyframes, `.tier-group__header`, `.offer-grid`, all `.offer-card__*` internals, `.intake-prompt*` + `intakeGradientDrift`, `.tier-selector*` (incl. breathing/arrival/responsive/touch/reduced-motion rules), a stray `.offer-card__exclusions` focus rule in the FAQ block, and all `data-scroll="cascade"` rules (base + scroll-complete + mobile + reduced-motion children). Preserved the `#packages` ≤480px section-spacing rules by relocating them into the V14 responsive block. `.tier-card` base styles in **shared.css untouched** — still used by `sudbury.astro`. (2) Deleted three zero-importer components: `OfferCard.astro`, `TierGroupHeader.astro`, and `BPOSSection.astro` (orphaned since the v13.2.1 B·POS one-pager redesign — verified `/bpos` doesn't import it and uses no `data-scroll`). (3) `index.astro`: removed the three cascade branches from the scroll-reveal IIFE (reduced-motion, already-scrolled-past, and per-frame `update()` stagger loop). (4) `.claude/launch.json`: removed dead `ncp`, `ncp-inv` (pre-reorg script paths), and `canvas-dev` (directory no longer exists) entries — `dev` + `vercel-dev` remain; file re-validated as JSON. Verified: zero references to removed class families across `src/`; `npm run build` green (34 pages); homepage (pillars/case study/paths render identically, 15 scroll reveals active) and `/sudbury` (tier-cards styled from shared.css) checked in preview with clean consoles. Not deployed. |
 | 14.0.2 | Jun 2026 | **CLAUDE.md redefinition for V15 (PATCH, docs).** Adopted the V15 Visual Language Reset as governing direction — new §27 (thesis: "one studio, two lighting conditions"; three moves: mixed-case wordmark, dual light/dark theme, material textures; material roles table; light-mode accent ramp; phase plan + pre-V15 bug gate). Scoped §5.3's living-light hard rule to dark mode only; marked §6.1 tokens as the dark half of future V15 pairs. Accuracy fixes: §22 rewritten to the actual v13.10/V14 header (Menu dropdown pill, dot-logomark.svg, single-span wordmark, portal in footer at `clients.bertrandbrands.ca` — doc previously showed the pre-v13.10 7-link nav and the wrong portal domain); §13 system-build domains corrected to `dash.bertrandbrands.ca`/`clients.bertrandbrands.ca` and ecosystem cross-refs fixed (sections 13–15, not 14–16); §4 tree updated (removed deleted `OfferCard`/`TierGroupHeader`/`BPOSSection`, added `ServiceDetailLayout`/`IntakeLayout` + 9 undocumented pages); §7.4 coverage table 27→34 pages (all verified); §16 gained Product/Utility/Private routes block; §18.5 offer-card note marked removed. Header banner now flags the stale ecosystem CLAUDE.md. `VersionStamp.astro` bumped. Docs-only — no site changes, not deployed. |
-| 14.1.0 | Jun 2026 | **Track A — conversion + proof batch (MINOR).** First batch of the V15 relaunch strategy ("make the site produce clients"). (1) **Phone CTAs fixed**: all five desktop `phone-link__desktop` spans (hero, process CTA, paths footer, contact, footer) converted to real `tel:` anchors; misleading `aria-label="Phone number"` removed (screen readers now hear the digits); `cursor: default; user-select: all` → `cursor: pointer`. (2) **Mobile drawer**: scrim 0.5 → 0.72, glass pill alpha 0.65 → 0.92 (blur no longer load-bearing), and the nested Menu dropdown **flattened** — trigger hidden ≤1024px, section links render directly in the drawer (BaseLayout + shared.css in sync). (3) **Contrast floor**: `--text-subtle` → `--text-muted` on `.phone-cta__note`, `.case-foot__note`, `.process-journey__hint` (also dropped its 0.6 opacity), and the contact mailto (also xs → sm). (4) **44px touch targets**: `.path-card__cta`, `.path-card__detail`, mobile + desktop `.header__dropdown-item`. (5) **NCP proof**: before/after exhibit images added to the case study (`.case-exhibits` grid, `public/assets/work/`, lazy-loaded; consent granted Jun 2026 — see projects/NCP Electrical/showcase/README); case label "Case Study — 001" → **"Job 26-04 · Client Work"** (year-coded job numbering standard — no lifetime-count tell). (6) **About moved up** from position 8 → directly after the case study (proof → person → process). (7) Intro deliberately untouched (Scott: keep once-per-session). Also: discreet "Site by Bertrand Brands" credit added to ncpelectrical.ca footer legal line (NCP repo, deploys with Mike's site). Clears the §27.3 pre-V15 bug gate. Not yet deployed. |
+| 14.1.0 | Jun 2026 | **Track A — conversion + proof batch (MINOR).** First batch of the V15 relaunch strategy ("make the site produce clients"). (1) **Phone CTAs fixed**: all five desktop `phone-link__desktop` spans (hero, process CTA, paths footer, contact, footer) converted to real `tel:` anchors; misleading `aria-label="Phone number"` removed (screen readers now hear the digits); `cursor: default; user-select: all` → `cursor: pointer`. (2) **Mobile drawer**: scrim 0.5 → 0.72, glass pill alpha 0.65 → 0.92 (blur no longer load-bearing), and the nested Menu dropdown **flattened** — trigger hidden ≤1024px, section links render directly in the drawer (BaseLayout + shared.css in sync). (3) **Contrast floor**: `--text-subtle` → `--text-muted` on `.phone-cta__note`, `.case-foot__note`, `.process-journey__hint` (also dropped its 0.6 opacity), and the contact mailto (also xs → sm). (4) **44px touch targets**: `.path-card__cta`, `.path-card__detail`, mobile + desktop `.header__dropdown-item`. (5) **NCP proof**: before/after exhibit images added to the case study (`.case-exhibits` grid, `public/assets/work/`, lazy-loaded; consent granted Jun 2026 — see projects/NCP Electrical/showcase/README); case label "Case Study — 001" → **"Job 26-04 · Client Work"** (year-coded job numbering standard — no lifetime-count tell). (6) **About moved up** from position 8 → directly after the case study (proof → person → process). (7) Intro deliberately untouched (Scott: keep once-per-session). Also: discreet "Site by Bertrand Brands" credit added to ncpelectrical.ca footer legal line (NCP repo, deploys with Mike's site). Clears the §27.3 pre-V15 bug gate. Deployed to production Jun 12, 2026. |
+| 15.0.0 | Jun 2026 | **V15 Phase 1 — mixed-case wordmark + relaunch constitution.** Wordmark `BERTRAND BRANDS` → `Bertrand Brands` in all three wordmark-bearing header variants (Canonical / Universal / Minimal — Intake and TierBadge render no wordmark text). CSS in `BaseLayout.astro` + `shared.css`: `text-transform: uppercase` + 0.2em tracking retired → Inter (`--font-body`) 500, 1.0625rem, −0.01em tracking. §27 rewritten as the relaunch constitution — goal "make bertrandbrands.ca produce clients"; three levers (traffic/trust/ask); locked verdicts (Fraunces-led headlines sitewide, `JOB YY-NN` stamps on job records only, intro kept once-per-session); 7-section Phase 3 homepage spec; Phase 4 demand surfaces incl. the §23 demand-capture exemption; ads gate (resume at 3 sales, 1/3). §22 synced to mixed case. Header banner now reads "relaunch in progress." Audit pass (same version): intro brand converted to Fraunces 400 mixed case landing at 0.01em (`pullFocusBrand` end-state retuned from the caps-era 0.2em; container's `text-transform: uppercase` + dead `halyard-display` removed — sub/division utility lines keep their own explicit treatments); case-study exhibits converted to `astro:assets` `<Image>` (1152×720 WebP, ~200 KB JPEG → ~47 KB, files moved `public/assets/work/` → `src/assets/work/`); `/v15-lab` wordmark specimen relabeled "RETIRED — V14 CAPS"; OG image verified mark-only (no caps to retire). Not yet deployed. |
 
 ---
 
@@ -1250,7 +1251,7 @@ Added `contain: layout style` to:
 
 The homepage header (`src/pages/index.astro` via `HeaderCanonical.astro`) is the canonical reference for all pages. All landing pages and sub-pages must match this structure.
 
-> **V15 note:** Phase 1 of the V15 reset (§27) changes the wordmark from `BERTRAND BRANDS` to mixed-case `Bertrand Brands`. Structure below stays; the wordmark text, tracking, and weight change when Phase 1 lands.
+> **V15 Phase 1 SHIPPED (15.0.0):** the wordmark is mixed-case `Bertrand Brands` — Inter (`--font-body`) 500, 1.0625rem, −0.01em tracking. The caps form and its `text-transform: uppercase` + 0.2em tracking are retired.
 
 ### 22.1 HTML Structure (v13.10+ — Menu dropdown)
 
@@ -1260,7 +1261,7 @@ The homepage header (`src/pages/index.astro` via `HeaderCanonical.astro`) is the
         <div class="header__inner">
             <a href="/?skip" class="header__logo" data-astro-reload>
                 <img src="/assets/dot-logomark.svg" alt="" class="header__logo-icon" width="40" height="40" loading="eager" fetchpriority="high" />
-                <span class="header__wordmark" aria-label="Bertrand Brands">BERTRAND BRANDS</span>
+                <span class="header__wordmark" aria-label="Bertrand Brands">Bertrand Brands</span>
             </a>
             <button class="header__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
                 <span></span>
@@ -1318,7 +1319,7 @@ The homepage header (`src/pages/index.astro` via `HeaderCanonical.astro`) is the
 ### 22.3 Logo Configuration
 
 - **Logomark**: `/assets/dot-logomark.svg` (dot-matrix B, since v13.0.1) — always present
-- **Wordmark**: single static span, Inter, `white-space: nowrap`; hidden entirely ≤360px (icon-only, since v13.6). The v8-era collapse/expand animation and `| Brand & Web Systems` suffix are retired.
+- **Wordmark**: single static span `Bertrand Brands` (mixed case since 15.0.0) — Inter 500, 1.0625rem, −0.01em tracking, `white-space: nowrap`; hidden entirely ≤360px (icon-only, since v13.6). The v8-era collapse/expand animation, the `| Brand & Web Systems` suffix, and the caps + 0.2em treatment are all retired.
 - **Link**: `/?skip` — returns to homepage, bypassing intro
 - **Alt text**: Logomark has empty alt (decorative), wordmark has `aria-label="Bertrand Brands"`
 
@@ -1442,8 +1443,8 @@ import HeaderUniversal from '../components/HeaderUniversal.astro';
 <HeaderUniversal />
 ```
 
-**Wordmark behavior** (all header variants, since v13.6):
-- Single static span: `BERTRAND BRANDS` (mixed-case `Bertrand Brands` arrives with V15 Phase 1 — §27)
+**Wordmark behavior** (all header variants):
+- Single static span: `Bertrand Brands` (mixed case since 15.0.0 — Inter 500, −0.01em; caps retired)
 - `white-space: nowrap` — never wraps; ≤360px the wordmark hides and only the dot-B logomark remains
 - No collapse/expand animation (retired with the `| Brand & Web Systems` suffix)
 
@@ -1792,9 +1793,16 @@ To issue against a project with an addendum, first insert the project row (via `
 
 ---
 
-## 27. V15 Visual Language Reset (DIRECTION — adopted Jun 12, 2026)
+## 27. V15 — The Relaunch (GOVERNING — adopted Jun 12, 2026)
 
-**Status: direction locked, nothing built.** V14 remains the deployed/operational truth of every section above. This section governs all V15 work. As each phase ships, fold its rules into the body sections (§5, §6, §22) and update the phase table here.
+**Goal: make bertrandbrands.ca produce clients.** The site has produced 0 web clients to date (NCP Electrical came via word of mouth); Google Ads are paused until 3 total sales (1/3 as of Jun 2026 — NCP). V15 is therefore **a relaunch, not a reskin**: conversion-led architecture with the Shop Drawings visual language in service of it. Every V15 decision is measured against calls + intake submissions (the Pushover/GA plumbing already tracks both) — not aesthetics.
+
+**Why the site produced zero (the three levers):**
+1. **Traffic** — §23 banned the words buyers search ("website design"); the demand surfaces fix this (Phase 4 + the §23 demand-capture exemption below). GBP for Bertrand Brands exists (Jun 2026). Organic-first while ads are gated.
+2. **Trust** — local buyers buy people and proof. Proof-first ordering (job record high on the page), founder visible, real exhibits. NCP showcase consent on file.
+3. **Ask** — conversion mechanics. Cleared in Track A (v14.1.0, deployed Jun 12).
+
+V14.1 remains the deployed/operational truth of the body sections above. As each phase ships, fold its rules into §5, §6, §22 and update the phase table here.
 
 ### 27.1 Thesis — One Studio, Two Lighting Conditions
 
@@ -1833,16 +1841,41 @@ Strategic ground: clients are trades businesses — people who work in wood, met
 
 - **Performance budget:** SVG turbulence noise + CSS gradients first; at most 1–2 small tiling AVIF/WebP textures; no photographic backgrounds; §5.3 mobile GPU rules unchanged
 
+**Locked verdicts (Scott, Jun 12, 2026):**
+- **Voice: Fraunces-led headlines sitewide** (hero, section titles, job records). Inter keeps body, UI, buttons, forms.
+- **Numbering: stamps on job records only.** `JOB YY-NN` year-coded stamps (never lifetime counts) live exclusively on case studies and the `/work` ledger. Pillars keep plain 01–04, process keeps plain 01–05, engagement paths are unnumbered. No A-/D- sheet refs anywhere. The ledger may include typed non-client entries — `CLIENT WORK` / `PRODUCT` / `INTERNAL SYSTEM` (26-01 CRM platform, 26-02 B·POS, 26-03 TheraKeep, 26-04 NCP Electrical).
+- **Intro: stays once-per-session** (brand signature preserved; revisit only when a V15 replacement intro exists).
+- **Wordmark: mixed case shipped** — see Phase 1.
+
 ### 27.3 Phases & Gates
 
 | Phase | Scope | Version | Status |
 |-------|-------|---------|--------|
-| 0 | `/v15-lab` direction page — wordmark treatments in the real header, light palette on a real section, textures at scale (noindex, unlinked; `/test-toggle` precedent) | — | **Built (Jun 12) — in review.** Six devices under the "Shop Drawings" concept: title-block hero, sheet index, Job Record 001 (real NCP exhibits, consent granted), drawing set, substrates, wordmark triptych; Day/Night token-pair toggle. Exhibits in `public/assets/v15-lab/` (raw JPEGs, lab only). Concept itself awaiting Scott's call. |
-| 1 | Wordmark case change (headers, footers, intro animation) | 15.0.0 | Not started |
-| 2 | Dual-theme token architecture; pilot on one sub-page, then homepage | 15.x | Not started |
-| 3 | Texture layer (light mode first — paper grain is mostly a light-mode material) | 15.x | Not started |
+| 0 | `/v15-lab` direction page (noindex, unlinked) — six Shop Drawings devices + Day/Night token-pair toggle | — | **Done.** Built Jun 12; verdicts locked (Fraunces voice, stamps-on-records numbering) |
+| A | Conversion + proof batch — bug gate, NCP exhibits, Job 26-04 labeling, About reorder | 14.1.0 | **Deployed Jun 12, 2026** |
+| 1 | Wordmark case change — `Bertrand Brands` in all header variants (Inter 500, 1.0625rem, −0.01em; uppercase + 0.2em retired) **and the intro brand moment** (Fraunces 400 mixed case, lands at 0.01em — the serif's reserved venue; the old rule's `halyard-display` never loaded and rendered fallback sans) | 15.0.0 | **Built Jun 12 — pending deploy** |
+| 2 | Dual-theme token architecture — light/dark pairs in `tokens.css`, `[data-theme]` switching (prefers-color-scheme → manual toggle → time-of-day default); pilots `/group` → `/build` → ServiceDetailLayout → homepage | 15.x | Not started |
+| 3 | Relaunch homepage — the 7-section architecture below in Shop Drawings treatment + texture layer | 15.x | Not started |
+| 4 | Demand surfaces — `/work` typed job ledger + trade-specific landing pages with buyer-language metadata | 15.x | Not started |
 
-**Pre-V15 gate — CLEARED in v14.1.0 (pending deploy):** mobile drawer (scrim 0.72, pill 0.92, nested Menu flattened to direct drawer links), desktop phone CTAs (real `tel:` anchors, aria-label fixed), `--text-subtle` body-size contrast failures (bumped to `--text-muted`), 44px touch targets (path CTAs, Details links, dropdown items). Identified in the Jun 2026 design critique; shipped as the first batch of the relaunch strategy alongside the NCP exhibits and About reorder.
+**Pre-V15 gate — CLEARED and deployed in v14.1.0:** mobile drawer (scrim 0.72, pill 0.92, nested Menu flattened to direct drawer links), desktop phone CTAs (real `tel:` anchors, aria-label fixed), `--text-subtle` body-size contrast failures (bumped to `--text-muted`), 44px touch targets (path CTAs, Details links, dropdown items). Identified in the Jun 2026 design critique; shipped as the first batch of the relaunch strategy alongside the NCP exhibits and About reorder.
+
+**Relaunch homepage (Phase 3 target — 7 sections, replaces the V14 order in §1.5):**
+1. **Hero** — title block + Fraunces headline in buyer language (test: "Mike's friend would know it's for him"); phone + quote CTAs
+2. **Job Record 26-04** — NCP in full work-order format with exhibits (proof before promises)
+3. **What we do** — three plain doors → `/build`, `/transform`, `/care` (presentation only; the V11 tier architecture, offers, and pricing stay untouched)
+4. **Who you're calling** — founder, face, Sudbury, direct line
+5. **How it works** — five steps, plain 01–05
+6. **Common questions** — trimmed FAQ
+7. **Call the shop** — phone-first close
+
+Cut/demote at Phase 3: B·POS + TheraKeep teasers leave the homepage (their pages remain), `/compare` leaves the primary path.
+
+**Demand surfaces (Phase 4 — organic-first while ads are gated):**
+- **§23 demand-capture exemption:** search-facing surfaces (landing pages, title tags, meta descriptions, GBP) may use buyer language — "website design," "web designer Sudbury," "websites for electricians." Brand surfaces keep the studio voice. The exemption is deliberate and scoped; it does not rewrite §23 for site copy.
+- Trade-specific landers ("Websites for electricians in Sudbury," plumbers, contractors…) modeled on the NCP repo's `mining.astro` / `service-areas.astro` patterns.
+- `/work` — the typed job ledger (`JOB YY-NN` board: client work, products, internal systems).
+- **Ads resume after sale #3** (gate set by Scott, Jun 2026; 1/3 complete). The relaunch's success metric is un-pausing the campaign.
 
 ### 27.4 What V15 Does NOT Change
 
