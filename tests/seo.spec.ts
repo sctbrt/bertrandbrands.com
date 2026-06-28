@@ -25,7 +25,15 @@ test.describe('SEO', () => {
   });
 
   test('all pages have title tags', async ({ page }) => {
-    const pages = ['/?skip', '/build', '/transform', '/care', '/intake', '/sudbury'];
+    const pages = [
+      '/?skip',
+      '/services',
+      '/services/website-foundation',
+      '/services/lead-system',
+      '/services/business-systems',
+      '/intake',
+      '/sudbury',
+    ];
     for (const path of pages) {
       await page.goto(path);
       const title = await page.title();

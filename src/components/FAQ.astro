@@ -6,13 +6,19 @@ interface Props {
 
 const { items, schemaJson = false } = Astro.props;
 
+/* Rich-result answer text must be plain — strip the inline HTML (tel:/links)
+   that the display version uses, otherwise raw <a> markup leaks into the
+   FAQPage structured data. */
+const toPlainText = (html: string) =>
+    html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
 const faqSchema = schemaJson ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": items.map(i => ({
         "@type": "Question",
         "name": i.question,
-        "acceptedAnswer": { "@type": "Answer", "text": i.answer }
+        "acceptedAnswer": { "@type": "Answer", "text": toPlainText(i.answer) }
     }))
 } : null;
 ---

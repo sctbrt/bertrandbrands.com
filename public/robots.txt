@@ -1,5 +1,5 @@
-# Bertrand Brands | Brand & Web Systems — bertrandbrands.ca
-# Brand, web, and systems studio based in Greater Sudbury, Ontario, Canada
+# Bertrand Brands | Sudbury Website Design & Business Systems — bertrandbrands.ca
+# Website design, local SEO foundations, and business systems based in Greater Sudbury, Ontario, Canada
 
 User-agent: *
 Allow: /

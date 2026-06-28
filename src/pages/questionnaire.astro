@@ -52,7 +52,7 @@ import { STANDARD_STEPS } from '../lib/questionnaire-schema.ts';
             }
 
             .q-title {
-                font-family: 'Inter', -apple-system, sans-serif;
+                font-family: var(--font-display);
                 font-size: clamp(1.75rem, 4vw, 2.25rem);
                 font-weight: 300;
                 line-height: 1.2;
@@ -126,7 +126,7 @@ import { STANDARD_STEPS } from '../lib/questionnaire-schema.ts';
             }
 
             .q-step__title {
-                font-family: 'Inter', -apple-system, sans-serif;
+                font-family: var(--font-display);
                 font-size: var(--text-lg);
                 font-weight: 500;
                 color: var(--text);
@@ -336,7 +336,7 @@ import { STANDARD_STEPS } from '../lib/questionnaire-schema.ts';
                 line-height: 1.6;
             }
             .q-gate h2 {
-                font-family: 'Inter', -apple-system, sans-serif;
+                font-family: var(--font-display);
                 font-size: var(--text-xl);
                 font-weight: 400;
                 color: var(--text);
@@ -375,7 +375,7 @@ import { STANDARD_STEPS } from '../lib/questionnaire-schema.ts';
 
     <GesturePrevention />
 
-    <main id="main" class="q-page">
+    <main id="main-content" class="q-page">
         <div class="q-content">
             <!-- Gate: loading (shown first while we check the session) -->
             <div id="qGateLoading" class="q-gate">

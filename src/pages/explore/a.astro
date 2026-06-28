@@ -1,0 +1,200 @@
+---
+/**
+ * V15 redesign exploration — Direction A: "Trusted Local"
+ * Warm editorial. Sentient (serif display) + Switzer (body). Paper + clay.
+ * Self-contained, noindex, unlinked. Throwaway exploration surface.
+ */
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Direction A — Trusted Local | Bertrand Brands</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,700,401&f[]=switzer@400,500,600&display=swap" />
+  <style>
+    :root {
+      --paper: #f4eee2;
+      --paper-2: #efe7d7;
+      --card: #faf6ec;
+      --ink: #211c15;
+      --ink-soft: #4c4438;
+      --muted: #7a6f5e;
+      --line: rgba(33, 28, 21, 0.14);
+      --line-soft: rgba(33, 28, 21, 0.08);
+      --clay: #bb4d28;
+      --clay-deep: #97391b;
+      --serif: 'Sentient', Georgia, serif;
+      --sans: 'Switzer', -apple-system, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* paper grain */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      opacity: 0.4;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); position: relative; z-index: 2; }
+    a { color: inherit; text-decoration: none; }
+
+    /* header */
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 1.9rem 0 1.4rem; }
+    .brand { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.6rem; }
+    .brand b { width: 9px; height: 9px; border-radius: 50%; background: var(--clay); display: inline-block; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; font-size: 0.92rem; color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--clay); }
+    .nav-cta { display: flex; align-items: center; gap: 0.9rem; }
+    .pill { font-size: 0.9rem; padding: 0.6rem 1.15rem; border-radius: 999px; transition: all 0.25s ease; }
+    .pill--ghost { border: 1px solid var(--line); color: var(--ink); }
+    .pill--ghost:hover { border-color: var(--clay); color: var(--clay); }
+    .pill--solid { background: var(--clay); color: #fff7ef; }
+    .pill--solid:hover { background: var(--clay-deep); }
+    @media (max-width: 820px) { .nav-links, .nav-cta .pill--ghost { display: none; } }
+
+    /* hero */
+    .hero { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(3rem, 7vw, 6.5rem) 0 clamp(3rem, 6vw, 5rem); }
+    .eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.6rem; display: flex; align-items: center; gap: 0.7rem; }
+    .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--clay); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.7rem, 6vw, 4.75rem); line-height: 1.04; letter-spacing: -0.018em; }
+    h1 em { font-style: italic; color: var(--clay); }
+    .lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--ink-soft); max-width: 34ch; margin: 1.8rem 0 2.4rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .hero-cta .pill { font-size: 1rem; padding: 0.95rem 1.7rem; }
+    .reassure { margin-top: 1.7rem; font-size: 0.9rem; color: var(--muted); }
+
+    /* proof card */
+    .proof { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.8rem; box-shadow: 0 30px 60px -45px rgba(33, 28, 21, 0.5); position: relative; }
+    .proof::after { content: 'JOB 26-04'; position: absolute; top: 1.4rem; right: 1.6rem; font-size: 0.7rem; letter-spacing: 0.18em; color: var(--muted); }
+    .proof .tag { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--clay); font-weight: 600; }
+    .proof h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; margin: 0.5rem 0 0.3rem; }
+    .proof p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 1.4rem; }
+    .proof-img { height: 150px; border-radius: 4px; background: linear-gradient(135deg, #2a2722, #14120f); display: flex; align-items: flex-end; padding: 0.9rem; color: #e9c9a0; font-family: var(--serif); font-size: 1.05rem; }
+    .proof-meta { display: flex; gap: 2rem; margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px solid var(--line-soft); }
+    .proof-meta div span { display: block; font-size: 0.68rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+    .proof-meta div b { font-weight: 600; font-size: 0.95rem; }
+    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; } .proof { max-width: 460px; } }
+
+    /* services */
+    .section { padding: clamp(3.5rem, 7vw, 6rem) 0; border-top: 1px solid var(--line); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.5vw, 2.9rem); letter-spacing: -0.015em; max-width: 18ch; }
+    .sec-head p { color: var(--muted); max-width: 32ch; font-size: 0.98rem; }
+    .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.9rem 1.7rem; display: flex; flex-direction: column; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 30px 55px -42px rgba(33, 28, 21, 0.55); }
+    .card .num { font-family: var(--serif); font-size: 0.95rem; color: var(--clay); margin-bottom: 1.4rem; }
+    .card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; letter-spacing: -0.01em; }
+    .card .desc { font-size: 0.92rem; color: var(--ink-soft); margin: 0.7rem 0 1.5rem; flex: 1; }
+    .card .price { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.1rem; border-top: 1px solid var(--line-soft); }
+    .card .price b { font-size: 1.15rem; font-weight: 600; }
+    .card .price span { font-size: 0.82rem; color: var(--muted); }
+    @media (max-width: 820px) { .svc { grid-template-columns: 1fr; } }
+
+    /* contact band */
+    .band { background: var(--ink); color: var(--paper); border-radius: 8px; padding: clamp(2.5rem, 5vw, 4rem); margin: clamp(3rem,6vw,5rem) 0 4rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .band h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.5vw, 2.6rem); max-width: 16ch; }
+    .band .phone { font-family: var(--serif); font-size: 1.6rem; color: #f0c9a3; }
+    .band .pill--solid { background: var(--clay); }
+
+    /* load animation */
+    .rise { opacity: 0; transform: translateY(18px); animation: rise 0.9s cubic-bezier(0.2,0.7,0.2,1) forwards; }
+    .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.16s; } .d3 { animation-delay: 0.27s; } .d4 { animation-delay: 0.38s; } .d5 { animation-delay: 0.5s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } }
+
+    .label { position: fixed; left: 1rem; bottom: 1rem; z-index: 50; background: var(--ink); color: var(--paper); font-size: 0.72rem; letter-spacing: 0.1em; padding: 0.5rem 0.9rem; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav rise">
+      <div class="brand"><b></b> Bertrand Brands</div>
+      <nav class="nav-links">
+        <a href="#">Services</a>
+        <a href="#">Work</a>
+        <a href="#">About</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+17054133705" class="pill pill--ghost">(705) 413-3705</a>
+        <a href="#" class="pill pill--solid">Get a quote</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow rise d1">Sudbury brand, web &amp; systems studio</p>
+        <h1 class="rise d2">Make your Sudbury business easier to <em>find, trust,</em> and run.</h1>
+        <p class="lede rise d3">We design the public-facing website and the working structure behind it — local SEO, intake, customer flow, internal tools, and ongoing support.</p>
+        <div class="hero-cta rise d4">
+          <a href="tel:+17054133705" class="pill pill--solid">Call (705) 413-3705</a>
+          <a href="#" class="pill pill--ghost">Get a quote</a>
+        </div>
+        <p class="reassure rise d5">A few practical questions. No obligation. No meeting required.</p>
+      </div>
+      <aside class="proof rise d4">
+        <p class="tag">Featured client work</p>
+        <h3>NCP Electrical</h3>
+        <p>Sudbury contractor website, brand refinement, and a clearer intake path.</p>
+        <div class="proof-img">From homes to underground mines.</div>
+        <div class="proof-meta">
+          <div><span>Scope</span><b>$2,500 foundation</b></div>
+          <div><span>Location</span><b>Greater Sudbury</b></div>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="section">
+      <div class="sec-head">
+        <h2>Three scopes. One clear starting point.</h2>
+        <p>Most Sudbury businesses start with the Website Foundation. The larger scopes exist when the work genuinely needs them.</p>
+      </div>
+      <div class="svc">
+        <article class="card">
+          <div class="num">01 — Best first step</div>
+          <h3>Website Foundation</h3>
+          <p class="desc">A complete website for Sudbury service businesses that need to look established and make calling or requesting a quote obvious.</p>
+          <div class="price"><b>$2,500 CAD</b><span>3–4 weeks</span></div>
+        </article>
+        <article class="card">
+          <div class="num">02 — Customer flow</div>
+          <h3>Website + Lead System</h3>
+          <p class="desc">Quote intake, booking, tracking, and follow-up designed as one connected customer journey.</p>
+          <div class="price"><b>From $5,000</b><span>5–8 weeks</span></div>
+        </article>
+        <article class="card">
+          <div class="num">03 — Operations</div>
+          <h3>Custom Business Systems</h3>
+          <p class="desc">Dashboards, portals, and automation for when your internal tools no longer match how the business actually works.</p>
+          <div class="price"><b>From $8,500</b><span>8–16 weeks</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2>Call the studio. You'll reach the person doing the work.</h2>
+      <div style="text-align:right">
+        <div class="phone">(705) 413-3705</div>
+        <a href="#" class="pill pill--solid" style="margin-top:0.8rem; display:inline-block">Get a quote</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="label">Direction A — Trusted Local</div>
+</body>
+</html>

@@ -26,15 +26,12 @@ const {
 <style is:inline>
     .sticky-cta {
         position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
+        bottom: max(0.75rem, env(safe-area-inset-bottom));
+        left: 0.75rem;
+        right: 0.75rem;
         z-index: 90;
-        background: rgba(10, 10, 10, 0.95);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 0.75rem var(--space-sm, 1rem);
+        background: transparent;
+        padding: 0;
         transform: translateY(100%);
         transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
         pointer-events: none;
@@ -53,18 +50,31 @@ const {
         justify-content: center;
         gap: 0.75rem;
         flex-wrap: wrap;
+        padding: 0.55rem;
+        border: 1px solid color-mix(in srgb, var(--surface-line-strong, rgba(255,255,255,0.18)) 72%, transparent);
+        border-radius: 1.2rem;
+        background: color-mix(in srgb, var(--surface-paper, #fffdf8) 96%, transparent);
+        box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.44) inset,
+            0 22px 54px -38px rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(18px) saturate(1.06);
+        -webkit-backdrop-filter: blur(18px) saturate(1.06);
     }
 
     .sticky-cta__button {
-        display: inline-block;
-        padding: 0.75rem 1.75rem;
-        background: var(--accent, #D97706);
-        color: #0a0a0a;
-        font-family: var(--font-body, 'Inter', sans-serif);
+        display: inline-flex;
+        flex: 1 1 12rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.15rem;
+        background: var(--surface-ink, #1f1c18);
+        color: var(--bg, #fffdf8);
+        font-family: var(--font-body, 'Geist', sans-serif);
         font-size: var(--text-sm, 0.875rem);
         font-weight: 600;
+        text-align: center;
         text-decoration: none;
-        border-radius: 8px;
+        border-radius: 999px;
         transition: filter 0.15s ease, transform 0.15s ease;
         min-height: 44px;
         line-height: 1.4;
@@ -76,13 +86,19 @@ const {
     }
 
     .sticky-cta__sub {
-        font-family: var(--font-body, 'Inter', sans-serif);
+        font-family: var(--font-body, 'Geist', sans-serif);
         font-size: var(--text-xs, 0.75rem);
-        color: var(--text-subtle, #737373);
+        color: var(--surface-muted, #737373);
         margin: 0;
     }
 
-    @media (min-width: 769px) {
+    @media (max-width: 420px) {
+        .sticky-cta__sub {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1367px), (min-width: 769px) and (hover: hover) and (pointer: fine) {
         .sticky-cta {
             display: none;
         }

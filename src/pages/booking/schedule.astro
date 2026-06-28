@@ -6,6 +6,7 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeaderUniversal from '../../components/HeaderUniversal.astro';
+import SkipLink from '../../components/SkipLink.astro';
 import VisitorNotify from '../../components/VisitorNotify.astro';
 import VersionStamp from '../../components/VersionStamp.astro';
 import GesturePrevention from '../../components/GesturePrevention.astro';
@@ -258,6 +259,7 @@ import GesturePrevention from '../../components/GesturePrevention.astro';
     </style>
   </Fragment>
 
+  <SkipLink />
   <HeaderUniversal />
 
   <div class="booking-page" id="main-content">
@@ -284,7 +286,7 @@ import GesturePrevention from '../../components/GesturePrevention.astro';
                   Online scheduling for this call type is being set up. In the meantime, please reach out directly to schedule.
               </p>
               <p class="booking-soon__phone">
-                  <a href="tel:+17058698444">705-869-8444</a>
+                  <a href="tel:+17054133705">705-413-3705</a>
               </p>
           </div>
 
@@ -311,8 +313,8 @@ import GesturePrevention from '../../components/GesturePrevention.astro';
   <script is:inline>
   (function() {
       var BOOKING_LABELS = {
-          focus_studio_kickoff: { label: 'Build Kickoff', badge: 'focus', color: '#8B5CF6' },
-          core_services_discovery: { label: 'Transformation Discovery', badge: 'core', color: '#D97706' }
+          focus_studio_kickoff: { label: 'Project Kickoff', badge: 'focus', color: '#8B5CF6' },
+          core_services_discovery: { label: 'Discovery Call', badge: 'core', color: '#D97706' }
       };
 
       async function checkAccess() {

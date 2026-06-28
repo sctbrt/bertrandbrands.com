@@ -1,618 +1,222 @@
 ---
 /**
- * Payment Confirmed — Post-payment confirmation with Calendly embed.
- * Self-contained page with inline styles. Does not use shared.css/homepage.css.
- * Build tier (violet glow), service config lookup, Calendly inline widget.
+ * Payment Confirmed — post-payment confirmation and kickoff scheduling.
+ * Uses the current V15 confirmation system; legacy service query keys are
+ * mapped forward without re-exposing retired offers or prices.
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SkipLink from '../components/SkipLink.astro';
-import HeaderTierBadge from '../components/HeaderTierBadge.astro';
-import VisitorNotify from '../components/VisitorNotify.astro';
-import VersionStamp from '../components/VersionStamp.astro';
-import GesturePrevention from '../components/GesturePrevention.astro';
+import ConfirmationPage from '../components/ConfirmationPage.astro';
 ---
 
-<BaseLayout
+<ConfirmationPage
     title="Payment Confirmed — Bertrand Brands"
-    description="Your payment has been received. Book your project kickoff call to get started."
-    robots="noindex, nofollow"
-    includeMainCss={false}
+    description="Your payment has been received. Schedule the next project checkpoint with Bertrand Brands."
+    eyebrow="Payment received"
+    heading="Payment confirmed."
+    lede="We have the payment. Next, choose a kickoff time so we can connect the scope, priorities, and first working plan."
+    steps={[
+        'Choose a kickoff time below so the project has a clear next checkpoint.',
+        'We review the payment, scope, and any intake details before the call.',
+        'You receive the working plan and next actions in writing after the checkpoint.',
+    ]}
+    note="If this payment was for a legacy link, we will map it to the closest current engagement before work begins."
+    primaryHref="/intake"
+    primaryLabel="Share project context"
+    secondaryHref="/services"
+    secondaryLabel="Review services"
 >
     <Fragment slot="head">
-        {/* Calendly */}
         <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
         <script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>
         <style is:inline>
-            *, *::before, *::after {
-                box-sizing: border-box;
+            .payment-confirmed__panel {
+                max-width: min(100%, 44rem);
+                margin-top: 2rem;
+            }
+
+            .payment-booking {
+                margin-top: 2rem;
+                padding: clamp(1.25rem, 3vw, 2rem);
+                border: 1px solid var(--surface-line);
+                border-radius: 1.4rem;
+                background: color-mix(in srgb, var(--surface-paper) 88%, transparent);
+                box-shadow: var(--surface-shadow);
+            }
+
+            .payment-booking__label {
+                margin: 0 0 0.7rem;
+                color: var(--catalog-accent, var(--accent));
+                font-size: 0.6875rem;
+                font-weight: 650;
+                letter-spacing: 0.13em;
+                text-transform: uppercase;
+            }
+
+            .payment-booking h2 {
                 margin: 0;
-                padding: 0;
-            }
-
-            html {
-                touch-action: pan-x pan-y;
-            }
-
-            @supports (-webkit-touch-callout: none) {
-                html {
-                    -webkit-text-size-adjust: 100%;
-                }
-            }
-
-            :root {
-                --bg: #0a0a0a;
-                --text: #fafafa;
-                --text-muted: #a3a3a3;
-                --accent: #D97706;
-                --font-display: halyard-display, sans-serif;
-                --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-                --text-xs: 0.75rem;
-                --text-sm: 0.875rem;
-                --text-base: 1rem;
-                --text-lg: 1.125rem;
-                --text-xl: 1.25rem;
-                --text-2xl: 1.5rem;
-                --text-3xl: 1.875rem;
-                --text-4xl: 2.25rem;
-            }
-
-            html, body {
-                height: 100%;
-            }
-
-            body {
-                font-family: var(--font-body);
-                background: var(--bg);
-                color: var(--text);
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                min-height: 100vh;
-                padding: 2rem;
-                text-align: center;
-            }
-
-            .header {
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                padding: 0.75rem clamp(1rem, 4vw, 2rem);
-                z-index: 100;
-            }
-
-            .header__glass {
-                max-width: 1200px;
-                margin: 0 auto;
-                padding: 0.75rem 1.5rem;
-                background: color-mix(in srgb, var(--bg) 60%, transparent);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                border-radius: 12px;
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                position: relative;
-                overflow: hidden;
-                --orange-pos-1: 15%;
-                --orange-pos-2: 85%;
-            }
-
-            .header__glass::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background:
-                    radial-gradient(ellipse 280px 90px at var(--orange-pos-1) 60%, rgba(217, 119, 6, 0.15), transparent 70%),
-                    radial-gradient(ellipse 220px 80px at var(--orange-pos-2) 40%, rgba(217, 119, 6, 0.10), transparent 70%);
-                pointer-events: none;
-                z-index: 0;
-                border-radius: inherit;
-            }
-
-            /* Build tier background glow */
-            body::before {
-                content: '';
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background:
-                    radial-gradient(ellipse 600px 400px at var(--bg-glow-1-x, 20%) var(--bg-glow-1-y, 30%), rgba(139, 92, 246, 0.08) 0%, rgba(139, 92, 246, 0.04) 30%, rgba(139, 92, 246, 0.015) 50%, rgba(139, 92, 246, 0.004) 65%, transparent 78%),
-                    radial-gradient(ellipse 500px 350px at var(--bg-glow-2-x, 80%) var(--bg-glow-2-y, 70%), rgba(139, 92, 246, 0.05) 0%, rgba(139, 92, 246, 0.025) 30%, rgba(139, 92, 246, 0.008) 50%, rgba(139, 92, 246, 0.002) 65%, transparent 78%);
-                pointer-events: none;
-                z-index: -1;
-            }
-
-            .header__inner {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                position: relative;
-                z-index: 1;
-            }
-
-            .header__logo {
-                display: flex;
-                align-items: center;
-                text-decoration: none;
-                transition: opacity 0.2s ease;
-            }
-
-            .header__logo:hover {
-                opacity: 0.7;
-            }
-
-            .header__logo-icon {
-                width: 24px;
-                height: auto;
-                margin-right: 0.75rem;
-                filter: brightness(0) invert(1);
-            }
-
-            .header__wordmark {
-                font-family: var(--font-body);
-                font-size: 0.7rem;
-                font-weight: 400;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-                color: var(--text);
-                white-space: nowrap;
-            }
-
-            .header__tier {
-                font-family: var(--font-body);
-                font-size: var(--text-sm);
-                font-weight: 500;
-                letter-spacing: 0.02em;
-            }
-
-            .container {
-                max-width: 700px;
-                padding-top: 5rem;
-                width: 100%;
-            }
-
-            h1 {
+                color: var(--surface-ink);
                 font-family: var(--font-display);
-                font-size: var(--text-4xl);
-                font-weight: 300;
-                margin-bottom: 1rem;
-                letter-spacing: -0.02em;
+                font-size: clamp(1.65rem, 3vw, 2.4rem);
+                font-weight: 600;
+                line-height: 0.95;
+                letter-spacing: -0.045em;
             }
 
-            p {
-                color: var(--text-muted);
-                line-height: 1.6;
-                margin-bottom: 1.5rem;
+            .payment-booking p {
+                margin: 0.8rem 0 0;
+                color: var(--surface-muted);
+                line-height: 1.65;
             }
 
-            .next-steps {
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                border-radius: 12px;
-                padding: 1.5rem;
-                margin-top: 2rem;
-                text-align: left;
+            .payment-booking a {
+                color: var(--surface-ink);
+                text-decoration: underline;
+                text-decoration-thickness: 1px;
+                text-underline-offset: 0.18em;
             }
 
-            .next-steps h2 {
-                font-family: var(--font-body);
-                font-size: var(--text-xs);
-                font-weight: 500;
-                text-transform: uppercase;
-                letter-spacing: 0.1em;
-                color: var(--text-muted);
-                margin-bottom: 1rem;
-            }
-
-            .next-steps ul {
-                list-style: none;
-            }
-
-            .next-steps li {
-                position: relative;
-                padding-left: 1.5rem;
-                margin-bottom: 0.75rem;
-                color: var(--text-muted);
-                font-size: var(--text-base);
-                line-height: 1.5;
-            }
-
-            .next-steps li::before {
-                content: '';
-                position: absolute;
-                left: 0;
-                top: 0.5rem;
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: var(--accent);
-            }
-
-            .next-steps li:last-child {
-                margin-bottom: 0;
-            }
-
-            .back-link {
-                display: inline-block;
-                margin-top: 2rem;
-                color: var(--text-muted);
-                text-decoration: none;
-                font-size: var(--text-sm);
-                transition: color 0.2s ease;
-            }
-
-            .back-link:hover {
-                color: var(--text);
-            }
-
-            /* Calendly Section */
-            .booking {
-                margin-top: 2rem;
-                text-align: center;
-            }
-
-            .booking__label {
-                font-size: var(--text-xs);
-                font-weight: 500;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                color: var(--accent);
-                margin-bottom: 0.5rem;
-            }
-
-            .booking__title {
-                font-family: var(--font-display);
-                font-size: var(--text-xl);
-                font-weight: 300;
-                margin-bottom: 1rem;
-                color: var(--text);
-            }
-
-            .booking__calendly {
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                border-radius: 12px;
-                overflow: hidden;
+            .payment-booking__calendly {
                 min-height: 650px;
+                margin-top: 1.25rem;
+                overflow: hidden;
+                border: 1px solid var(--surface-line);
+                border-radius: 1.1rem;
+                background: var(--surface-paper-elevated);
             }
 
-            .service-badge {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5rem;
-                padding: 0.5rem 1rem;
-                background: rgba(139, 92, 246, 0.1);
-                border: 1px solid rgba(139, 92, 246, 0.25);
-                border-radius: 100px;
-                font-size: var(--text-xs);
-                font-weight: 500;
-                letter-spacing: 0.03em;
-                color: rgba(139, 92, 246, 0.9);
-                margin-bottom: 1.5rem;
+            .payment-booking__fallback {
+                font-size: 0.875rem;
             }
 
-            .service-badge--exploratory {
-                background: rgba(37, 99, 235, 0.1);
-                border-color: rgba(37, 99, 235, 0.25);
-                color: rgba(37, 99, 235, 0.9);
-            }
-
-            /* Cross-sell section */
-            .explore-next {
-                margin-top: 2.5rem;
-                text-align: left;
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                border-radius: 12px;
-                padding: 1.5rem;
-            }
-
-            .explore-next__title {
-                font-family: var(--font-body);
-                font-size: var(--text-xs);
-                font-weight: 500;
-                text-transform: uppercase;
-                letter-spacing: 0.1em;
-                color: var(--text-muted);
-                margin-bottom: 1rem;
-            }
-
-            .explore-next__links {
-                display: flex;
-                flex-direction: column;
-                gap: 0.75rem;
-            }
-
-            .explore-next__link {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 0.75rem 1rem;
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                border-radius: 8px;
-                color: var(--text);
-                text-decoration: none;
-                font-size: var(--text-sm);
-                font-weight: 500;
-                transition: border-color 0.2s ease, background 0.2s ease;
-            }
-
-            .explore-next__link:hover {
-                border-color: rgba(139, 92, 246, 0.4);
-                background: rgba(139, 92, 246, 0.05);
-            }
-
-            .explore-next__link--conversation:hover {
-                border-color: rgba(37, 99, 235, 0.4);
-                background: rgba(37, 99, 235, 0.05);
-            }
-
-            .explore-next__arrow {
-                color: var(--text-muted);
-                font-size: var(--text-sm);
-            }
-
-            .explore-next__desc {
-                font-size: var(--text-xs);
-                color: var(--text-muted);
-                font-weight: 400;
-            }
-
-            @media (max-width: 480px) {
-                h1 {
-                    font-size: var(--text-2xl);
-                }
-
-                .booking__calendly {
-                    min-height: 700px;
+            @media (max-width: 600px) {
+                .payment-booking__calendly {
+                    min-height: 720px;
                 }
             }
         </style>
     </Fragment>
 
-    <SkipLink />
-    <HeaderTierBadge tierLabel="Build" tierColor="rgba(139, 92, 246, 0.9)" />
+    <Fragment slot="details">
+        <section class="payment-confirmed__panel" aria-labelledby="payment-booking-heading">
+            <div class="confirmation-details" id="paymentDetails">
+                <div class="confirmation-details__row">
+                    <span class="confirmation-details__label">Engagement</span>
+                    <span class="confirmation-details__value" id="paymentService">Project engagement</span>
+                </div>
+                <div class="confirmation-details__row">
+                    <span class="confirmation-details__label">Status</span>
+                    <span class="confirmation-details__value">Payment received</span>
+                </div>
+            </div>
 
-    <div class="container" id="main-content">
-        <span class="service-badge" id="serviceBadge">Paid</span>
-        <h1>Payment confirmed</h1>
-        <p id="confirmText">Now let's schedule your kickoff call.</p>
+            <div class="payment-booking">
+                <p class="payment-booking__label">Schedule</p>
+                <h2 id="payment-booking-heading">Pick a kickoff time</h2>
+                <p>Choose the next checkpoint. If you already sent intake details, we will connect those to the call.</p>
+                <div class="payment-booking__calendly" id="calendlyEmbed"></div>
+                <p class="payment-booking__fallback">No time fits? Email <a href="mailto:hello@bertrandgroup.ca">hello@bertrandgroup.ca</a> and we will coordinate manually.</p>
+            </div>
+        </section>
+    </Fragment>
 
-        <div class="booking">
-            <p class="booking__label">Next Step</p>
-            <h2 class="booking__title">Pick a time that works</h2>
-            <div class="booking__calendly" id="calendlyEmbed"></div>
-        </div>
+    <Fragment slot="scripts">
+        <script is:inline>
+            (function () {
+                var services = {
+                    'website-foundation': {
+                        label: 'Website Foundation',
+                        intake: '/intake?service=website-foundation'
+                    },
+                    'lead-system': {
+                        label: 'Website + Lead System',
+                        intake: '/intake?service=lead-system'
+                    },
+                    'business-systems': {
+                        label: 'Custom Business Systems',
+                        intake: '/intake?service=business-systems'
+                    },
+                    'ongoing-support': {
+                        label: 'Ongoing Studio Support',
+                        intake: '/intake?service=ongoing-support'
+                    },
+                    'starter-onepage': {
+                        label: 'Website Foundation',
+                        intake: '/intake?service=website-foundation'
+                    },
+                    'starter-multipage': {
+                        label: 'Website Foundation',
+                        intake: '/intake?service=website-foundation'
+                    },
+                    'fullsite-booking': {
+                        label: 'Website + Lead System',
+                        intake: '/intake?service=lead-system'
+                    },
+                    'starter': {
+                        label: 'Website Foundation',
+                        intake: '/intake?service=website-foundation'
+                    },
+                    'foundation-growth': {
+                        label: 'Website + Lead System',
+                        intake: '/intake?service=lead-system'
+                    },
+                    'smb-platform': {
+                        label: 'Custom Business Systems',
+                        intake: '/intake?service=business-systems'
+                    },
+                    'brand-platform': {
+                        label: 'Custom Business Systems',
+                        intake: '/intake?service=business-systems'
+                    },
+                    'refresh': {
+                        label: 'Website + Lead System',
+                        intake: '/intake?service=lead-system'
+                    },
+                    'platform': {
+                        label: 'Custom Business Systems',
+                        intake: '/intake?service=business-systems'
+                    }
+                };
 
-        <div class="explore-next" id="exploreNext">
-            <h3 class="explore-next__title">While you're here</h3>
-            <div class="explore-next__links" id="exploreLinks"></div>
-        </div>
+                var params = new URLSearchParams(window.location.search);
+                var serviceKey = params.get('service') || 'website-foundation';
+                var service = services[serviceKey] || services['website-foundation'];
+                var serviceEl = document.getElementById('paymentService');
+                var primaryAction = document.querySelector('.confirmation-page__actions .studio-action--primary');
 
-        <a href="https://bertrandbrands.ca" class="back-link">&larr; Back to Bertrand Brands</a>
-    </div>
+                if (serviceEl) serviceEl.textContent = service.label;
+                if (primaryAction) primaryAction.href = service.intake;
 
-    <script is:inline>
-        // Service configuration
-        var services = {
-            /* --- B Build (Amber) --- */
-            'starter-onepage': {
-                badge: 'Starter One-Page \u2014 $750',
-                tier: 'Build',
-                tierClass: '',
-                text: "Now let\u2019s schedule your kickoff call.",
-                calendly: 'https://calendly.com/bertrandbrands/focus-studio-kickoff'
-            },
-            'starter-multipage': {
-                badge: 'Starter Multi-Page',
-                tier: 'Build',
-                tierClass: '',
-                text: "Now let\u2019s schedule your kickoff call.",
-                calendly: 'https://calendly.com/bertrandbrands/focus-studio-kickoff'
-            },
-            'fullsite-booking': {
-                badge: 'Full Site + Booking',
-                tier: 'Build',
-                tierClass: '',
-                text: "Now let\u2019s schedule your kickoff call.",
-                calendly: 'https://calendly.com/bertrandbrands/focus-studio-kickoff'
-            },
-            /* --- B Transform (Violet) --- */
-            'foundation-growth': {
-                badge: 'Foundation + Growth System',
-                tier: 'Transform',
-                tierClass: '',
-                text: "Now let\u2019s schedule your discovery call.",
-                calendly: 'https://calendly.com/bertrandbrands/focus-studio-kickoff'
-            },
-            'smb-platform': {
-                badge: 'SMB Platform Development',
-                tier: 'Transform',
-                tierClass: '',
-                text: "Now let\u2019s schedule your discovery call.",
-                calendly: 'https://calendly.com/bertrandbrands/focus-studio-kickoff'
-            },
-            'brand-platform': {
-                badge: 'Brand + Platform Development',
-                tier: 'Transform',
-                tierClass: '',
-                text: "Now let\u2019s schedule your discovery call.",
-                calendly: 'https://calendly.com/bertrandbrands/focus-studio-kickoff'
-            },
-            /* --- Legacy keys (V10 compat — old Stripe links may still use these) --- */
-            'starter': {
-                badge: 'Starter \u2014 $750',
-                tier: 'Build',
-                tierClass: '',
-                text: "Now let\u2019s schedule your kickoff call.",
-                calendly: 'https://calendly.com/bertrandbrands/focus-studio-kickoff'
-            },
-            'refresh': {
-                badge: 'Refresh',
-                tier: 'Transform',
-                tierClass: '',
-                text: "Now let\u2019s schedule your discovery call.",
-                calendly: 'https://calendly.com/bertrandbrands/focus-studio-kickoff'
-            },
-            'platform': {
-                badge: 'Platform',
-                tier: 'Transform',
-                tierClass: '',
-                text: "Now let\u2019s schedule your discovery call.",
-                calendly: 'https://calendly.com/bertrandbrands/focus-studio-kickoff'
-            }
-        };
+                var calendlyUrl = 'https://calendly.com/bertrandbrands/focus-studio-kickoff';
+                var retries = 0;
 
-        // Get service from URL
-        var params = new URLSearchParams(window.location.search);
-        var serviceKey = params.get('service') || 'starter-onepage';
-        var service = services[serviceKey] || services['starter-onepage'];
+                function initCalendly() {
+                    var parent = document.getElementById('calendlyEmbed');
+                    if (!parent) return;
 
-        // Update page content
-        var badge = document.getElementById('serviceBadge');
-        badge.textContent = service.badge;
-        if (service.tierClass) badge.classList.add(service.tierClass);
-
-        document.getElementById('confirmText').textContent = service.text;
-        document.querySelector('.header__tier').textContent = service.tier;
-
-        // Update tier color based on service tier
-        var tierEl = document.querySelector('.header__tier');
-        if (service.tier === 'Transform') {
-            tierEl.style.color = '#8B5CF6';
-        }
-
-        // Initialize Calendly when ready (max 50 retries = 5s)
-        var calendlyRetries = 0;
-        function initCalendly() {
-            if (typeof Calendly !== 'undefined') {
-                Calendly.initInlineWidget({
-                    url: service.calendly + '?hide_gdpr_banner=1&background_color=0a0a0a&text_color=fafafa&primary_color=d97706',
-                    parentElement: document.getElementById('calendlyEmbed'),
-                    prefill: {},
-                    utm: {}
-                });
-            } else if (calendlyRetries++ < 50) {
-                setTimeout(initCalendly, 100);
-            }
-        }
-        initCalendly();
-
-        // Context-aware cross-sell links
-        (function() {
-            var crossSell = {
-                /* B Build offers → suggest Transform + Care */
-                'starter-onepage': [
-                    { href: '/transform', label: 'Transform', desc: 'Bigger commitments, discovery-led' },
-                    { href: '/care', label: 'Care Plans', desc: 'Ongoing support after launch' }
-                ],
-                'starter-multipage': [
-                    { href: '/transform', label: 'Transform', desc: 'Bigger commitments, discovery-led' },
-                    { href: '/care', label: 'Care Plans', desc: 'Ongoing support after launch' }
-                ],
-                'fullsite-booking': [
-                    { href: '/transform', label: 'Transform', desc: 'Bigger commitments, discovery-led' },
-                    { href: '/care', label: 'Care Plans', desc: 'Ongoing support after launch' }
-                ],
-                /* B Transform offers → suggest Care + Build */
-                'foundation-growth': [
-                    { href: '/care', label: 'Care Plans', desc: 'Ongoing support after launch' },
-                    { href: '/build', label: 'Build', desc: 'Need a quick site for another venture?' }
-                ],
-                'smb-platform': [
-                    { href: '/care', label: 'Care Plans', desc: 'Ongoing support after launch' },
-                    { href: '/build', label: 'Build', desc: 'Need a quick site for another venture?' }
-                ],
-                'brand-platform': [
-                    { href: '/care', label: 'Care Plans', desc: 'Ongoing support after launch' },
-                    { href: '/build', label: 'Build', desc: 'Need a quick site for another venture?' }
-                ],
-                /* Legacy V10 keys (compat) */
-                'starter': [
-                    { href: '/transform', label: 'Transform', desc: 'Bigger commitments, discovery-led' },
-                    { href: '/care', label: 'Care Plans', desc: 'Ongoing support after launch' }
-                ],
-                'refresh': [
-                    { href: '/care', label: 'Care Plans', desc: 'Ongoing support after launch' },
-                    { href: '/build', label: 'Build', desc: 'Need a quick site for another venture?' }
-                ],
-                'platform': [
-                    { href: '/care', label: 'Care Plans', desc: 'Ongoing support after launch' },
-                    { href: '/build', label: 'Build', desc: 'Need a quick site for another venture?' }
-                ]
-            };
-
-            var links = crossSell[serviceKey] || crossSell['starter-onepage'];
-            var container = document.getElementById('exploreLinks');
-            if (!container) return;
-
-            var isConversation = false;
-
-            links.forEach(function(link) {
-                var a = document.createElement('a');
-                a.href = link.href;
-                a.className = 'explore-next__link' + (isConversation ? ' explore-next__link--conversation' : '');
-                a.innerHTML = '<div><span>' + link.label + '</span><br><span class="explore-next__desc">' + link.desc + '</span></div><span class="explore-next__arrow">&rarr;</span>';
-                container.appendChild(a);
-            });
-        })();
-
-        // Background glow drift animation
-        (function() {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-            var glow1X = 20, glow1Y = 30;
-            var glow2X = 80, glow2Y = 70;
-            var dir1X = 1, dir1Y = 1;
-            var dir2X = -1, dir2Y = -1;
-
-            var rafId = 0;
-            function animateBgGlow() {
-                glow1X += 0.015 * dir1X;
-                glow1Y += 0.012 * dir1Y;
-                glow2X += 0.018 * dir2X;
-                glow2Y += 0.014 * dir2Y;
-
-                if (glow1X > 35 || glow1X < 10) dir1X *= -1;
-                if (glow1Y > 45 || glow1Y < 20) dir1Y *= -1;
-                if (glow2X > 90 || glow2X < 65) dir2X *= -1;
-                if (glow2Y > 80 || glow2Y < 55) dir2Y *= -1;
-
-                document.body.style.setProperty('--bg-glow-1-x', glow1X + '%');
-                document.body.style.setProperty('--bg-glow-1-y', glow1Y + '%');
-                document.body.style.setProperty('--bg-glow-2-x', glow2X + '%');
-                document.body.style.setProperty('--bg-glow-2-y', glow2Y + '%');
-                rafId = requestAnimationFrame(animateBgGlow);
-            }
-            rafId = requestAnimationFrame(animateBgGlow);
-
-            document.addEventListener('visibilitychange', function() {
-                if (document.hidden) {
-                    cancelAnimationFrame(rafId);
-                } else {
-                    rafId = requestAnimationFrame(animateBgGlow);
+                    if (window.Calendly && !parent.dataset.loaded) {
+                        var theme = document.documentElement.getAttribute('data-theme') || 'dark';
+                        var isLight = theme === 'light';
+                        parent.dataset.loaded = 'true';
+                        window.Calendly.initInlineWidget({
+                            url: calendlyUrl + '?hide_gdpr_banner=1'
+                                + '&background_color=' + (isLight ? 'f7f2ea' : '0a0a0a')
+                                + '&text_color=' + (isLight ? '17120e' : 'fafafa')
+                                + '&primary_color=d97706',
+                            parentElement: parent,
+                            prefill: {},
+                            utm: {}
+                        });
+                    } else if (retries++ < 50) {
+                        setTimeout(initCalendly, 100);
+                    }
                 }
-            });
-        })();
-    </script>
 
-    {/* GA4: payment confirmation conversion */}
-    <script is:inline>
-        (function() {
-            if (typeof bbConvert !== 'function' || sessionStorage.getItem('bb_payment_tracked')) return;
-            sessionStorage.setItem('bb_payment_tracked', '1');
-            var serviceKey = new URLSearchParams(window.location.search).get('service') || 'unknown';
-            bbConvert('payment_confirmed', 'payment_' + serviceKey, 1);
-        })();
-    </script>
+                initCalendly();
 
-    <GesturePrevention />
-    <VisitorNotify />
-    <VersionStamp />
-</BaseLayout>
+                if (typeof bbConvert === 'function' && !sessionStorage.getItem('bb_payment_tracked')) {
+                    sessionStorage.setItem('bb_payment_tracked', '1');
+                    bbConvert('payment_confirmed', 'payment_' + serviceKey, 1);
+                }
+            })();
+        </script>
+    </Fragment>
+</ConfirmationPage>

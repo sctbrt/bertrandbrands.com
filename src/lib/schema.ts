@@ -7,7 +7,8 @@
 
 export const PROVIDER = {
   "@type": "ProfessionalService" as const,
-  "name": "Bertrand Brands \u2014 Brand & Web Systems",
+  "name": "Bertrand Brands - Sudbury Website Design & Business Systems",
+  "description": "Website design, local SEO foundations, intake systems, and business systems for service businesses in Greater Sudbury and Northern Ontario.",
   "url": "https://bertrandbrands.ca"
 };
 
@@ -35,7 +36,15 @@ export const AREA_SERVED = [
     "name": "Greater Sudbury",
     "containedInPlace": { "@type": "AdministrativeArea" as const, "name": "Ontario" }
   },
+  { "@type": "City" as const, "name": "Sudbury" },
+  { "@type": "Place" as const, "name": "New Sudbury" },
+  { "@type": "Place" as const, "name": "South End Sudbury" },
+  { "@type": "Place" as const, "name": "Lively" },
+  { "@type": "Place" as const, "name": "Chelmsford" },
+  { "@type": "Place" as const, "name": "Hanmer" },
+  { "@type": "Place" as const, "name": "Val Caron" },
   { "@type": "AdministrativeArea" as const, "name": "Northern Ontario" },
+  { "@type": "AdministrativeArea" as const, "name": "Ontario" },
   { "@type": "Country" as const, "name": "Canada" }
 ];
 

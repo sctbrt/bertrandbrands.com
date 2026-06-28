@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderUniversal from './HeaderUniversal.astro';
+import SkipLink from './SkipLink.astro';
+import StickyMobileCTA from './StickyMobileCTA.astro';
+import VisitorNotify from './VisitorNotify.astro';
+import VersionStamp from './VersionStamp.astro';
+import { studioOffers, studioSupport } from '../data/offers';
+import { breadcrumbList, schemaGraph, PROVIDER_FULL, AREA_SERVED } from '../lib/schema';
+
+interface Props {
+  supportFirst?: boolean;
+}
+
+const { supportFirst = false } = Astro.props;
+const currentYear = new Date().getFullYear();
+const schemaJson = schemaGraph(
+  breadcrumbList([
+    { name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' },
+    { name: 'Services', url: 'https://bertrandbrands.ca/services' },
+  ]),
+  {
+    '@type': 'ProfessionalService',
+    name: 'Sudbury Website Design Services by Bertrand Brands',
+    url: 'https://bertrandbrands.ca/services',
+    description: 'Website design, local SEO foundations, lead systems, and custom business systems for Sudbury and Northern Ontario service businesses.',
+    provider: PROVIDER_FULL,
+    areaServed: AREA_SERVED,
+    serviceType: ['Sudbury website design', 'Local SEO foundation', 'Lead intake systems', 'Custom business systems'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Studio engagements',
+      itemListElement: studioOffers.map((offer) => ({
+        '@type': 'Offer',
+        name: offer.name,
+        url: `https://bertrandbrands.ca${offer.route}`,
+        price: String(offer.priceValue),
+        priceCurrency: 'CAD',
+        description: offer.summary,
+      })),
+    },
+  },
+);
+---
+
+<BaseLayout
+  title="Sudbury Web Design Services & Pricing | Bertrand Brands"
+  description="Website Foundation for $2,500, Website + Lead System from $5,000, and Custom Business Systems from $8,500 for Sudbury service businesses."
+  canonical="https://bertrandbrands.ca/services"
+  ogTitle="Sudbury Web Design Services & Pricing | Bertrand Brands"
+  ogDescription="Three clear engagements for Sudbury websites, lead systems, and business systems."
+  schemaJson={schemaJson}
+  bodyClass="studio-subpage catalog-body"
+>
+  <SkipLink />
+  <HeaderUniversal />
+
+  <main class="catalog-page" id="main-content" style="--catalog-accent:#D97706;--catalog-rgb:217,119,6;">
+    <div class="material-light material-light--one" aria-hidden="true"></div>
+    <div class="material-light material-light--two" aria-hidden="true"></div>
+
+    <section class="catalog-hero">
+      <div class="studio-shell">
+        <a href="/?skip" class="studio-back" data-astro-reload><span aria-hidden="true">←</span> Studio home</a>
+        <div class="catalog-hero__grid">
+          <div>
+            <p class="studio-kicker">Sudbury services and pricing</p>
+            <h1>Three useful ways to move a local business forward.</h1>
+          </div>
+          <div class="catalog-hero__aside">
+            <p>
+              The Website Foundation is the clear starting point for most Sudbury businesses
+              that rely on referrals, Google searches, calls, and quote requests.
+              Larger systems begin only when the operating problem genuinely requires them.
+            </p>
+            <div class="catalog-hero__rule">
+              <span>How we scope</span>
+              <strong>Fixed deliverables, written boundaries, and no hourly billing.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {!supportFirst && (
+      <section class="catalog-offers" aria-labelledby="engagements-title">
+        <div class="studio-shell">
+          <div class="catalog-section-heading">
+            <p class="studio-kicker">Core engagements</p>
+            <h2 id="engagements-title">Start with the outcome, not a package maze.</h2>
+          </div>
+
+          <div class="offer-ledger">
+            {studioOffers.map((offer, index) => (
+              <article class:list={['offer-ledger__item', offer.featured && 'is-featured']} style={`--catalog-accent:${offer.accent};`}>
+                <a href={offer.route} class="offer-ledger__link" aria-label={`View ${offer.name}`}>
+                  <div class="offer-ledger__index">{String(index + 1).padStart(2, '0')}</div>
+                  <div class="offer-ledger__main">
+                    <div class="offer-ledger__title-row">
+                      <div>
+                        <p>{offer.eyebrow}</p>
+                        <h3>{offer.name}</h3>
+                      </div>
+                      {offer.featured && <span class="offer-ledger__flag">Best starting point</span>}
+                    </div>
+                    <p class="offer-ledger__summary">{offer.summary}</p>
+                    <ul class="offer-ledger__fit">
+                      {offer.bestFor.slice(0, 2).map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                  <div class="offer-ledger__meta">
+                    <div><span>Investment</span><strong>{offer.price}</strong></div>
+                    <div><span>Working timeline</span><strong>{offer.timeline}</strong></div>
+                    <span class="offer-ledger__arrow" aria-hidden="true">↗</span>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="catalog-support" id="support">
+      <div class="studio-shell catalog-support__grid">
+        <div>
+          <p class="studio-kicker">After launch</p>
+          <h2>{studioSupport.name}</h2>
+        </div>
+        <div class="catalog-support__content">
+          <p>{studioSupport.summary}</p>
+          <strong>{studioSupport.price}</strong>
+          <ul>
+            {studioSupport.points.map((point) => <li>{point}</li>)}
+          </ul>
+          <a href={studioSupport.intakeHref} class="studio-action">Ask about ongoing support</a>
+        </div>
+      </div>
+    </section>
+
+    {supportFirst && (
+      <section class="catalog-offers" aria-labelledby="projects-title">
+        <div class="studio-shell">
+          <div class="catalog-section-heading">
+            <p class="studio-kicker">Project work</p>
+            <h2 id="projects-title">Need a new foundation before ongoing support?</h2>
+          </div>
+          <div class="crossroad-grid crossroad-grid--three">
+            {studioOffers.map((offer) => (
+              <a href={offer.route} class="crossroad-card" style={`--crossroad-accent:${offer.accent};`}>
+                <span>{offer.price}</span>
+                <h3>{offer.name}</h3>
+                <p>{offer.summary}</p>
+                <strong>View scope <span aria-hidden="true">→</span></strong>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="studio-close">
+      <div class="studio-shell studio-close__inner">
+        <div>
+          <p class="studio-kicker">Not sure which one?</p>
+          <h2>Tell us the current condition.</h2>
+        </div>
+        <div>
+          <p>If you are in Greater Sudbury or Northern Ontario, we will tell you which scope fits, what can wait, and what the investment would be before asking for a commitment.</p>
+          <div class="studio-close__actions">
+            <a href="tel:+17054133705" class="studio-action studio-action--primary">Call (705) 413-3705</a>
+            <a href="/intake" class="studio-action">Start an intake</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-subfooter">
+    <div class="studio-shell studio-subfooter__inner">
+      <p>&copy; {currentYear} Bertrand Brands. Greater Sudbury, Ontario.</p>
+      <div>
+        <a href="/privacy">Privacy</a>
+        <a href="https://clients.bertrandbrands.ca">Client Portal</a>
+        <a href="https://bertrandgroup.ca">Bertrand Group Canada</a>
+      </div>
+    </div>
+    <VersionStamp />
+  </footer>
+  <StickyMobileCTA href="/intake" heroSelector=".catalog-hero" formSelector=".studio-close" text="Get a clear quote" subtext="Quick project intake" />
+  <VisitorNotify />
+</BaseLayout>

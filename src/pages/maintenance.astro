@@ -20,7 +20,11 @@ import SkipLink from '../components/SkipLink.astro';
     includeMainCss={false}
     bodyClass="maintenance-body"
 >
-    <main class="maintenance">
+    <Fragment slot="head">
+        <link rel="stylesheet" href="/styles/tokens.css">
+    </Fragment>
+
+    <main id="main-content" class="maintenance">
         <!-- Tri-colour ambient glows (matching intro) -->
         <div class="m-glow m-glow--amber" aria-hidden="true"></div>
         <div class="m-glow m-glow--violet" aria-hidden="true"></div>
@@ -53,7 +57,7 @@ import SkipLink from '../components/SkipLink.astro';
             padding: 0;
             background: #0a0a0a;
             color: #fafafa;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: var(--font-body);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -113,7 +117,7 @@ import SkipLink from '../components/SkipLink.astro';
         }
 
         .maintenance__brand {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: var(--font-wordmark);
             font-size: 0.8125rem;
             font-weight: 600;
             letter-spacing: 0.14em;
@@ -125,7 +129,7 @@ import SkipLink from '../components/SkipLink.astro';
         }
 
         .maintenance__sub {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: var(--font-body);
             font-size: 0.6875rem;
             font-weight: 400;
             letter-spacing: 0.12em;

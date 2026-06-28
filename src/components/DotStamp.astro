@@ -1,0 +1,72 @@
+---
+interface Props {
+  value: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  value,
+  label = value,
+  class: className = '',
+} = Astro.props;
+
+const maps: Record<string, string[]> = {
+  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
+  '3': ['11111', '00010', '00100', '00110', '00001', '10001', '01110'],
+  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+  '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
+  '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+  '-': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'],
+};
+
+const cell = 8;
+const gap = 2;
+const radius = 2.9;
+const dots: Array<{ x: number; y: number }> = [];
+let xOffset = 0;
+
+for (const character of value) {
+  const map = maps[character];
+  if (map) {
+    map.forEach((row, rowIndex) => {
+      [...row].forEach((point, columnIndex) => {
+        if (point === '1') {
+          dots.push({
+            x: xOffset + columnIndex * cell + cell / 2,
+            y: rowIndex * cell + cell / 2,
+          });
+        }
+      });
+    });
+  }
+  xOffset += (5 + gap) * cell;
+}
+
+const width = Math.max(cell, xOffset - gap * cell);
+---
+
+<span class:list={['dot-stamp', className]} role="img" aria-label={label}>
+  <svg viewBox={`0 0 ${width} ${7 * cell}`} fill="currentColor" aria-hidden="true">
+    {dots.map((dot) => <circle cx={dot.x} cy={dot.y} r={radius} />)}
+  </svg>
+</span>
+
+<style>
+  .dot-stamp {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent);
+  }
+
+  .dot-stamp svg {
+    display: block;
+    width: auto;
+    height: 100%;
+  }
+</style>

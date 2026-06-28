@@ -6,21 +6,24 @@ test.describe('Navigation', () => {
     expect(response?.status()).toBe(200);
   });
 
-  test('tier hub pages load', async ({ page }) => {
-    for (const path of ['/build', '/transform', '/care']) {
+  test('current service pages load', async ({ page }) => {
+    for (const path of ['/services', '/services/website-foundation', '/services/lead-system', '/services/business-systems']) {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
     }
   });
 
-  test('detail pages load', async ({ page }) => {
+  test('legacy compatibility pages load', async ({ page }) => {
     const pages = [
+      '/build',
       '/build/starter-onepage',
       '/build/starter-multipage',
       '/build/fullsite-booking',
+      '/transform',
       '/transform/foundation-growth',
       '/transform/smb-platform',
       '/transform/brand-platform',
+      '/care',
       '/care/bronze',
       '/care/silver',
       '/care/gold',
@@ -36,9 +39,15 @@ test.describe('Navigation', () => {
     expect(response?.status()).toBe(200);
   });
 
-  test('intake accepts tier params', async ({ page }) => {
-    await page.goto('/intake?tier=amber&offer=starter-onepage');
-    await expect(page).toHaveTitle(/Intake|Quote/i);
+  test('intake accepts current service params', async ({ page }) => {
+    await page.goto('/intake?service=lead-system');
+    await expect(page).toHaveTitle(/Start a Project/i);
+    await expect(page.locator('input[name="service"][value="lead-system"]')).toBeChecked();
+  });
+
+  test('intake falls back safely for unknown service params', async ({ page }) => {
+    await page.goto('/intake?service=bad-value');
+    await expect(page.locator('input[name="service"][value="not-sure"]')).toBeChecked();
   });
 
   test('confirmation pages load', async ({ page }) => {

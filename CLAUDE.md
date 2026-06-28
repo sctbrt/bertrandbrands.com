@@ -4,7 +4,7 @@
 
 This document is the **Bertrand Brands** studio site guide. For full ecosystem context, see `/Users/scottbertrand/Sites/Personal/scottbertrand.com/CLAUDE.md` (note: the ecosystem doc is several versions stale — where the two conflict, THIS document wins for this repo).
 
-> **V15 RELAUNCH IN PROGRESS (since Jun 12, 2026):** goal — **make bertrandbrands.ca produce clients.** §27 is the governing constitution (strategy, locked verdicts, phase plan). Track A (conversion + proof) deployed as v14.1.0; Phase 1 (mixed-case wordmark) built as 15.0.0. Read §27 before making design, copy, or architecture decisions.
+> **V15 RELAUNCH IN PROGRESS (since Jun 12, 2026):** goal — **make bertrandbrands.ca produce clients.** §27 is the governing constitution (strategy, locked verdicts, phase plan). Track A (conversion + proof) deployed as v14.1.0; the relaunch homepage, dual theme, and three-role type system are in local preview. Read §27 before making design, copy, or architecture decisions.
 
 ---
 
@@ -89,76 +89,39 @@ All decisions must align with BRIGHTS:
 
 If a technical or UX decision introduces confusion, pressure, or ambiguity, it violates BRIGHTS.
 
-### 1.4 Service Tier Architecture (V11)
+### 1.4 Commercial Architecture (V15.1 — Current)
 
-Bertrand Brands operates under a **4-tier service model** with sub-brand naming:
+Scott explicitly unlocked the V11 tiers, offers, and pricing on June 15, 2026. This section supersedes the retired 4-tier / 9-offer catalog everywhere in the repo.
 
-| Tier | Sub-Brand | Color | Hex | CSS Class | Offers |
-|------|-----------|-------|-----|-----------|--------|
-| Conversation | B Conversation | Tri-colour gradient | Amber → Violet → Blue | `--conversation` | Intake/qualification routing |
-| Build | B Build | Amber | `#D97706` | `--build` | 3 offers (One-Page, Multi-Page, Full Site) |
-| Transform | B Transform | Violet | `#8B5CF6` | `--transform` | 3 offers (Foundation+Growth, SMB Platform, Brand+Platform) |
-| Care | B Care | Blue | `#2563EB` | `--care` | 3 levels (Bronze, Silver, Gold) |
+**Commercial baseline:** since launching February 6, 2026, Bertrand Brands has sold one $2,500 website through a personal referral (NCP Electrical), with no other leads and no website-generated leads. The immediate objective is the first qualified inbound opportunity, not catalog breadth.
+
+| Engagement | Slug | Public price | Timeline | Primary route |
+|------------|------|--------------|----------|---------------|
+| Website Foundation | `website-foundation` | $2,500 CAD | 3–4 weeks | `/services/website-foundation` |
+| Website + Lead System | `lead-system` | From $5,000 CAD | 5–8 weeks | `/services/lead-system` |
+| Custom Business Systems | `business-systems` | From $8,500 CAD | 8–16 weeks | `/services/business-systems` |
+| Ongoing Studio Support | `ongoing-support` | From $350/mo CAD | After launch | `/services#support` |
 
 **Hard Constraints:**
-- 4 tiers, 9 offers + 3 care levels
-- Single unified intake at `/intake`
-- Phone-first conversion: calling is the PRIMARY CTA, web intake is secondary
-- Async-first policy: meetings are escalators, not defaults
+- Three public project engagements only
+- Ongoing Studio Support is a post-launch continuation, not an equal front-door tier
+- One public catalog at `/services`
+- One short unified intake at `/intake?service={slug}`
+- Phone and web intake are both valid conversion paths
+- Async-first policy: meetings are useful checkpoints, not defaults
+- No hourly or time-based pricing language
 
-Claude must not add tiers, invent offers, or exceed these limits.
+**Pricing Display Rules:**
+- Show the validated Website Foundation price exactly: **$2,500 CAD**
+- Show larger engagements with honest starting prices: **from $5,000** and **from $8,500**
+- Show support as **from $350/mo**, with final scope confirmed after launch
+- Do not restore $750 starter pricing, bronze/silver/gold plans, pricing gates, or "contact for pricing" ambiguity
+- A custom quote may exceed the displayed starting price when scope clearly requires it
 
----
-
-**B Build** (Amber #D97706) — Quick Builds
-
-| Offer | Slug | Price | Timeline | Revisions | Meetings |
-|-------|------|-------|----------|-----------|----------|
-| Starter Site — One-Page + Contact | `starter-onepage` | $750 CAD | 7–10 days | 1 round | Optional (request any time) |
-| Starter Site — Multi-Page + Contact | `starter-multipage` | Scoped | 2–3 weeks | 2 rounds | Optional (request any time) |
-| Full Site — Multi-Page + Booking | `fullsite-booking` | Scoped | 3–4 weeks | 2 rounds | Optional (request any time) |
-
-**Intake URL format:** `/intake?tier=amber&offer={slug}`
-
----
-
-**B Transform** (Violet #8B5CF6) — Bigger Commitments
-
-| Offer | Slug | Price | Timeline | Revisions | Meetings |
-|-------|------|-------|----------|-----------|----------|
-| Website Foundation + Growth System | `foundation-growth` | Scoped | 4–8 weeks | Tied to approval gates | Up to 4 optional |
-| SMB Platform Development | `smb-platform` | Scoped | 6–12 weeks | Tied to approval gates | Up to 4 optional |
-| Brand Design + Platform Development | `brand-platform` | Scoped | 8–16 weeks | Tied to approval gates | Up to 4 optional |
-
-**Suggested check-ins (all optional):** Discovery, Direction Approval, Pre-Launch QA. Clients can skip any for fully async delivery.
-
-**Intake URL format:** `/intake?tier=violet&offer={slug}`
-
----
-
-**B Care** (Blue #2563EB) — Ongoing Support
-
-| Plan | Slug | Price | Credits/mo | Response | Turnaround | Meeting Cadence |
-|------|------|-------|-----------|----------|------------|-----------------|
-| Bronze | `bronze` | $249/mo CAD | 4 | Within 1 business day | 3–5 business days | None |
-| Silver | `silver` | $649/mo CAD | 10 | Same or next business day | 1–3 days (Micro/Standard), 3–7 days (Advanced) | Monthly optional |
-| Gold | `gold` | By application | 24 | Same business day | 24–72 hours target | 1–2x monthly |
-
-**Credit Definitions:**
-- Micro (1 credit): text swap, image swap, link/button fix, metadata tweak, small CSS tweak, add/remove a simple block
-- Standard (2 credits): new section on existing page, landing page iteration, form changes, embed/integration swap, blog post upload + formatting
-- Advanced (4 credits): new page from existing patterns, heavier layout work, performance sweep, structured CRO pass + implementation
-
-**Rules:**
-- Credits are not hours. They represent scoped units of work.
-- Anything outside plan scope becomes a fixed-scope Build quote.
-- Gold uses scarcity framing: "Limited seats. Fit + capacity confirmed before onboarding."
-- Bronze and Silver show pricing publicly. Gold pricing is gated.
-- Use "Monthly Care Plan" or "scoped monthly support" language. Avoid "retainer."
-
-**Intake URL format:** `/intake?tier=blue&offer={slug}`
-
----
+**Legacy Routes:**
+- `/build`, `/transform`, `/care`, `/compare`, and the old detail URLs remain compatibility surfaces only
+- Legacy routes must render or redirect into the current three-engagement model
+- Legacy B Build / B Transform / B Care naming must not appear as the active public architecture
 
 **Beside AI Phone Policy:**
 - Beside is phone/text routing only
@@ -173,45 +136,34 @@ Claude must not add tiers, invent offers, or exceed these limits.
 - No ad-hoc calls outside defined services
 - No hourly/time-based pricing language
 - AI efficiency increases margin, not discount justification
-- Prices ≤$1,500 are shown publicly; prices ≥$3,000 use private pricing
 
 **Never invent new services, pricing, or scopes.**
 
-### 1.5 Visual Hierarchy (V14)
+### 1.5 Visual Hierarchy (V15.1)
 
 **Homepage Section Order (Top to Bottom):**
-1. **Intro** — Cinematic brand signature (4-second animation)
-2. **Header** — Fixed glass header: Menu dropdown + responsive CTA
-3. **Hero** — "Digital foundations for businesses ready to operate better." with spotlights
-4. **What We Build (#packages)** — 2×2 hairline pillar grid:
-   - Brand & Web Foundation
-   - Intake & Customer Flow
-   - Operations & Internal Systems
-   - Growth Partnership
-5. **Case Study (#work)** — NCP Electrical flagship, labeled "Job 26-04 · Client Work" (lede → scope chips → before/after exhibit images → Before / The Foundation / The Growth Path)
-6. **About (#about)** — Founder section (moved up from position 8 in v14.1 — proof → person → process)
-7. **Process (#process)** — 5-step journey: Diagnose, Design, Build, Systemize, Improve
-8. **Engagement Paths (#paths)** — 3 pathway cards into the tiers:
-   - Foundation Build (→ /build, from $750)
-   - Launch + Intake (→ /transform, scoped)
-   - Systems & Growth Partnership (→ /care, from $249/mo)
-9. **Phone CTA** — Phone-first conversion block with Beside AI
-10. **FAQ** — Accordion with Schema.org
-11. **B·POS / TheraKeep teasers** — Product cross-promos
-12. **Contact (#contact)** — "Start with a foundation review" + phone + intake
-13. **Footer**
+1. **Intro** — Cinematic brand signature, once per session
+2. **Header** — Compact material header with Services, Work, theme control, phone, and quote CTA
+3. **Hero** — "Make the business easier to find, trust, and run."
+4. **Job Record 26-04 (#work)** — NCP Electrical proof before promises, with before/after exhibits
+5. **Services (#services)** — Three project engagements with visible pricing
+6. **Who you're calling (#about)** — Scott, Sudbury, direct contact, and operating context
+7. **How it works (#process)** — Five plain-language steps
+8. **Common questions (#faq)** — Trimmed objections and commercial clarity
+9. **Call the studio (#contact)** — Phone and short intake close
+10. **Footer**
 
-**Tier Color System:**
-- Build uses amber accent (#D97706)
-- Transform uses violet accent (#8B5CF6)
-- Care uses blue accent (#2563EB)
-- Conversation uses tri-colour gradient (amber → violet → blue)
-- V14 adds slate (`--slate` #8b94a7) for technical/meta details and warm off-white (`--text-warm` #f3efe8) for editorial headings
+**Engagement Color System:**
+- Website Foundation uses amber
+- Website + Lead System uses violet
+- Custom Business Systems uses blue
+- Ongoing Studio Support uses the neutral material system
+- Color supports wayfinding; it does not recreate branded tiers
 
-**Navigation (V14 — Menu dropdown):**
-1. Menu dropdown: Services (#packages), Work (#work), How It Works (#process), About (#about), Compare (/compare)
-2. CTA: Mobile = "Call Now" (tel:), Desktop = "Get a Quote" (→ /intake)
-3. Client Portal lives in the footer utility row (since v13.10)
+**Navigation:**
+1. Primary links: Services (`/services`) and Work (`/#work`)
+2. CTA: `Call Now` plus `Get a Quote` (`/intake`)
+3. Client Portal remains in the footer utility row
 
 ### 1.6 AI Positioning (Critical)
 
@@ -284,47 +236,43 @@ A successful implementation:
 ├── src/                           # Astro source
 │   ├── env.d.ts                   # Astro environment types
 │   ├── layouts/
-│   │   ├── BaseLayout.astro       # Shared HTML shell (<head>, fonts, CSS, OG, Schema.org)
-│   │   ├── ServiceDetailLayout.astro # Shared shell for the 9 offer detail pages (includes VisitorNotify)
+│   │   ├── BaseLayout.astro       # Shared HTML shell (<head>, fonts, CSS, OG, Schema.org, prod-gated analytics)
 │   │   └── IntakeLayout.astro     # Shared shell for the intake form (includes VisitorNotify)
 │   ├── components/
 │   │   ├── HeaderCanonical.astro  # Homepage header (HTML only, scripts in index.astro)
-│   │   ├── HeaderUniversal.astro  # Sub-page header (nav + mobile menu + ambient lighting)
+│   │   ├── HeaderUniversal.astro  # Sub-page header (nav + mobile menu + ambient lighting; showThemeToggle prop)
 │   │   ├── HeaderIntake.astro     # Intake form header (back button + logo)
-│   │   ├── HeaderTierBadge.astro  # Confirmation page header (tier badge)
-│   │   ├── HeaderMinimal.astro    # Ad landing page header (logo only)
-│   │   ├── FooterMain.astro       # Full footer (homepage, hub pages)
-│   │   ├── FooterMinimal.astro    # Simple footer (service, intake, confirmation)
+│   │   ├── FooterMinimal.astro    # Footer used on products + confirmations (homepage footer is inline)
 │   │   ├── SkipLink.astro         # Accessibility skip link
 │   │   ├── VisitorNotify.astro    # Silent Pushover notification on page load (skips owner visits)
-│   │   ├── AnnouncementBanner.astro # Dismissible announcement banner
 │   │   ├── GesturePrevention.astro # iOS gesture prevention (shared across all pages)
 │   │   ├── InlineIntakeForm.astro # 2-step inline intake form (used on detail pages)
 │   │   ├── StickyMobileCTA.astro  # Mobile-only sticky CTA bar
-│   │   ├── PhoneFirstCTA.astro    # Phone-first conversion block with Beside AI
-│   │   └── FAQ.astro              # FAQ accordion with optional Schema.org
+│   │   ├── FAQ.astro              # FAQ accordion with optional Schema.org
+│   │   ├── DotStamp.astro         # Job-record dot-matrix numbering
+│   │   ├── DotLogo.astro          # Dot-matrix B logomark (intro + maintenance)
+│   │   ├── BPOSLogo.astro         # B·POS logomark
+│   │   ├── OfferDetailPage.astro  # Shared V15 engagement detail page
+│   │   ├── ServicesCatalogPage.astro # Shared V15 service catalog
+│   │   └── ConfirmationPage.astro # Shared V15 confirmation surface
 │   ├── pages/
-│   │   ├── index.astro            # Homepage (V14 — pillar grid, NCP case study, process, paths, FAQ, phone CTA)
+│   │   ├── index.astro            # V15 homepage — proof, services, people, process, FAQ, close
 │   │   ├── 404.astro              # Error page
 │   │   ├── thanks.astro           # Formspree redirect
 │   │   ├── sitemapX.astro         # Ecosystem sitemap
-│   │   ├── compare.astro          # Side-by-side tier comparison (Build vs Transform vs Care)
-│   │   ├── intake.astro           # Tier-aware intake form (replaces start.astro)
-│   │   ├── build.astro            # B Build tier hub (3 offers)
-│   │   ├── transform.astro       # B Transform tier hub (3 offers)
-│   │   ├── care.astro             # B Care hub (Bronze/Silver/Gold)
-│   │   ├── build/
-│   │   │   ├── starter-onepage.astro    # One-Page + Contact detail ($750)
-│   │   │   ├── starter-multipage.astro  # Multi-Page + Contact detail
-│   │   │   └── fullsite-booking.astro   # Full Site + Booking detail
-│   │   ├── transform/
-│   │   │   ├── foundation-growth.astro  # Foundation + Growth System detail
-│   │   │   ├── smb-platform.astro       # SMB Platform Development detail
-│   │   │   └── brand-platform.astro     # Brand Design + Platform detail
-│   │   ├── care/
-│   │   │   ├── bronze.astro             # Bronze plan detail ($249/mo)
-│   │   │   ├── silver.astro             # Silver plan detail ($649/mo)
-│   │   │   └── gold.astro              # Gold plan detail (by application)
+│   │   ├── compare.astro          # Legacy URL rendering the current catalog
+│   │   ├── intake.astro           # Service-aware short project intake
+│   │   ├── services/
+│   │   │   ├── index.astro              # Current three-engagement catalog
+│   │   │   ├── website-foundation.astro # $2,500 website engagement
+│   │   │   ├── lead-system.astro        # From $5,000 lead-system engagement
+│   │   │   └── business-systems.astro   # From $8,500 systems engagement
+│   │   ├── build.astro            # Legacy compatibility route
+│   │   ├── transform.astro        # Legacy compatibility route
+│   │   ├── care.astro             # Legacy compatibility route
+│   │   ├── build/                 # Legacy detail wrappers
+│   │   ├── transform/             # Legacy detail wrappers
+│   │   ├── care/                  # Legacy detail wrappers
 │   │   ├── scottbertrand.astro    # Personal cross-promotion
 │   │   ├── sudbury.astro          # Sudbury local campaign landing (Google Ads)
 │   │   ├── payment-confirmed.astro      # Post-payment confirmation
@@ -349,13 +297,15 @@ A successful implementation:
 │   ├── styles/
 │   │   ├── tokens.css             # Design system variables
 │   │   ├── shared.css             # Shared stylesheet — sub-pages, header, footer, cards (~1,900 lines)
-│   │   ├── homepage.css           # Homepage-only stylesheet — sections, intro, hero (~4,560 lines)
+│   │   ├── homepage.css           # Legacy homepage foundation + intro mechanics
+│   │   ├── homepage-v15.css       # V15 homepage editorial/material layer
+│   │   ├── studio-system.css      # V15 subpages, services, intake, utility surfaces
 │   │   ├── fonts.css              # @font-face declarations
 │   │   ├── pricing-modal.css      # Pricing modal (homepage only)
 │   │   └── founder-lightbox.css   # Founder lightbox (homepage only)
 │   ├── scripts/
 │   │   └── dot-grid-about.js      # About section dot grid animation
-│   ├── fonts/                     # Inter, Fraunces, Manrope, Sora (woff2)
+│   ├── fonts/                     # Geist + Clash Display production fonts; lab specimens (woff2)
 │   ├── assets/                    # Logos, images (bg-brands-logomark.png, etc.)
 │   └── ...                        # Favicons, OG image, manifest, robots.txt, llms.txt
 ├── api/                           # Vercel serverless functions (NOT processed by Astro)
@@ -516,8 +466,9 @@ Ambient spotlights throughout the site use **organic breathing animations** to c
 
 ```css
 /* Font Families */
---font-display: halyard-display, sans-serif;
---font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+--font-wordmark: halyard-display, 'Geist', sans-serif;
+--font-display: 'Clash Display', 'Geist', sans-serif;
+--font-body: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
 
 /* Type Scale */
 --text-2xs: 0.6875rem;   /* 11px */
@@ -535,6 +486,12 @@ Ambient spotlights throughout the site use **organic breathing animations** to c
 --leading-tight: 1.25;
 --leading-normal: 1.5;
 ```
+
+**Three-typeface cap (LOCKED):**
+- Halyard Display — all-caps wordmark only
+- Clash Display — headings only
+- Geist — body copy, UI, forms, labels, and buttons
+- DotStamp is an SVG numeral device, not a typeface
 
 ### 6.3 Motion
 
@@ -565,13 +522,16 @@ Ambient spotlights throughout the site use **organic breathing animations** to c
 
 ### 7.2 Fullpage Scroll System
 
-- Smart section snapping with overflow handling
-- URL params: `?scroll=fullpage` (default), `?scroll=snap`, `?scroll=free`
+- Free scrolling is the production default
+- Optional test params remain: `?scroll=fullpage`, `?scroll=snap`, `?scroll=free`
 - Keyboard: Arrow keys, Page Up/Down, Space
 
-### 7.3 Pricing Gate (Magic Links)
+### 7.3 Legacy Pricing Gate (Inactive)
 
-- Gated tiers require email opt-in
+- Public service pricing is no longer gated
+- `api/pricing/` and its database tables remain only for compatibility until a cleanup pass removes them
+- Do not add `[data-pricing-trigger]` to new pages
+- Historical flow: email → token → short-lived session
 - Flow: Email → Resend sends token → 15-min validity → 4-hour session
 - Database: `pricing_magic_links` and `pricing_sessions` tables (created by `scripts/init-db.js`)
 - Security: Token hashing, rate limiting (3/hr per email)
@@ -624,32 +584,36 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 1. Direct import: `import VisitorNotify from '../components/VisitorNotify.astro';` + `<VisitorNotify />` before `</BaseLayout>`
 2. Shared layout: `ServiceDetailLayout.astro` and `IntakeLayout.astro` include it automatically
 
-**Current coverage (35/35 pages, verified Jun 12 2026):**
+**Current coverage (40/40 pages, verified Jun 15 2026):**
 
 | Page | Source |
 |------|--------|
 | `index.astro` | Direct |
 | `intake.astro` | Via IntakeLayout |
-| `compare.astro` | Direct |
-| `care.astro` | Direct |
-| `build.astro` | Direct |
-| `transform.astro` | Direct |
-| `build/starter-onepage.astro` | Via ServiceDetailLayout |
-| `build/starter-multipage.astro` | Via ServiceDetailLayout |
-| `build/fullsite-booking.astro` | Via ServiceDetailLayout |
-| `transform/foundation-growth.astro` | Via ServiceDetailLayout |
-| `transform/smb-platform.astro` | Via ServiceDetailLayout |
-| `transform/brand-platform.astro` | Via ServiceDetailLayout |
-| `care/bronze.astro` | Via ServiceDetailLayout |
-| `care/silver.astro` | Via ServiceDetailLayout |
-| `care/gold.astro` | Via ServiceDetailLayout |
+| `services/index.astro` | Via ServicesCatalogPage |
+| `services/website-foundation.astro` | Via OfferDetailPage |
+| `services/lead-system.astro` | Via OfferDetailPage |
+| `services/business-systems.astro` | Via OfferDetailPage |
+| `compare.astro` | Via ServicesCatalogPage |
+| `care.astro` | Via ServicesCatalogPage |
+| `build.astro` | Via OfferDetailPage |
+| `transform.astro` | Via OfferDetailPage |
+| `build/starter-onepage.astro` | Via OfferDetailPage |
+| `build/starter-multipage.astro` | Via OfferDetailPage |
+| `build/fullsite-booking.astro` | Via OfferDetailPage |
+| `transform/foundation-growth.astro` | Via OfferDetailPage |
+| `transform/smb-platform.astro` | Via OfferDetailPage |
+| `transform/brand-platform.astro` | Via OfferDetailPage |
+| `care/bronze.astro` | Via ServicesCatalogPage |
+| `care/silver.astro` | Via ServicesCatalogPage |
+| `care/gold.astro` | Via ServicesCatalogPage |
 | `sudbury.astro` | Direct |
 | `scottbertrand.astro` | Direct |
 | `booking/schedule.astro` | Direct |
-| `booking-confirmed.astro` | Direct |
+| `booking-confirmed.astro` | Via ConfirmationPage |
 | `payment-confirmed.astro` | Direct |
-| `snapshot-confirmed.astro` | Direct |
-| `thanks.astro` | Direct |
+| `snapshot-confirmed.astro` | Via ConfirmationPage |
+| `thanks.astro` | Via ConfirmationPage |
 | `404.astro` | Direct |
 | `privacy.astro` | Direct |
 | `group/index.astro` | Direct |
@@ -662,6 +626,7 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 | `questionnaire-confirmed.astro` | Direct |
 | `test-toggle.astro` | Direct |
 | `v15-lab.astro` | Direct |
+| `v15-preview.astro` | Direct |
 | `welcome/mike-fulcher.astro` | Direct |
 
 **Rule:** When adding a new page, include `<VisitorNotify />` or use a layout that includes it. If a page is missing visitor tracking, it is a bug.
@@ -684,7 +649,7 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 
 - **IIFE pattern** for feature encapsulation (inside `<script is:inline>` blocks)
 - **Intersection Observer** for scroll animations
-- **Event delegation** via data attributes (`[data-pricing-trigger]`)
+- **Event delegation** via data attributes where appropriate
 - **Async/await** for all API calls
 - **Graceful degradation** for reduced-motion
 
@@ -694,8 +659,8 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 - **Mobile-first** media queries
 - **BEM-ish naming** for components
 - **Static CSS files** in `public/styles/` — linked via `<link>` tags, not Astro imports
-- **CSS split** — `shared.css` (header, footer, cards, sub-pages) + `homepage.css` (homepage sections, intro, hero)
-- **Homepage-only overlays** — `pricing-modal.css` and `founder-lightbox.css` loaded via head slot
+- **CSS split** — `shared.css` foundation, `homepage.css` intro/legacy foundation, `homepage-v15.css` relaunch homepage, `studio-system.css` V15 subpages
+- **Homepage overlays** — `founder-lightbox.css`; `pricing-modal.css` is retained legacy CSS and must not be used for current offers
 
 ---
 
@@ -863,18 +828,17 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 2. Use `BaseLayout` + `HeaderMinimal` or `HeaderUniversal` depending on conversion goals
 3. Include `GesturePrevention` and `VisitorNotify` components
 
-### Modifying the pricing gate
+### Legacy pricing gate
 
-1. Backend logic in `api/pricing/` (this repo's serverless functions)
-2. Frontend triggers via `[data-pricing-trigger]` attributes
-3. Session validation via cookie check
+The pricing gate is inactive. Preserve compatibility unless explicitly removing it, but do not connect new services or pages to it.
 
 ### Updating styles
 
 1. Design tokens in `public/styles/tokens.css`
-2. Shared styles (header, footer, cards, sub-pages) in `public/styles/shared.css`
-3. Homepage-specific styles (sections, intro, hero) in `public/styles/homepage.css`
-4. Homepage-only overlays in `public/styles/pricing-modal.css` and `public/styles/founder-lightbox.css`
+2. Shared legacy foundation in `public/styles/shared.css`
+3. Intro and legacy homepage foundation in `public/styles/homepage.css`
+4. V15 homepage styles in `public/styles/homepage-v15.css`
+5. V15 service, intake, confirmation, legal, and utility styles in `public/styles/studio-system.css`
 
 ### Adding a redirect
 
@@ -884,7 +848,22 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 
 ---
 
-## 16. Routes Reference (V11)
+## 16. Routes Reference (V15.1)
+
+**Primary public routes:**
+- `/` → V15 homepage
+- `/services` → Current three-engagement catalog
+- `/services/website-foundation` → Website Foundation, $2,500 CAD
+- `/services/lead-system` → Website + Lead System, from $5,000 CAD
+- `/services/business-systems` → Custom Business Systems, from $8,500 CAD
+- `/intake?service={slug}` → Short project intake
+- `/sudbury` → Search-facing local Website Foundation page
+
+**Compatibility rule:** `/build`, `/transform`, `/care`, `/compare`, and their old detail routes remain available for old links only. Do not use them in new navigation, sitemap entries, campaigns, or internal links.
+
+**Redirect rule:** `astro.config.ts` is the source of truth. Old service URLs route to the closest current `/services/*` engagement; old calls and diagnostics route to `/intake`.
+
+### 16.1 Retired V11 Route Map (Historical — Do Not Implement)
 
 ### Active Pages (File-based routes)
 - `/` → Homepage (V14: pillar grid, NCP case study, process, engagement paths, FAQ, phone CTA)
@@ -971,7 +950,40 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 
 ---
 
-## 17. Sub-Brand Visual System
+## 17. V15 Studio Visual System
+
+### Typography Roles
+- **Halyard Display** — all-caps wordmark only
+- **Clash Display** — headings only
+- **Geist** — body copy, UI, forms, labels, buttons, and utility text
+- **DotStamp** — job-record numerals only; a graphic device, not a fourth typeface
+
+### Theme and Material
+- Light mode is the workshop in daylight: warm paper, ink, grain, material edges, restrained shadow
+- Dark mode is the studio at night: living ambient light, glass, and low-chroma depth
+- Light mode does not inherit glow effects
+- Dark ambient light must move slowly; static background glows are prohibited
+- Texture stays below body copy and must never reduce legibility
+
+### Engagement Accents
+| Engagement | Accent | Hex |
+|------------|--------|-----|
+| Website Foundation | Amber | `#D97706` |
+| Website + Lead System | Violet | `#8B5CF6` |
+| Custom Business Systems | Blue | `#2563EB` |
+| Ongoing Studio Support | Neutral material system | Token-based |
+
+Color is wayfinding, not sub-branding. Do not restore B Build, B Transform, B Care, tier badges, or tier wordmarks.
+
+### Page Patterns
+- Homepage: editorial sequence with proof before services
+- Services catalog: ruled ledger, visible price/timeline, clear fit
+- Offer detail: work-order structure, outcomes, process, boundaries, embedded intake
+- Intake: two-column briefing surface with one short form
+- Confirmation: status plus next steps; no aggressive cross-sell
+- Utility/legal: calm editorial surfaces using the same header and theme controls
+
+### 17.1 Retired V11 Sub-Brand System (Historical — Do Not Implement)
 
 > **V11:** The 4-tier sub-brand system (B Conversation, B Build, B Transform, B Care) is fully active. The homepage displays 3 tier groups (Build, Transform, Care). Conversation tier handles intake/qualification routing.
 
@@ -997,7 +1009,18 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 
 ---
 
-## 18. Unified Card System (V5.3)
+## 18. Surface and Interaction Rules
+
+- Prefer ruled ledgers, work-order panels, and editorial grids over floating card collections
+- Surfaces use `--surface-paper`, `--surface-line`, `--surface-shadow`, and paired theme tokens
+- Primary actions remain decisive; secondary actions are outlined or text-based
+- Buttons and interactive controls maintain a minimum 44px touch target
+- Hover may shift an edge or padding subtly; avoid theatrical lift, scale, and neon glow
+- Respect `prefers-reduced-motion`; all information remains available without animation
+- Reusable V15 components: `OfferDetailPage.astro`, `ServicesCatalogPage.astro`, `ConfirmationPage.astro`
+- `studio-system.css` owns V15 subpages; `homepage-v15.css` owns the homepage relaunch layer
+
+### 18.1 Retired Card System Reference (Historical — Do Not Implement)
 
 All interactive service cards use a single card system defined in `shared.css` with tier-color modifiers. Tokens in `tokens.css`.
 
@@ -1086,36 +1109,27 @@ Old page-specific class names (`.focused-studio__card`, `.fs-offering`, `.cs-off
 
 ### 19.1 Pricing Philosophy
 
-- Pricing is **outcome- and deliverable-based**, never time-based
-- AI efficiency increases margin and focus, not justification to discount
-- Prices are upper-mid for Sudbury market, acceptable with clear scope and confident presentation
-- **Do not discount publicly**
+- Pricing is outcome- and deliverable-based, never time-based
+- Public pricing reduces uncertainty and filters obvious mismatches
+- Website Foundation is shown as an exact $2,500 CAD engagement
+- Larger work uses honest starting prices: from $5,000 and from $8,500
+- Ongoing Studio Support starts at $350/month after launch
+- AI efficiency increases margin and focus; it is not a discount argument
+- Do not publish discounts or restore a low-ticket starter offer
 
-### 19.2 Local Incentive Strategy (Approved)
+### 19.2 Local Market Position
 
-For Sudbury-first campaigns, local incentives may be offered via:
-- Google Ads landing pages only
-- CTA pages only (not global site)
-
-**Framing (approved language):**
-- "Local launch"
-- "Community-first access"
-- "Sudbury partnership"
-
-**Never use:**
-- "Discount" language
-- Public pricing reductions
-- Site-wide promotions
-
-**Implementation:**
-- Optional promo code field in intake forms
-- Code visibility restricted to ad-specific landing pages only
+- $2,500 is the validated entry point: one Sudbury-area sale has already closed at that price
+- $5,000 requires a clear lead-flow or operational business case
+- $8,500+ is relationship-led and should be supported by discovery, proof, and scope clarity
+- Copy must speak to established local businesses, not bargain shoppers
 
 ### 19.3 Campaign Focus
 
-- Single campaign only (no split testing yet)
-- Campaign focus: B Build offerings
-- Main CTA for ads: Clarity Session ($145) or specific B Build service page
+- Organic and referral conversion come first while paid ads remain gated until sale #3
+- Search-facing copy may use direct buyer language such as "website design Sudbury"
+- The primary local campaign points to Website Foundation and `/sudbury`
+- Campaign calls to action are phone or the short project intake
 
 ---
 
@@ -1247,13 +1261,18 @@ Added `contain: layout style` to:
 
 ---
 
-## 22. Header Navigation Standard (LOCKED — V14, updated v13.10)
+## 22. Header Navigation Standard (LOCKED — V15.1)
 
 The homepage header (`src/pages/index.astro` via `HeaderCanonical.astro`) is the canonical reference for all pages. All landing pages and sub-pages must match this structure.
 
-> **V15 Phase 1 SHIPPED (15.0.0):** the wordmark is mixed-case `Bertrand Brands` — **Clash Display 600**, 1.125rem, zero tracking (self-hosted, see §27 Plotter system). The caps form and its `text-transform: uppercase` + 0.2em tracking are retired.
+**Current navigation:**
+- Homepage: Services (`/services`), Work (`#work`), About (`#about`), How it works (`#process`), theme toggle, phone, quote
+- Studio subpages: Services, Work, theme toggle, phone, quote; the compact desktop Menu dropdown remains a compatibility pattern
+- Compare is not a primary navigation item
+- Client Portal lives in the footer at `https://clients.bertrandbrands.ca`
+- Wordmark is all-caps Halyard Display 600 at compact utility scale
 
-### 22.1 HTML Structure (v13.10+ — Menu dropdown)
+### 22.1 Retired V14 HTML Example (Historical — Component Source Is Authoritative)
 
 ```html
 <header class="header">
@@ -1292,7 +1311,7 @@ The homepage header (`src/pages/index.astro` via `HeaderCanonical.astro`) is the
 </header>
 ```
 
-### 22.2 Nav Structure (V14 — LOCKED)
+### 22.2 Retired V14 Nav Table (Historical — Do Not Implement)
 
 | Order | Element | Href (Universal) | Href (Canonical) | Class |
 |-------|---------|-------------------|------------------|-------|
@@ -1319,7 +1338,7 @@ The homepage header (`src/pages/index.astro` via `HeaderCanonical.astro`) is the
 ### 22.3 Logo Configuration
 
 - **Logomark**: `/assets/dot-logomark.svg` (dot-matrix B, since v13.0.1) — always present
-- **Wordmark**: single static span `Bertrand Brands` (mixed case since 15.0.0) — Clash Display 600, 1.125rem, zero tracking, `white-space: nowrap`; hidden entirely ≤360px (icon-only, since v13.6). The v8-era collapse/expand animation, the `| Brand & Web Systems` suffix, and the caps + 0.2em treatment are all retired.
+- **Wordmark**: single static span `Bertrand Brands`, rendered all-caps in Halyard Display 600 at compact utility scale with 0.13–0.14em tracking; `white-space: nowrap`; hidden entirely ≤360px (icon-only, since v13.6). The v8-era collapse/expand animation and `| Brand & Web Systems` suffix remain retired.
 - **Link**: `/?skip` — returns to homepage, bypassing intro
 - **Alt text**: Logomark has empty alt (decorative), wordmark has `aria-label="Bertrand Brands"`
 
@@ -1430,10 +1449,8 @@ Headers are now Astro components that render static HTML at build time (no runti
 | Component | Used By | Includes |
 |-----------|---------|----------|
 | `HeaderCanonical.astro` | Homepage only | HTML only (scripts provided by index.astro) |
-| `HeaderUniversal.astro` | Sub-pages (care, build, transform, build/*, transform/*, care/*, scottbertrand, group, sitemapX, privacy) | Mobile menu + ambient lighting + wordmark collapse |
+| `HeaderUniversal.astro` | Public subpages, services, Sudbury, products, confirmations, privacy | Mobile menu, theme control (suppressible via `showThemeToggle={false}` on dark-locked pages like /bpos, /therakeep), ambient lighting |
 | `HeaderIntake.astro` | Intake form (`intake.astro`) | Back button + logo |
-| `HeaderTierBadge.astro` | Confirmation pages (3 pages) | Service tier badge |
-| `HeaderMinimal.astro` | Ad landing page (`sudbury.astro`) | Logo only |
 
 **Usage:**
 ```astro
@@ -1444,7 +1461,7 @@ import HeaderUniversal from '../components/HeaderUniversal.astro';
 ```
 
 **Wordmark behavior** (all header variants):
-- Single static span: `Bertrand Brands` (mixed case since 15.0.0 — Clash Display 600, zero tracking; caps retired)
+- Single static span: `Bertrand Brands`, visually rendered all-caps in Halyard Display 600
 - `white-space: nowrap` — never wraps; ≤360px the wordmark hides and only the dot-B logomark remains
 - No collapse/expand animation (retired with the `| Brand & Web Systems` suffix)
 
@@ -1454,13 +1471,9 @@ Some pages have custom header designs for specific UX or conversion purposes:
 
 | Page | Header Component | Reason |
 |------|-----------------|--------|
-| `sudbury.astro` | `HeaderMinimal` | Google Ads landing page — focus on conversion |
-| `intake.astro` | `HeaderIntake` | Tier-aware intake form needs back navigation |
-| `payment-confirmed.astro` | `HeaderTierBadge` | Confirmation page with service tier context |
-| `snapshot-confirmed.astro` | `HeaderTierBadge` | Confirmation page with service tier context |
-| `booking-confirmed.astro` | `HeaderTierBadge` | Confirmation page with service tier context |
+| `intake.astro` | `HeaderIntake` | Project intake needs direct back navigation |
 
-**Do not change these pages to use HeaderUniversal without explicit instruction.**
+All other redesigned public and confirmation pages use `HeaderUniversal` (confirmation pages via the shared `ConfirmationPage`).
 
 ---
 
@@ -1469,29 +1482,29 @@ Some pages have custom header designs for specific UX or conversion purposes:
 ### 23.1 Copy Language (Marketing & Client-Facing)
 
 **Avoid in copy:**
-- "website design" → use "web systems" or "digital systems"
-- "redesign" → use "system redesign" or "reset"
-- "build" (as a noun) → use "platform" or "system"
-- "development services" → use "systems work"
 - "agency" → use "studio"
 - "discount" / "sale" / "promo"
 - Hype or trend language
 - Scale-based claims
+- Unexplained internal language such as tiers, credits, gates, or sub-brands
 
 **Use in copy:**
+- "website" and "website design" when that is what a buyer is looking for
+- "lead system" for connected inquiry, routing, and follow-up work
+- "business systems" for portals, workflows, and internal tools
 - "systems" — core framing word
 - "clarity" — value proposition
 - "structure" — methodology
 - "studio" — identity framing
-- "platform" — for digital work
-- "reset" — for strategic realignment
+- Plain buyer language before studio terminology
 
 ### 23.2 Offering Names (Exceptions)
 
-Package names are proper nouns and are exempt from copy language rules:
-- "Starter" — entry-level website package
-- "Refresh" — brand + site redesign package
-- "Platform" — full brand + systems build package
+Current engagement names are proper nouns:
+- Website Foundation
+- Website + Lead System
+- Custom Business Systems
+- Ongoing Studio Support
 - "Care Essentials" / "Growth Care" / "Partner Care" — monthly support plans
 - "Brandmark Kit" — add-on, uses "kit" intentionally
 
@@ -1815,11 +1828,11 @@ Strategic ground: clients are trades businesses — people who work in wood, met
 
 ### 27.2 The Three Moves
 
-**Move 1 — Wordmark case: `BERTRAND BRANDS` → `Bertrand Brands`**
-- Mixed case, Inter 500, near-zero tracking (the current 0.12em letterspacing is a caps-only convention; do not carry it over)
-- Uppercase survives **only** in utility contexts: section eyebrows, scope chips, footer meta
-- Test the pair against the dot-matrix B before locking; a Fraunces editorial variant is reserved for footer/intro moments, not the header
-- This is Phase 1 — the first visible V15 change
+**Move 1 — Wordmark hierarchy**
+- All-caps Halyard Display 600 at compact utility scale; 0.13–0.14em tracking
+- The wordmark must remain visually quieter than the page heading
+- The dot-matrix B, divider, and wordmark form one lockup on a shared baseline
+- The earlier mixed-case Clash experiment is superseded
 
 **Move 2 — Dual theme (light + dark)**
 - **Tokens-first.** Every color token becomes a light/dark pair in `tokens.css`. No bolt-on theme stylesheets, no ad hoc light values.
@@ -1841,34 +1854,37 @@ Strategic ground: clients are trades businesses — people who work in wood, met
 
 - **Performance budget:** SVG turbulence noise + CSS gradients first; at most 1–2 small tiling AVIF/WebP textures; no photographic backgrounds; §5.3 mobile GPU rules unchanged
 
-**Locked verdicts (Scott, Jun 12, 2026):**
-- **Voice: the "Plotter" system — LOCKED** (Scott, Jun 12 PM, after rescinding Fraunces as "far too generic / overused"). Four voices with strict roles:
-  - **Clash Display** (self-hosted Fontshare, ITF Free Font License; weights 500/600 in `fonts.css`) — wordmark + headlines. Wordmark spec: 600, 1.125rem, zero tracking. Sitewide headlines convert at Phase 3.
-  - **Tanker** (self-hosted, caps-only) — **sanctioned situations only**: poster moments and stamp words (e.g., `CALL THE SHOP`, `FOUNDATION COMPLETE`). Never the wordmark (caps-only conflicts with the mixed-case verdict), never body or headings.
+**Locked verdicts (Scott, Jun 12–15, 2026):**
+- **Voice: three typefaces maximum — LOCKED.**
+  - **Halyard Display** (Adobe Fonts kit, weights 400/600/700) — all-caps wordmark only. Never headings or body.
+  - **Clash Display** (self-hosted Fontshare, weights 500/600) — headings only. Never body, UI, or wordmark.
+  - **Geist** (self-hosted variable font) — body copy, UI, forms, buttons, labels, and utility text.
   - **DotStamp** — custom SVG dot-matrix numerals on the logomark's 5×7 grid (full digit set + dash; renderer prototyped in `/v15-lab` Device 07). Job numbers and record indices **only** — never body text, one per view. Scott's condition: "if done well." Production debut with the Phase 3 job record.
-  - **Inter** — body, UI, forms, buttons, utility labels. Unchanged.
-  - **Fraunces: fully retired.** Survives only in the deployed V14 `case-foot__note` until Phase 3 replaces that section; remove `fraunces-latin.woff2` + §17 Fraunces references in the Phase 3 sweep. The intro now renders Clash Display.
+  - DotStamp is a graphic system, not a fourth typeface.
+  - Inter, Fraunces, Manrope, Sora, and Tanker are retired from production.
 - **Numbering: stamps on job records only.** `JOB YY-NN` year-coded stamps (never lifetime counts) live exclusively on case studies and the `/work` ledger. Pillars keep plain 01–04, process keeps plain 01–05, engagement paths are unnumbered. No A-/D- sheet refs anywhere. The ledger may include typed non-client entries — `CLIENT WORK` / `PRODUCT` / `INTERNAL SYSTEM` (26-01 CRM platform, 26-02 B·POS, 26-03 TheraKeep, 26-04 NCP Electrical).
 - **Intro: stays once-per-session** (brand signature preserved; revisit only when a V15 replacement intro exists).
-- **Wordmark: mixed case shipped** — see Phase 1.
+- **Wordmark: all-caps Halyard lockup** — compact and subordinate to headings.
+- **Commercial model: three public project engagements.** Website Foundation is $2,500; Website + Lead System starts at $5,000; Custom Business Systems starts at $8,500. Ongoing Studio Support starts at $350/mo and is secondary. The V11 tier catalog is retired.
 
 ### 27.3 Phases & Gates
 
 | Phase | Scope | Version | Status |
 |-------|-------|---------|--------|
-| 0 | `/v15-lab` direction page (noindex, unlinked) — six Shop Drawings devices + Day/Night token-pair toggle | — | **Done.** Built Jun 12; verdicts locked (Fraunces voice, stamps-on-records numbering) |
+| 0 | `/v15-lab` direction page (noindex, unlinked) — six Shop Drawings devices + Day/Night token-pair toggle | — | **Done.** Built Jun 12; material and numbering direction established |
 | A | Conversion + proof batch — bug gate, NCP exhibits, Job 26-04 labeling, About reorder | 14.1.0 | **Deployed Jun 12, 2026** |
-| 1 | Wordmark case change — `Bertrand Brands` in all header variants (**Clash Display 600**, 1.125rem, zero tracking; uppercase + 0.2em retired) **and the intro brand moment** (Clash Display 600 mixed case, pull-focus lands at 0.01em; the old rule's `halyard-display` never loaded and rendered fallback sans; an interim Fraunces pass was rescinded same-day) | 15.0.0 | **Built Jun 12 — pending deploy** |
-| 2 | Dual-theme token architecture — light/dark pairs in `tokens.css`, `[data-theme]` switching (prefers-color-scheme → manual toggle → time-of-day default); pilots `/group` → `/build` → ServiceDetailLayout → homepage | 15.x | Not started |
-| 3 | Relaunch homepage — the 7-section architecture below in Shop Drawings treatment + texture layer | 15.x | Not started |
-| 4 | Demand surfaces — `/work` typed job ledger + trade-specific landing pages with buyer-language metadata | 15.x | Not started |
+| 1 | Typography roles — all-caps Halyard wordmark, Clash headings, Geist body/UI | 15.0.0 | **Built Jun 15 — local preview** |
+| 2 | Dual-theme token architecture — light/dark pairs in `tokens.css`, `[data-theme]` switching (prefers-color-scheme → manual toggle → time-of-day default) | 15.x | **Built Jun 15 — local preview** |
+| 3 | Relaunch homepage — the 7-section architecture below in the V15 studio/editorial treatment + texture layer | 15.x | **Built Jun 15 — local preview** |
+| 4 | Commercial reset — three engagements, `/services`, new intake, and revised Sudbury demand page | 15.x | **Built Jun 15 — local preview** |
+| 5 | Demand surfaces — `/work` typed job ledger + trade-specific landing pages with buyer-language metadata | 15.x | Not started |
 
 **Pre-V15 gate — CLEARED and deployed in v14.1.0:** mobile drawer (scrim 0.72, pill 0.92, nested Menu flattened to direct drawer links), desktop phone CTAs (real `tel:` anchors, aria-label fixed), `--text-subtle` body-size contrast failures (bumped to `--text-muted`), 44px touch targets (path CTAs, Details links, dropdown items). Identified in the Jun 2026 design critique; shipped as the first batch of the relaunch strategy alongside the NCP exhibits and About reorder.
 
 **Relaunch homepage (Phase 3 target — 7 sections, replaces the V14 order in §1.5):**
-1. **Hero** — title block + Fraunces headline in buyer language (test: "Mike's friend would know it's for him"); phone + quote CTAs
+1. **Hero** — title block + Clash Display headline in buyer language (test: "Mike's friend would know it's for him"); phone + quote CTAs
 2. **Job Record 26-04** — NCP in full work-order format with exhibits (proof before promises)
-3. **What we do** — three plain doors → `/build`, `/transform`, `/care` (presentation only; the V11 tier architecture, offers, and pricing stay untouched)
+3. **What we do** — three plain doors → `/services/website-foundation`, `/services/lead-system`, `/services/business-systems`
 4. **Who you're calling** — founder, face, Sudbury, direct line
 5. **How it works** — five steps, plain 01–05
 6. **Common questions** — trimmed FAQ
@@ -1876,7 +1892,7 @@ Strategic ground: clients are trades businesses — people who work in wood, met
 
 Cut/demote at Phase 3: B·POS + TheraKeep teasers leave the homepage (their pages remain), `/compare` leaves the primary path.
 
-**Demand surfaces (Phase 4 — organic-first while ads are gated):**
+**Demand surfaces (Phase 5 — organic-first while ads are gated):**
 - **§23 demand-capture exemption:** search-facing surfaces (landing pages, title tags, meta descriptions, GBP) may use buyer language — "website design," "web designer Sudbury," "websites for electricians." Brand surfaces keep the studio voice. The exemption is deliberate and scoped; it does not rewrite §23 for site copy.
 - Trade-specific landers ("Websites for electricians in Sudbury," plumbers, contractors…) modeled on the NCP repo's `mining.astro` / `service-areas.astro` patterns.
 - `/work` — the typed job ledger (`JOB YY-NN` board: client work, products, internal systems).
@@ -1884,11 +1900,11 @@ Cut/demote at Phase 3: B·POS + TheraKeep teasers leave the homepage (their page
 
 ### 27.4 What V15 Does NOT Change
 
-- Service tiers, offers, pricing, intake architecture (§1.4, §16) — untouched
 - Phone-first conversion strategy and Beside AI policy
 - BRIGHTS, "Structure Reduces Anxiety," "if an effect is noticeable, it is wrong" — these now constrain *texture* too
 - AI positioning rules (§1.6) and language standards (§23)
 - The dot-matrix B logomark (pairing is re-tested, the mark itself stays)
+- Existing legacy URLs remain available as compatibility surfaces
 
 ---
 

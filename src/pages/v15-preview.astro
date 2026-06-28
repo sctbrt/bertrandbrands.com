@@ -1,0 +1,241 @@
+---
+/**
+ * V15 Preview — composed homepage slice (header + hero + Job Record card),
+ * the "Plotter" type system (Clash Display + Geist + DotStamp) in context.
+ *
+ * - Unlisted: noindex, nofollow, not in sitemap, not linked from any nav.
+ * - Self-contained (includeMainCss={false}); all styles inline, scoped under .v15p.
+ * - Day/Night token-pair toggle (the V15 dual-theme architecture in miniature).
+ * - Throwaway direction-preview, like /v15-lab — NOT the greenfield build.
+ *   Exhibits in /assets/v15-lab/ are raw JPEGs (preview only).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VisitorNotify from '../components/VisitorNotify.astro';
+import GesturePrevention from '../components/GesturePrevention.astro';
+---
+
+<BaseLayout
+    title="V15 Preview — Plotter system in context — Bertrand Brands"
+    description="Internal composed preview of the Bertrand Brands V15 visual language."
+    robots="noindex, nofollow"
+    includeMainCss={false}
+>
+    <div class="v15p" id="v15p" data-mode="night">
+        <div class="v15p__glow" aria-hidden="true"></div>
+
+        <header class="v15h">
+            <span class="v15h__brand">
+                <img src="/assets/dot-logomark.svg" alt="" width="26" height="26" class="v15h__mark" loading="eager" />
+                <span class="v15h__wordmark">Bertrand Brands</span>
+            </span>
+            <nav class="v15h__nav">
+                <a class="v15h__link">Services</a>
+                <a class="v15h__link">Work</a>
+                <a class="v15h__link">About</a>
+                <a class="v15h__cta">Get a quote</a>
+                <button class="v15h__toggle" id="modeToggle" type="button" aria-pressed="true"><span class="d">Day</span><span class="s">/</span><span class="n">Night</span></button>
+            </nav>
+        </header>
+
+        <main class="v15w">
+            <div class="tblock">
+                <span class="tblock__cell tblock__cell--brand">Bertrand Brands</span>
+                <span class="tblock__cell">SUDBURY, ON</span>
+                <span class="tblock__cell">REV 15.0</span>
+                <span class="tblock__cell tblock__cell--accent">JUN 2026</span>
+            </div>
+
+            <h1 class="hero__h1">Digital foundations,<br />properly built.</h1>
+            <p class="hero__sub">Websites, intake systems, and operational tools for local businesses and trades. Sudbury-based — call the shop, or start an intake.</p>
+            <div class="hero__ctas">
+                <a class="pill pill--primary">Call (705) 413-3705</a>
+                <a class="pill pill--ghost">What we build</a>
+            </div>
+
+            <section class="job">
+                <div class="job__top">
+                    <span class="dotstamp" data-dotstamp="26-04" aria-label="Job 26-04"></span>
+                    <span class="job__client">NCP Electrical</span>
+                    <span class="chip chip--meta">FOUNDATION COMPLETE</span>
+                </div>
+                <p class="job__lede">NCP Electrical was winning work on referrals, reputation, and a personal cell number. What it didn’t have was a digital foundation: no website, no formal intake, no system behind the growth. That’s what we built.</p>
+                <div class="job__scope">
+                    <span class="chip">MARKETING SITE</span>
+                    <span class="chip">BRAND REFINEMENT</span>
+                    <span class="chip">GOOGLE PRESENCE</span>
+                    <span class="chip">INTAKE &amp; CALL-FLOW</span>
+                </div>
+                <div class="job__exhibits">
+                    <figure class="ex">
+                        <div class="ex__frame"><img src="/assets/v15-lab/before.jpeg" alt="NCP Electrical before — a coming-soon placeholder page." loading="lazy" /></div>
+                        <figcaption class="ex__cap">BEFORE — COMING-SOON PLACEHOLDER</figcaption>
+                    </figure>
+                    <figure class="ex">
+                        <div class="ex__frame"><img src="/assets/v15-lab/after-hero.jpeg" alt="NCP Electrical after — the launched homepage, live at ncpelectrical.ca." loading="lazy" /></div>
+                        <figcaption class="ex__cap">AFTER — LIVE AT NCPELECTRICAL.CA</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <p class="v15foot">V15 preview · Clash Display + Geist + DotStamp · noindex, unlinked · toggle Day / Night above. Identity (wordmark case, mark placement) still an open call — this shows mixed-case Clash with a small dot-B.</p>
+        </main>
+    </div>
+
+    <GesturePrevention />
+    <VisitorNotify />
+</BaseLayout>
+
+<style is:inline>
+    @font-face {
+        font-family: 'Geist';
+        src: url('/fonts/geist-latin.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: swap;
+    }
+
+    .v15p {
+        /* Night — the studio after dark (default) */
+        --p-bg: #0a0a0a; --p-sheet: #141416; --p-sheet2: #1c1c1e;
+        --p-ink: #fafafa; --p-muted: #a3a3a3; --p-meta: #8b94a7;
+        --p-line: rgba(255,255,255,0.12); --p-line-strong: rgba(255,255,255,0.30);
+        --p-accent: #d97706; --p-accent-deep: #d97706; --p-frame: rgba(255,255,255,0.18);
+        --p-mark: brightness(0) invert(1); --p-grain: 0;
+        --p-shadow: 0 0 0 1px rgba(255,255,255,0.04);
+        min-height: 100vh; background: var(--p-bg); color: var(--p-ink);
+        font-family: 'Geist', 'Inter', sans-serif;
+        transition: background .45s ease, color .45s ease; overflow-x: clip; position: relative;
+    }
+    .v15p[data-mode='day'] {
+        /* Day — the workshop in daylight */
+        --p-bg: #ece7dc; --p-sheet: #f8f5ee; --p-sheet2: #fffdf8;
+        --p-ink: #1f1c18; --p-muted: #5c564e; --p-meta: #5f6675;
+        --p-line: rgba(31,28,24,0.16); --p-line-strong: #2a261f;
+        --p-accent: #b45309; --p-accent-deep: #8a4006; --p-frame: rgba(31,28,24,0.22);
+        --p-mark: brightness(0); --p-grain: 1;
+        --p-shadow: 0 1px 2px rgba(31,28,24,0.05), 0 10px 30px -20px rgba(31,28,24,0.4);
+    }
+
+    .v15p__glow {
+        position: fixed; top: -180px; right: -150px; width: 540px; height: 540px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(217,119,6,0.13) 0%, transparent 65%);
+        filter: blur(60px); pointer-events: none; opacity: 0; transition: opacity .6s ease; z-index: 0;
+    }
+    .v15p[data-mode='night'] .v15p__glow { opacity: 1; animation: v15Breathe 19s ease-in-out infinite; }
+    @keyframes v15Breathe {
+        0%,100% { transform: translate(0,0) scale(1); opacity:.85; }
+        25% { transform: translate(14px,-16px) scale(1.05); opacity:.95; }
+        55% { transform: translate(-10px,12px) scale(.95); opacity:.75; }
+        80% { transform: translate(10px,6px) scale(1.02); opacity:.9; }
+    }
+    @media (prefers-reduced-motion: reduce) { .v15p__glow { animation: none !important; } .v15p, .v15p * { transition-duration: .01ms !important; } }
+
+    .v15h {
+        position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; padding: 1rem 2.5rem;
+        background: color-mix(in srgb, var(--p-sheet) 84%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--p-line);
+    }
+    .v15h__brand { display: flex; align-items: center; gap: 0.75rem; }
+    .v15h__mark { filter: var(--p-mark); transition: filter .45s ease; }
+    .v15h__wordmark { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: 1.125rem; color: var(--p-ink); }
+    .v15h__nav { display: flex; align-items: center; gap: 1.6rem; }
+    .v15h__link { font-weight: 500; font-size: 0.875rem; color: var(--p-muted); cursor: pointer; }
+    .v15h__cta { font-weight: 500; font-size: 0.8125rem; color: var(--p-sheet2); background: var(--p-accent); border-radius: 999px; padding: 0.6rem 1.15rem; cursor: pointer; }
+    .v15h__toggle { font-family: inherit; font-weight: 500; font-size: 0.8125rem; display: inline-flex; gap: .4rem; align-items: center; background: transparent; border: 1px solid var(--p-accent); border-radius: 999px; padding: 0.45rem 0.9rem; color: var(--p-ink); cursor: pointer; min-height: 36px; }
+    .v15h__toggle .s { color: var(--p-muted); }
+    .v15p[data-mode='day'] .v15h__toggle .d, .v15p[data-mode='night'] .v15h__toggle .n { color: var(--p-accent-deep); }
+    .v15p[data-mode='day'] .v15h__toggle .n, .v15p[data-mode='night'] .v15h__toggle .d { color: var(--p-muted); }
+
+    .v15w { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 3.4rem 2.5rem 4rem; }
+
+    .tblock { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--p-line-strong); margin-bottom: 1.9rem; }
+    .tblock__cell { padding: 0.4rem 0.85rem; font-size: 0.6875rem; letter-spacing: 0.09em; color: var(--p-muted); border-right: 1px solid var(--p-line-strong); white-space: nowrap; }
+    .tblock__cell:last-child { border-right: none; }
+    .tblock__cell--brand { font-weight: 500; color: var(--p-ink); }
+    .tblock__cell--accent { color: var(--p-accent-deep); font-weight: 500; }
+
+    .hero__h1 { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(2.6rem, 6vw, 3.5rem); line-height: 1.08; letter-spacing: -0.01em; color: var(--p-ink); margin: 0 0 1.1rem; }
+    .hero__sub { font-size: 1rem; line-height: 1.6; color: var(--p-muted); max-width: 480px; margin: 0 0 1.75rem; }
+    .hero__ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 3.6rem; }
+    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0.7rem 1.5rem; border-radius: 999px; font-size: 0.875rem; font-weight: 500; cursor: pointer; }
+    .pill--primary { background: var(--p-accent); color: var(--p-sheet2); }
+    .v15p[data-mode='night'] .pill--primary { box-shadow: 0 0 22px -8px rgba(217,119,6,0.55); }
+    .pill--ghost { border: 1px solid var(--p-line-strong); color: var(--p-muted); }
+
+    .job { background: var(--p-sheet); border: 1px solid var(--p-line); border-radius: 12px; box-shadow: var(--p-shadow); padding: 1.7rem 1.9rem; position: relative; transition: background .45s ease, border-color .45s ease; }
+    .job::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--p-grain); transition: opacity .45s ease; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.1'/></svg>"); }
+    .job > * { position: relative; }
+    .job__top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .dotstamp { display: inline-flex; height: 22px; color: var(--p-accent); }
+    .dotstamp svg { height: 22px; width: auto; }
+    .job__client { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: 1.2rem; color: var(--p-ink); }
+    .chip { font-weight: 500; font-size: 0.625rem; letter-spacing: 0.1em; color: var(--p-meta); border: 1px solid color-mix(in srgb, var(--p-meta) 36%, transparent); border-radius: 3px; padding: 0.3rem 0.6rem; white-space: nowrap; }
+    .chip--meta { margin-left: auto; }
+    .job__lede { font-size: 0.9375rem; line-height: 1.6; color: var(--p-muted); max-width: 620px; margin: 0 0 1.1rem; }
+    .job__scope { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .job__exhibits { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .ex { margin: 0; }
+    .ex__frame { border: 1px solid var(--p-frame); border-radius: 6px; overflow: hidden; background: #000; }
+    .ex__frame img { display: block; width: 100%; height: auto; }
+    .ex__cap { font-size: 0.625rem; letter-spacing: 0.08em; color: var(--p-meta); margin-top: 0.5rem; }
+
+    .v15foot { font-size: 0.75rem; color: var(--p-muted); line-height: 1.6; border-top: 1px solid var(--p-line); padding-top: 1.4rem; margin-top: 2.4rem; }
+
+    @media (max-width: 720px) {
+        .v15h { padding: 0.9rem 1.2rem; }
+        .v15h__nav { gap: 0.9rem; }
+        .v15h__link { display: none; }
+        .v15w { padding: 2.2rem 1.2rem 3rem; }
+        .job__exhibits { grid-template-columns: 1fr; }
+        .chip--meta { margin-left: 0; }
+        .job__top { flex-wrap: wrap; }
+    }
+</style>
+
+<script is:inline>
+    (function () {
+        var root = document.getElementById('v15p');
+        var toggle = document.getElementById('modeToggle');
+        var MAPS = {
+            '0': ['01110','10001','10011','10101','11001','10001','01110'],
+            '1': ['00100','01100','00100','00100','00100','00100','01110'],
+            '2': ['01110','10001','00001','00110','01000','10000','11111'],
+            '3': ['11111','00010','00100','00110','00001','10001','01110'],
+            '4': ['00010','00110','01010','10010','11111','00010','00010'],
+            '5': ['11111','10000','11110','00001','00001','10001','01110'],
+            '6': ['00110','01000','10000','11110','10001','10001','01110'],
+            '7': ['11111','00001','00010','00100','01000','01000','01000'],
+            '8': ['01110','10001','10001','01110','10001','10001','01110'],
+            '9': ['01110','10001','10001','01111','00001','00010','01100'],
+            '-': ['00000','00000','00000','11111','00000','00000','00000']
+        };
+        var CELL = 8, R = 2.9, GAP = 2;
+        document.querySelectorAll('[data-dotstamp]').forEach(function (el) {
+            var text = el.getAttribute('data-dotstamp') || '', dots = [], xOff = 0;
+            for (var i = 0; i < text.length; i++) {
+                var map = MAPS[text[i]];
+                if (!map) { xOff += (5 + GAP) * CELL; continue; }
+                for (var row = 0; row < 7; row++)
+                    for (var col = 0; col < 5; col++)
+                        if (map[row][col] === '1')
+                            dots.push('<circle cx="' + (xOff + col * CELL + CELL / 2) + '" cy="' + (row * CELL + CELL / 2) + '" r="' + R + '"/>');
+                xOff += (5 + GAP) * CELL;
+            }
+            var width = xOff - GAP * CELL;
+            el.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + (7 * CELL) + '" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + dots.join('') + '</svg>';
+        });
+        if (!root || !toggle) return;
+        var stored = null;
+        try { stored = sessionStorage.getItem('bb_v15p_mode'); } catch (e) {}
+        if (stored === 'day' || stored === 'night') root.setAttribute('data-mode', stored);
+        sync();
+        toggle.addEventListener('click', function () {
+            var next = root.getAttribute('data-mode') === 'day' ? 'night' : 'day';
+            root.setAttribute('data-mode', next);
+            try { sessionStorage.setItem('bb_v15p_mode', next); } catch (e) {}
+            sync();
+        });
+        function sync() { toggle.setAttribute('aria-pressed', root.getAttribute('data-mode') === 'night' ? 'true' : 'false'); }
+    })();
+</script>

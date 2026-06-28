@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderUniversal from './HeaderUniversal.astro';
+import InlineIntakeForm from './InlineIntakeForm.astro';
+import SkipLink from './SkipLink.astro';
+import StickyMobileCTA from './StickyMobileCTA.astro';
+import VisitorNotify from './VisitorNotify.astro';
+import VersionStamp from './VersionStamp.astro';
+import type { StudioOffer } from '../data/offers';
+import { breadcrumbList, schemaGraph, PROVIDER_FULL, AREA_SERVED } from '../lib/schema';
+
+interface Props {
+  offer: StudioOffer;
+}
+
+const { offer } = Astro.props;
+const currentYear = new Date().getFullYear();
+const localDescriptions: Record<StudioOffer['id'], string> = {
+  'website-foundation': 'Sudbury web design for service businesses. A $2,500 Website Foundation with local SEO groundwork, clear service pages, proof, FAQ, and call path.',
+  'lead-system': 'Sudbury website and lead intake systems from $5,000 for service businesses that need quote flow, booking, tracking, and follow-up.',
+  'business-systems': 'Custom business systems from $8,500 for Sudbury and Northern Ontario operators who need dashboards, portals, workflows, or automation.',
+};
+const pageDescription = localDescriptions[offer.id];
+const schemaJson = schemaGraph(
+  breadcrumbList([
+    { name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' },
+    { name: 'Services', url: 'https://bertrandbrands.ca/services' },
+    { name: offer.name, url: `https://bertrandbrands.ca${offer.route}` },
+  ]),
+  {
+    '@type': 'Service',
+    name: offer.name,
+    url: `https://bertrandbrands.ca${offer.route}`,
+    description: offer.summary,
+    provider: PROVIDER_FULL,
+    areaServed: AREA_SERVED,
+    serviceType: `${offer.name} for Sudbury service businesses`,
+    offers: {
+      '@type': 'Offer',
+      url: `https://bertrandbrands.ca${offer.route}`,
+      price: offer.priceValue ? String(offer.priceValue) : undefined,
+      priceCurrency: offer.priceValue ? 'CAD' : undefined,
+      availability: 'https://schema.org/InStock',
+    },
+  },
+);
+---
+
+<BaseLayout
+  title={`${offer.name} for Sudbury Businesses | Bertrand Brands`}
+  description={pageDescription}
+  canonical={`https://bertrandbrands.ca${offer.route}`}
+  ogTitle={`${offer.name} for Sudbury Businesses | Bertrand Brands`}
+  ogDescription={pageDescription}
+  schemaJson={schemaJson}
+  bodyClass={`studio-subpage offer-body offer-body--${offer.id}`}
+>
+  <SkipLink />
+  <HeaderUniversal />
+
+  <main class="offer-sheet" id="main-content" style={`--catalog-accent:${offer.accent};--catalog-rgb:${offer.accentRgb};`}>
+    <div class="material-light material-light--one" aria-hidden="true"></div>
+    <div class="material-light material-light--two" aria-hidden="true"></div>
+
+    <section class="offer-sheet__hero">
+      <div class="studio-shell">
+        <a href="/services" class="studio-back"><span aria-hidden="true">←</span> All services</a>
+
+        <div class="offer-sheet__identity">
+          <p class="studio-kicker">{offer.eyebrow}</p>
+        </div>
+
+        <div class="offer-sheet__hero-grid">
+          <h1>{offer.headline}</h1>
+          <div class="offer-sheet__summary">
+            <p>{offer.summary}</p>
+            <div class="offer-sheet__commercial">
+              <div><span>Investment</span><strong>{offer.price}</strong></div>
+              <div><span>Working timeline</span><strong>{offer.timeline}</strong></div>
+            </div>
+            <div class="offer-sheet__actions">
+              <a href={offer.intakeHref} class="studio-action studio-action--primary">Request this scope</a>
+              <a href="tel:+17054133705" class="studio-action">Call the studio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer-sheet__body">
+      <div class="studio-shell offer-sheet__body-grid">
+        <aside class="offer-sheet__rail">
+          <p class="studio-kicker">Best fit</p>
+          <ul>
+            {offer.bestFor.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="offer-sheet__rail-note">If the fit is unclear, the intake is still the right first step. We will redirect the scope before proposing work.</p>
+        </aside>
+
+        <div class="offer-sheet__content">
+          <section class="work-order">
+            <header class="work-order__header">
+              <div>
+                <span>Scope 01</span>
+                <h2>What this engagement produces</h2>
+              </div>
+              <span class="work-order__status">Defined deliverables</span>
+            </header>
+            <ol class="work-order__list">
+              {offer.outcomes.map((item, index) => (
+                <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="work-order">
+            <header class="work-order__header">
+              <div>
+                <span>Scope 02</span>
+                <h2>How the work moves</h2>
+              </div>
+              <span class="work-order__status">Async-first</span>
+            </header>
+            <ol class="work-order__steps">
+              {offer.process.map((item, index) => (
+                <li>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <p>{item}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="work-order work-order--boundary">
+            <header class="work-order__header">
+              <div>
+                <span>Scope 03</span>
+                <h2>Boundaries that keep it predictable</h2>
+              </div>
+              <span class="work-order__status">No open-ended scope</span>
+            </header>
+            <ul class="work-order__boundaries">
+              {offer.boundaries.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer-intake" id="offer-intake">
+      <div class="studio-shell offer-intake__grid">
+        <div>
+          <p class="studio-kicker">Start the scope</p>
+          <h2>Give us the current condition. We will map the next useful move.</h2>
+          <p>No obligation and no discovery call required. We respond within one business day.</p>
+        </div>
+        <InlineIntakeForm
+          serviceName={offer.name}
+          serviceSlug={offer.id}
+          tierColor={offer.accent}
+          tierName={offer.shortName.toUpperCase()}
+          step2Label="What needs to work better?"
+          step2Placeholder="Describe the current situation, the friction, and what a useful outcome would look like."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-subfooter">
+    <div class="studio-shell studio-subfooter__inner">
+      <p>&copy; {currentYear} Bertrand Brands. Greater Sudbury, Ontario.</p>
+      <div>
+        <a href="/services">All services</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://clients.bertrandbrands.ca">Client Portal</a>
+      </div>
+    </div>
+    <VersionStamp />
+  </footer>
+
+  <StickyMobileCTA href="#offer-intake" heroSelector=".offer-sheet__hero" formSelector="#offer-intake" text="Request this scope" />
+  <VisitorNotify />
+</BaseLayout>

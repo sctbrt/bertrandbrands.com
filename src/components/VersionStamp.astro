@@ -13,10 +13,11 @@ const version = 'v15.0.0';
     .version-stamp {
         text-align: right;
         padding: 3rem 1.5rem 1rem;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: var(--font-body);
         font-size: 10px;
         letter-spacing: 0.04em;
-        color: rgba(255, 255, 255, 0.12);
+        /* Barely-visible in both themes (hardcoded white was invisible on light paper). */
+        color: color-mix(in srgb, var(--text-muted, #a3a3a3) 32%, transparent);
         user-select: none;
         pointer-events: none;
     }

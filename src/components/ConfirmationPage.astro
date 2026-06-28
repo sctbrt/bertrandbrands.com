@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderUniversal from './HeaderUniversal.astro';
+import SkipLink from './SkipLink.astro';
+import VisitorNotify from './VisitorNotify.astro';
+import VersionStamp from './VersionStamp.astro';
+import GesturePrevention from './GesturePrevention.astro';
+
+interface Props {
+    title: string;
+    description: string;
+    eyebrow: string;
+    heading: string;
+    lede: string;
+    steps: string[];
+    note?: string;
+    primaryHref?: string;
+    primaryLabel?: string;
+    secondaryHref?: string;
+    secondaryLabel?: string;
+}
+
+const {
+    title,
+    description,
+    eyebrow,
+    heading,
+    lede,
+    steps,
+    note,
+    primaryHref = '/services',
+    primaryLabel = 'Review services',
+    secondaryHref = '/?skip',
+    secondaryLabel = 'Back to the studio',
+} = Astro.props;
+---
+
+<BaseLayout
+    title={title}
+    description={description}
+    robots="noindex, nofollow"
+    bodyClass="studio-subpage confirmation-body"
+>
+    <Fragment slot="head">
+        <slot name="head" />
+    </Fragment>
+
+    <SkipLink />
+    <HeaderUniversal />
+
+    <main class="confirmation-page" id="main-content">
+        <div class="material-light material-light--one" aria-hidden="true"></div>
+        <div class="material-light material-light--two" aria-hidden="true"></div>
+
+        <div class="studio-shell confirmation-page__grid">
+            <section class="confirmation-page__message">
+                <p class="studio-kicker">{eyebrow}</p>
+                <div class="confirmation-mark" aria-hidden="true">
+                    <span></span>
+                </div>
+                <h1 id="confirmation-heading">{heading}</h1>
+                <p class="confirmation-page__lede">{lede}</p>
+                <slot name="details" />
+            </section>
+
+            <aside class="confirmation-page__record">
+                <div class="confirmation-page__record-head">
+                    <span>Next steps</span>
+                    <strong>Received</strong>
+                </div>
+                <ol>
+                    {steps.map((step) => <li>{step}</li>)}
+                </ol>
+                {note && <p class="confirmation-page__note">{note}</p>}
+                <div class="confirmation-page__actions">
+                    <a class="studio-action studio-action--primary" href={primaryHref}>{primaryLabel}</a>
+                    <a class="studio-action" href={secondaryHref}>{secondaryLabel}</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="studio-subfooter">
+        <div class="studio-shell studio-subfooter__inner">
+            <span>&copy; {new Date().getFullYear()} Bertrand Brands</span>
+            <div>
+                <a href="tel:+17054133705">705-413-3705</a>
+                <a href="/privacy">Privacy</a>
+                <a href="https://bertrandgroup.ca">Bertrand Group Canada</a>
+            </div>
+        </div>
+    </footer>
+
+    <slot name="scripts" />
+    <VisitorNotify />
+    <GesturePrevention />
+    <VersionStamp />
+</BaseLayout>

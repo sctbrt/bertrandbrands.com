@@ -17,7 +17,6 @@ export default defineConfig({
   redirects: {
     // Homepage anchors (temporary)
     '/about': { destination: '/#about', status: 302 },
-    '/services': { destination: '/#packages', status: 302 },
     '/process': { destination: '/#process', status: 302 },
     '/how-it-works': { destination: '/#process', status: 302 },
     '/contact': { destination: '/#contact', status: 302 },
@@ -30,21 +29,21 @@ export default defineConfig({
 
     // Convenience (temporary)
     '/start-here': { destination: '/intake', status: 302 },
-    '/brand-website-starter-map': { destination: '/#packages', status: 302 },
+    '/brand-website-starter-map': { destination: '/services', status: 302 },
 
     // V10 service redirects (permanent)
     '/book': { destination: '/intake', status: 301 },
-    '/focus-studio': { destination: '/#packages', status: 301 },
-    '/core-services': { destination: '/#packages', status: 301 },
-    '/core-systems': { destination: '/#packages', status: 301 },
+    '/focus-studio': { destination: '/services/website-foundation', status: 301 },
+    '/core-services': { destination: '/services/lead-system', status: 301 },
+    '/core-systems': { destination: '/services/business-systems', status: 301 },
     '/exploratory': { destination: '/intake', status: 301 },
     '/clarity-session': { destination: '/intake', status: 301 },
-    '/starter-site': { destination: '/build/starter-onepage', status: 301 },
-    '/one-page-redesign': { destination: '/transform/foundation-growth', status: 301 },
-    '/brandmark': { destination: '/build/starter-onepage', status: 301 },
-    '/brand-system-reset': { destination: '/transform/brand-platform', status: 301 },
-    '/digital-platform-build': { destination: '/transform/brand-platform', status: 301 },
-    '/integrated-brand-platform': { destination: '/transform/brand-platform', status: 301 },
+    '/starter-site': { destination: '/services/website-foundation', status: 301 },
+    '/one-page-redesign': { destination: '/services/website-foundation', status: 301 },
+    '/brandmark': { destination: '/services/website-foundation', status: 301 },
+    '/brand-system-reset': { destination: '/services/lead-system', status: 301 },
+    '/digital-platform-build': { destination: '/services/business-systems', status: 301 },
+    '/integrated-brand-platform': { destination: '/services/business-systems', status: 301 },
     '/website-conversion-snapshot': { destination: '/intake', status: 301 },
     '/brand-clarity-diagnostic': { destination: '/intake', status: 301 },
 
@@ -78,10 +77,10 @@ export default defineConfig({
     '/full-brand-platform-reset': { destination: '/transform/brand-platform', status: 301 },
 
     // V10 package → tier redirects (permanent)
-    '/packages': { destination: '/#packages', status: 301 },
-    '/packages/starter': { destination: '/build/starter-onepage', status: 301 },
-    '/packages/refresh': { destination: '/transform/foundation-growth', status: 301 },
-    '/packages/platform': { destination: '/transform/brand-platform', status: 301 },
+    '/packages': { destination: '/services', status: 301 },
+    '/packages/starter': { destination: '/services/website-foundation', status: 301 },
+    '/packages/refresh': { destination: '/services/lead-system', status: 301 },
+    '/packages/platform': { destination: '/services/business-systems', status: 301 },
 
     // Color → name redirects (permanent)
     '/amber': { destination: '/build', status: 301 },

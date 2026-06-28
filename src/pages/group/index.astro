@@ -44,7 +44,7 @@ const schema = {
 <BaseLayout
   title="Bertrand Group"
   description="Bertrand Group is a family of brands and platforms built in Northern Ontario. Design studios, digital platforms, and hospitality."
-  canonical="https://bertrandgroup.ca/"
+  canonical="https://bertrandbrands.ca/group"
   ogTitle="Bertrand Group"
   ogDescription="Brands, systems, and ventures. Sudbury, Canada."
   ogImage="https://bertrandgroup.ca/og-image.png"
@@ -52,6 +52,7 @@ const schema = {
   includeMainCss={false}
 >
   <Fragment slot="head">
+    <link rel="stylesheet" href="/styles/tokens.css">
     <style is:inline>
         /* Prevent pinch-to-zoom and triple-tap zoom on iOS */
         html {
@@ -139,7 +140,7 @@ const schema = {
         }
 
         .bg-header__name {
-            font-family: 'Sora', sans-serif;
+            font-family: var(--font-display);
             font-size: var(--text-sm);
             font-weight: var(--font-semibold);
             text-transform: uppercase;
@@ -176,7 +177,7 @@ const schema = {
         }
 
         .bg-hero__title {
-            font-family: 'Sora', sans-serif;
+            font-family: var(--font-display);
             font-size: clamp(1.5rem, 4vw, 2.25rem);
             font-weight: var(--font-semibold);
             text-transform: uppercase;
@@ -362,7 +363,7 @@ const schema = {
         }
 
         .bg-team__name {
-            font-family: 'Sora', sans-serif;
+            font-family: var(--font-display);
             font-size: var(--text-xl);
             font-weight: var(--font-normal);
             letter-spacing: -0.02em;
@@ -534,7 +535,7 @@ const schema = {
                   <div class="bg-portfolio__lockup">
                       <img src="/assets/dot-logomark.svg" alt="" class="bg-portfolio__logomark" width="40" height="40" loading="lazy" />
                       <span class="bg-portfolio__divider" aria-hidden="true"></span>
-                      <span class="bg-portfolio__wordmark" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: inherit;">Brand &amp; Web Systems</span>
+                      <span class="bg-portfolio__wordmark" style="font-family: var(--font-body); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: inherit;">Brand &amp; Web Systems</span>
                   </div>
                   <p class="bg-portfolio__role">Brand &amp; Web Systems Studio</p>
                   <p class="bg-portfolio__desc">Design, web, and systems work for businesses that need structure.</p>
@@ -566,13 +567,13 @@ const schema = {
           <div class="bg-team__grid">
 
               <div class="bg-team__card">
-                  <h2 class="bg-team__name">Scott Bertrand</h3>
+                  <h2 class="bg-team__name">Scott Bertrand</h2>
                   <p class="bg-team__role">Founder &amp; Principal</p>
                   <p class="bg-team__bio">Brand strategy, UX direction, and operations across all Group ventures. Based in Greater Sudbury, Ontario.</p>
               </div>
 
               <div class="bg-team__card">
-                  <h2 class="bg-team__name">Devin Major</h3>
+                  <h2 class="bg-team__name">Devin Major</h2>
                   <p class="bg-team__role">Developer &amp; Architect</p>
                   <p class="bg-team__bio">Full-stack development, infrastructure, and technical architecture.</p>
               </div>

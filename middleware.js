@@ -47,10 +47,12 @@ const GEO_BLOCKED_HTML = `<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Not Available — Bertrand Brands</title>
     <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+    <link rel="stylesheet" href="/styles/fonts.css">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
             background: #0a0a0a;
             color: #fafafa;
             min-height: 100vh;
@@ -118,6 +120,8 @@ function divisionEntryPage() {
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Bertrand Brands — Brand & Web Systems">
     <meta http-equiv="refresh" content="5;url=https://bertrandbrands.ca">
+    <link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+    <link rel="stylesheet" href="/styles/fonts.css">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -149,7 +153,7 @@ function divisionEntryPage() {
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
             background: #0a0a0a;
             color: #fafafa;
             min-height: 100vh;

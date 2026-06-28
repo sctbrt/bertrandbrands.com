@@ -23,13 +23,23 @@ test.describe('Homepage', () => {
     await page.waitForSelector('.header.visible', { timeout: 5000 });
     // On desktop, nav links are visible without opening menu
     await expect(page.locator('.header__link', { hasText: 'Services' })).toBeAttached();
-    await expect(page.locator('.header__link', { hasText: 'How It Works' })).toBeAttached();
+    await expect(page.locator('.header__link', { hasText: 'How it works' })).toBeAttached();
     await expect(page.locator('.header__link', { hasText: 'About' })).toBeAttached();
   });
 
-  test('tier groups render', async ({ page }) => {
+  test('current service doors render', async ({ page }) => {
     await page.goto('/?skip');
-    await expect(page.locator('.tier-group').first()).toBeVisible();
+    const services = [
+      { href: '/services/website-foundation', label: 'Website Foundation' },
+      { href: '/services/lead-system', label: 'Website + Lead System' },
+      { href: '/services/business-systems', label: 'Custom Business Systems' },
+    ];
+
+    for (const service of services) {
+      const door = page.locator(`a.service-door[href="${service.href}"]`);
+      await expect(door).toBeVisible();
+      await expect(door).toContainText(service.label);
+    }
   });
 
   test('FAQ accordion expands', async ({ page }) => {

@@ -88,8 +88,10 @@
      ========================================================== */
 
   /* Font Families */
-  --font-display: halyard-display, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-wordmark: halyard-display, 'Geist', sans-serif;
+  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-body);
+  --font-accent-display: 'Clash Display', 'Geist', sans-serif;
 
   /* Type Scale */
   --text-2xs: 0.6875rem;   /* 11px */
@@ -155,6 +157,8 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-liquid: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-drawer: cubic-bezier(0.2, 0.82, 0.18, 1);
 
   /* ==========================================================
      BORDERS & RADIUS
@@ -162,6 +166,13 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --nav-glass-radius: 1.25rem;
+  --nav-mobile-radius: 1.1rem;
+  --nav-drawer-radius: var(--nav-mobile-radius);
+  --nav-mobile-edge: 0.78rem;
+  --tap-target: 44px;
+  --tap-target-comfortable: 52px;
+  --app-bottom-inset: max(0.75rem, env(safe-area-inset-bottom));
   /* Pill / fully-rounded — universal radius for buttons, CTAs, tier selectors. */
   --radius-pill: 999px;
 
@@ -219,6 +230,111 @@
   /* --bp-lg: 1024px;  */
   /* --bp-xl: 1280px;  */
   /* --bp-2xl: 1536px; */
+}
+
+/* ==========================================================
+   V15 THEME PAIRS
+   Dark remains the default. Light is warm workshop paper,
+   with material depth supplied by the consuming components.
+   ========================================================== */
+
+:root,
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --surface-paper: #141416;
+  --surface-paper-elevated: #1c1c1e;
+  --surface-ink: #fafafa;
+  --surface-muted: #a3a3a3;
+  --surface-meta: #8b94a7;
+  --surface-line: rgba(255, 255, 255, 0.12);
+  --surface-line-strong: rgba(255, 255, 255, 0.3);
+  --surface-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --surface-scrim: rgba(0, 0, 0, 0.72);
+  --liquid-nav-bg: rgba(22, 20, 28, 0.32);
+  --liquid-nav-border: rgba(247, 244, 238, 0.24);
+  --liquid-nav-highlight: rgba(255, 255, 255, 0.18);
+  --liquid-nav-tint:
+    radial-gradient(120% 180% at 0% 0%, rgba(var(--build-rgb), 0.055), transparent 46%),
+    radial-gradient(110% 150% at 62% -20%, rgba(var(--transform-rgb), 0.07), transparent 58%),
+    radial-gradient(120% 170% at 100% 100%, rgba(var(--care-rgb), 0.055), transparent 52%);
+  --liquid-nav-sheen: rgba(255, 255, 255, 0.26);
+  --liquid-nav-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 -18px 44px rgba(0, 0, 0, 0.08) inset,
+    0 24px 84px -54px rgba(0, 0, 0, 0.88),
+    0 0 48px -40px rgba(var(--transform-rgb), 0.72);
+  --mark-filter: brightness(0) invert(1);
+  --paper-grain-opacity: 0;
+  --poster-bg: #141416;
+  --poster-ink: #fafafa;
+  --poster-muted: #a3a3a3;
+  --poster-line: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ece7dc;
+  --bg-elevated: #f8f5ee;
+  --bg-subtle: #fffdf8;
+  --text: #1f1c18;
+  --text-muted: #5c564e;
+  --text-subtle: #615b52;  /* darkened from #746d63 → ~5.4:1 on paper (was failing AA) */
+  --text-warm: #1f1c18;
+  --slate: #5f6675;
+  --slate-rgb: 95, 102, 117;
+  --accent: #b45309;
+  --accent-hover: #8a4006;
+  --build-accent: #b45309;
+  --build-accent-hover: #8a4006;
+  --transform-accent: #6d28d9;
+  --transform-accent-hover: #5b21b6;
+  --transform-text: #6d28d9;
+  --care-accent: #2563eb;
+  --care-accent-hover: #1d4ed8;
+  --color-error: #dc2626;    /* AA on paper (light pairing for #ef4444) */
+  --color-success: #15803d;  /* AA on paper (light pairing for #22c55e) */
+  --border: rgba(31, 28, 24, 0.15);
+  --border-hover: rgba(31, 28, 24, 0.3);
+  --bg-rgb: 236, 231, 220;
+  --bg-elevated-rgb: 248, 245, 238;
+  --highlight-rgb: 31, 28, 24;
+  --scrim-rgb: 31, 28, 24;
+  --build-rgb: 180, 83, 9;
+  --transform-rgb: 109, 40, 217;
+  --care-rgb: 37, 99, 235;
+  --glass-bg: rgba(255, 253, 248, 0.78);
+  --glass-border: rgba(31, 28, 24, 0.12);
+  --glass-edge-highlight: rgba(255, 255, 255, 0.7);
+  --surface-paper: #f8f5ee;
+  --surface-paper-elevated: #fffdf8;
+  --surface-ink: #1f1c18;
+  --surface-muted: #5c564e;
+  --surface-meta: #5f6675;
+  --surface-line: rgba(31, 28, 24, 0.16);
+  --surface-line-strong: rgba(31, 28, 24, 0.82);
+  --surface-shadow:
+    0 1px 2px rgba(31, 28, 24, 0.05),
+    0 14px 36px -26px rgba(31, 28, 24, 0.48);
+  --surface-scrim: rgba(31, 28, 24, 0.38);
+  --liquid-nav-bg: rgba(255, 253, 248, 0.32);
+  --liquid-nav-border: rgba(31, 28, 24, 0.22);
+  --liquid-nav-highlight: rgba(255, 255, 255, 0.44);
+  --liquid-nav-tint:
+    radial-gradient(120% 170% at 0% 0%, rgba(var(--build-rgb), 0.05), transparent 48%),
+    radial-gradient(105% 150% at 60% -18%, rgba(var(--transform-rgb), 0.055), transparent 58%),
+    radial-gradient(120% 170% at 100% 100%, rgba(var(--care-rgb), 0.04), transparent 54%);
+  --liquid-nav-sheen: rgba(255, 255, 255, 0.38);
+  --liquid-nav-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.68) inset,
+    0 -16px 38px rgba(31, 28, 24, 0.03) inset,
+    0 24px 70px -54px rgba(31, 28, 24, 0.44),
+    0 0 44px -40px rgba(var(--transform-rgb), 0.42);
+  --mark-filter: brightness(0);
+  --paper-grain-opacity: 0.035;
+  --poster-bg: #1f1c18;
+  --poster-ink: #fffdf8;
+  --poster-muted: #c7c0b5;
+  --poster-line: rgba(255, 253, 248, 0.16);
 }
 
 /* ==========================================================

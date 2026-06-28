@@ -1,538 +1,81 @@
 ---
-/**
- * Booking Confirmed — Post-booking confirmation with Calendly URL personalization.
- * Self-contained page with inline styles. Does not use shared.css/homepage.css.
- * Conversation tier (blue glow), Calendly URL params for name/session/time.
- */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SkipLink from '../components/SkipLink.astro';
-import HeaderTierBadge from '../components/HeaderTierBadge.astro';
-import VisitorNotify from '../components/VisitorNotify.astro';
-import VersionStamp from '../components/VersionStamp.astro';
-import GesturePrevention from '../components/GesturePrevention.astro';
+import ConfirmationPage from '../components/ConfirmationPage.astro';
 ---
 
-<BaseLayout
+<ConfirmationPage
     title="Booking Confirmed — Bertrand Brands"
-    description="Your booking has been confirmed. Check your email for details."
-    robots="noindex, nofollow"
-    includeMainCss={false}
+    description="Your conversation with Bertrand Brands is booked."
+    eyebrow="Studio conversation · confirmed"
+    heading="You're on the calendar."
+    lede="The time is reserved. Bring the current condition, the outcome you need, and whatever context will help us understand the business."
+    steps={[
+        'Check your inbox for the calendar invitation and call link.',
+        'Add any useful context or links before the conversation.',
+        'We will use the time to identify the clearest next move.',
+    ]}
+    note="A meeting is a working checkpoint, not a sales performance. You do not need a polished brief."
+    primaryHref="/services"
+    primaryLabel="Review the engagements"
+    secondaryHref="/?skip#work"
+    secondaryLabel="See the work"
 >
-    <Fragment slot="head">
-        <style is:inline>
-            *, *::before, *::after {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0;
-            }
-
-            html {
-                touch-action: pan-x pan-y;
-            }
-
-            @supports (-webkit-touch-callout: none) {
-                html {
-                    -webkit-text-size-adjust: 100%;
-                }
-            }
-
-            :root {
-                --bg: #0a0a0a;
-                --text: #fafafa;
-                --text-muted: #a3a3a3;
-                --accent: #D97706;
-                --font-display: halyard-display, sans-serif;
-                --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-                --text-xs: 0.75rem;
-                --text-sm: 0.875rem;
-                --text-base: 1rem;
-                --text-lg: 1.125rem;
-                --text-xl: 1.25rem;
-                --text-2xl: 1.5rem;
-                --text-3xl: 1.875rem;
-                --text-4xl: 2.25rem;
-            }
-
-            html, body {
-                height: 100%;
-            }
-
-            body {
-                font-family: var(--font-body);
-                background: var(--bg);
-                color: var(--text);
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                min-height: 100vh;
-                padding: 2rem;
-                text-align: center;
-            }
-
-            .header {
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                padding: 0.75rem clamp(1rem, 4vw, 2rem);
-                z-index: 100;
-            }
-
-            .header__glass {
-                max-width: 1200px;
-                margin: 0 auto;
-                padding: 0.75rem 1.5rem;
-                background: color-mix(in srgb, var(--bg) 60%, transparent);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                border-radius: 12px;
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                position: relative;
-                overflow: hidden;
-                --orange-pos-1: 15%;
-                --orange-pos-2: 85%;
-            }
-
-            .header__glass::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background:
-                    radial-gradient(ellipse 280px 90px at var(--orange-pos-1) 60%, rgba(217, 119, 6, 0.15), transparent 70%),
-                    radial-gradient(ellipse 220px 80px at var(--orange-pos-2) 40%, rgba(217, 119, 6, 0.10), transparent 70%);
-                pointer-events: none;
-                z-index: 0;
-                border-radius: inherit;
-            }
-
-            /* Conversation tier background glow */
-            body::before {
-                content: '';
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background:
-                    radial-gradient(ellipse 600px 400px at var(--bg-glow-1-x, 20%) var(--bg-glow-1-y, 30%), rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0.04) 30%, rgba(37, 99, 235, 0.015) 50%, rgba(37, 99, 235, 0.004) 65%, transparent 78%),
-                    radial-gradient(ellipse 500px 350px at var(--bg-glow-2-x, 80%) var(--bg-glow-2-y, 70%), rgba(37, 99, 235, 0.05) 0%, rgba(37, 99, 235, 0.025) 30%, rgba(37, 99, 235, 0.008) 50%, rgba(37, 99, 235, 0.002) 65%, transparent 78%);
-                pointer-events: none;
-                z-index: -1;
-            }
-
-            .header__inner {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                position: relative;
-                z-index: 1;
-            }
-
-            .header__logo {
-                display: flex;
-                align-items: center;
-                text-decoration: none;
-                transition: opacity 0.2s ease;
-            }
-
-            .header__logo:hover {
-                opacity: 0.7;
-            }
-
-            .header__logo-icon {
-                width: 24px;
-                height: auto;
-                margin-right: 0.75rem;
-                filter: brightness(0) invert(1);
-            }
-
-            .header__wordmark {
-                font-family: var(--font-body);
-                font-size: 0.7rem;
-                font-weight: 400;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-                color: var(--text);
-                white-space: nowrap;
-            }
-
-            .header__tier {
-                font-family: var(--font-body);
-                font-size: var(--text-sm);
-                font-weight: 500;
-                letter-spacing: 0.02em;
-            }
-
-            .container {
-                max-width: 480px;
-                padding-top: 5rem;
-            }
-
-            h1 {
-                font-family: var(--font-display);
-                font-size: var(--text-4xl);
-                font-weight: 300;
-                margin-bottom: 1rem;
-                letter-spacing: -0.02em;
-            }
-
-            p {
-                color: var(--text-muted);
-                line-height: 1.6;
-                margin-bottom: 1.5rem;
-            }
-
-            .next-steps {
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                border-radius: 12px;
-                padding: 1.5rem;
-                margin-top: 2rem;
-                text-align: left;
-            }
-
-            .next-steps h2 {
-                font-family: var(--font-body);
-                font-size: var(--text-xs);
-                font-weight: 500;
-                text-transform: uppercase;
-                letter-spacing: 0.1em;
-                color: var(--text-muted);
-                margin-bottom: 1rem;
-            }
-
-            .next-steps ul {
-                list-style: none;
-            }
-
-            .next-steps li {
-                position: relative;
-                padding-left: 1.5rem;
-                margin-bottom: 0.75rem;
-                color: var(--text-muted);
-                font-size: var(--text-base);
-                line-height: 1.5;
-            }
-
-            .next-steps li::before {
-                content: '';
-                position: absolute;
-                left: 0;
-                top: 0.5rem;
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: var(--accent);
-            }
-
-            .next-steps li:last-child {
-                margin-bottom: 0;
-            }
-
-            .back-link {
-                display: inline-block;
-                margin-top: 2rem;
-                color: var(--text-muted);
-                text-decoration: none;
-                font-size: var(--text-sm);
-                transition: color 0.2s ease;
-            }
-
-            .back-link:hover {
-                color: var(--text);
-            }
-
-            .headline-wordmark {
-                display: inline-block;
-                font-family: var(--font-body);
-                font-size: 0.8rem;
-                font-weight: 400;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-                color: var(--text-muted);
-                margin-bottom: 1.5rem;
-            }
-
-            .booking-details {
-                background: rgba(37, 99, 235, 0.08);
-                border: 1px solid rgba(37, 99, 235, 0.2);
-                border-radius: 12px;
-                padding: 1.25rem 1.5rem;
-                margin-top: 1.5rem;
-                text-align: left;
-            }
-
-            .booking-details__row {
-                display: flex;
-                justify-content: space-between;
-                align-items: baseline;
-                padding: 0.5rem 0;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            }
-
-            .booking-details__row:last-child {
-                border-bottom: none;
-                padding-bottom: 0;
-            }
-
-            .booking-details__row:first-child {
-                padding-top: 0;
-            }
-
-            .booking-details__label {
-                font-size: var(--text-sm);
-                color: var(--text-muted);
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-            }
-
-            .booking-details__value {
-                font-size: var(--text-base);
-                color: var(--text);
-                font-weight: 500;
-                text-align: right;
-            }
-
-            .email-note {
-                font-size: var(--text-sm);
-                color: var(--text-muted);
-                margin-top: 1rem;
-                margin-bottom: 0;
-            }
-
-            /* Cross-sell section */
-            .explore-next {
-                margin-top: 2.5rem;
-                text-align: left;
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                border-radius: 12px;
-                padding: 1.5rem;
-            }
-
-            .explore-next__title {
-                font-family: var(--font-body);
-                font-size: var(--text-xs);
-                font-weight: 500;
-                text-transform: uppercase;
-                letter-spacing: 0.1em;
-                color: var(--text-muted);
-                margin-bottom: 1rem;
-            }
-
-            .explore-next__links {
-                display: flex;
-                flex-direction: column;
-                gap: 0.75rem;
-            }
-
-            .explore-next__link {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 0.75rem 1rem;
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                border-radius: 8px;
-                color: var(--text);
-                text-decoration: none;
-                font-size: var(--text-sm);
-                font-weight: 500;
-                transition: border-color 0.2s ease, background 0.2s ease;
-            }
-
-            .explore-next__link:hover {
-                border-color: rgba(139, 92, 246, 0.4);
-                background: rgba(139, 92, 246, 0.05);
-            }
-
-            .explore-next__arrow {
-                color: var(--text-muted);
-                font-size: var(--text-sm);
-            }
-
-            .explore-next__desc {
-                font-size: var(--text-xs);
-                color: var(--text-muted);
-                font-weight: 400;
-            }
-
-            @media (max-width: 480px) {
-                h1 {
-                    font-size: var(--text-2xl);
-                }
-
-                .booking-details__row {
-                    flex-direction: column;
-                    gap: 0.25rem;
-                }
-
-                .booking-details__value {
-                    text-align: left;
-                }
-            }
-        </style>
+    <Fragment slot="details">
+        <div id="booking-details" class="confirmation-details" hidden></div>
+        <p id="email-confirmation" class="confirmation-email-note" hidden>Confirmation sent to your email.</p>
     </Fragment>
 
-    <SkipLink />
-    <HeaderTierBadge tierLabel="Conversation" tierColor="rgba(37, 99, 235, 0.9)" />
+    <Fragment slot="scripts">
+        <script is:inline>
+            (function() {
+                var params = new URLSearchParams(window.location.search);
+                var firstName = params.get('invitee_first_name');
+                var fullName = params.get('invitee_full_name');
+                var eventName = params.get('event_type_name');
+                var startTime = params.get('event_start_time');
+                var heading = document.getElementById('confirmation-heading');
+                var details = document.getElementById('booking-details');
+                var emailNote = document.getElementById('email-confirmation');
 
-    <div class="container" id="main-content">
-        <h1 id="headline">You're booked</h1>
-        <span class="headline-wordmark">Bertrand Brands | Brand &amp; Web Systems</span>
-        <p id="subheadline">Looking forward to speaking with you.</p>
+                if ((firstName || fullName) && heading) {
+                    var name = firstName || fullName.split(' ')[0];
+                    heading.textContent = "You're on the calendar, " + name + ".";
+                }
 
-        <div id="booking-details" class="booking-details" style="display: none;"></div>
+                function addDetail(label, value) {
+                    if (!details || !value) return;
+                    var row = document.createElement('div');
+                    row.className = 'confirmation-details__row';
+                    var labelEl = document.createElement('span');
+                    labelEl.className = 'confirmation-details__label';
+                    labelEl.textContent = label;
+                    var valueEl = document.createElement('span');
+                    valueEl.className = 'confirmation-details__value';
+                    valueEl.textContent = value;
+                    row.appendChild(labelEl);
+                    row.appendChild(valueEl);
+                    details.appendChild(row);
+                    details.hidden = false;
+                    if (emailNote) emailNote.hidden = false;
+                }
 
-        <p id="email-confirmation" class="email-note" style="display: none;">Confirmation sent to your email</p>
+                if (eventName) addDetail('Session', decodeURIComponent(eventName));
+                if (startTime) {
+                    var date = new Date(startTime);
+                    addDetail('When', date.toLocaleDateString('en-CA', {
+                        weekday: 'long',
+                        month: 'short',
+                        day: 'numeric',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        timeZoneName: 'short'
+                    }));
+                }
 
-        <div class="next-steps">
-            <h2>What happens next</h2>
-            <ul>
-                <li>You'll receive a calendar invite with the video call link</li>
-                <li>Check your inbox (and spam folder) to confirm</li>
-                <li>Come with any questions or context you'd like to discuss</li>
-            </ul>
-        </div>
-
-        <div class="explore-next">
-            <h3 class="explore-next__title">While you're here</h3>
-            <div class="explore-next__links">
-                <a href="/build" class="explore-next__link">
-                    <div><span>Build</span><br><span class="explore-next__desc">Quick builds — from $750</span></div>
-                    <span class="explore-next__arrow">&rarr;</span>
-                </a>
-                <a href="/transform" class="explore-next__link">
-                    <div><span>Transform</span><br><span class="explore-next__desc">Bigger commitments, discovery-led</span></div>
-                    <span class="explore-next__arrow">&rarr;</span>
-                </a>
-                <a href="/care" class="explore-next__link">
-                    <div><span>Care</span><br><span class="explore-next__desc">Ongoing support after launch</span></div>
-                    <span class="explore-next__arrow">&rarr;</span>
-                </a>
-            </div>
-        </div>
-
-        <a href="https://bertrandbrands.ca" class="back-link">&larr; Back to Bertrand Brands</a>
-    </div>
-
-    <script is:inline>
-        // Parse Calendly URL parameters and personalize page
-        (function() {
-            var params = new URLSearchParams(window.location.search);
-
-            var firstName = params.get('invitee_first_name');
-            var fullName = params.get('invitee_full_name');
-            var eventName = params.get('event_type_name');
-            var startTime = params.get('event_start_time');
-
-            // Personalize headline with name
-            if (firstName || fullName) {
-                var name = firstName || fullName.split(' ')[0];
-                document.getElementById('headline').textContent = "You\u2019re booked, " + name;
-            }
-
-            // Build booking details if we have data
-            var detailsEl = document.getElementById('booking-details');
-            var hasDetails = false;
-            var detailsHTML = '';
-
-            if (eventName) {
-                hasDetails = true;
-                var cleanEventName = decodeURIComponent(eventName);
-                var row1 = document.createElement('div');
-                row1.className = 'booking-details__row';
-                var label1 = document.createElement('span');
-                label1.className = 'booking-details__label';
-                label1.textContent = 'Session';
-                var value1 = document.createElement('span');
-                value1.className = 'booking-details__value';
-                value1.textContent = cleanEventName;
-                row1.appendChild(label1);
-                row1.appendChild(value1);
-                detailsEl.appendChild(row1);
-            }
-
-            if (startTime) {
-                hasDetails = true;
-                var date = new Date(startTime);
-                var options = {
-                    weekday: 'long',
-                    month: 'short',
-                    day: 'numeric',
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    timeZoneName: 'short'
-                };
-                var formatted = date.toLocaleDateString('en-US', options);
-                var row2 = document.createElement('div');
-                row2.className = 'booking-details__row';
-                var label2 = document.createElement('span');
-                label2.className = 'booking-details__label';
-                label2.textContent = 'When';
-                var value2 = document.createElement('span');
-                value2.className = 'booking-details__value';
-                value2.textContent = formatted;
-                row2.appendChild(label2);
-                row2.appendChild(value2);
-                detailsEl.appendChild(row2);
-            }
-
-            if (hasDetails) {
-                detailsEl.style.display = 'block';
-                document.getElementById('email-confirmation').style.display = 'block';
-            }
-        })();
-
-        // Background glow drift animation
-        (function() {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-            var glow1X = 20, glow1Y = 30;
-            var glow2X = 80, glow2Y = 70;
-            var dir1X = 1, dir1Y = 1;
-            var dir2X = -1, dir2Y = -1;
-
-            var bgGlowId;
-            function animateBgGlow() {
-                glow1X += 0.015 * dir1X;
-                glow1Y += 0.012 * dir1Y;
-                glow2X += 0.018 * dir2X;
-                glow2Y += 0.014 * dir2Y;
-
-                if (glow1X > 35 || glow1X < 10) dir1X *= -1;
-                if (glow1Y > 45 || glow1Y < 20) dir1Y *= -1;
-                if (glow2X > 90 || glow2X < 65) dir2X *= -1;
-                if (glow2Y > 80 || glow2Y < 55) dir2Y *= -1;
-
-                document.body.style.setProperty('--bg-glow-1-x', glow1X + '%');
-                document.body.style.setProperty('--bg-glow-1-y', glow1Y + '%');
-                document.body.style.setProperty('--bg-glow-2-x', glow2X + '%');
-                document.body.style.setProperty('--bg-glow-2-y', glow2Y + '%');
-                bgGlowId = requestAnimationFrame(animateBgGlow);
-            }
-            bgGlowId = requestAnimationFrame(animateBgGlow);
-            document.addEventListener('visibilitychange', function() {
-                if (document.hidden) { cancelAnimationFrame(bgGlowId); }
-                else { bgGlowId = requestAnimationFrame(animateBgGlow); }
-            });
-        })();
-    </script>
-
-    {/* GA4: booking confirmation conversion */}
-    <script is:inline>
-        (function() {
-            if (typeof bbConvert !== 'function' || sessionStorage.getItem('bb_booking_tracked')) return;
-            sessionStorage.setItem('bb_booking_tracked', '1');
-            bbConvert('booking_confirmed', 'calendly_booking', 0);
-        })();
-    </script>
-
-    <GesturePrevention />
-    <VisitorNotify />
-    <VersionStamp />
-</BaseLayout>
+                if (typeof bbConvert === 'function' && !sessionStorage.getItem('bb_booking_tracked')) {
+                    sessionStorage.setItem('bb_booking_tracked', '1');
+                    bbConvert('booking_confirmed', 'calendly_booking', 0);
+                }
+            })();
+        </script>
+    </Fragment>
+</ConfirmationPage>

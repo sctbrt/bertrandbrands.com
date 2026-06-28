@@ -13,15 +13,16 @@ test.describe('Redirects', () => {
 
   const redirects = [
     { from: '/start', to: '/intake' },
-    { from: '/packages/starter', to: '/build/starter-onepage' },
-    { from: '/packages/refresh', to: '/transform/foundation-growth' },
-    { from: '/packages/platform', to: '/transform/brand-platform' },
+    { from: '/packages/starter', to: '/services/website-foundation' },
+    { from: '/packages/refresh', to: '/services/lead-system' },
+    { from: '/packages/platform', to: '/services/business-systems' },
     { from: '/amber', to: '/build' },
     { from: '/violet', to: '/transform' },
     { from: '/blue', to: '/care' },
     { from: '/exploratory', to: '/intake' },
     { from: '/book', to: '/intake' },
-    { from: '/starter-site', to: '/build/starter-onepage' },
+    { from: '/starter-site', to: '/services/website-foundation' },
+    { from: '/brand-website-starter-map', to: '/services' },
   ];
 
   for (const { from, to } of redirects) {

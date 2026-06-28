@@ -503,13 +503,12 @@
         }
 
         .intro__brand {
-            /* V15 Plotter system: Clash Display wordmark (Fraunces rescinded —
-               Scott, Jun 12); mixed case, lands at header-adjacent tracking.
-               halyard-display was never loaded; the old rule rendered fallback sans. */
-            font-family: 'Clash Display', var(--font-body);
+            /* V15 type system: Halyard wordmark, Clash headings, Geist UI. */
+            font-family: var(--font-wordmark);
             font-size: clamp(1.75rem, 5.5vw, 3.75rem);
-            font-weight: var(--font-light);
-            letter-spacing: 0.01em;
+            font-weight: var(--font-semibold);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
             color: var(--text);
             text-align: center;
             position: relative;
@@ -3103,7 +3102,7 @@
 .bpos-teaser__name {
     position: relative;
     display: inline-block;
-    font-family: var(--font-display);
+    font-family: var(--font-accent-display);
     font-size: clamp(3.5rem, 10vw, 6rem);
     font-weight: 300;
     letter-spacing: -0.03em;
@@ -3261,7 +3260,7 @@
 .therakeep-teaser__name {
     position: relative;
     display: inline-block;
-    font-family: var(--font-display);
+    font-family: var(--font-accent-display);
     font-size: clamp(3rem, 8vw, 5rem);
     font-weight: 300;
     letter-spacing: -0.02em;
@@ -3612,7 +3611,7 @@
 }
 
 .case-foot__note {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--font-body);
     font-size: var(--text-base);
     font-weight: var(--font-normal);
     color: var(--text-muted);
@@ -3863,4 +3862,3 @@
         opacity: 0.7;
     }
 }
-
