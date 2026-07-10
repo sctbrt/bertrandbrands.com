@@ -241,22 +241,25 @@ const schemaJson = schemaGraph(
             </p>
           </div>
           <div class="exhibits">
+            <!-- exhibits ship as the ORIGINAL files, byte-identical to the approved prototype.
+                 These are UI screenshots full of fine text: lossy recompression visibly smears
+                 them (the optimizer produced a 3kB variant). Do not route them through <Image>. -->
             <figure class="plate">
-              <Image
-                src={ncpBefore}
+              <img
+                src={ncpBefore.src}
+                width={ncpBefore.width}
+                height={ncpBefore.height}
                 alt="Before: NCP Electrical's old website, a coming-soon placeholder with no services or contact path"
-                widths={[640, 1152]}
-                sizes="(max-width: 820px) 96vw, 560px"
                 loading="lazy"
               />
               <figcaption>26-04 · BEFORE</figcaption>
             </figure>
             <figure class="plate">
-              <Image
-                src={ncpAfter}
+              <img
+                src={ncpAfter.src}
+                width={ncpAfter.width}
+                height={ncpAfter.height}
                 alt="After: NCP Electrical's new website homepage, showing services from homes to underground mines, service area, and a call button"
-                widths={[640, 1152]}
-                sizes="(max-width: 820px) 96vw, 560px"
                 loading="lazy"
               />
               <figcaption>26-04 · AFTER</figcaption>
@@ -309,12 +312,13 @@ const schemaJson = schemaGraph(
       <div class="band-in">
         <div class="who-grid">
           <figure class="plate portrait">
+            <!-- the portrait is a real photo, so optimization is right here — but at proper
+                 quality and full source resolution (638w covers the 300px slot at 2x retina) -->
             <Image
               src={scottPortrait}
               alt="Scott Bertrand, owner of Bertrand Brands in Sudbury, smiling"
               class="portrait-img"
-              widths={[320, 640]}
-              sizes="300px"
+              quality={90}
               loading="lazy"
             />
             <figcaption>SCOTT BERTRAND · SUDBURY</figcaption>
