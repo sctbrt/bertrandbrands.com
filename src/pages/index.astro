@@ -127,9 +127,14 @@ const schemaJson = schemaGraph(
          strand the overlay. Once per session; ?intro replays; ?skip and reduced motion and
          automated renderers (Googlebot WRS, Lighthouse) never see it. */
       (function () {
+        var q;
+        try { q = new URLSearchParams(location.search); } catch (e) { return; }
+        if (q.has('skip')) {
+          /* no intro — and keep /?skip out of bookmarks and shares (subpage headers send users here with it) */
+          try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+          return;
+        }
         try {
-          var q = new URLSearchParams(location.search);
-          if (q.has('skip')) return;
           if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           if (!q.has('intro') && (navigator.webdriver || sessionStorage.getItem('bb_v16_intro'))) return;
           sessionStorage.setItem('bb_v16_intro', '1'); /* at START — bailing mid-intro still counts as seen */
@@ -392,14 +397,25 @@ const schemaJson = schemaGraph(
     </section>
   </main>
 
+  <div class="phone-dialog" id="phoneDialog" role="dialog" aria-modal="true" aria-label="Call the studio" aria-hidden="true">
+    <div class="phone-dialog__panel">
+      <span class="phone-dialog__label">Call the studio</span>
+      <a class="phone-dialog__number" href="tel:+17054133705">705·413·3705</a>
+      <div class="phone-dialog__row">
+        <button type="button" class="btn solid" data-phone-copy>Copy number</button>
+        <button type="button" class="btn ghost" data-phone-close>Close</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="foot" id="portal">
     <span>© {currentYear} Bertrand Brands · a division of Bertrand Group Canada</span>
     <span class="sep">·</span>
     <a href="https://clients.bertrandbrands.ca" rel="noopener noreferrer">Client Portal</a>
     <span class="sep">·</span>
     <a href="/privacy">Privacy</a>
-    <VersionStamp />
   </footer>
+  <VersionStamp />
 
   <script is:inline>
     const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
@@ -471,6 +487,15 @@ const schemaJson = schemaGraph(
     addEventListener('scroll',condense,{passive:true});
     condense();
 
+    // ClientRouter belt: Astro's router skips inline scripts it has already run, so a
+    // client-side swap BACK to this page would leave the seal empty and the menu dead.
+    // Known links here use /?skip (full reload), but any future bare link to `/` must
+    // not ship a dead page — detect the un-initialized seal and reload once.
+    addEventListener('astro:page-load',()=>{
+      const s=document.getElementById('navSeal');
+      if(s && !s.childElementCount) location.reload();
+    });
+
     // ===== cinematic intro (runs only if the sync gate armed it) =====
     (()=>{
       const html=document.documentElement;
@@ -502,6 +527,34 @@ const schemaJson = schemaGraph(
       intro.addEventListener('click',leave);           // a tap always hurries it along
       addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
       addEventListener('pageshow',e=>{if(e.persisted)finish()}); // bfcache: never a frozen frame
+    })();
+
+    // ===== desktop phone dialog: raw tel: handoff on a desktop reads as an error =====
+    (()=>{
+      const dlg=document.getElementById('phoneDialog');
+      if(!dlg)return;
+      const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+      let lastFocus=null;
+      const setOpen=open=>{
+        dlg.classList.toggle('open',open);
+        dlg.setAttribute('aria-hidden',String(!open));
+        if(open){lastFocus=document.activeElement;setTimeout(()=>{var b=dlg.querySelector('[data-phone-copy]');if(b)b.focus();},260);} /* after the .24s visibility transition — focus on a still-hidden element dies silently */
+        else if(lastFocus&&lastFocus.focus){lastFocus.focus();lastFocus=null;}
+      };
+      addEventListener('click',e=>{
+        const tel=e.target.closest&&e.target.closest('a[href^="tel:"]');
+        // the dialog's own number stays a live tel: link — the deliberate escape hatch
+        if(tel&&finePointer.matches&&!dlg.contains(tel)){e.preventDefault();setOpen(true);return;}
+        if(e.target===dlg||e.target.closest('[data-phone-close]'))setOpen(false);
+      });
+      dlg.querySelector('[data-phone-copy]').addEventListener('click',async e=>{
+        try{
+          await navigator.clipboard.writeText('705-413-3705');
+          e.target.textContent='Copied';
+          setTimeout(()=>{e.target.textContent='Copy number'},1600);
+        }catch(err){}
+      });
+      addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
     })();
 
     // ===== scroll float-in (additive — structurally unable to gate content) =====
