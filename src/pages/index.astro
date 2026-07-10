@@ -1,78 +1,65 @@
 ---
+/**
+ * V16 HOMEPAGE — ported 1:1 from the canon prototype (public/brand-explore/v16-page.html).
+ * Dark-only. The prototype remains the design source of truth; change it first, port second.
+ *
+ * Contract this page honours (do not break):
+ * - VisitorNotify on every page; GesturePrevention; SkipLink -> #main-content
+ * - Anchors other pages/redirects target: #work #services #about #process #faq #contact
+ *   plus legacy aliases #packages and #portal (astro.config redirects point at them)
+ * - ?skip bypasses the intro (HeaderUniversal links use /?skip#anchor); ?intro replays it
+ * - Conversation-first: NO prices anywhere on this page, including schema (no priceRange)
+ */
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeaderCanonical from '../components/HeaderCanonical.astro';
 import SkipLink from '../components/SkipLink.astro';
 import VisitorNotify from '../components/VisitorNotify.astro';
 import VersionStamp from '../components/VersionStamp.astro';
 import GesturePrevention from '../components/GesturePrevention.astro';
-import FAQ from '../components/FAQ.astro';
-import DotStamp from '../components/DotStamp.astro';
-import V16Seal from '../components/V16Seal.astro';
 import { breadcrumbList, schemaGraph, AREA_SERVED } from '../lib/schema';
 import { studioOffers } from '../data/offers';
 import ncpBefore from '../assets/work/ncp-before.jpeg';
 import ncpAfter from '../assets/work/ncp-after.jpeg';
-import ncpLockupLight from '../assets/work/ncp-lockup-light.png';
-import ncpLockupDark from '../assets/work/ncp-lockup-dark.jpeg';
-import ncpSticker from '../assets/work/ncp-sticker-contact.png';
-import ncpTeamBack from '../assets/work/ncp-team-back.jpeg';
-import ncpTeamFront from '../assets/work/ncp-team-front.jpeg';
+import scottPortrait from '../assets/work/scott-portrait-smiling.png';
 
 const currentYear = new Date().getFullYear();
-const serviceDoorMeta = {
-  'website-foundation': {
-    className: 'service-door--build',
-    label: '01 / Best starting point',
-    linkText: 'View the fixed scope',
-  },
-  'lead-system': {
-    className: 'service-door--transform',
-    label: '02 / Customer flow',
-    linkText: 'View the starting scope',
-  },
-  'business-systems': {
-    className: 'service-door--care',
-    label: '03 / Operations',
-    linkText: 'View the systems scope',
-  },
-};
 
+// Conversation-first FAQ — no dollar amounts, grade-3 plain language, no em dashes.
 const homepageFAQ = [
   {
     question: 'How much does a website cost?',
-    answer: "For most Sudbury service businesses, the Website Foundation is the right first step at $2,500 CAD. A Website + Lead System starts at $5,000, and custom business systems start at $8,500. Every proposal defines the deliverables and boundaries before work begins.",
+    answer:
+      'Every business needs different things, so we do not sell packages. You tell us what you need, we scope it, and you get a fixed price in writing before any work starts. No hourly billing, no surprises.',
   },
   {
-    question: 'Do you only build websites?',
-    answer: "No. The website is often the first piece. We also build intake flows, CRM setup, booking pathways, private back-office portals, and the operating structure around them.",
+    question: 'How long does it take?',
+    answer:
+      'Most websites launch in a few weeks. Bigger systems take longer. You get a real date with your quote, and you always know where things stand.',
   },
   {
-    question: 'How long does a project take?',
-    answer: "A Website Foundation typically takes 3–4 weeks. Lead systems take 5–8 weeks, and custom business systems usually take 8–16 weeks. The working schedule is documented before the project starts, so local owners are not left guessing.",
+    question: 'Do I need to write anything?',
+    answer:
+      'No. We pull what we need from a short call and from what you already have. You approve everything before it goes live.',
   },
   {
-    question: 'Do I need to attend meetings?',
-    answer: "No. Work is async by default, with optional check-ins when they are useful. You can call or request a meeting at any point.",
+    question: 'What happens after launch?',
+    answer:
+      'The work is maintained to last. Updates, fixes, and changes are handled by the same person who built it. You keep one number to call.',
   },
   {
-    question: "What if I'm not sure what I need?",
-    answer: "Call <a href='tel:+17054133705'>(705) 413-3705</a> or <a href='/intake'>start an intake</a>. Tell us where the business is at, what customers ask, and where the current website falls short. We'll give you a clear read on what to fix first.",
-  },
-  {
-    question: 'Do you only work with Sudbury businesses?',
-    answer: "No. Bertrand Brands is based in Greater Sudbury and works across Northern Ontario and Canada. Sudbury service businesses are the clearest local fit because we understand referral-heavy, phone-first local demand.",
+    question: 'Do you only work with trades?',
+    answer:
+      'No. We work with Sudbury businesses of all kinds. Trades and service businesses are where we have the deepest proof.',
   },
 ];
 
 const schemaJson = schemaGraph(
-  breadcrumbList([
-    { name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' },
-  ]),
+  breadcrumbList([{ name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' }]),
   {
     '@type': 'ProfessionalService',
     name: 'Bertrand Brands - Sudbury Website Design & Business Systems',
-    description: 'Sudbury website design, local SEO foundations, intake systems, and operational tools for trades, contractors, clinics, and local service businesses.',
+    description:
+      'Websites, lead systems, and business tools for Sudbury trades and service businesses. One person, start to finish.',
     url: 'https://bertrandbrands.ca',
     email: 'hello@bertrandgroup.ca',
     telephone: '+17054133705',
@@ -82,13 +69,8 @@ const schemaJson = schemaGraph(
       addressRegion: 'Ontario',
       addressCountry: 'CA',
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 46.4917,
-      longitude: -80.993,
-    },
+    geo: { '@type': 'GeoCoordinates', latitude: 46.4917, longitude: -80.993 },
     areaServed: AREA_SERVED,
-    priceRange: '$2,500 - $8,500+ CAD',
     sameAs: ['https://linkedin.com/in/sudburyon'],
     serviceType: [
       'Sudbury website design',
@@ -105,11 +87,7 @@ const schemaJson = schemaGraph(
       'Customer intake systems',
       'Business systems',
     ],
-    founder: {
-      '@type': 'Person',
-      name: 'Scott Bertrand',
-      url: 'https://scottbertrand.com',
-    },
+    founder: { '@type': 'Person', name: 'Scott Bertrand', url: 'https://scottbertrand.com' },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Studio engagements',
@@ -120,622 +98,460 @@ const schemaJson = schemaGraph(
       })),
     },
   },
+  {
+    '@type': 'FAQPage',
+    mainEntity: homepageFAQ.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
 );
 ---
 
 <BaseLayout
   title="Sudbury Website Design & Business Systems | Bertrand Brands"
-  description="Sudbury website design, local SEO foundations, intake systems, and business tools for trades, contractors, clinics, and service businesses in Northern Ontario."
+  description="Websites, lead systems, and business tools for Sudbury trades and service businesses. One person, start to finish. Fixed quotes in writing, no hourly billing."
   canonical="https://bertrandbrands.ca/"
   ogTitle="Sudbury Website Design & Business Systems | Bertrand Brands"
-  ogDescription="Websites and systems that make local businesses easier to find, trust, and run. Built in Greater Sudbury for service businesses across Northern Ontario."
+  ogDescription="Websites and systems that make local businesses easier to find, trust, and run. Built in Greater Sudbury. Built once. Maintained to last."
   schemaJson={schemaJson}
-  bodyClass="homepage-v15 homepage-v16"
+  bodyClass="night"
+  includeMainCss={false}
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href="/styles/homepage.css" />
-    <link rel="stylesheet" href="/styles/homepage-v15.css" />
+    <link rel="stylesheet" href="/styles/homepage-v16.css" />
     <script is:inline>
+      /* intro gate — runs before first paint. Sets the class the overlay needs, or nothing
+         happens. The failsafe here is INDEPENDENT of the main script: a dead script can't
+         strand the overlay. Once per session; ?intro replays; ?skip and reduced motion and
+         automated renderers (Googlebot WRS, Lighthouse) never see it. */
       (function () {
-        var html = document.documentElement;
-        var params = new URLSearchParams(location.search);
-        var storedTheme = null;
-
-        try { storedTheme = localStorage.getItem('bb_theme'); } catch (e) {}
-
-        var theme = storedTheme === 'light' || storedTheme === 'dark'
-          ? storedTheme
-          : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-            ? 'light'
-            : 'dark';
-
-        if (!storedTheme && !window.matchMedia) {
-          try {
-            var hour = Number(new Intl.DateTimeFormat('en-CA', {
-              hour: 'numeric',
-              hour12: false,
-              timeZone: 'America/Toronto',
-            }).format(new Date()));
-            theme = hour >= 7 && hour < 19 ? 'light' : 'dark';
-          } catch (e) {}
-        }
-
-        html.setAttribute('data-theme', theme);
-
-        if (!params.has('intro')) {
-          try {
-            if (sessionStorage.getItem('bb_intro_seen') || params.has('skip')) {
-              html.classList.add('no-intro');
-            }
-          } catch (e) {}
-        }
+        try {
+          var q = new URLSearchParams(location.search);
+          if (q.has('skip')) return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (!q.has('intro') && (navigator.webdriver || sessionStorage.getItem('bb_v16_intro'))) return;
+          sessionStorage.setItem('bb_v16_intro', '1'); /* at START — bailing mid-intro still counts as seen */
+          document.documentElement.classList.add('intro-run');
+          setTimeout(function () {
+            document.documentElement.classList.remove('intro-run', 'intro-leave');
+          }, 5200);
+        } catch (e) {}
       })();
     </script>
-    <style is:inline>html.no-intro .intro{display:none!important}</style>
   </Fragment>
 
   <SkipLink />
 
-  <div class="intro" data-intro-variant="c">
-    <div class="intro__glow intro__glow--orange"></div>
-    <div class="intro__glow intro__glow--violet"></div>
-    <div class="intro__glow intro__glow--blue"></div>
-    <div class="intro__fade"></div>
-    <div class="intro__grid"></div>
-    <V16Seal class="intro__seal" label="Bertrand Brands" glow boot size="clamp(8rem, 16vw, 12rem)" />
-    <div class="intro__brand">
-      <span class="intro__brand-main">Bertrand Brands</span>
-      <span class="intro__brand-sub">Brand &amp; Web Systems</span>
-      <span class="intro__brand-division">a division of Bertrand Group Canada</span>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-stage">
+      <div class="intro-seal-w" id="introSealW"><div class="lseal" id="introSeal"></div></div>
+      <span class="intro-wm">Bertrand Brands</span>
     </div>
   </div>
 
-  <div class="page studio-page">
-    <div class="studio-page__grain" aria-hidden="true"></div>
-    <HeaderCanonical />
+  <header class="hdr" id="hdr">
+    <div class="hdr-plate"></div>
+    <div class="hdr-in rise" style="--rd:380ms">
+      <div class="sealw"><div class="lseal" id="navSeal" style="width:54px;height:54px"></div></div>
+      <span class="wm">Bertrand Brands</span>
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a>
+      </nav>
+      <button
+        class="menu-signal"
+        type="button"
+        aria-label="Open site navigation"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="menu-node" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
 
-    <main>
-      <section class="studio-hero" id="main-content">
-        <div class="studio-ambient" aria-hidden="true">
-          <span class="studio-ambient__light studio-ambient__light--amber"></span>
-          <span class="studio-ambient__light studio-ambient__light--violet"></span>
-          <span class="studio-ambient__light studio-ambient__light--blue"></span>
-        </div>
-
-        <div class="studio-shell studio-hero__inner">
-          <div class="studio-titleblock studio-reveal" aria-label="Studio disciplines">
-            <span class="studio-titleblock__cell">Strategy</span>
-            <span class="studio-titleblock__cell">Design</span>
-            <span class="studio-titleblock__cell studio-titleblock__cell--accent">Development</span>
-          </div>
-
-          <div class="studio-hero__layout">
-            <div class="studio-hero__copy">
-              <div class="studio-hero__mark studio-reveal" aria-hidden="true">
-                <V16Seal glow boot size="clamp(4.8rem, 9vw, 7.6rem)" />
-              </div>
-              <p class="studio-kicker studio-reveal">Sudbury website design for trades &amp; local operators</p>
-              <h1 class="studio-hero__title studio-reveal">
-                Make your Sudbury business easier to <span>find, trust, and run.</span>
-              </h1>
-              <p class="studio-hero__lede studio-reveal">
-                Based in Greater Sudbury, we design the public-facing website and
-                the working structure behind it: local SEO, intake, customer flow,
-                internal tools, and ongoing support.
-              </p>
-              <div class="studio-actions studio-reveal">
-                <a href="tel:+17054133705" class="studio-button studio-button--primary">Call (705) 413-3705</a>
-                <a href="/intake" class="studio-button studio-button--secondary">Get a clear quote</a>
-              </div>
-            </div>
-
-            <aside class="studio-hero__note studio-hero__note--proof studio-reveal" aria-label="Featured proof">
-              <div class="hero-proof__stamp" aria-hidden="true">
-                <DotStamp value="26-04" label="Job 26-04" />
-              </div>
-              <div class="hero-proof__copy">
-                <p class="studio-hero__note-label">Featured client work</p>
-                <h2>NCP Electrical</h2>
-                <p>Sudbury contractor website, brand refinement, Google groundwork, and clearer intake path.</p>
-              </div>
-              <div class="hero-proof__brand" aria-hidden="true">
-                <Image
-                  src={ncpLockupDark}
-                  alt=""
-                  width={760}
-                  height={184}
-                  format="webp"
-                  loading="eager"
-                />
-              </div>
-              <div class="hero-proof__shots" aria-label="NCP Electrical before and after website views">
-                <figure>
-                  <Image
-                    src={ncpBefore}
-                    alt="Before: NCP Electrical's previous coming-soon placeholder."
-                    width={280}
-                    height={175}
-                    format="webp"
-                  />
-                  <figcaption>Before</figcaption>
-                </figure>
-                <figure>
-                  <Image
-                    src={ncpAfter}
-                    alt="After: the completed NCP Electrical homepage."
-                    width={280}
-                    height={175}
-                    format="webp"
-                  />
-                  <figcaption>After</figcaption>
-                </figure>
-              </div>
-              <dl class="hero-proof__facts">
-                <div><dt>Scope</dt><dd>$2,500 foundation</dd></div>
-                <div><dt>Location</dt><dd>Greater Sudbury</dd></div>
-              </dl>
-              <a href="#work">See Job 26-04 <span aria-hidden="true">↓</span></a>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="studio-section studio-section--work" id="work">
-        <div class="studio-shell">
-          <div class="studio-section__heading studio-reveal">
-            <p class="studio-kicker">Proof before promises</p>
-            <h2>A finished foundation.</h2>
-            <p>
-              One Sudbury client, one launched website, brand refinement, Google groundwork,
-              and a clearer path from referral demand to structured intake.
-            </p>
-          </div>
-
-          <article class="job-record studio-reveal">
-            <header class="job-record__header">
-              <div class="job-record__identity">
-                <DotStamp value="26-04" label="Job 26-04" class="job-record__stamp" />
-                <div class="job-record__client">
-                  <p class="job-record__type">Client work</p>
-                  <div class="job-record__lockup" aria-hidden="true">
-                    <Image
-                      src={ncpLockupLight}
-                      alt=""
-                      class="ncp-lockup-art ncp-lockup-art--light"
-                      width={760}
-                      height={184}
-                      format="webp"
-                    />
-                    <Image
-                      src={ncpLockupDark}
-                      alt=""
-                      class="ncp-lockup-art ncp-lockup-art--dark"
-                      width={760}
-                      height={184}
-                      format="webp"
-                    />
-                  </div>
-                  <h3 class="job-record__client-name">NCP Electrical</h3>
-                </div>
-              </div>
-              <span class="job-record__status">Completed foundation</span>
-            </header>
-
-            <p class="job-record__lede">
-              NCP Electrical, a Greater Sudbury electrical contractor, was winning work through referrals, reputation, and a personal cell number.
-              It needed a credible website, a formal intake path, and a system underneath the growth.
-              That is what we built.
-            </p>
-
-            <ul class="job-record__scope" aria-label="Project scope">
-              <li>Marketing site</li>
-              <li>Brand refinement</li>
-              <li>Google presence</li>
-              <li>Intake &amp; call flow</li>
-              <li>Operational planning</li>
-            </ul>
-
-            <div class="job-record__field-assets" aria-label="NCP Electrical field and brand references">
-              <figure class="job-field-card job-field-card--photo">
-                <Image
-                  src={ncpTeamFront}
-                  alt="The NCP Electrical crew standing beside their branded service van."
-                  width={900}
-                  height={506}
-                  format="webp"
-                  loading="lazy"
-                />
-                <figcaption><span>Real photo</span> Crew and service vehicle</figcaption>
-              </figure>
-              <figure class="job-field-card job-field-card--brand">
-                <Image
-                  src={ncpSticker}
-                  alt="NCP Electrical round licensed electrical contractor contact sticker."
-                  width={520}
-                  height={520}
-                  format="webp"
-                  loading="lazy"
-                />
-                <figcaption><span>Brand asset</span> Contact sticker system</figcaption>
-              </figure>
-              <figure class="job-field-card job-field-card--photo">
-                <Image
-                  src={ncpTeamBack}
-                  alt="The NCP Electrical crew from behind wearing branded shirts."
-                  width={900}
-                  height={506}
-                  format="webp"
-                  loading="lazy"
-                />
-                <figcaption><span>Real photo</span> Crew shirts in the field</figcaption>
-              </figure>
-            </div>
-
-            <div class="job-record__exhibits" aria-label="Project exhibits">
-              <figure class="job-exhibit">
-                <div class="job-exhibit__frame">
-                  <Image
-                    src={ncpBefore}
-                    alt="Before: NCP Electrical's previous web presence, a coming-soon placeholder page."
-                    width={1152}
-                    height={720}
-                    format="webp"
-                  />
-                </div>
-                <figcaption><span>Exhibit A</span> Existing condition</figcaption>
-              </figure>
-              <figure class="job-exhibit">
-                <div class="job-exhibit__frame">
-                  <Image
-                    src={ncpAfter}
-                    alt="After: the launched NCP Electrical homepage, from homes to underground mines."
-                    width={1152}
-                    height={720}
-                    format="webp"
-                  />
-                </div>
-                <figcaption><span>Exhibit B</span> Completed work</figcaption>
-              </figure>
-            </div>
-
-            <div class="job-record__columns">
-              <div>
-                <p class="job-record__column-label">Before condition</p>
-                <p>No formal web presence, no structured quote intake, and growth without a system behind it.</p>
-              </div>
-              <div class="job-record__column--accent">
-                <p class="job-record__column-label">Work performed</p>
-                <p>Site designed and launched, brand refined, Google groundwork set, and customer flow mapped.</p>
-              </div>
-              <div>
-                <p class="job-record__column-label">Growth path</p>
-                <p>A stronger public presence and a path toward a private back-office portal for jobs, tasks, documents, and team visibility.</p>
-              </div>
-            </div>
-
-            <footer class="job-record__footer">
-              <p>Numbers get published when they exist, not before.</p>
-              <a href="/intake">Start your foundation review <span aria-hidden="true">→</span></a>
-            </footer>
-          </article>
-        </div>
-      </section>
-
-      <section class="studio-section studio-section--services" id="services">
-        <div class="studio-shell">
-          <div class="studio-section__heading studio-reveal">
-            <p class="studio-kicker">What we do</p>
-            <h2>Three scopes. One clear starting point.</h2>
-            <p>Most Sudbury service businesses should start with the Website Foundation. The larger scopes exist when the operating problem genuinely requires them.</p>
-          </div>
-
-          <div class="service-doors">
-            {studioOffers.map((offer) => {
-              const meta = serviceDoorMeta[offer.id];
-              return (
-                <a href={offer.route} class:list={['service-door', meta.className, 'studio-reveal']}>
-                  <div class="service-door__top">
-                    <span class="service-door__tier">{meta.label}</span>
-                  </div>
-                  <h3>{offer.name}</h3>
-                  <p>{offer.summary}</p>
-                  <dl class="service-door__commercial">
-                    <div><dt>Investment</dt><dd>{offer.price}</dd></div>
-                    <div><dt>Timeline</dt><dd>{offer.timeline}</dd></div>
-                  </dl>
-                  <span class="service-door__link">{meta.linkText} <span aria-hidden="true">→</span></span>
-                </a>
-              );
-            })}
-          </div>
-          <p class="service-doors__note studio-reveal">
-            Pricing is confirmed after a short intake. The first call is about fit, scope, and what the business actually needs.
-          </p>
-        </div>
-      </section>
-
-      <section class="studio-section studio-section--about" id="about">
-        <div class="studio-shell">
-          <div class="studio-section__heading studio-reveal">
-            <p class="studio-kicker">Who you're calling</p>
-            <h2>A Sudbury studio, not a handoff chain.</h2>
-          </div>
-
-          <div class="studio-profile studio-reveal">
-            <div class="studio-profile__identity">
-              <div class="studio-profile__mark" aria-hidden="true">
-                <span class="studio-profile__monogram">SB</span>
-              </div>
-              <div class="studio-profile__name">
-                <p>Founder / strategy / design</p>
-                <h3>Scott Bertrand</h3>
-                <span>Greater Sudbury, Ontario</span>
-              </div>
-            </div>
-
-            <div class="studio-profile__copy">
-              <p class="studio-profile__lead">
-                Scott leads the strategy, design direction, and every client conversation.
-                When you call the studio, you are calling the person responsible for the work.
-              </p>
-              <p>
-                Deeper systems work is scoped around stable architecture, performance, data, and security from the start.
-                The studio connects how the business looks with how it actually operates.
-              </p>
-              <div class="studio-profile__actions">
-                <a href="tel:+17054133705">(705) 413-3705</a>
-                <a href="mailto:hello@bertrandgroup.ca">hello@bertrandgroup.ca</a>
-                <a href="/scottbertrand">More about Scott <span aria-hidden="true">→</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="studio-section studio-section--process" id="process">
-        <div class="studio-shell">
-          <div class="studio-section__heading studio-reveal">
-            <p class="studio-kicker">How it works</p>
-            <h2>A documented path from problem to working system.</h2>
-          </div>
-
-          <ol class="process-list">
-            <li class="process-list__item studio-reveal">
-              <span class="process-list__number">01</span>
-              <div>
-                <h3>Diagnose</h3>
-                <p>We review the website, Google presence, intake, tools, and day-to-day friction to find the real gaps.</p>
-              </div>
-              <span class="process-list__result">Clear read</span>
-            </li>
-            <li class="process-list__item studio-reveal">
-              <span class="process-list__number">02</span>
-              <div>
-                <h3>Design</h3>
-                <p>You get written direction: what to build, what to fix, and the order that makes sense.</p>
-              </div>
-              <span class="process-list__result">Fixed scope</span>
-            </li>
-            <li class="process-list__item studio-reveal">
-              <span class="process-list__number">03</span>
-              <div>
-                <h3>Build</h3>
-                <p>The site, intake, and tools are built, reviewed, and launched against the agreed plan.</p>
-              </div>
-              <span class="process-list__result">Working foundation</span>
-            </li>
-            <li class="process-list__item studio-reveal">
-              <span class="process-list__number">04</span>
-              <div>
-                <h3>Systemize</h3>
-                <p>Calls, leads, booking, and admin start moving through one clearer operating path.</p>
-              </div>
-              <span class="process-list__result">Less friction</span>
-            </li>
-            <li class="process-list__item studio-reveal">
-              <span class="process-list__number">05</span>
-              <div>
-                <h3>Improve</h3>
-                <p>Care plans keep the system maintained, measured, and improving as the business grows.</p>
-              </div>
-              <span class="process-list__result">Steady progress</span>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="studio-section studio-section--faq" id="faq">
-        <div class="studio-shell studio-faq">
-          <div class="studio-section__heading studio-reveal">
-            <p class="studio-kicker">Common questions</p>
-            <h2>Before you call.</h2>
-          </div>
-          <div class="studio-reveal">
-            <FAQ items={homepageFAQ} schemaJson={true} />
-          </div>
-        </div>
-      </section>
-
-      <section class="shop-call" id="contact">
-        <div class="shop-call__line" aria-hidden="true"></div>
-        <div class="studio-shell shop-call__inner studio-reveal">
-          <p class="shop-call__poster">Start a conversation</p>
-          <h2>Tell us what your Sudbury business needs to do better.</h2>
-          <p>
-            We will ask a few practical questions and give you a clear read on the next useful step.
-            No obligation. No meeting required.
-          </p>
-          <a href="tel:+17054133705" class="shop-call__number">Call (705) 413-3705</a>
-          <div class="shop-call__secondary">
-            <span>Prefer writing?</span>
-            <a href="/intake">Start an intake <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="studio-footer">
-      <div class="studio-shell studio-footer__inner">
-        <div class="studio-footer__brand">
-          <V16Seal size="30px" />
-          <span>Bertrand Brands</span>
-        </div>
-        <div class="studio-footer__links">
-          <a href="/privacy">Privacy</a>
-          <a href="https://clients.bertrandbrands.ca">Client Portal</a>
-          <a href="https://bertrandgroup.ca">Bertrand Group Canada</a>
-        </div>
-        <p>&copy; {currentYear} Bertrand Brands. Greater Sudbury, Ontario.</p>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__panel" role="dialog" aria-label="Site navigation">
+      <div class="mobile-menu__top"><span class="mobile-menu__eyebrow">Site Signal</span></div>
+      <div class="mobile-menu__list">
+        <a href="#services"><span class="num">01</span><span>Services</span><span class="go">VIEW</span></a>
+        <a href="#work"><span class="num">02</span><span>Work</span><span class="go">VIEW</span></a>
+        <a href="#about"><span class="num">03</span><span>Who you're calling</span><span class="go">VIEW</span></a>
+        <a href="#process"><span class="num">04</span><span>How it works</span><span class="go">VIEW</span></a>
+        <a href="#contact"><span class="num">05</span><span>Contact</span><span class="go">OPEN</span></a>
       </div>
-      <VersionStamp />
-    </footer>
+    </div>
   </div>
 
+  <main id="main-content">
+    <section class="hero">
+      <div class="heroglow"></div>
+      <div class="glasshero">
+        <div>
+          <h1 class="rise" style="--rd:270ms">
+            Make your business easier to <span class="hi">find, trust, and run.</span>
+          </h1>
+          <p class="lede rise" style="--rd:180ms">
+            We build websites for Sudbury businesses, and the working systems behind them: intake,
+            call flow, project records, and tools that keep the work moving. Built once. Maintained
+            to last.
+          </p>
+          <div class="cta rise" style="--rd:90ms">
+            <a class="btn solid" href="/intake">Get a clear quote</a>
+            <a class="btn ghost" href="tel:+17054133705">Call the studio</a>
+          </div>
+          <div class="meta rise" style="--rd:0ms">Sudbury · bertrandbrands.ca · 705·413·3705</div>
+        </div>
+        <div class="heromark rise" style="--rd:200ms">
+          <div class="hero-system" aria-label="Find, trust, and run diagnostic">
+            <span class="system-orbit"><span class="system-core"></span></span>
+            <div class="system-rows">
+              <span class="system-row"><span>01</span><strong>Find</strong><i></i></span>
+              <span class="system-row"><span>02</span><strong>Trust</strong><i></i></span>
+              <span class="system-row"><span>03</span><strong>Run</strong><i></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF · Job 26-04 -->
+    <section class="band proof" id="work">
+      <div class="proofglow"></div>
+      <div class="band-in">
+        <div class="wo-head">
+          <span class="jobstamp">JOB 26-04</span><span class="wo-type">Client work · Greater Sudbury</span>
+        </div>
+        <div class="proof-grid">
+          <div class="proof-copy">
+            <h2>NCP Electrical</h2>
+            <p class="lede2">
+              NCP Electrical was winning work through reputation, referrals, and a personal cell
+              number. They needed a real web presence, a clearer path for quote requests, and a
+              foundation for the systems behind future growth.
+            </p>
+            <div class="chips">
+              <span>Electrical contractor</span><span>Website Foundation</span><span>Live 2026</span>
+            </div>
+            <p class="outcome">
+              Shown with the owner's permission. Numbers get published when they exist, not before.
+              The site is live, Google has a clearer business to index, and customers have an
+              obvious path to call.
+            </p>
+          </div>
+          <div class="exhibits">
+            <figure class="plate">
+              <Image
+                src={ncpBefore}
+                alt="Before: NCP Electrical's old website, a coming-soon placeholder with no services or contact path"
+                widths={[640, 1152]}
+                sizes="(max-width: 820px) 96vw, 560px"
+                loading="lazy"
+              />
+              <figcaption>26-04 · BEFORE</figcaption>
+            </figure>
+            <figure class="plate">
+              <Image
+                src={ncpAfter}
+                alt="After: NCP Electrical's new website homepage, showing services from homes to underground mines, service area, and a call button"
+                widths={[640, 1152]}
+                sizes="(max-width: 820px) 96vw, 560px"
+                loading="lazy"
+              />
+              <figcaption>26-04 · AFTER</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="band" id="services">
+      <span id="packages" aria-hidden="true"></span>
+      <div class="band-in">
+        <h2>Three clear scopes</h2>
+        <p class="sec-intro">
+          Most businesses start with a Website Foundation. Larger scopes exist when the problem is
+          not just the website, but the way inquiries, records, and operations move behind it.
+        </p>
+        <div class="doors">
+          <a class="door" href="/services/website-foundation">
+            <span class="dn">01</span>
+            <h3>Website Foundation</h3>
+            <p>A credible website that explains the work, loads fast, and makes calling or requesting a quote obvious.</p>
+            <span class="go">VIEW SCOPE</span><span class="edge"></span>
+          </a>
+          <a class="door" href="/services/lead-system">
+            <span class="dn">02</span>
+            <h3>Website + Lead System</h3>
+            <p>Quote intake, booking, tracking, and follow-up shaped into one customer path.</p>
+            <span class="go">VIEW SCOPE</span><span class="edge"></span>
+          </a>
+          <a class="door" href="/services/business-systems">
+            <span class="dn">03</span>
+            <h3>Custom Business Systems</h3>
+            <p>Private portals and internal tools for jobs, records, tasks, documents, and team visibility.</p>
+            <span class="go">VIEW SCOPE</span><span class="edge"></span>
+          </a>
+        </div>
+        <div class="svc-cta">
+          <span>Tell us what needs to work better:</span>
+          <a class="p" href="/intake">Get a clear quote</a>
+          <a class="g" href="tel:+17054133705">Call the studio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO YOU'RE CALLING -->
+    <section class="band who" id="about">
+      <div class="whoglow"></div>
+      <div class="band-in">
+        <div class="who-grid">
+          <figure class="plate portrait">
+            <Image
+              src={scottPortrait}
+              alt="Scott Bertrand, owner of Bertrand Brands in Sudbury, smiling"
+              class="portrait-img"
+              widths={[320, 640]}
+              sizes="300px"
+              loading="lazy"
+            />
+            <figcaption>SCOTT BERTRAND · SUDBURY</figcaption>
+          </figure>
+          <div>
+            <h2>Who you're calling</h2>
+            <p class="sec-intro">
+              You talk directly with Scott Bertrand, the person responsible for strategy, design
+              direction, and the client relationship. Deeper systems work is scoped around stable
+              architecture, data, security, and maintainability from the start.
+            </p>
+            <p class="sec-intro" style="margin-top:14px">
+              No account managers. No call centre. Most of the work happens async by email and
+              text, with calls when they are useful. You always know where things stand.
+            </p>
+            <div class="cta" style="margin-top:26px">
+              <a class="btn solid" href="tel:+17054133705">Call 705·413·3705</a>
+              <a class="btn ghost" href="mailto:hello@bertrandgroup.ca">hello@bertrandgroup.ca</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="band" id="process">
+      <div class="band-in">
+        <h2>How it works</h2>
+        <p class="sec-intro">Five plain-language steps from current problem to working system.</p>
+        <div class="steps">
+          <div class="step"><span class="dn">01</span><h3>Talk</h3><p>A short call, or a few lines by email. We work out if we are a fit.</p></div>
+          <div class="step"><span class="dn">02</span><h3>Scope</h3><p>You get a fixed price and a date, in writing. No hourly billing.</p></div>
+          <div class="step"><span class="dn">03</span><h3>Build</h3><p>We build the agreed scope and keep the work visible as it moves.</p></div>
+          <div class="step"><span class="dn">04</span><h3>Launch</h3><p>We go through it together, then it goes live.</p></div>
+          <div class="step"><span class="dn">05</span><h3>Stand behind it</h3><p>After launch, you keep the same direct relationship for fixes, support, and next moves.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMON QUESTIONS -->
+    <section class="band" id="faq">
+      <div class="band-in">
+        <h2>Common questions</h2>
+        <div class="faq">
+          {homepageFAQ.map((f) => (
+            <details>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSE -->
+    <section class="band close" id="contact">
+      <div class="closeglow"></div>
+      <div class="band-in close-in">
+        <h2 class="close-h">Tell us what needs to <span class="hi">work better.</span></h2>
+        <p class="sec-intro" style="margin-inline:auto">
+          Call the studio, or send a few lines by email. We will tell you straight if we are not
+          the right fit.
+        </p>
+        <div class="cta close-cta">
+          <a class="btn solid" href="/intake">Get a clear quote</a>
+          <a class="btn ghost" href="tel:+17054133705">705·413·3705</a>
+        </div>
+        <div class="close-rule"></div>
+        <div class="meta">Bertrand Brands · Sudbury · Call or email</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="portal">
+    <span>© {currentYear} Bertrand Brands · a division of Bertrand Group Canada</span>
+    <span class="sep">·</span>
+    <a href="https://clients.bertrandbrands.ca" rel="noopener noreferrer">Client Portal</a>
+    <span class="sep">·</span>
+    <a href="/privacy">Privacy</a>
+    <VersionStamp />
+  </footer>
+
   <script is:inline>
-    (function () {
-      var html = document.documentElement;
-      var body = document.body;
-      var intro = document.querySelector('.intro');
-      var header = document.querySelector('.header');
-      var logo = document.querySelector('.header__logo');
-      var params = new URLSearchParams(location.search);
-      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
 
-      function revealPage() {
-        if (header) header.classList.add('visible', 'lights-on');
-        if (logo) logo.classList.add('show-text');
-        body.classList.add('home-ready', 'intro-complete', 'intro-scrolled');
+    // The dot mask is generated in px from the seal's measured size. A fluid seal must therefore
+    // REPAINT its mask whenever that size changes, or the B keeps the geometry of the old box.
+    function paintMask(el){
+      const field=el.querySelector('.lfield'); if(!field) return;
+      const S=el.offsetWidth; if(!S) return;
+      const u=S/214, cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u), R=10*u;
+      const mask=[];
+      for(let r=0;r<7;r++)for(const c of ON[r]) mask.push(`radial-gradient(circle ${R}px at ${cols[c]}px ${rows[r]}px,#000 72%,transparent 74%)`);
+      field.style.webkitMaskImage=field.style.maskImage=mask.join(',');
+    }
+    function makeSeal(el, glow, boot){
+      if(!el) return;
+      if(glow){
+        const g2=document.createElement('div'); g2.className='lglow2'; el.appendChild(g2);
+        const g=document.createElement('div'); g.className='lglow'; el.appendChild(g);
       }
-
-      function completeIntro() {
-        try { sessionStorage.setItem('bb_intro_seen', '1'); } catch (e) {}
-        html.classList.add('no-intro');
-        body.classList.remove('intro-playing');
-        revealPage();
-        if (intro && intro.parentNode) intro.remove();
-        if (params.has('skip')) history.replaceState(null, '', '/');
+      const core=document.createElement('div'); core.className='core';
+      const field=document.createElement('div'); field.className='lfield';
+      field.innerHTML='<span class="lblob a"></span><span class="lblob v"></span><span class="lblob b"></span>';
+      core.appendChild(field); el.appendChild(core);
+      if(boot){
+        const orbit=document.createElement('div');orbit.className='lrim-deposit';el.appendChild(orbit);
+        const rt=document.createElement('div');rt.className='lrim-trace';el.appendChild(rt);
+        const rs=document.createElement('div');rs.className='lrim-steady';el.appendChild(rs);
       }
+      const ring=document.createElement('div'); ring.className='ring'; el.appendChild(ring);
+      paintMask(el);
+      if(window.ResizeObserver) new ResizeObserver(()=>paintMask(el)).observe(el);
+    }
+    makeSeal(document.getElementById('navSeal'), true, true);
+    const hdr=document.getElementById('hdr');
 
-      if (html.classList.contains('no-intro') || reducedMotion || !intro) {
-        completeIntro();
-      } else {
-        try { sessionStorage.setItem('bb_intro_seen', '1'); } catch (e) {}
-        body.classList.add('intro-playing');
-        document.fonts.ready.then(function () {
-          requestAnimationFrame(function () { intro.classList.add('intro--animate'); });
-        });
+    const menuButton=document.querySelector('.menu-signal');
+    const mobileMenu=document.getElementById('mobileMenu');
+    const menuLinks=[...mobileMenu.querySelectorAll('a')];
+    function setMenu(open){
+      document.body.classList.toggle('menu-open',open);
+      hdr.classList.toggle('menu-ready',open || scrollY > 22);
+      menuButton.setAttribute('aria-expanded',String(open));
+      menuButton.setAttribute('aria-label',open?'Close site navigation':'Open site navigation');
+      mobileMenu.setAttribute('aria-hidden',String(!open));
+      if(!open) condense();
+    }
+    menuButton.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+    menuLinks.forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+    mobileMenu.addEventListener('click',event=>{if(event.target===mobileMenu)setMenu(false)});
+    addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});
 
-        window.setTimeout(function () {
-          intro.classList.add('intro--static', 'intro--hidden');
-          body.classList.remove('intro-playing');
-          revealPage();
-          window.setTimeout(function () {
-            if (intro && intro.parentNode) intro.remove();
-          }, 1000);
-        }, 4000);
-      }
-
-      window.addEventListener('pageshow', function (event) {
-        if (event.persisted) completeIntro();
+    // dark-only: no theme resolution, no toggle, no storage. The studio is always at night.
+    // condense: scroll-linked progress, not a threshold. No trigger point means nothing can flicker,
+    // and the header reverses exactly with the user's scroll. rAF-throttled; smoothstep-eased.
+    const RANGE=110, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    let ticking=false;
+    function condense(){
+      if(ticking)return; ticking=true;
+      requestAnimationFrame(()=>{
+        const t=Math.min(1,Math.max(0,scrollY/RANGE));
+        const p=reduce.matches?(t>.5?1:0):t*t*(3-2*t); // smoothstep
+        hdr.style.setProperty('--p',p.toFixed(4));
+        hdr.classList.toggle('menu-ready',p>.14 || document.body.classList.contains('menu-open'));
+        document.documentElement.style.setProperty('--hp',p.toFixed(4));
+        ticking=false;
       });
+    }
+    addEventListener('scroll',condense,{passive:true});
+    condense();
+
+    // ===== cinematic intro (runs only if the sync gate armed it) =====
+    (()=>{
+      const html=document.documentElement;
+      if(!html.classList.contains('intro-run'))return;
+      const intro=document.getElementById('intro');
+      const sealW=document.getElementById('introSealW');
+      makeSeal(document.getElementById('introSeal'),true,true);
+      let done=false;
+      const finish=()=>{ if(done)return; done=true;
+        html.classList.remove('intro-run','intro-leave');
+        intro.remove();
+      };
+      const leave=()=>{ if(done||html.classList.contains('intro-leave'))return;
+        // FLIP: fly the emblem home into the header crest, measured, not guessed.
+        // The crest is measured WHILE .hdr-in still carries its .rise translateY pre-state,
+        // so subtract that offset or the seal lands exactly that far below its true home.
+        const from=sealW.getBoundingClientRect();
+        const to=document.getElementById('navSeal').getBoundingClientRect();
+        const hdrT=getComputedStyle(document.querySelector('.hdr-in')).transform;
+        const riseY=hdrT&&hdrT!=='none'?new DOMMatrixReadOnly(hdrT).f:0;
+        sealW.style.transform=
+          `translate(${(to.left+to.width/2)-(from.left+from.width/2)}px,`+
+          `${(to.top+to.height/2)-riseY-(from.top+from.height/2)}px) scale(${to.width/from.width})`;
+        html.classList.add('intro-leave');   // overlay releases, page begins its bottom-up draw
+        html.classList.remove('intro-run');  // scroll stays locked via .intro-leave until finish
+        setTimeout(finish,1150);
+      };
+      setTimeout(leave,2450);                          // after the boot has performed
+      intro.addEventListener('click',leave);           // a tap always hurries it along
+      addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
+      addEventListener('pageshow',e=>{if(e.persisted)finish()}); // bfcache: never a frozen frame
     })();
 
-    (function () {
-      var toggle = document.querySelector('.header__toggle');
-      var nav = document.querySelector('.header__nav');
-      if (!toggle || !nav) return;
-      var closeTimer = 0;
-      var openFrame = 0;
-      var drawerMotionMs = 680;
-      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      function shouldUseDrawerNav() {
-        return window.innerWidth <= 1024 ||
-          (window.innerWidth <= 1366 && document.documentElement.getAttribute('data-experience') === 'app');
-      }
-
-      function finishClose() {
-        nav.classList.remove('is-open', 'is-rendered', 'is-closing');
-        document.body.style.overflow = '';
-      }
-
-      function openMenu() {
-        window.clearTimeout(closeTimer);
-        window.cancelAnimationFrame(openFrame);
-        nav.classList.remove('is-closing');
-        nav.classList.add('is-rendered');
-        toggle.classList.add('is-open');
-        toggle.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
-
-        openFrame = window.requestAnimationFrame(function () {
-          nav.classList.add('is-open');
+    // ===== scroll float-in (additive — structurally unable to gate content) =====
+    (()=>{
+      if(reduce.matches || !('IntersectionObserver' in window)) return;
+      // [selector, per-sibling stagger ms] — hero and header are never touched
+      const SETS=[
+        ['.wo-head',0],['.proof-copy',0],['.exhibits .plate',110],
+        ['#services .band-in > h2',0],['#services .sec-intro',0],['.door',90],['.svc-cta',0],
+        ['.portrait',0],['#about .who-grid > div:last-child > *',80],
+        ['#process .band-in > h2',0],['#process .sec-intro',0],['.step',70],
+        ['#faq .band-in > h2',0],['.faq details',70],
+        ['.close-in > *',80]
+      ];
+      const pending=new Set();
+      const reveal=el=>{
+        el.classList.remove('fl-pre');
+        pending.delete(el); io.unobserve(el);
+        // hand transitions back to the component once the float lands. transitionend can
+        // legitimately never fire (reduced-motion toggled mid-session cancels transitions),
+        // so cancel + a worst-case timeout (750ms + 320ms max stagger + slack) back it up.
+        const done=()=>el.classList.remove('fl');
+        el.addEventListener('transitionend',done,{once:true});
+        el.addEventListener('transitioncancel',done,{once:true});
+        setTimeout(done,1200);
+      };
+      const io=new IntersectionObserver(entries=>{
+        for(const e of entries) if(e.isIntersecting) reveal(e.target);
+      },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+      for(const [sel,step] of SETS){
+        document.querySelectorAll(sel).forEach((el,i)=>{
+          // anything visible at setup is left alone — the guard line must be the TRUE fold
+          // (a .9 factor blanked content sitting in the bottom 10% of the viewport at rest)
+          if(el.getBoundingClientRect().top <= innerHeight) return;
+          el.style.setProperty('--fld',(Math.min(i,6)*step)+'ms');
+          el.classList.add('fl','fl-pre');
+          pending.add(el); io.observe(el);
         });
       }
-
-      function closeMenu(options) {
-        options = options || {};
-        window.clearTimeout(closeTimer);
-        window.cancelAnimationFrame(openFrame);
-        if (!nav.classList.contains('is-rendered')) {
-          finishClose();
-          return;
-        }
-
-        nav.classList.add('is-closing');
-        toggle.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-
-        if (options.immediate || reducedMotion.matches) {
-          finishClose();
-          return;
-        }
-
-        closeTimer = window.setTimeout(finishClose, drawerMotionMs);
-      }
-
-      toggle.addEventListener('click', function () {
-        if (nav.classList.contains('is-open') && !nav.classList.contains('is-closing')) {
-          closeMenu();
-          return;
-        }
-
-        openMenu();
-      });
-
-      nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', closeMenu);
-      });
-
-      nav.addEventListener('click', function (event) {
-        if (event.target === nav) closeMenu();
-      });
-
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') closeMenu();
-      });
-
-      window.addEventListener('resize', function () {
-        if (!shouldUseDrawerNav()) closeMenu({ immediate: true });
-      }, { passive: true });
-    })();
-
-    (function () {
-      var elements = document.querySelectorAll('.studio-reveal');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        elements.forEach(function (element) { element.classList.add('is-visible'); });
-        return;
-      }
-
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.01, rootMargin: '0px 0px 14% 0px' });
-
-      elements.forEach(function (element) { observer.observe(element); });
+      // watchdog: if the observer ever misses, anything reached or scrolled past gets revealed.
+      // Started on first scroll — nothing armed can be on screen before then (guard above),
+      // and this way a visitor who never scrolls never pays for an idle interval.
+      let guard=null;
+      addEventListener('scroll',()=>{
+        if(guard!==null) return;
+        guard=setInterval(()=>{
+          if(!pending.size){clearInterval(guard);return}
+          for(const el of [...pending]){
+            // anything at OR ABOVE the fold has been reached or flick-scrolled past — it must be
+            // visible for the trip back up. Only strictly-below-the-fold elements stay armed.
+            if(el.getBoundingClientRect().top<innerHeight) reveal(el);
+          }
+        },1500);
+      },{once:true,passive:true});
     })();
   </script>
 
