@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V16 asset system · Bertrand Brands</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--head:"aktiv-grotesk",sans-serif;--body:"kepler-std",Georgia,serif;--mono:'Geist',monospace;--cool:#E8F0FF}
+  body{background:#0f0f12;color:#EDEBE5;font-family:var(--head);-webkit-font-smoothing:antialiased;padding:44px}
+  .pagehdr{max-width:1120px;margin:0 auto 30px}
+  .pagehdr h1{font-weight:700;font-size:24px;letter-spacing:-.01em}
+  .pagehdr p{color:#9a958c;font-size:14px;margin-top:6px;font-family:var(--mono)}
+  .grid{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start}
+  .item .cap{font-family:var(--mono);font-size:11px;color:#8a857c;margin-bottom:9px;letter-spacing:.02em}
+  .item .cap b{color:#cfcabf;font-weight:600}
+
+  /* dark canvas w/ static atmospheric accent */
+  .canvas{position:relative;overflow:hidden;
+    background:
+      radial-gradient(42% 52% at 20% 30%, rgba(224,150,60,.20), transparent 70%),
+      radial-gradient(40% 50% at 42% 18%, rgba(150,110,230,.17), transparent 70%),
+      radial-gradient(46% 56% at 28% 58%, rgba(70,120,235,.16), transparent 70%),
+      radial-gradient(120% 100% at 50% 40%, #141319, #08080b 78%)}
+
+  /* seal */
+  .seal{position:relative;border-radius:50%;flex:0 0 auto;
+    background:radial-gradient(circle at 50% 40%,#25262c,#191a1f 74%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -2px 6px rgba(0,0,0,.45)}
+  .seal::before{content:"";position:absolute;inset:20%;border-radius:50%;z-index:1;
+    border:1px solid rgba(222,235,255,.22);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15)}
+  .dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;z-index:2}
+
+  .wm{font-family:var(--head);font-weight:700;letter-spacing:-.01em;color:#F4F8FF;
+    text-shadow:0 0 4px rgba(232,240,255,.5),0 0 12px rgba(200,222,255,.38)}
+  .hi{background:linear-gradient(96deg,#E3A048,#AC80DC 52%,#5E86D6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .kline{font-family:var(--body);color:#c3beb4}
+  .meta{font-family:var(--mono);color:#8f8a80}
+</style>
+</head>
+<body>
+<div class="pagehdr">
+  <h1>V16 asset system — core set</h1>
+  <p>studio-at-night master versions · day variants + exact-size exports to follow</p>
+</div>
+
+<div class="grid">
+
+  <!-- Avatar 1:1 -->
+  <div class="item">
+    <div class="cap"><b>Profile / logo</b> · 1:1 · GBP·FB·IG·TikTok·Yelp·YP·Ads</div>
+    <div class="canvas" style="width:260px;height:260px;display:flex;align-items:center;justify-content:center">
+      <div class="seal" id="avatarSeal" style="width:150px;height:150px"></div>
+    </div>
+  </div>
+
+  <!-- Wide logo 4:1 -->
+  <div class="item">
+    <div class="cap"><b>Wide logo</b> · 4:1 · Google Ads</div>
+    <div class="canvas" style="width:520px;height:130px;display:flex;align-items:center;gap:20px;padding:0 34px">
+      <div class="seal" id="wideSeal" style="width:74px;height:74px"></div>
+      <div class="wm" style="font-size:30px">Bertrand Brands</div>
+    </div>
+  </div>
+
+  <!-- Cover 16:9 -->
+  <div class="item">
+    <div class="cap"><b>Cover / banner</b> · 16:9 · GBP·FB·Yelp·YP header</div>
+    <div class="canvas" style="width:600px;height:337px;padding:44px 48px;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px">
+        <div class="seal" id="coverSeal" style="width:60px;height:60px"></div>
+        <div class="wm" style="font-size:23px">Bertrand Brands</div>
+      </div>
+      <div style="font-family:var(--head);font-weight:700;font-size:34px;line-height:1.06;letter-spacing:-.02em;max-width:15ch;color:#F3F1EB">
+        Digital foundations your business can <span class="hi">operate on.</span></div>
+      <div class="kline" style="font-size:16px;margin-top:14px">Websites · lead systems · business tools — Sudbury</div>
+    </div>
+  </div>
+
+  <!-- Square post 1:1 -->
+  <div class="item">
+    <div class="cap"><b>Square post</b> · 1:1 · IG·FB feed</div>
+    <div class="canvas" style="width:360px;height:360px;padding:38px;display:flex;flex-direction:column;justify-content:space-between">
+      <div class="seal" id="postSeal" style="width:52px;height:52px"></div>
+      <div style="font-family:var(--head);font-weight:700;font-size:33px;line-height:1.08;letter-spacing:-.02em;color:#F3F1EB">
+        Easier to <span class="hi">find, trust,<br>and run.</span></div>
+      <div class="meta" style="font-size:12px">bertrandbrands.ca · 705·413·3705</div>
+    </div>
+  </div>
+
+  <!-- Story 9:16 -->
+  <div class="item">
+    <div class="cap"><b>Story / Reel</b> · 9:16 · IG·TikTok</div>
+    <div class="canvas" style="width:203px;height:360px;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between">
+      <div class="seal" id="storySeal" style="width:46px;height:46px"></div>
+      <div style="font-family:var(--head);font-weight:700;font-size:27px;line-height:1.08;letter-spacing:-.02em;color:#F3F1EB">
+        Built once.<br><span class="hi">Maintained to last.</span></div>
+      <div class="meta" style="font-size:11px">Sudbury · bertrandbrands.ca</div>
+    </div>
+  </div>
+
+  <!-- Ad image 1.91:1 -->
+  <div class="item">
+    <div class="cap"><b>Ad image</b> · 1.91:1 · Google Ads landscape</div>
+    <div class="canvas" style="width:540px;height:283px;padding:38px 44px;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:flex;align-items:center;gap:13px;margin-bottom:16px">
+        <div class="seal" id="adSeal" style="width:44px;height:44px"></div>
+        <div class="wm" style="font-size:18px">Bertrand Brands</div>
+      </div>
+      <div style="font-family:var(--head);font-weight:700;font-size:29px;line-height:1.08;letter-spacing:-.02em;max-width:16ch;color:#F3F1EB">
+        Website design for Sudbury businesses.</div>
+      <div class="kline" style="font-size:15px;margin-top:10px">Foundations you can build on — from $2,500.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  const POOLS=[[0.16,0.16,[231,162,74]],[0.86,0.20,[140,107,230]],[0.50,0.94,[53,133,238]]];
+  function mix(nx,ny){let ws=0,r=0,g=0,b=0;for(const[px,py,col]of POOLS){const dx=nx-px,dy=ny-py,dist=Math.sqrt(dx*dx+dy*dy),w=1/Math.pow(dist+0.05,2.4);ws+=w;r+=col[0]*w;g+=col[1]*w;b+=col[2]*w;}return`rgb(${Math.round(r/ws)},${Math.round(g/ws)},${Math.round(b/ws)})`;}
+  function build(seal){
+    const S=seal.offsetWidth, u=S/214;
+    const cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u);
+    const ds=18*u;
+    for(let r=0;r<7;r++)for(const c of ON[r]){
+      const i=document.createElement('i'); i.className='dot';
+      i.style.left=cols[c]+'px'; i.style.top=rows[r]+'px'; i.style.width=i.style.height=ds+'px';
+      i.style.background=mix(c/4, r/6);
+      seal.appendChild(i);
+    }
+  }
+  ['avatarSeal','wideSeal','coverSeal','postSeal','storySeal','adSeal'].forEach(id=>build(document.getElementById(id)));
+</script>
+</body>
+</html>

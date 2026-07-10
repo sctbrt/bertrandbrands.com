@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V16 — dots, moving gradient · Bertrand Brands</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--mono:'Geist',monospace}
+  body{background:radial-gradient(120% 90% at 50% 40%,#141319 0,#08080b 76%);color:#EDEBE5;
+    font-family:"aktiv-grotesk",sans-serif;-webkit-font-smoothing:antialiased;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:60px}
+  .stage{position:relative;width:360px;height:360px;display:flex;align-items:center;justify-content:center}
+  .glow2{position:absolute;width:640px;height:640px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+    filter:blur(96px);opacity:.6;
+    background:radial-gradient(circle,rgba(150,110,230,.42),rgba(70,120,235,.22) 46%,transparent 68%);animation:glowDrift 26s ease-in-out infinite}
+  .glow{position:absolute;width:440px;height:440px;left:50%;top:50%;z-index:0;pointer-events:none;filter:blur(56px);opacity:.95;transform:translate(-50%,-50%);
+    background:radial-gradient(35% 38% at 30% 32%,rgba(238,164,74,.66),transparent 60%),
+              radial-gradient(35% 38% at 74% 32%,rgba(162,122,242,.6),transparent 60%),
+              radial-gradient(44% 44% at 50% 82%,rgba(82,134,248,.58),transparent 62%);animation:glowDrift 20s ease-in-out infinite}
+  @keyframes glowDrift{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+
+  .seal{position:relative;width:280px;height:280px;border-radius:50%;z-index:2;
+    background:radial-gradient(circle at 50% 42%,#26272e,#131418 84%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.06),inset 0 -4px 14px rgba(0,0,0,.5),0 20px 50px -18px #000}
+  .seal .ring{position:absolute;inset:20%;border-radius:50%;border:1px solid rgba(222,235,255,.2);z-index:3}
+  .grid{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+
+  /* crisp dots mask a field of three drifting colour pools */
+  .field{position:absolute;inset:0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    background:linear-gradient(122deg,#A5763B,#6A57A8 50%,#356FBE)}
+  .blob{position:absolute;border-radius:50%;filter:blur(22px)}
+  .blob.a{width:74%;height:72%;left:-12%;top:-10%;background:radial-gradient(circle,#F3AF57 12%,transparent 64%);animation:ba 15s ease-in-out infinite}
+  .blob.v{width:66%;height:66%;right:-12%;top:-8%;background:radial-gradient(circle,#9C79EC 12%,transparent 64%);animation:bv 19s ease-in-out infinite -4s}
+  .blob.b{width:80%;height:74%;left:14%;bottom:-18%;background:radial-gradient(circle,#3E8CF2 12%,transparent 64%);animation:bb 17s ease-in-out infinite -8s}
+  @keyframes ba{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(12%,7%) scale(1.09)}66%{transform:translate(-5%,11%) scale(.95)}}
+  @keyframes bv{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-9%,9%) scale(1.07)}66%{transform:translate(7%,-5%) scale(.94)}}
+  @keyframes bb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(9%,-9%) scale(1.06)}66%{transform:translate(-7%,5%) scale(1.02)}}
+  @media(prefers-reduced-motion:reduce){.blob,.glow{animation:none}}
+
+  .cap{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:#8a857c;text-align:center}
+  .cap b{color:#cfcabf;font-weight:600}
+  .controls{display:flex;gap:8px;align-items:center}
+  .rb{font-family:var(--mono);font-size:11px;padding:7px 13px;border-radius:20px;cursor:pointer;border:1px solid rgba(255,255,255,.16);background:transparent;color:#9a958c}
+  .rb.on{border-color:#b7a6ff;color:#d8ccff}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow2"></div>
+    <div class="glow"></div>
+    <div class="seal"><div class="grid"><div class="field" id="field"><span class="blob a"></span><span class="blob v"></span><span class="blob b"></span></div></div><div class="ring"></div></div>
+  </div>
+  <div class="cap"><b>Crisp dots · three colour pools drift behind them.</b><br>amber, violet &amp; blue always present — the spectrum flows through the B.</div>
+  <div class="controls"><span class="cap">speed:</span>
+    <button class="rb" data-m="1.7">slow</button>
+    <button class="rb on" data-m="1">medium</button>
+    <button class="rb" data-m="0.6">lively</button>
+  </div>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  const S=280, u=S/214;
+  const cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u);
+  const ds=20*u, R=ds*0.5;
+  const mask=[];
+  for(let r=0;r<7;r++)for(const c of ON[r]) mask.push(`radial-gradient(circle ${R}px at ${cols[c]}px ${rows[r]}px,#000 72%,transparent 74%)`);
+  const field=document.getElementById('field');
+  field.style.webkitMaskImage=field.style.maskImage=mask.join(',');
+  const base={a:15,v:19,b:17};
+  document.querySelectorAll('.rb').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.rb').forEach(x=>x.classList.remove('on')); btn.classList.add('on');
+    const m=parseFloat(btn.dataset.m);
+    document.querySelector('.blob.a').style.animationDuration=(base.a*m)+'s';
+    document.querySelector('.blob.v').style.animationDuration=(base.v*m)+'s';
+    document.querySelector('.blob.b').style.animationDuration=(base.b*m)+'s';
+  }));
+</script>
+</body>
+</html>

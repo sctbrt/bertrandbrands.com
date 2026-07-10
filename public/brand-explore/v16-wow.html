@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V16 — cinematic seal · Bertrand Brands</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--head:"aktiv-grotesk",sans-serif;--mono:'Geist',monospace;
+    --field:
+      radial-gradient(52% 58% at 18% 28%, #E7A24A, transparent 60%),
+      radial-gradient(48% 54% at 78% 26%, #8C6BE6, transparent 58%),
+      radial-gradient(58% 64% at 48% 88%, #3585EE, transparent 64%),
+      linear-gradient(122deg, #D48E42 0%, #8A6AD4 48%, #3A82E6 100%);
+    --fieldV:
+      radial-gradient(52% 58% at 18% 28%, #DC9A4E, transparent 60%),
+      radial-gradient(48% 54% at 78% 28%, #8668CC, transparent 58%),
+      radial-gradient(58% 64% at 48% 88%, #4184DC, transparent 64%),
+      linear-gradient(122deg, #C98A46, #8266C2 48%, #3E7FD2)}
+  body{background:#050507;color:#EDEBE5;font-family:var(--head);-webkit-font-smoothing:antialiased;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:60px}
+  .stage{position:relative;width:440px;height:440px;display:flex;align-items:center;justify-content:center}
+
+  .glow-out{position:absolute;inset:60px;border-radius:50%;z-index:1;opacity:0;filter:blur(16px);
+    background:radial-gradient(circle, rgba(150,110,230,.32), transparent 62%)}
+
+  .seal{position:relative;width:300px;height:300px;border-radius:50%;z-index:2;
+    background:radial-gradient(circle at 50% 40%,#25262c,#14151a 76%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.07),inset 0 -4px 14px rgba(0,0,0,.5),0 24px 60px -20px #000}
+  .seal::after{content:"";position:absolute;inset:20%;border-radius:50%;pointer-events:none;z-index:6;
+    border:1px solid rgba(222,235,255,.18);box-shadow:inset 0 0 0 4px rgba(0,0,0,.12)}
+
+  /* traced rim light (spins once, fades) */
+  .rim-trace{position:absolute;inset:-3px;border-radius:50%;z-index:5;opacity:0;
+    background:conic-gradient(from 0deg, transparent 298deg, rgba(224,214,255,.65) 338deg, #ffffff 352deg, transparent 360deg);
+    -webkit-mask:radial-gradient(circle, transparent 66%, #000 69%, #000 73%, transparent 75%);
+    mask:radial-gradient(circle, transparent 66%, #000 69%, #000 73%, transparent 75%)}
+  /* steady rim light (settles, stays) */
+  .rim-steady{position:absolute;inset:0;border-radius:50%;z-index:5;opacity:0;pointer-events:none;
+    box-shadow:0 0 0 1px rgba(214,204,255,.4), 0 0 16px 2px rgba(178,150,255,.4), inset 0 0 12px rgba(190,160,255,.22)}
+
+  .grid{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:3}
+  .field{position:absolute;inset:0;background-size:150% 150%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:0}
+  .field.spec{background-image:var(--field)}
+  .field.vio{background-image:var(--fieldV)}
+  .field.halo{filter:blur(2px);opacity:.82}
+  .field.core{filter:brightness(1.28) saturate(1.14)}
+
+  /* emanate */
+  .emanate{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .eblob{position:absolute;left:50%;top:50%;border-radius:50%;filter:blur(74px);mix-blend-mode:screen;opacity:0}
+  .eblob.a{width:340px;height:340px;background:radial-gradient(circle,rgba(224,150,60,.5),transparent 66%)}
+  .eblob.v{width:340px;height:340px;background:radial-gradient(circle,rgba(150,110,230,.5),transparent 66%)}
+  .eblob.b{width:380px;height:380px;background:radial-gradient(circle,rgba(70,120,235,.44),transparent 66%)}
+
+  /* ---------------- cinematic sequence ---------------- */
+  .play .rim-trace{animation:spin 2s cubic-bezier(.4,0,.2,1) .05s, traceLife 2.1s ease .05s forwards}
+  .play .rim-steady{animation:steadyIn 1.5s ease 1.5s forwards, rimBreathe 7s ease-in-out 3s infinite}
+  .play .glow-out{animation:glowIn 1.6s ease 1.4s forwards, gPulse 8s ease-in-out 3.2s infinite}
+
+  .play .eblob.a{animation:emIn 1.4s ease .8s forwards, emCalm 1.7s ease 3s forwards}
+  .play .eblob.b{animation:emIn 1.4s ease .8s forwards, emCalm 1.7s ease 3s forwards}
+  .play .eblob.v{animation:emIn 1.4s ease .8s forwards, emCalmV 1.7s ease 3s forwards}
+
+  .play .field.spec{animation:bloom 1.6s ease-out .7s forwards, drift 22s ease-in-out .7s infinite, specOut 1.6s ease 2.9s forwards}
+  .play .field.vio{animation:vioIn 1.8s ease 3s forwards, drift 26s ease-in-out 3s infinite}
+
+  @keyframes spin{to{transform:rotate(410deg)}}
+  @keyframes traceLife{0%{opacity:0}10%{opacity:1}60%{opacity:1}100%{opacity:0}}
+  @keyframes steadyIn{from{opacity:0}to{opacity:.9}}
+  @keyframes rimBreathe{0%,100%{opacity:.9}50%{opacity:.62}}
+  @keyframes glowIn{from{opacity:0}to{opacity:.85}}
+  @keyframes gPulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.6;transform:scale(1.06)}}
+  @keyframes emIn{from{opacity:0}to{opacity:1}}
+  @keyframes emCalm{to{opacity:.62}}
+  @keyframes emCalmV{to{opacity:.44}}
+  @keyframes bloom{from{opacity:0}to{opacity:1}}
+  @keyframes specOut{to{opacity:0}}
+  @keyframes vioIn{from{opacity:0}to{opacity:1}}
+  @keyframes drift{0%,100%{background-position:22% 32%}30%{background-position:58% 20%}60%{background-position:36% 68%}}
+  @keyframes drfV{0%,100%{transform:translate(-50%,-48%) scale(1)}50%{transform:translate(-52%,-52%) scale(1.06)}}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important}}
+
+  .controls{display:flex;gap:10px;align-items:center}
+  .btn{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:10px 18px;border-radius:22px;cursor:pointer;
+    border:1px solid rgba(180,160,255,.4);background:rgba(180,160,255,.12);color:#e6ddff;font-weight:600}
+  .cap{font-family:var(--mono);font-size:12px;color:#7d786f;letter-spacing:.04em}
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="glow-out"></div>
+    <div class="emanate"><span class="eblob a"></span><span class="eblob v"></span><span class="eblob b"></span></div>
+    <div class="seal">
+      <div class="grid">
+        <div class="field spec halo" id="sh"></div><div class="field spec core" id="sc"></div>
+        <div class="field vio halo" id="vh"></div><div class="field vio core" id="vc"></div>
+      </div>
+      <div class="rim-trace"></div>
+      <div class="rim-steady"></div>
+    </div>
+  </div>
+  <div class="controls"><button class="btn" id="replay">▶ Replay intro</button><span class="cap">spectrum performs → settles to violet + rim light</span></div>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  const S=300, u=S/214;
+  const cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u);
+  const ds=21*u, rCore=ds*0.44, rHalo=ds*0.60;
+  const core=[], halo=[];
+  for(let r=0;r<7;r++)for(const c of ON[r]){
+    const x=cols[c], y=rows[r];
+    core.push(`radial-gradient(circle ${rCore}px at ${x}px ${y}px,#000 60%,transparent 100%)`);
+    halo.push(`radial-gradient(circle ${rHalo}px at ${x}px ${y}px,#000 0%,transparent 100%)`);
+  }
+  const cm=core.join(','), hm=halo.join(',');
+  const set=(id,m)=>{const e=document.getElementById(id);e.style.webkitMaskImage=m;e.style.maskImage=m;};
+  set('sc',cm);set('vc',cm);set('sh',hm);set('vh',hm);
+  const stage=document.getElementById('stage');
+  function play(){ stage.classList.remove('play'); void stage.offsetWidth; stage.classList.add('play'); }
+  document.getElementById('replay').addEventListener('click',play);
+  window.addEventListener('load',()=>setTimeout(play,300));
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type Study — sans headers · serif body · Bertrand Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Spectral:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  @font-face{font-family:'Clash Display';src:url('/fonts/clash-display-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Clash Display';src:url('/fonts/clash-display-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --paper:#F4F0E8; --raise:#FBF8F1; --ink:#22201C; --ink-2:#4f4941; --faint:#8a8073;
+    --line:rgba(34,32,28,.14); --clay:#B5603E; --mono:'Geist',monospace;
+  }
+  body{background:var(--paper);color:var(--ink);font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:56px 48px 96px}
+  .pagehead{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--clay)}
+  .pagehead h1{font-family:'Geist';font-weight:600;font-size:26px;letter-spacing:-.01em;margin-top:10px}
+  .pagehead p{color:var(--ink-2);font-size:15px;margin-top:8px;max-width:64ch;line-height:1.5}
+
+  .row{display:grid;grid-template-columns:180px 1fr;gap:40px;padding:48px 0;border-bottom:1px solid var(--line)}
+  .meta .name{font-family:var(--mono);font-weight:600;font-size:13px}
+  .meta .pair{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:8px;line-height:1.7}
+  .meta .verdict{font-size:12.5px;color:var(--ink-2);margin-top:14px;line-height:1.55}
+  .tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:20px;margin-top:12px}
+  .tag.own{background:#D8E0D2;color:#3d5a34}
+  .tag.mid{background:#E4DECF;color:#6e6450}
+
+  .spec .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+  .spec .h{font-size:34px;line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin-bottom:20px}
+  .spec .body{max-width:60ch}
+  .spec .body p{font-size:18px;line-height:1.62;color:var(--ink-2);margin-bottom:14px}
+  .spec .body p .lead{color:var(--ink)}
+  .spec .ui{display:flex;align-items:center;gap:16px;margin-top:22px}
+  .spec .btn{font-family:'Geist';font-weight:600;background:var(--ink);color:var(--paper);font-size:14px;padding:11px 20px;border-radius:8px}
+  .spec .fig{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;color:var(--faint)}
+
+  /* ---- combos: header sans / body serif ---- */
+  .c-geist-news .h{font-family:'Geist';font-weight:600}
+  .c-geist-news .body p{font-family:'Newsreader',serif}
+
+  .c-clash-news .h{font-family:'Clash Display';font-weight:600}
+  .c-clash-news .body p{font-family:'Newsreader',serif}
+
+  .c-space-spectral .h{font-family:'Space Grotesk',sans-serif;font-weight:600}
+  .c-space-spectral .body p{font-family:'Spectral',serif}
+
+  .c-archivo-source .h{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.01em}
+  .c-archivo-source .body p{font-family:'Source Serif 4',serif}
+
+  @media(max-width:760px){.row{grid-template-columns:1fr;gap:16px}.spec .h{font-size:26px}.spec .body p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pagehead">
+    <div class="kick">Bertrand Brands · Type Study II</div>
+    <h1>Flipped — sans headlines, serif body</h1>
+    <p>The opposite of the usual pairing, so it's more ownable. Body is a real reading block here, because serif-body legibility is the whole bet. Every body serif below is a text serif (drawn for reading), never a display face. The question in each row: does the sans have enough character to lead, and does the serif stay comfortable at paragraph length?</p>
+  </div>
+
+  <!-- 1 -->
+  <div class="row">
+    <div class="meta">
+      <div class="name">1 · Geist → Newsreader</div>
+      <div class="pair">headline: Geist 600<br>body: Newsreader</div>
+      <span class="tag mid">Cleanest · header a touch plain</span>
+      <div class="verdict">Neutral, calm, very legible. Geist up big is tidy but anonymous — safe, not distinctive.</div>
+    </div>
+    <div class="spec c-geist-news">
+      <div class="eyebrow">Who you're calling</div>
+      <div class="h">Digital foundations, built once and built to last.</div>
+      <div class="body">
+        <p><span class="lead">Bertrand Brands is a Sudbury studio building the digital foundations local businesses run on</span> — websites, intake systems, and the internal tools that keep work moving day to day.</p>
+        <p>No open-ended scope, no vague deliverables. You see the price, the timeline, and exactly what you're getting before a single thing starts.</p>
+      </div>
+      <div class="ui"><span class="btn">Get a quote</span><span class="fig">JOB 26‑04 · NCP ELECTRICAL</span></div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="row">
+    <div class="meta">
+      <div class="name">2 · Clash → Newsreader</div>
+      <div class="pair">headline: Clash Display 600<br>body: Newsreader</div>
+      <span class="tag own">Uses your existing head face</span>
+      <div class="verdict">Clash gives the headline real presence and personality; Newsreader keeps the reading warm. Distinctive without a new dependency.</div>
+    </div>
+    <div class="spec c-clash-news">
+      <div class="eyebrow">Who you're calling</div>
+      <div class="h">Digital foundations, built once and built to last.</div>
+      <div class="body">
+        <p><span class="lead">Bertrand Brands is a Sudbury studio building the digital foundations local businesses run on</span> — websites, intake systems, and the internal tools that keep work moving day to day.</p>
+        <p>No open-ended scope, no vague deliverables. You see the price, the timeline, and exactly what you're getting before a single thing starts.</p>
+      </div>
+      <div class="ui"><span class="btn">Get a quote</span><span class="fig">JOB 26‑04 · NCP ELECTRICAL</span></div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="row">
+    <div class="meta">
+      <div class="name">3 · Space Grotesk → Spectral</div>
+      <div class="pair">headline: Space Grotesk 600<br>body: Spectral</div>
+      <span class="tag own">Techy header · calm body</span>
+      <div class="verdict">Space Grotesk carries the Drafting/engineering flavour; Spectral is a screen-built serif that stays composed at length. Cooler, more precise.</div>
+    </div>
+    <div class="spec c-space-spectral">
+      <div class="eyebrow">Who you're calling</div>
+      <div class="h">Digital foundations, built once and built to last.</div>
+      <div class="body">
+        <p><span class="lead">Bertrand Brands is a Sudbury studio building the digital foundations local businesses run on</span> — websites, intake systems, and the internal tools that keep work moving day to day.</p>
+        <p>No open-ended scope, no vague deliverables. You see the price, the timeline, and exactly what you're getting before a single thing starts.</p>
+      </div>
+      <div class="ui"><span class="btn">Get a quote</span><span class="fig">JOB 26‑04 · NCP ELECTRICAL</span></div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="row">
+    <div class="meta">
+      <div class="name">4 · Archivo → Source Serif</div>
+      <div class="pair">headline: Archivo 800<br>body: Source Serif 4</div>
+      <span class="tag mid">Foundation-flavoured · heavier</span>
+      <div class="verdict">Heavy grotesk headline (the Foundation lane) over a neutral, sturdy text serif. Confident and grounded; watch it doesn't get shouty.</div>
+    </div>
+    <div class="spec c-archivo-source">
+      <div class="eyebrow">Who you're calling</div>
+      <div class="h">Digital foundations, built once and built to last.</div>
+      <div class="body">
+        <p><span class="lead">Bertrand Brands is a Sudbury studio building the digital foundations local businesses run on</span> — websites, intake systems, and the internal tools that keep work moving day to day.</p>
+        <p>No open-ended scope, no vague deliverables. You see the price, the timeline, and exactly what you're getting before a single thing starts.</p>
+      </div>
+      <div class="ui"><span class="btn">Get a quote</span><span class="fig">JOB 26‑04 · NCP ELECTRICAL</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

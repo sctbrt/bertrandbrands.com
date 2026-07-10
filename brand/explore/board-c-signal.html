@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap');
+  @font-face{font-family:'Geist';src:url('../../public/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1600px;height:1040px}
+  :root{
+    --ground:#0C0D0F; --ground-2:#15161A;
+    --paper:#F6F3EC; --ink:#16161A;
+    --bone:#F0EEE8; --bone-dim:#A4A6AC;
+    --primary:#D2A04A; --primary-hi:#E6BC6B;
+    --spark:#7B8AA0;
+    --line:rgba(240,238,232,.10);
+  }
+  body{
+    position:relative; overflow:hidden; font-family:'Geist',sans-serif; color:var(--bone);
+    background:
+      radial-gradient(1000px 620px at 26% 22%, rgba(210,160,74,.10), transparent 62%),
+      radial-gradient(820px 560px at 86% 90%, rgba(123,138,160,.07), transparent 60%),
+      linear-gradient(160deg,#0b0c0e,#0C0D0F 55%,#0e0f12);
+    padding:78px 92px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  /* node-dot constellation field */
+  body::before{content:"";position:absolute;inset:0;z-index:0;
+    background-image:radial-gradient(rgba(210,160,74,.10) 1.4px, transparent 1.6px);
+    background-size:46px 46px;}
+  .z{position:relative;z-index:2}
+  .row{display:flex;align-items:flex-start;justify-content:space-between;gap:48px}
+  .eyebrow{font-family:'DM Mono',monospace;font-size:17px;letter-spacing:.24em;text-transform:uppercase;color:#9b8a64}
+  .dir{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--spark);margin-top:6px}
+  .lockup{display:flex;align-items:center;gap:28px;margin-top:32px}
+  .word{font-family:'Instrument Serif',serif;font-weight:500;font-size:78px;letter-spacing:-.01em;color:var(--bone);line-height:1}
+  .tag{font-family:'Instrument Serif',serif;font-size:46px;font-weight:400;font-style:italic;letter-spacing:-.01em;color:#f2f0ea;margin-top:30px}
+  .tag b{color:var(--primary-hi);font-weight:500;font-style:normal}
+
+  /* MARK C — serif B with gold node */
+  .mark{position:relative;width:200px;height:200px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%, rgba(210,160,74,.10), transparent 60%)}
+  .mark.lg{width:232px;height:232px}
+  .mark .b{font-family:'Instrument Serif',serif;font-weight:500;font-size:140px;color:var(--bone);line-height:1}
+  .mark.lg .b{font-size:164px}
+  .mark .node{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--primary);top:30px;right:46px;box-shadow:0 0 18px rgba(210,160,74,.6)}
+  .mark.lg .node{width:21px;height:21px;top:34px;right:54px}
+
+  .panels{display:flex;gap:22px;margin-top:6px}
+  .panel{flex:1;border-radius:8px;border:1px solid var(--line);padding:26px 30px;display:flex;align-items:center;gap:22px}
+  .panel.dark{background:var(--ground-2)}
+  .panel.light{background:var(--paper);border-color:#ddd6c7}
+  .panel .mini{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+  .panel.light .mini{border-color:#ddd6c7}
+  .panel .mini .b{font-family:'Instrument Serif',serif;font-weight:500;font-size:40px}
+  .panel.dark .mini .b{color:var(--bone)} .panel.light .mini .b{color:var(--ink)}
+  .panel .mini .node{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--primary);top:8px;right:13px}
+  .panel .pw{font-family:'Instrument Serif',serif;font-weight:500;font-size:28px;letter-spacing:-.01em}
+  .panel.dark .pw{color:var(--bone)} .panel.light .pw{color:var(--ink)}
+  .panel .note{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;margin-left:auto}
+  .panel.dark .note{color:#74767c}.panel.light .note{color:#928b78}
+
+  .swatches{display:flex;gap:16px;margin-top:4px}
+  .sw{width:188px}
+  .sw .chip{height:74px;border-radius:8px;border:1px solid rgba(255,255,255,.09)}
+  .sw .lbl{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.04em;color:#d3d1ca;margin-top:9px}
+  .sw .nm{font-size:12px;color:#8a8c90;margin-top:2px}
+  .meta{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.02em;color:#a6a8ae;line-height:1.7;margin-top:6px}
+  .meta b{color:var(--bone);font-weight:500}.meta .pr{color:var(--primary-hi)}
+</style>
+</head>
+<body>
+  <div class="row z">
+    <div>
+      <div class="eyebrow">Bertrand Brands · brand direction · Greater Sudbury</div>
+      <div class="dir">Direction C — “Signal”</div>
+      <div class="lockup">
+        <div class="mark"><span class="b">B</span><span class="node"></span></div>
+        <div class="word">Bertrand&nbsp;Brands</div>
+      </div>
+      <div class="tag">Easier to <b>find, trust, and run.</b></div>
+    </div>
+    <div class="mark lg"><span class="b">B</span><span class="node"></span></div>
+  </div>
+
+  <div class="panels z">
+    <div class="panel dark">
+      <div class="mini"><span class="b">B</span><span class="node"></span></div>
+      <div class="pw">Bertrand&nbsp;Brands</div>
+      <div class="note">studio at night</div>
+    </div>
+    <div class="panel light">
+      <div class="mini"><span class="b">B</span><span class="node"></span></div>
+      <div class="pw">Bertrand&nbsp;Brands</div>
+      <div class="note">workshop in daylight</div>
+    </div>
+  </div>
+
+  <div class="z">
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#D2A04A"></div><div class="lbl">#D2A04A</div><div class="nm">Signal Gold — primary</div></div>
+      <div class="sw"><div class="chip" style="background:#E6BC6B"></div><div class="lbl">#E6BC6B</div><div class="nm">Gold — highlight</div></div>
+      <div class="sw"><div class="chip" style="background:#7B8AA0"></div><div class="lbl">#7B8AA0</div><div class="nm">Slate — spark (quiet)</div></div>
+      <div class="sw"><div class="chip" style="background:#F0EEE8"></div><div class="lbl">#F0EEE8</div><div class="nm">Bone — light/text</div></div>
+      <div class="sw"><div class="chip" style="background:#0C0D0F;border-color:rgba(255,255,255,.18)"></div><div class="lbl">#0C0D0F</div><div class="nm">Graphite — ground</div></div>
+    </div>
+    <div class="meta">
+      <b>Type:</b> Fraunces (display + wordmark) · <span class="pr">Geist</span> (body / UI) · DM&nbsp;Mono (figures)<br>
+      <b>Mark:</b> serif B with a single gold node — a system at rest · <b>Pattern:</b> node-dot field (low-opacity constellation) · <b>Voice:</b> calm, declarative, reassuring
+    </div>
+  </div>
+</body>
+</html>

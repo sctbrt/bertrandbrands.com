@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PROTOTYPE: never index — this ships publicly under /brand-explore/ and must not
+     compete with the live homepage. The PORT must NOT carry this tag. -->
+<meta name="robots" content="noindex, nofollow">
+<title>V16 — in action · Bertrand Brands</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('../fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  /* Body = Portada TEXT (TypeTogether), the cut drawn for reading on screens. Low stroke contrast,
+     so the hairlines survive white-on-black at 15px — the thing Kepler could not do here.
+     The plain "portada" display cut stays unused: its finer hairlines reintroduce the problem. */
+  :root{--head:"aktiv-grotesk",sans-serif;--body:"portada-text",Georgia,serif;
+    --body-sm:"portada-text",Georgia,serif;--mono:'Geist',monospace;--cool:#E8F0FF}
+  html{scroll-behavior:smooth}
+  /* the header shrinks its own height on scroll, which moves content above the browser's scroll
+     anchor — Chromium then rewrites scrollY to compensate, re-triggering the condense. Opt out. */
+  /* overflow-x:clip (not hidden — hidden would break position:sticky) contains the blurred
+     ambient glows, which are absolutely positioned and otherwise widen the scroll area */
+  body{font-family:var(--head);-webkit-font-smoothing:antialiased;transition:background .5s,color .5s;overflow-anchor:none;overflow-x:clip}
+  /* DARK ONLY (Jul 9) — one lighting condition, done properly. color-scheme keeps the UA from
+     painting light scrollbars/controls into it. The tri-colour thread: ONE light, sampled at
+     brand hues — never three tier colours. Seams fade at the edges so light never reads as border. */
+  :root{color-scheme:dark;
+    --tri:linear-gradient(90deg,#E7A24A,#8C6BE6 52%,#3585EE);
+    --tri-v:linear-gradient(180deg,#E7A24A,#8C6BE6 52%,#3585EE);
+    --orbit:conic-gradient(from 250deg,rgba(231,162,74,.95),rgba(140,107,230,.95),rgba(53,133,238,.95),transparent 78%);
+    --fade:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+  .night{background:#08080b;color:#EDEBE5}
+
+  /* ===== header — scroll-linked condense (mechanic C, locked Jul 9) =====
+     --p: 0 = stacked crest, 1 = condensed bar. EVERY property interpolates off it, so there is no
+     threshold to flicker and the motion reverses with the user's scroll. Never transition
+     flex-direction (can't interpolate) or font-size (reflows every frame) — scale instead. */
+  .hdr{--p:0;--plate-gut:44px;--plate-edge:max(var(--plate-gut),calc((100vw - 1120px) / 2 + var(--plate-gut)));position:sticky;top:0;z-index:50}
+  @media(max-width:560px){.hdr{--plate-gut:16px}}
+  /* frosted glass container: at rest it matches the hero's glass width.
+     As --p runs it spreads into a full-bleed bar. Same progress var as the lockup, so the
+     glass and the mark can never fall out of sync. */
+  .hdr-plate{position:absolute;z-index:0;pointer-events:none;
+    top:calc(6px * (1 - var(--p)));bottom:calc(4px * (1 - var(--p)));
+    left:calc(var(--plate-edge) * (1 - var(--p)));right:calc(var(--plate-edge) * (1 - var(--p)));
+    border-radius:calc(28px * (1 - var(--p)));
+    background:rgba(16,16,20,calc(.3 + .36 * var(--p)));
+    backdrop-filter:blur(22px) saturate(120%);-webkit-backdrop-filter:blur(22px) saturate(120%);
+    border:1px solid rgba(255,255,255,calc(.1 - .04 * var(--p)));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 24px 60px -34px rgba(0,0,0,calc(.8 * (1 - var(--p))))}
+  /* the light threads out from under the masthead as it condenses */
+  .hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tri);
+    pointer-events:none;z-index:1;opacity:calc(.55 * var(--p));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+
+  .hdr-in{--gut:44px;--wmx:90px;position:relative;max-width:1080px;margin:0 auto;height:calc(150px - 88px * var(--p))}
+  @media(max-width:560px){.hdr-in{--gut:20px;--wmx:64px}}
+  @media(max-width:720px){.hdr-in{height:calc(124px - 62px * var(--p))}}
+  /* the mark never leaves: it travels from centre to left and the lockup gathers around it */
+  .sealw{position:absolute;left:calc(50% - (50% - var(--gut)) * var(--p));top:calc(18px - 14px * var(--p));
+    transform:translateX(calc(-50% * (1 - var(--p)))) scale(calc(1 - .38 * var(--p)));transform-origin:left center}
+  .wm{position:absolute;left:calc(50% - (50% - var(--wmx)) * var(--p));top:calc(84px - 63px * var(--p));
+    transform:translateX(calc(-50% * (1 - var(--p)))) scale(calc(1 - .12 * var(--p)));transform-origin:left center;
+    font-family:var(--head);font-weight:400;font-size:16px;line-height:20px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+  .nav{position:absolute;left:calc(50% + (50% - var(--gut)) * var(--p));top:calc(112px - 91px * var(--p));
+    transform:translateX(calc(-50% - 50% * var(--p)));display:flex;align-items:center;gap:20px;font-size:14px;line-height:20px}
+
+  .night .wm{color:#F4F8FF;text-shadow:0 0 4px rgba(232,240,255,.5),0 0 12px rgba(200,222,255,.38);animation:wmGlowIn 1.9s ease-out}
+  /* entrance glow: additive text-shadow bloom only — never touches opacity, so it can't hide the wordmark */
+  @keyframes wmGlowIn{0%{text-shadow:0 0 3px #fff,0 0 26px rgba(210,228,255,.95),0 0 58px rgba(182,206,255,.75)}55%{text-shadow:0 0 3px rgba(255,255,255,.9),0 0 22px rgba(206,226,255,.8),0 0 46px rgba(182,206,255,.5)}100%{text-shadow:0 0 4px rgba(232,240,255,.5),0 0 12px rgba(200,222,255,.38)}}
+  /* the wordmark stays lit the whole way — engrave was the paper-mode counterpart, retired with day */
+  .night .nav a{color:#9a958c}.nav a{text-decoration:none}
+  @media(max-width:720px){.nav a{display:none}}
+  .menu-signal{position:absolute;right:var(--gut);top:calc(16px - 10px * var(--p));display:none;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.12);border-radius:50%;
+    background:rgba(16,16,20,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 34px -22px rgba(0,0,0,.9);backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);
+    cursor:pointer;color:inherit;overflow:hidden;z-index:3;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px) scale(.82);
+    transition:border-color .25s ease,box-shadow .25s ease,background .25s ease,opacity .28s ease,transform .28s cubic-bezier(.33,1,.68,1),visibility .28s ease}
+  .menu-signal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(232,240,255,.18);box-shadow:0 0 15px rgba(140,110,230,.22)}
+  .menu-signal::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--orbit);
+    -webkit-mask:radial-gradient(circle,transparent 61%,#000 64%,#000 67%,transparent 70%);mask:radial-gradient(circle,transparent 61%,#000 64%,#000 67%,transparent 70%);
+    opacity:.72;transition:transform .45s ease,opacity .25s ease}
+  .menu-signal:focus-visible{outline:2px solid rgba(232,240,255,.86);outline-offset:4px}
+  .menu-node{position:relative;z-index:2;width:8px;height:8px;border-radius:50%;background:#F4F8FF;box-shadow:0 0 9px rgba(232,240,255,.82),0 0 18px rgba(140,107,230,.42)}
+  .menu-signal[aria-expanded="true"]{background:rgba(24,24,30,.78);border-color:rgba(232,240,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 28px rgba(140,107,230,.2)}
+  .menu-signal[aria-expanded="true"]::after{transform:rotate(138deg);opacity:1}
+  .menu-signal[aria-expanded="true"] .menu-node{animation:signalPulse 1.4s ease-in-out infinite}
+  .hdr.menu-ready .menu-signal,body.menu-open .menu-signal{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+  @keyframes signalPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(140,107,230,.45));transform:scale(1)}50%{filter:drop-shadow(0 0 12px rgba(232,240,255,.72));transform:scale(1.04)}}
+  /* INTENTIONAL (Scott, Jul 10): on mobile the signal orb appears ONLY once the user scrolls
+     and the header condenses — the gesture summons it. Do not add an at-rest override;
+     body.menu-open keeps it available while the menu is up. */
+  @media(max-width:720px){.menu-signal{display:grid}}
+
+  .mobile-menu{position:fixed;inset:0;z-index:49;pointer-events:none;opacity:0;transition:opacity .28s ease}
+  .mobile-menu::before{content:"";position:absolute;inset:0;background:rgba(5,5,8,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  /* the panel's gutters MATCH the containers below it (.hero padding-x: 44px, 16px ≤560px)
+     so the menu reads as part of the page's column, not a wider floating layer */
+  .mobile-menu__panel{position:absolute;top:calc(154px - 80px * var(--hp,0));left:44px;right:44px;border-radius:18px;padding:18px;background:rgba(14,14,18,.82);border:1px solid rgba(255,255,255,.12);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 80px -34px rgba(0,0,0,.9);backdrop-filter:blur(24px) saturate(120%);-webkit-backdrop-filter:blur(24px) saturate(120%);
+    transform-origin:top right;transform:translateY(-12px) scale(.96);opacity:0;transition:transform .3s cubic-bezier(.33,1,.68,1),opacity .22s ease;overflow:hidden}
+  @media(max-width:720px){.mobile-menu__panel{top:calc(128px - 54px * var(--hp,0))}}
+  @media(max-width:560px){.mobile-menu__panel{left:16px;right:16px}}
+  .mobile-menu__panel::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--tri);opacity:.72}
+  .mobile-menu__top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .mobile-menu__eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8f8a80}
+  .mobile-menu__top::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(232,240,255,.26),transparent)}
+  .mobile-menu__list{position:relative;display:grid;gap:2px;margin-top:6px}
+  .mobile-menu__list::before{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:1px;background:linear-gradient(180deg,#E7A24A,#8C6BE6 52%,#3585EE);opacity:.44}
+  .mobile-menu a{position:relative;display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:13px 0 13px 34px;color:#F4F1EA;text-decoration:none;font-family:var(--head);font-size:18px;letter-spacing:-.01em}
+  .mobile-menu a::before{content:"";position:absolute;left:9px;top:50%;width:11px;height:11px;border-radius:50%;background:#111319;border:1px solid rgba(232,240,255,.22);transform:translateY(-50%);box-shadow:0 0 0 4px rgba(14,14,18,.86)}
+  .mobile-menu a:nth-child(1)::before{background:#E7A24A}.mobile-menu a:nth-child(2)::before{background:#C287A8}.mobile-menu a:nth-child(3)::before{background:#8C6BE6}.mobile-menu a:nth-child(4)::before{background:#5E78EA}.mobile-menu a:nth-child(5)::before{background:#3585EE}
+  .mobile-menu .num{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#8f8a80}
+  .mobile-menu .go{font-family:var(--mono);font-size:12px;color:#8f8a80}
+  body.menu-open{overflow:hidden}
+  body.menu-open .mobile-menu{opacity:1;pointer-events:auto}
+  body.menu-open .mobile-menu__panel{opacity:1;transform:translateY(0) scale(1)}
+  @media(min-width:721px){.mobile-menu{display:none}}
+  @media(prefers-reduced-motion:reduce){.menu-signal[aria-expanded="true"] .menu-node{animation:none}.mobile-menu,.mobile-menu__panel,.menu-signal,.menu-signal::after{transition:none}}
+
+  /* hero — overflow-x:clip contains the seal's blurred glow layers, which overhang the viewport
+     on narrow screens. clip (not hidden) leaves overflow-y visible and creates no scroll container. */
+  .hero{max-width:1120px;margin:0 auto;padding:30px 44px 80px;position:relative;overflow-x:clip}
+  .heroglow{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:920px;max-width:96%;height:540px;z-index:0;pointer-events:none;filter:blur(72px);opacity:.62;
+    background:radial-gradient(30% 52% at 24% 40%,rgba(226,152,62,.44),transparent 62%),radial-gradient(30% 52% at 54% 32%,rgba(150,110,230,.4),transparent 60%),radial-gradient(34% 58% at 80% 66%,rgba(72,122,236,.4),transparent 64%);animation:gd 24s ease-in-out infinite;opacity:.46}
+  .glasshero{position:relative;z-index:1;border-radius:28px;padding:52px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:64vh;
+    background:rgba(255,255,255,.045);backdrop-filter:blur(22px) saturate(120%);-webkit-backdrop-filter:blur(22px) saturate(120%);
+    border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 30px 80px -34px rgba(0,0,0,.7)}
+  @media(max-width:820px){.glasshero{grid-template-columns:1fr;text-align:center;padding:40px 30px;min-height:0}}
+  @media(max-width:560px){.hero{padding:16px 16px 56px}.glasshero{padding:32px 20px;border-radius:22px}}
+  /* fluid type: a fixed 56px headline forces "foundations" wider than a 375px viewport */
+  h1{font-family:var(--head);font-weight:700;font-size:clamp(31px,8.4vw,56px);line-height:1.04;letter-spacing:-.025em}
+  .night h1{color:#F3F1EB}
+  h1 .hi{background:linear-gradient(96deg,#E3A048,#AC80DC 52%,#5E86D6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lede{font-family:var(--body);font-size:clamp(17px,4.4vw,20px);line-height:1.5;max-width:46ch;margin-top:22px}
+  .night .lede{color:#b9b4aa}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  @media(max-width:820px){.cta{justify-content:center}.heromark{margin:0 auto}}
+  /* the seal must shrink with the viewport — at a fixed 232px it owns half a phone screen */
+  .heromark .lseal{width:clamp(140px,42vw,232px);height:clamp(140px,42vw,232px)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:600;font-size:15px;padding:13px 24px;min-height:44px;border-radius:10px;border:1px solid transparent;cursor:pointer;text-decoration:none}
+  .btn:focus-visible{outline:2px solid rgba(232,240,255,.86);outline-offset:3px}
+  .night .btn.solid{background:var(--cool);color:#14161c}
+  .btn.ghost{background:transparent}.night .btn.ghost{border-color:rgba(255,255,255,.24);color:#EDEBE5}
+  .meta{font-family:var(--mono);font-size:12px;margin-top:26px;letter-spacing:.03em}
+  /* AA: this line carries the phone number. #6b6760 measured 3.31:1 (needs 4.5). */
+  .night .meta{color:#8f8a80}
+  .heromark{justify-self:center}
+  .hero-system{position:relative;width:min(100%,300px);padding:26px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(9,10,14,.46);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 54px -34px rgba(0,0,0,.9);overflow:hidden}
+  .hero-system::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 46% at 24% 18%,rgba(231,162,74,.16),transparent 68%),radial-gradient(48% 58% at 76% 82%,rgba(53,133,238,.18),transparent 70%);pointer-events:none}
+  .system-orbit{position:relative;display:block;width:130px;height:130px;margin:0 auto 20px;border-radius:50%;
+    filter:drop-shadow(0 0 12px rgba(140,107,230,.3))}
+  .system-orbit::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--orbit);
+    -webkit-mask:radial-gradient(circle,transparent 58%,#000 61%,#000 66%,transparent 69%);mask:radial-gradient(circle,transparent 58%,#000 61%,#000 66%,transparent 69%);
+    }
+  .system-core{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#F4F8FF;box-shadow:0 0 16px rgba(232,240,255,.82);transform:translate(-50%,-50%)}
+  .system-rows{position:relative;display:grid;gap:10px}
+  .system-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#8f8a80}
+  .system-row strong{font-family:var(--head);font-size:14px;font-weight:600;letter-spacing:0;color:#F4F1EA}
+  .system-row i{display:block;width:7px;height:7px;border-radius:50%;background:#E7A24A;box-shadow:0 0 10px rgba(231,162,74,.58)}
+  .system-row:nth-child(2) i{background:#8C6BE6;box-shadow:0 0 10px rgba(140,107,230,.58)}
+  .system-row:nth-child(3) i{background:#3585EE;box-shadow:0 0 10px rgba(53,133,238,.58)}
+
+  /* living seal */
+  .lseal{position:relative;border-radius:50%;flex:0 0 auto}
+  .lseal .core{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,#26272e,#131418 84%);box-shadow:inset 0 2px 0 rgba(255,255,255,.06),inset 0 -4px 14px rgba(0,0,0,.5),0 20px 50px -18px #000;z-index:2;overflow:hidden}
+  .lseal .ring{position:absolute;inset:20%;border-radius:50%;border:1px solid rgba(222,235,255,.2);z-index:4}
+  .lfield{position:absolute;inset:0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background:linear-gradient(122deg,#A5763B,#6A57A8 50%,#356FBE)}
+  .lblob{position:absolute;border-radius:50%;filter:blur(14px)}
+  .lblob.a{width:74%;height:72%;left:-12%;top:-10%;background:radial-gradient(circle,#F3AF57 12%,transparent 64%);animation:ba 13s ease-in-out infinite}
+  .lblob.v{width:66%;height:66%;right:-12%;top:-8%;background:radial-gradient(circle,#9C79EC 12%,transparent 64%);animation:bv 16s ease-in-out infinite -4s}
+  .lblob.b{width:80%;height:74%;left:14%;bottom:-18%;background:radial-gradient(circle,#3E8CF2 12%,transparent 64%);animation:bb 14s ease-in-out infinite -8s}
+  /* glow + rim visible at rest (breathe) — a paused tab never hides them */
+  .lglow{opacity:.82}
+  .lglow2{opacity:.46}
+  /* small header emblem: subtle, tight glow so it lifts off the dark bg and reads */
+  .hdr .lglow{opacity:.6;filter:blur(16px)}
+  .hdr .lglow2{opacity:.34;filter:blur(26px)}
+  .lrim-steady{position:absolute;inset:0;border-radius:50%;z-index:5;opacity:.34;pointer-events:none;
+    box-shadow:0 0 0 1px rgba(214,204,255,.28),0 0 15px 2px rgba(178,150,255,.24),inset 0 0 12px rgba(190,160,255,.16);
+    animation:lrimBr 8s ease-in-out infinite}
+  .lrim-deposit{position:absolute;inset:-4px;border-radius:50%;z-index:6;pointer-events:none;background:var(--orbit);opacity:0;
+    -webkit-mask:radial-gradient(circle,transparent 64%,#000 68%,#000 72%,transparent 76%);mask:radial-gradient(circle,transparent 64%,#000 68%,#000 72%,transparent 76%);
+    filter:drop-shadow(0 0 8px rgba(140,110,230,.44));animation:orbitSettle 1.85s cubic-bezier(.33,1,.68,1) .12s forwards,rimBreathe 8s ease-in-out 2.2s infinite}
+  .lrim-trace{position:absolute;inset:-3px;border-radius:50%;z-index:7;opacity:0;pointer-events:none;
+    background:conic-gradient(from 0deg,transparent 300deg,rgba(224,214,255,.62) 338deg,#fff 352deg,transparent 360deg);
+    -webkit-mask:radial-gradient(circle,transparent 64%,#000 68%,#000 74%,transparent 77%);mask:radial-gradient(circle,transparent 64%,#000 68%,#000 74%,transparent 77%);
+    filter:drop-shadow(0 0 6px rgba(255,255,255,.98)) drop-shadow(0 0 18px rgba(232,240,255,.8));
+    animation:lspin 1.9s cubic-bezier(.4,0,.2,1) .12s forwards,ltrace 2.05s ease .12s forwards}
+  .hdr .lrim-deposit{inset:-3px}.hdr .lrim-trace{inset:-3px}
+  @keyframes orbitSettle{0%{opacity:0;transform:rotate(-80deg) scale(.985)}28%{opacity:.82}100%{opacity:.88;transform:rotate(0) scale(1)}}
+  @keyframes lspin{to{transform:rotate(400deg)}}
+  @keyframes ltrace{0%,8%{opacity:0}16%,78%{opacity:1}100%{opacity:0}}
+  @keyframes rimBreathe{0%,100%{opacity:.92}50%{opacity:.62}}
+  @keyframes lrimBr{0%,100%{opacity:.34}50%{opacity:.2}}
+  @keyframes ba{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(12%,7%) scale(1.09)}66%{transform:translate(-5%,11%) scale(.95)}}
+  @keyframes bv{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-9%,9%) scale(1.07)}66%{transform:translate(7%,-5%) scale(.94)}}
+  @keyframes bb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(9%,-9%) scale(1.06)}66%{transform:translate(-7%,5%) scale(1.02)}}
+  /* glows sized in % of the seal, so a fluid seal carries its own light (was baked to px in JS) */
+  .lglow{position:absolute;left:50%;top:50%;width:160%;height:160%;transform:translate(-50%,-50%);border-radius:50%;z-index:0;pointer-events:none;filter:blur(46px);opacity:.92;
+    background:radial-gradient(35% 38% at 30% 32%,rgba(238,164,74,.62),transparent 60%),radial-gradient(35% 38% at 74% 32%,rgba(162,122,242,.56),transparent 60%),radial-gradient(44% 44% at 50% 82%,rgba(82,134,248,.54),transparent 62%);animation:gd 20s ease-in-out infinite}
+  .lglow2{position:absolute;left:50%;top:50%;width:230%;height:230%;transform:translate(-50%,-50%);border-radius:50%;z-index:0;pointer-events:none;filter:blur(80px);opacity:.5;background:radial-gradient(circle,rgba(150,110,230,.4),rgba(70,120,235,.2) 46%,transparent 68%);animation:gd 26s ease-in-out infinite}
+  @keyframes gd{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+  @media(prefers-reduced-motion:reduce){.lblob,.lglow,.lglow2,.lrim-steady,.lrim-deposit,.lrim-trace{animation:none}.lrim-deposit{opacity:.88}.lrim-trace{opacity:0}}
+
+  /* content is ALWAYS visible at rest — no reveal that can hide it (a paused/hidden tab must never blank the hero) */
+
+  /* bands */
+  .band{padding:74px 44px}
+  @media(max-width:560px){.band{padding:56px 20px}}
+  .band::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--tri);opacity:.34;
+    pointer-events:none;z-index:1;-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+  .band-in{max-width:1080px;margin:0 auto}
+  .jobstamp{font-family:var(--mono);font-size:12px;letter-spacing:.02em;opacity:.55}
+  .band h2{font-family:var(--head);font-weight:700;font-size:34px;letter-spacing:-.02em;margin-top:10px}
+  .band p{font-family:var(--body);font-size:19px;line-height:1.55;max-width:56ch;margin-top:14px;opacity:.82}
+  .svc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:26px}
+  @media(max-width:720px){.svc{grid-template-columns:1fr}}
+  .svc .c{border:1px solid rgba(128,128,128,.18);border-radius:12px;padding:22px}
+  .svc .c h3{font-family:var(--head);font-weight:600;font-size:19px}
+  .svc .c .ln{font-family:var(--body);font-size:15px;line-height:1.45;opacity:.75;margin-top:9px}
+  .svc-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;font-family:var(--body-sm);font-size:16px;opacity:.85}
+  .svc-cta a{font-family:var(--head);font-weight:600;font-size:14px;padding:11px 20px;border-radius:10px;cursor:pointer;text-decoration:none}
+  .night .svc-cta a.p{background:var(--cool);color:#14161c}
+  .svc-cta a.g{border:1px solid rgba(140,140,140,.4);color:inherit}
+  /* ===== below-hero sections ===== */
+  .band{position:relative}
+  .proof{overflow:hidden}
+  .proofglow{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:900px;max-width:96%;height:420px;z-index:0;pointer-events:none;filter:blur(82px);opacity:.3;
+    background:radial-gradient(30% 50% at 22% 40%,rgba(226,152,62,.5),transparent 62%),radial-gradient(30% 50% at 55% 30%,rgba(150,110,230,.44),transparent 60%),radial-gradient(34% 56% at 82% 68%,rgba(72,122,236,.42),transparent 64%)}
+  .wo-head{display:flex;align-items:center;gap:14px;padding-bottom:16px;position:relative;z-index:2}
+  .wo-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tri);opacity:.42;
+    -webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+  .wo-type{font-family:var(--mono);font-size:12px;opacity:.5;letter-spacing:.03em}
+  .proof-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center;margin-top:34px;position:relative;z-index:2}
+  @media(max-width:820px){.proof-grid{grid-template-columns:1fr;gap:28px}}
+  /* .band .X beats the generic `.band h2` (0-1-1), which was silently flattening this to 34px */
+  .band .proof-copy h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,6vw,40px);letter-spacing:-.02em}
+  .lede2{font-family:var(--body);font-size:19px;line-height:1.5;opacity:.82;margin-top:16px;max-width:44ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chips span{font-family:var(--mono);font-size:11px;letter-spacing:.02em;padding:6px 11px;border:1px solid rgba(128,128,128,.28);border-radius:20px;opacity:.82}
+  .outcome{position:relative;font-family:var(--body);font-style:italic;font-size:15px;opacity:.62;margin-top:22px;max-width:46ch;padding-left:16px}
+  .outcome::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:2px;border-radius:2px;background:var(--tri-v);opacity:.8}
+  .exhibits{display:grid;grid-template-columns:1fr;gap:14px}
+  .plate{position:relative;border:1px solid rgba(128,128,128,.22);border-radius:12px;overflow:hidden;background:#0d0d10;box-shadow:0 26px 54px -26px rgba(0,0,0,.7)}
+  .plate img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .night .plate img{filter:saturate(.94) brightness(.97)}
+  .plate figcaption{position:absolute;left:0;bottom:0;right:0;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#e8e8ee;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+  .sec-intro{font-family:var(--body);font-size:18px;line-height:1.5;opacity:.72;margin-top:12px;max-width:54ch}
+  .doors{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:30px}
+  @media(max-width:720px){.doors{grid-template-columns:1fr}}
+  /* doors are REAL LINKS into /services/* — the primary conversion path must be crawlable
+     and keyboard-reachable, never a decorative div */
+  .door{position:relative;display:block;padding:26px 24px 30px;color:inherit;text-decoration:none;border-bottom:1px solid rgba(128,128,128,.18);border-right:1px solid rgba(128,128,128,.12);transition:background .3s;overflow:hidden}
+  .door:hover,.door:focus-visible{background:rgba(128,128,128,.05)}
+  .door:focus-visible{outline:2px solid rgba(232,240,255,.86);outline-offset:-2px}
+  .door .dn{font-family:var(--mono);font-size:12px;opacity:.62}
+  .door h3{font-family:var(--head);font-weight:600;font-size:20px;margin-top:12px;letter-spacing:-.01em}
+  .door p{font-family:var(--body-sm);font-size:15px;line-height:1.45;opacity:.75;margin-top:9px}
+  .door .go{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#8f8a80;margin-top:16px;opacity:.7;transition:opacity .3s,color .3s}
+  .door:hover .go,.door:focus-visible .go{opacity:1;color:#cfcabf}
+  .door .edge{position:absolute;left:0;top:-1px;height:2px;width:0;background:linear-gradient(90deg,#E7A24A,#8C6BE6,#3585EE);transition:width .35s ease}
+  .door:hover .edge,.door:focus-visible .edge{width:100%}
+  /* who you're calling */
+  .who{overflow:hidden}
+  .whoglow{position:absolute;left:2%;top:50%;transform:translateY(-50%);width:560px;max-width:70%;height:400px;z-index:0;pointer-events:none;filter:blur(84px);opacity:.22;
+    background:radial-gradient(32% 50% at 26% 38%,rgba(226,152,62,.5),transparent 62%),radial-gradient(32% 50% at 58% 32%,rgba(150,110,230,.46),transparent 60%),radial-gradient(36% 56% at 72% 72%,rgba(72,122,236,.44),transparent 64%);animation:whoBreathe 26s ease-in-out infinite}
+  @keyframes whoBreathe{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-50%) scale(1.09)}}
+  @media(prefers-reduced-motion:reduce){.whoglow{animation:none}}
+  .who-grid{position:relative;z-index:2;display:grid;grid-template-columns:.62fr 1.38fr;gap:48px;align-items:center}
+  @media(max-width:820px){.who-grid{grid-template-columns:1fr;gap:26px}}
+  .who h2,.band h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5.6vw,34px);letter-spacing:-.02em}
+  .portrait{max-width:300px;isolation:isolate}
+  .portrait::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(70% 42% at 50% 18%,rgba(232,240,255,.08),transparent 58%),linear-gradient(180deg,transparent 56%,rgba(5,5,8,.5) 100%)}
+  .portrait .portrait-img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:center 24%;filter:saturate(.96) contrast(1.03) brightness(.98)}
+  .portrait figcaption{z-index:3}
+  .portrait-ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 38%,#1d1e24,#0e0f13 82%)}
+  /* how it works */
+  .steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin-top:30px}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  /* one continuous rail across the whole row: the light runs through the system.
+     full spread (no drift — a moving window collapses amber→blue into a grey slice) */
+  .doors::before,.steps::before,.faq::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;
+    background:var(--tri);opacity:.72;filter:drop-shadow(0 0 5px rgba(140,110,230,.4))}
+  /* common questions: ruled ledger rows, native details/summary so it works without JS */
+  .faq{position:relative;margin-top:26px}
+  .faq details{border-bottom:1px solid rgba(128,128,128,.18)}
+  .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 2px;cursor:pointer;
+    font-family:var(--head);font-weight:600;font-size:17px;letter-spacing:-.01em;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--mono);font-size:16px;color:#8f8a80;flex:0 0 auto;transition:transform .3s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq summary:focus-visible{outline:2px solid rgba(232,240,255,.86);outline-offset:3px;border-radius:6px}
+  .faq details p{font-family:var(--body-sm);font-size:15px;line-height:1.5;opacity:.78;max-width:56ch;margin:0;padding:0 2px 18px}
+  @media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+  .step{padding:24px 20px 28px;border-bottom:1px solid rgba(128,128,128,.18);border-right:1px solid rgba(128,128,128,.12)}
+  .step .dn{font-family:var(--mono);font-size:12px;opacity:.62}
+  .step h3{font-family:var(--head);font-weight:600;font-size:17px;margin-top:10px;letter-spacing:-.01em}
+  .step p{font-family:var(--body-sm);font-size:14.5px;line-height:1.45;opacity:.72;margin-top:8px}
+  .close{overflow:hidden;text-align:center;padding:96px 44px}
+  @media(max-width:560px){.close{padding:72px 20px}}
+  .closeglow{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:760px;max-width:94%;height:360px;z-index:0;pointer-events:none;filter:blur(76px);opacity:.34;
+    background:radial-gradient(32% 52% at 30% 42%,rgba(226,152,62,.5),transparent 62%),radial-gradient(32% 52% at 60% 34%,rgba(150,110,230,.46),transparent 60%),radial-gradient(38% 58% at 74% 70%,rgba(72,122,236,.44),transparent 64%)}
+  .close-in{position:relative;z-index:2;max-width:720px;margin:0 auto}
+  .band .close-h{font-family:var(--head);font-weight:700;font-size:clamp(29px,7.2vw,46px);letter-spacing:-.025em;line-height:1.06}
+  .close-h .hi{background:linear-gradient(96deg,#E3A048,#AC80DC 52%,#5E86D6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .close-cta{justify-content:center;margin-top:30px}
+  .close .meta{text-align:center;margin-top:22px}
+  /* final punctuation: the thread, struck short and centred */
+  .close-rule{width:104px;height:1px;margin:36px auto 0;background:var(--tri);opacity:.65}
+
+  /* ===== scroll float-in =====
+     RULE: content is ALWAYS visible at rest. The .fl-pre hidden state is applied by JS only,
+     and only to elements measured strictly below the fold at setup — so no-JS, reduced-motion,
+     anchor-loads into mid-page, and hidden tabs can never blank content. Compositor-only
+     properties (opacity/transform), TRANSITIONS not keyframes (a class flip after a paused tab
+     resumes cleanly instead of freezing at 0%), and a watchdog force-reveals stragglers.
+     Kept LAST in this sheet so .fl's transition wins during the float; .fl is removed on
+     transitionend so components get their own hover transitions back. */
+  .fl{transition:opacity .75s cubic-bezier(.22,.7,.2,1),transform .75s cubic-bezier(.22,.7,.2,1);transition-delay:var(--fld,0s)}
+  .fl-pre{opacity:0;transform:translateY(22px)}
+  @media(prefers-reduced-motion:reduce){.fl{transition:none}.fl-pre{opacity:1;transform:none}}
+  /* print/save-as-PDF takes a static snapshot: IO never fires there, so armed content
+     would print as blank space without this */
+  @media print{.fl{transition:none}.fl-pre{opacity:1;transform:none}}
+
+  /* ===== V16 cinematic intro =====
+     The emblem IS the intro: the seal boots centre-stage, the wordmark blooms beneath it,
+     then the seal flies home into the header crest while the page draws in from the bottom up.
+     Safety architecture (every rule here was paid for in V13-V15):
+     - The overlay renders ONLY under html.intro-run, set by a tiny sync gate script
+       (sessionStorage + reduced-motion + ?skip checked BEFORE first paint). No JS => no class
+       => plain visible page. Once per browser session; ?intro forces a replay.
+     - The gate arms its OWN 5.2s failsafe, so even if the main script dies the overlay
+       self-destructs and the page appears.
+     - Completion is idempotent and also fired by pageshow(persisted) — a bfcache restore
+       must never land on a frozen mid-intro frame — and by click / Escape.
+     - Page pre-hide (.rise) exists ONLY under .intro-run; any path that removes the class
+       makes everything visible instantly. */
+  .intro{display:none}
+  /* lock held through the leave too: a mid-flight scroll would condense the header out
+     from under the landing seal. The gate failsafe removes both classes, so no stranding. */
+  html.intro-run,html.intro-leave{overflow:hidden}
+  html.intro-run .intro,html.intro-leave .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:90;background:#08080b}
+  html.intro-leave .intro{background:rgba(8,8,11,0);pointer-events:none;transition:background .8s ease}
+  .intro-stage{display:grid;justify-items:center;gap:34px}
+  .intro-seal-w{position:relative}
+  .intro .lseal{width:clamp(150px,30vw,224px);height:clamp(150px,30vw,224px)}
+  html.intro-leave .intro-seal-w{transition:transform .85s cubic-bezier(.4,0,.2,1),opacity .26s ease .64s;opacity:0}
+  .intro-wm{font-family:var(--head);font-weight:400;font-size:clamp(15px,2.6vw,19px);letter-spacing:.34em;text-transform:uppercase;color:#F4F8FF;opacity:0;
+    text-shadow:0 0 4px rgba(232,240,255,.5),0 0 14px rgba(200,222,255,.4);animation:introWm 1.5s ease .95s forwards}
+  html.intro-leave .intro-wm{transition:opacity .4s ease;opacity:0;animation:none}
+  @keyframes introWm{0%{opacity:0;letter-spacing:.52em;filter:blur(7px)}60%{opacity:1}100%{opacity:1;letter-spacing:.34em;filter:blur(0)}}
+  /* the page draws in from the bottom up: --rd delays are ordered lowest-element-first */
+  html.intro-run .rise{opacity:0;transform:translateY(30px)}
+  html.intro-leave .rise{transition:opacity .7s cubic-bezier(.22,.7,.2,1),transform .7s cubic-bezier(.22,.7,.2,1);transition-delay:var(--rd,0s)}
+</style>
+</head>
+<body class="night">
+
+<script>
+/* intro gate — runs before first paint. Sets the class the overlay needs, or nothing happens.
+   The failsafe here is INDEPENDENT of the main script: a dead script can't strand the overlay. */
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.has('skip'))return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    /* automated renderers (Googlebot's WRS, Lighthouse) identify as webdriver — they must
+       snapshot the finished page, never the cinematic. ?intro still forces for testing. */
+    if(!q.has('intro') && (navigator.webdriver || sessionStorage.getItem('bb_v16_intro')))return;
+    sessionStorage.setItem('bb_v16_intro','1'); /* at START — bailing mid-intro still counts as seen */
+    document.documentElement.classList.add('intro-run');
+    setTimeout(function(){document.documentElement.classList.remove('intro-run','intro-leave')},5200);
+  }catch(e){}
+})();
+</script>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-stage">
+    <div class="intro-seal-w" id="introSealW"><div class="lseal" id="introSeal"></div></div>
+    <span class="intro-wm">Bertrand Brands</span>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-plate"></div>
+  <div class="hdr-in rise" style="--rd:380ms">
+    <div class="sealw"><div class="lseal" id="navSeal" style="width:54px;height:54px"></div></div>
+    <span class="wm">Bertrand Brands</span>
+    <nav class="nav"><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a></nav>
+    <button class="menu-signal" type="button" aria-label="Open site navigation" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="menu-node" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__panel" role="dialog" aria-label="Site navigation">
+    <div class="mobile-menu__top"><span class="mobile-menu__eyebrow">Site Signal</span></div>
+    <div class="mobile-menu__list">
+      <a href="#services"><span class="num">01</span><span>Services</span><span class="go">VIEW</span></a>
+      <a href="#work"><span class="num">02</span><span>Work</span><span class="go">VIEW</span></a>
+      <a href="#about"><span class="num">03</span><span>Who you're calling</span><span class="go">VIEW</span></a>
+      <a href="#process"><span class="num">04</span><span>How it works</span><span class="go">VIEW</span></a>
+      <a href="#contact"><span class="num">05</span><span>Contact</span><span class="go">OPEN</span></a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="hero">
+  <div class="heroglow"></div>
+  <div class="glasshero">
+    <div>
+      <h1 class="rise" style="--rd:270ms">Make your business easier to <span class="hi">find, trust, and run.</span></h1>
+      <p class="lede rise" style="--rd:180ms">We build websites for Sudbury businesses, and the working systems behind them: intake, call flow, project records, and tools that keep the work moving. Built once. Maintained to last.</p>
+      <div class="cta rise" style="--rd:90ms"><a class="btn solid" href="/intake">Get a clear quote</a><a class="btn ghost" href="tel:+17054133705">Call the studio</a></div>
+      <div class="meta rise" style="--rd:0ms">Sudbury · bertrandbrands.ca · 705·413·3705</div>
+    </div>
+    <div class="heromark rise" style="--rd:200ms">
+      <div class="hero-system" aria-label="Find, trust, and run diagnostic">
+        <span class="system-orbit"><span class="system-core"></span></span>
+        <div class="system-rows">
+          <span class="system-row"><span>01</span><strong>Find</strong><i></i></span>
+          <span class="system-row"><span>02</span><strong>Trust</strong><i></i></span>
+          <span class="system-row"><span>03</span><strong>Run</strong><i></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF · Job 26-04 -->
+<section class="band proof" id="work">
+  <div class="proofglow"></div>
+  <div class="band-in">
+    <div class="wo-head"><span class="jobstamp">JOB 26-04</span><span class="wo-type">Client work · Greater Sudbury</span></div>
+    <div class="proof-grid">
+      <div class="proof-copy">
+        <h2>NCP Electrical</h2>
+        <p class="lede2">NCP Electrical was winning work through reputation, referrals, and a personal cell number. They needed a real web presence, a clearer path for quote requests, and a foundation for the systems behind future growth.</p>
+        <div class="chips"><span>Electrical contractor</span><span>Website Foundation</span><span>Live 2026</span></div>
+        <p class="outcome">Shown with the owner's permission. Numbers get published when they exist, not before. The site is live, Google has a clearer business to index, and customers have an obvious path to call.</p>
+      </div>
+      <div class="exhibits">
+        <figure class="plate"><img src="../assets/v15-lab/before.jpeg" alt="Before: NCP Electrical's old website, a coming-soon placeholder with no services or contact path" loading="lazy"><figcaption>26-04 · BEFORE</figcaption></figure>
+        <figure class="plate"><img src="../assets/v15-lab/after-hero.jpeg" alt="After: NCP Electrical's new website homepage, showing services from homes to underground mines, service area, and a call button" loading="lazy"><figcaption>26-04 · AFTER</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="band" id="services">
+  <div class="band-in">
+    <h2>Three clear scopes</h2>
+    <p class="sec-intro">Most businesses start with a Website Foundation. Larger scopes exist when the problem is not just the website, but the way inquiries, records, and operations move behind it.</p>
+    <div class="doors">
+      <a class="door" href="/services/website-foundation"><span class="dn">01</span><h3>Website Foundation</h3><p>A credible website that explains the work, loads fast, and makes calling or requesting a quote obvious.</p><span class="go">VIEW SCOPE</span><span class="edge"></span></a>
+      <a class="door" href="/services/lead-system"><span class="dn">02</span><h3>Website + Lead System</h3><p>Quote intake, booking, tracking, and follow-up shaped into one customer path.</p><span class="go">VIEW SCOPE</span><span class="edge"></span></a>
+      <a class="door" href="/services/business-systems"><span class="dn">03</span><h3>Custom Business Systems</h3><p>Private portals and internal tools for jobs, records, tasks, documents, and team visibility.</p><span class="go">VIEW SCOPE</span><span class="edge"></span></a>
+    </div>
+    <div class="svc-cta"><span>Tell us what needs to work better:</span><a class="p" href="/intake">Get a clear quote</a><a class="g" href="tel:+17054133705">Call the studio</a></div>
+  </div>
+</section>
+
+<!-- WHO YOU'RE CALLING -->
+<section class="band who" id="about">
+  <div class="whoglow"></div>
+  <div class="band-in">
+    <div class="who-grid">
+      <figure class="plate portrait">
+        <img class="portrait-img" src="../brand-assets/portrait-scott-smiling-v16.png" alt="Scott Bertrand, owner of Bertrand Brands in Sudbury, smiling" loading="lazy">
+        <figcaption>SCOTT BERTRAND · SUDBURY</figcaption>
+      </figure>
+      <div>
+        <h2>Who you're calling</h2>
+        <p class="sec-intro">You talk directly with Scott Bertrand, the person responsible for strategy, design direction, and the client relationship. Deeper systems work is scoped around stable architecture, data, security, and maintainability from the start.</p>
+        <p class="sec-intro" style="margin-top:14px">No account managers. No call centre. Most of the work happens async by email and text, with calls when they are useful. You always know where things stand.</p>
+        <div class="cta" style="margin-top:26px"><a class="btn solid" href="tel:+17054133705">Call 705·413·3705</a><a class="btn ghost" href="mailto:hello@bertrandgroup.ca">hello@bertrandgroup.ca</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="band" id="process">
+  <div class="band-in">
+    <h2>How it works</h2>
+    <p class="sec-intro">Five plain-language steps from current problem to working system.</p>
+    <div class="steps">
+      <div class="step"><span class="dn">01</span><h3>Talk</h3><p>A short call, or a few lines by email. We work out if we are a fit.</p></div>
+      <div class="step"><span class="dn">02</span><h3>Scope</h3><p>You get a fixed price and a date, in writing. No hourly billing.</p></div>
+      <div class="step"><span class="dn">03</span><h3>Build</h3><p>We build the agreed scope and keep the work visible as it moves.</p></div>
+      <div class="step"><span class="dn">04</span><h3>Launch</h3><p>We go through it together, then it goes live.</p></div>
+      <div class="step"><span class="dn">05</span><h3>Stand behind it</h3><p>After launch, you keep the same direct relationship for fixes, support, and next moves.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMON QUESTIONS -->
+<section class="band" id="faq">
+  <div class="band-in">
+    <h2>Common questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How much does a website cost?</summary>
+        <p>Every business needs different things, so we do not sell packages. You tell us what you need, we scope it, and you get a fixed price in writing before any work starts. No hourly billing, no surprises.</p>
+      </details>
+      <details>
+        <summary>How long does it take?</summary>
+        <p>Most websites launch in a few weeks. Bigger systems take longer. You get a real date with your quote, and you always know where things stand.</p>
+      </details>
+      <details>
+        <summary>Do I need to write anything?</summary>
+        <p>No. We pull what we need from a short call and from what you already have. You approve everything before it goes live.</p>
+      </details>
+      <details>
+        <summary>What happens after launch?</summary>
+        <p>The work is maintained to last. Updates, fixes, and changes are handled by the same person who built it. You keep one number to call.</p>
+      </details>
+      <details>
+        <summary>Do you only work with trades?</summary>
+        <p>No. We work with Sudbury businesses of all kinds. Trades and service businesses are where we have the deepest proof.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="band close" id="contact">
+  <div class="closeglow"></div>
+  <div class="band-in close-in">
+    <h2 class="close-h">Tell us what needs to <span class="hi">work better.</span></h2>
+    <p class="sec-intro" style="margin-inline:auto">Call the studio, or send a few lines by email. We will tell you straight if we are not the right fit.</p>
+    <div class="cta close-cta"><a class="btn solid" href="/intake">Get a clear quote</a><a class="btn ghost" href="tel:+17054133705">705·413·3705</a></div>
+    <div class="close-rule"></div>
+    <div class="meta">Bertrand Brands · Sudbury · Call or email</div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+
+  // The dot mask is generated in px from the seal's measured size. A fluid seal must therefore
+  // REPAINT its mask whenever that size changes, or the B keeps the geometry of the old box.
+  function paintMask(el){
+    const field=el.querySelector('.lfield'); if(!field) return;
+    const S=el.offsetWidth; if(!S) return;
+    const u=S/214, cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u), R=10*u;
+    const mask=[];
+    for(let r=0;r<7;r++)for(const c of ON[r]) mask.push(`radial-gradient(circle ${R}px at ${cols[c]}px ${rows[r]}px,#000 72%,transparent 74%)`);
+    field.style.webkitMaskImage=field.style.maskImage=mask.join(',');
+  }
+  function makeSeal(el, glow, boot){
+    if(!el) return;
+    if(glow){
+      const g2=document.createElement('div'); g2.className='lglow2'; el.appendChild(g2);
+      const g=document.createElement('div'); g.className='lglow'; el.appendChild(g);
+    }
+    const core=document.createElement('div'); core.className='core';
+    const field=document.createElement('div'); field.className='lfield';
+    field.innerHTML='<span class="lblob a"></span><span class="lblob v"></span><span class="lblob b"></span>';
+    core.appendChild(field); el.appendChild(core);
+    if(boot){
+      const orbit=document.createElement('div');orbit.className='lrim-deposit';el.appendChild(orbit);
+      const rt=document.createElement('div');rt.className='lrim-trace';el.appendChild(rt);
+      const rs=document.createElement('div');rs.className='lrim-steady';el.appendChild(rs);
+    }
+    const ring=document.createElement('div'); ring.className='ring'; el.appendChild(ring);
+    paintMask(el);
+    if(window.ResizeObserver) new ResizeObserver(()=>paintMask(el)).observe(el);
+  }
+  makeSeal(document.getElementById('navSeal'), true, true);
+  const hdr=document.getElementById('hdr');
+
+  const menuButton=document.querySelector('.menu-signal');
+  const mobileMenu=document.getElementById('mobileMenu');
+  const menuLinks=[...mobileMenu.querySelectorAll('a')];
+  function setMenu(open){
+    document.body.classList.toggle('menu-open',open);
+    hdr.classList.toggle('menu-ready',open || scrollY > 22);
+    menuButton.setAttribute('aria-expanded',String(open));
+    menuButton.setAttribute('aria-label',open?'Close site navigation':'Open site navigation');
+    mobileMenu.setAttribute('aria-hidden',String(!open));
+    if(!open) condense();
+  }
+  menuButton.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+  menuLinks.forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+  mobileMenu.addEventListener('click',event=>{if(event.target===mobileMenu)setMenu(false)});
+  addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});
+
+  // dark-only: no theme resolution, no toggle, no storage. The studio is always at night.
+  // condense: scroll-linked progress, not a threshold. No trigger point means nothing can flicker,
+  // and the header reverses exactly with the user's scroll. rAF-throttled; smoothstep-eased.
+  const RANGE=110, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking=false;
+  function condense(){
+    if(ticking)return; ticking=true;
+    requestAnimationFrame(()=>{
+      const t=Math.min(1,Math.max(0,scrollY/RANGE));
+      const p=reduce.matches?(t>.5?1:0):t*t*(3-2*t); // smoothstep
+      hdr.style.setProperty('--p',p.toFixed(4));
+      hdr.classList.toggle('menu-ready',p>.14 || document.body.classList.contains('menu-open'));
+      document.documentElement.style.setProperty('--hp',p.toFixed(4));
+      ticking=false;
+    });
+  }
+  addEventListener('scroll',condense,{passive:true});
+  condense();
+
+  // ===== cinematic intro (runs only if the sync gate armed it) =====
+  (()=>{
+    const html=document.documentElement;
+    if(!html.classList.contains('intro-run'))return;
+    const intro=document.getElementById('intro');
+    const sealW=document.getElementById('introSealW');
+    makeSeal(document.getElementById('introSeal'),true,true);
+    let done=false;
+    const finish=()=>{ if(done)return; done=true;
+      html.classList.remove('intro-run','intro-leave');
+      intro.remove();
+    };
+    const leave=()=>{ if(done||html.classList.contains('intro-leave'))return;
+      // FLIP: fly the emblem home into the header crest, measured, not guessed.
+      // The crest is measured WHILE .hdr-in still carries its .rise translateY pre-state,
+      // so subtract that offset or the seal lands exactly that far below its true home.
+      const from=sealW.getBoundingClientRect();
+      const to=document.getElementById('navSeal').getBoundingClientRect();
+      const hdrT=getComputedStyle(document.querySelector('.hdr-in')).transform;
+      const riseY=hdrT&&hdrT!=='none'?new DOMMatrixReadOnly(hdrT).f:0;
+      sealW.style.transform=
+        `translate(${(to.left+to.width/2)-(from.left+from.width/2)}px,`+
+        `${(to.top+to.height/2)-riseY-(from.top+from.height/2)}px) scale(${to.width/from.width})`;
+      html.classList.add('intro-leave');   // overlay releases, page begins its bottom-up draw
+      html.classList.remove('intro-run');  // scroll unlocks, .rise pre-states start transitioning
+      setTimeout(finish,1150);
+    };
+    setTimeout(leave,2450);                          // after the boot has performed
+    intro.addEventListener('click',leave);           // a tap always hurries it along
+    addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
+    addEventListener('pageshow',e=>{if(e.persisted)finish()}); // bfcache: never a frozen frame
+  })();
+
+  // ===== scroll float-in (additive — structurally unable to gate content) =====
+  (()=>{
+    if(reduce.matches || !('IntersectionObserver' in window)) return;
+    // [selector, per-sibling stagger ms] — hero and header are never touched
+    const SETS=[
+      ['.wo-head',0],['.proof-copy',0],['.exhibits .plate',110],
+      ['#services .band-in > h2',0],['#services .sec-intro',0],['.door',90],['.svc-cta',0],
+      ['.portrait',0],['#about .who-grid > div:last-child > *',80],
+      ['#process .band-in > h2',0],['#process .sec-intro',0],['.step',70],
+      ['#faq .band-in > h2',0],['.faq details',70],
+      ['.close-in > *',80]
+    ];
+    const pending=new Set();
+    const reveal=el=>{
+      el.classList.remove('fl-pre');
+      pending.delete(el); io.unobserve(el);
+      // hand transitions back to the component once the float lands. transitionend can
+      // legitimately never fire (reduced-motion toggled mid-session cancels transitions),
+      // so cancel + a worst-case timeout (750ms + 320ms max stagger + slack) back it up.
+      const done=()=>el.classList.remove('fl');
+      el.addEventListener('transitionend',done,{once:true});
+      el.addEventListener('transitioncancel',done,{once:true});
+      setTimeout(done,1200);
+    };
+    const io=new IntersectionObserver(entries=>{
+      for(const e of entries) if(e.isIntersecting) reveal(e.target);
+    },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    for(const [sel,step] of SETS){
+      document.querySelectorAll(sel).forEach((el,i)=>{
+        // anything visible at setup is left alone — the guard line must be the TRUE fold
+        // (a .9 factor blanked content sitting in the bottom 10% of the viewport at rest)
+        if(el.getBoundingClientRect().top <= innerHeight) return;
+        el.style.setProperty('--fld',(Math.min(i,6)*step)+'ms');
+        el.classList.add('fl','fl-pre');
+        pending.add(el); io.observe(el);
+      });
+    }
+    // watchdog: if the observer ever misses, anything on screen gets force-revealed.
+    // Started on first scroll — nothing armed can be on screen before then (guard above),
+    // and this way a visitor who never scrolls never pays for an idle interval.
+    let guard=null;
+    addEventListener('scroll',()=>{
+      if(guard!==null) return;
+      guard=setInterval(()=>{
+        if(!pending.size){clearInterval(guard);return}
+        for(const el of [...pending]){
+          // anything at OR ABOVE the fold has been reached or flick-scrolled past — it must be
+          // visible for the trip back up. Only strictly-below-the-fold elements stay armed.
+          if(el.getBoundingClientRect().top<innerHeight) reveal(el);
+        }
+      },1500);
+    },{once:true,passive:true});
+  })();
+</script>
+</body>
+</html>

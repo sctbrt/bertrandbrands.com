@@ -6,6 +6,8 @@
  *   backHref — where the back button navigates (default: /)
  *   backLabel — text for back button (default: Back)
  */
+import V16Seal from './V16Seal.astro';
+
 interface Props {
     backHref?: string;
     backLabel?: string;
@@ -21,7 +23,7 @@ const { backHref = '/', backLabel = 'Back' } = Astro.props;
             {backLabel}
         </a>
         <a href="/" class="intake-header__logo">
-            <img src="/assets/dot-logomark.svg" alt="" class="intake-header__logo-icon" width="40" height="40" loading="eager" fetchpriority="high" />
+            <V16Seal class="intake-header__logo-icon" />
             <span class="intake-header__logo-text">Bertrand Brands</span>
         </a>
         <div class="intake-header__spacer">

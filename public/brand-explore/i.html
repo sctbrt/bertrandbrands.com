@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction I — Quiet · Bertrand Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --paper:#F4F0E8; --raise:#FBF8F1; --sink:#EBE5D9;
+    --ink:#2A2622; --ink-2:#5B544B; --faint:#756A5B;
+    --line:rgba(42,38,34,.13); --line-2:rgba(42,38,34,.22);
+    --clay:#B5705E; --clay-deep:#9A5544;
+    --serif:'Newsreader',Georgia,serif; --body:'Geist',sans-serif; --fig:'DM Mono',monospace;
+    --r:14px;
+  }
+  html[data-theme=dark]{
+    --paper:#23211D; --raise:#2C2A24; --sink:#1C1A16;
+    --ink:#EDE7DA; --ink-2:#B4AB9B; --faint:#A89E8F;
+    --line:rgba(237,231,218,.12); --line-2:rgba(237,231,218,.20);
+    --clay:#C98876; --clay-deep:#D99B89;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.62;
+    -webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease}
+  .serif{font-family:var(--serif)}
+  .it{font-style:italic}
+  .fig{font-family:var(--fig);font-variant-numeric:tabular-nums}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 56px}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 86%,transparent);
+    backdrop-filter:saturate(115%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:30px;height:78px}
+  .brand{display:flex;align-items:baseline;gap:11px}
+  .brand .mk{width:30px;height:30px;border-radius:50%;background:var(--clay);color:var(--raise);
+    font-family:var(--serif);font-style:italic;font-size:18px;display:grid;place-items:center;
+    align-self:center;line-height:1;padding-bottom:1px}
+  .brand .wm{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em}
+  .nav .menu{display:flex;gap:28px;margin-left:8px}
+  .nav .menu a{font-size:14.5px;color:var(--ink-2);padding-bottom:2px}
+  .nav .menu a:hover{color:var(--ink)}
+  .nav .right{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .ph{font-family:var(--serif);font-size:16px;color:var(--ink)}
+  .ph:hover{color:var(--clay)}
+  .cta{background:var(--ink);color:var(--paper);font-size:14px;padding:11px 22px;border-radius:999px;
+    transition:background .25s,transform .25s}
+  .cta:hover{background:var(--clay);transform:translateY(-1px)}
+  .tog{cursor:pointer;background:none;border:1px solid var(--line-2);color:var(--ink-2);
+    width:62px;height:34px;border-radius:999px;font-family:var(--fig);font-size:10px;letter-spacing:.06em;
+    text-transform:uppercase;transition:border-color .25s,color .25s}
+  .tog:hover{border-color:var(--clay);color:var(--clay)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:120px 0 104px;position:relative}
+  .hero .grid{display:grid;grid-template-columns:1fr;gap:0}
+  .here{font-family:var(--fig);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--faint);margin-bottom:30px;display:flex;align-items:center;gap:14px}
+  .here::after{content:"";flex:0 0 64px;height:1px;background:var(--line-2)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(48px,7.2vw,108px);line-height:1.02;
+    letter-spacing:-.02em;max-width:15ch}
+  h1 .it{color:var(--clay);font-weight:400}
+  .hero .lead{margin-top:40px;margin-left:auto;max-width:50ch;font-size:19px;line-height:1.72;
+    color:var(--ink-2)}
+  .hero .lead .it{font-family:var(--serif);font-size:20px;color:var(--ink)}
+  .hero .row{margin-top:46px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+  .hero .row .pill{background:var(--ink);color:var(--paper);font-size:15px;padding:14px 30px;border-radius:999px;
+    transition:background .25s,transform .25s}
+  .hero .row .pill:hover{background:var(--clay);transform:translateY(-1px)}
+  .hero .row .ph-big{font-family:var(--serif);font-size:24px}
+  .hero .row .ph-big:hover{color:var(--clay)}
+  .hero .row .sep{color:var(--faint);font-size:13px}
+
+  /* soft asymmetric shape, NOT a glow */
+  .leaf{position:absolute;right:-40px;top:64px;width:300px;height:300px;border-radius:46% 54% 60% 40%/52% 44% 56% 48%;
+    background:var(--sink);z-index:-1;opacity:.7}
+  .leaf.b{right:120px;top:300px;width:150px;height:150px;background:transparent;border:1px solid var(--line-2);
+    opacity:.6;border-radius:54% 46% 40% 60%/48% 56% 44% 52%}
+
+  /* ---------- section frame ---------- */
+  .sec{padding:96px 0;border-top:1px solid var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:18px;margin-bottom:54px}
+  .sec-h .lbl{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.4vw,42px);font-weight:400}
+  .sec-h .tag{margin-left:auto;font-family:var(--fig);font-size:11.5px;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase}
+
+  /* ---------- work / job record ---------- */
+  .jobs{display:grid;gap:0}
+  .job{display:grid;grid-template-columns:120px 1.3fr 1.7fr 130px;gap:32px;align-items:baseline;
+    padding:30px 22px;border-radius:var(--r);transition:background .3s,transform .3s}
+  .job:hover{background:var(--raise);transform:translateX(4px)}
+  .job + .job{border-top:1px solid var(--line)}
+  .job .no{font-family:var(--fig);font-size:13px;color:var(--clay-deep)}
+  .job .cl{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.01em;line-height:1.1}
+  .job .sc{color:var(--ink-2);font-size:15.5px;line-height:1.58}
+  .job .fl{font-family:var(--fig);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--faint);text-align:right}
+
+  /* ---------- pull quote (serif italic, the soul) ---------- */
+  .quote{padding:100px 0;border-top:1px solid var(--line);text-align:center}
+  .quote blockquote{font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(30px,4.4vw,58px);line-height:1.22;letter-spacing:-.015em;max-width:20ch;margin:0 auto}
+  .quote blockquote .em{color:var(--clay);font-weight:400}
+  .quote .by{margin-top:34px;font-family:var(--fig);font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--faint)}
+
+  /* ---------- services ---------- */
+  .svc{display:grid;gap:0}
+  .s{display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:end;padding:38px 22px;
+    border-radius:var(--r);transition:background .3s}
+  .s + .s{border-top:1px solid var(--line)}
+  .s:hover{background:var(--raise)}
+  .s .name{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,38px);letter-spacing:-.015em}
+  .s .desc{color:var(--ink-2);font-size:16px;line-height:1.62;max-width:52ch;margin-top:12px}
+  .s .pr{text-align:right}
+  .s .pr .amt{font-family:var(--serif);font-size:30px;letter-spacing:-.01em}
+  .s .pr .when{font-family:var(--fig);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--faint);margin-top:8px;display:block}
+  .s.support{background:var(--sink)}
+  .s.support:hover{background:var(--sink)}
+  .s.support .name{font-style:italic}
+
+  /* ---------- close ---------- */
+  .close{padding:120px 0}
+  .close .panel{background:var(--ink);color:var(--paper);border-radius:30px;padding:84px 72px;
+    display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+  html[data-theme=dark] .close .panel{background:var(--raise);color:var(--ink);border:1px solid var(--line-2)}
+  .close h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,64px);line-height:1.08;
+    letter-spacing:-.02em;max-width:16ch}
+  .close h2 .it{color:var(--clay-deep)}
+  html[data-theme=dark] .close h2 .it{color:var(--clay)}
+  .close .act{text-align:right}
+  .close .num{font-family:var(--serif);font-size:clamp(32px,3.6vw,46px);letter-spacing:-.01em;white-space:nowrap}
+  .close .num:hover{color:var(--clay)}
+  .close .q{display:inline-block;margin-top:26px;background:var(--clay);color:#fff;font-size:15px;
+    padding:14px 30px;border-radius:999px;transition:background .25s,transform .25s}
+  .close .q:hover{background:var(--clay-deep);transform:translateY(-1px)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:48px 0 72px}
+  footer .in{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  footer .l .wm{font-family:var(--serif);font-size:22px}
+  footer .l .div{font-size:13.5px;color:var(--ink-2);margin-top:8px}
+  footer .r{text-align:right;font-family:var(--fig);font-size:11px;letter-spacing:.06em;color:var(--faint);
+    text-transform:uppercase;line-height:2}
+
+  @media(max-width:900px){
+    .wrap{padding:0 26px}
+    .nav .menu{display:none}
+    .ph{display:none}
+    .hero{padding:80px 0 72px}
+    .hero .lead{margin-left:0}
+    .leaf{display:none}
+    .sec{padding:64px 0}
+    .sec-h{flex-direction:column;align-items:flex-start;gap:10px}
+    .sec-h .tag{margin-left:0}
+    .job{grid-template-columns:64px 1fr;gap:8px 18px}
+    .job .sc{grid-column:1/-1;margin-top:4px}
+    .job .fl{grid-column:2;text-align:left;margin-top:2px}
+    .quote{padding:72px 0}
+    .s{grid-template-columns:1fr;gap:18px;align-items:start}
+    .s .pr{text-align:left}.s .pr .amt{font-size:26px}
+    .close{padding:80px 0}
+    .close .panel{grid-template-columns:1fr;gap:36px;padding:52px 34px;border-radius:22px}
+    .close .act{text-align:left}
+    footer .in{flex-direction:column;align-items:flex-start}
+    footer .r{text-align:left}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+    .job:hover{transform:none}.cta:hover,.hero .row .pill:hover,.close .q:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="mk">b</span><span class="wm">Bertrand Brands</span></a>
+    <nav class="menu">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#close">Contact</a>
+    </nav>
+    <div class="right">
+      <a href="tel:+17054133705" class="ph">(705) 413-3705</a>
+      <a href="#close" class="cta">Get a quote</a>
+      <button class="tog" aria-label="Toggle day or night theme"
+        onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light'">Day&nbsp;/&nbsp;Night</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="leaf"></span><span class="leaf b"></span>
+  <div class="wrap grid">
+    <p class="here">Bertrand Brands · Greater Sudbury</p>
+    <h1>Make a business easier to find, trust,<br>and <span class="serif it">run.</span></h1>
+    <p class="lead">We're a calm Sudbury studio that builds the public-facing website
+      <span class="serif it">and</span> the working structure behind it — local search, intake,
+      customer flow, and the quiet internal tools that hold it all together.</p>
+    <div class="row">
+      <a href="#close" class="pill">Get a quote</a>
+      <a href="tel:+17054133705" class="serif ph-big">(705) 413-3705</a>
+      <span class="sep">· no pressure, ever</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="lbl">Selected work</span>
+      <span class="tag">Numbered by year</span>
+    </div>
+    <div class="jobs">
+      <a class="job" href="#">
+        <span class="no fig">JOB 26-04</span>
+        <span class="cl">NCP Electrical</span>
+        <span class="sc">Website, brand refinement, local-search groundwork, and a cleaner intake — easier to find and easier to trust.</span>
+        <span class="fl">Electrical</span>
+      </a>
+      <a class="job" href="#">
+        <span class="no fig">JOB 26-03</span>
+        <span class="cl">TheraKeep</span>
+        <span class="sc">Product site and positioning for a practice-records tool — clarity from the first scroll.</span>
+        <span class="fl">Health · Product</span>
+      </a>
+      <a class="job" href="#">
+        <span class="no fig">JOB 26-02</span>
+        <span class="cl">B·POS</span>
+        <span class="sc">Point-of-sale product brand and the launch one-pager that introduced it.</span>
+        <span class="fl">Product</span>
+      </a>
+      <a class="job" href="#">
+        <span class="no fig">JOB 26-01</span>
+        <span class="cl">Bertrand Group CRM</span>
+        <span class="sc">An internal lead, client, and invoicing platform — the studio's own system, run on the same care.</span>
+        <span class="fl">Internal System</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>Structure reduces anxiety. <span class="em it">Good work should feel calm</span> — both to build and to run.</blockquote>
+    <p class="by">— How the studio thinks</p>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="lbl">Ways to work together</span>
+      <span class="tag">Fixed scope, honest pricing</span>
+    </div>
+    <div class="svc">
+      <div class="s">
+        <div>
+          <div class="name">Website Foundation</div>
+          <p class="desc">A fast, findable site built to convert — the groundwork every business needs before anything else.</p>
+        </div>
+        <div class="pr"><span class="amt">$2,500</span><span class="when">CAD · 3–4 weeks</span></div>
+      </div>
+      <div class="s">
+        <div>
+          <div class="name">Website + Lead System</div>
+          <p class="desc">The site, plus the intake, routing, and follow-up that turn quiet visits into booked work.</p>
+        </div>
+        <div class="pr"><span class="amt">from $5,000</span><span class="when">5–8 weeks</span></div>
+      </div>
+      <div class="s">
+        <div>
+          <div class="name">Custom Business Systems</div>
+          <p class="desc">Portals, workflows, and internal tools — built to make the whole operation easier to run.</p>
+        </div>
+        <div class="pr"><span class="amt">from $8,500</span><span class="when">8–16 weeks</span></div>
+      </div>
+      <div class="s support">
+        <div>
+          <div class="name">Ongoing Studio Support</div>
+          <p class="desc">A standing line to the studio after launch — changes, upkeep, and whatever comes next.</p>
+        </div>
+        <div class="pr"><span class="amt">from $350/mo</span><span class="when">after launch</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="close">
+  <div class="wrap">
+    <div class="panel">
+      <h2>Start with a call.<br>Leave with a <span class="serif it">plan.</span></h2>
+      <div class="act">
+        <a href="tel:+17054133705" class="serif num">(705) 413-3705</a><br>
+        <a href="#" class="q">Get a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap in">
+    <div class="l">
+      <div class="wm serif">Bertrand Brands</div>
+      <div class="div">A division of Bertrand Group Canada · Greater Sudbury, Ontario</div>
+    </div>
+    <div class="r">
+      <div>(705) 413-3705</div>
+      <div>Direction I — Quiet</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

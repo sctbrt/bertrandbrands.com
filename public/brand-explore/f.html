@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction F — Atelier · Bertrand Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0C0C0D; --panel:#151517; --text:#F3F2ED; --muted:#9A9AA0; --faint:#646469;
+    --line:rgba(243,242,237,.14); --line-2:rgba(243,242,237,.30);
+    --acc:#C7ED3A; --acc-ink:#10130a; --acc-text:#C7ED3A;
+    --disp:'Syne',sans-serif; --body:'Geist',system-ui,sans-serif; --mono:'Syne Mono',monospace;
+  }
+  html[data-theme=light]{
+    --bg:#EEECE4; --panel:#E4E1D6; --text:#141416; --muted:#55555a; --faint:#8a8a83;
+    --line:rgba(20,20,22,.15); --line-2:rgba(20,20,22,.34);
+    --acc:#C7ED3A; --acc-ink:#10130a; --acc-text:#566b10;
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.5;position:relative;overflow-x:hidden}
+  /* soft vignette atmosphere */
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 80% at 80% -10%, rgba(199,237,58,.06), transparent 55%)}
+  html[data-theme=light] body::before{background:radial-gradient(120% 80% at 80% -10%, rgba(199,237,58,.14), transparent 55%)}
+  .disp{font-family:var(--disp)}.mono{font-family:var(--mono)}
+  a{color:inherit;text-decoration:none}
+  .edge{max-width:1300px;margin:0 auto;padding:0 56px;position:relative;z-index:2}
+
+  /* nav */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:34px 0}
+  .wm{font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.02em}
+  .wm .d{color:var(--acc-text)}
+  .nav .r{display:flex;align-items:center;gap:30px;font-size:14px;color:var(--muted)}
+  .nav .r a:hover{color:var(--text)}
+  .nav .r .q{color:var(--text);font-weight:600}
+  .nav .r .q::after{content:"";display:block;height:3px;background:var(--acc);margin-top:3px}
+  .tg{cursor:pointer;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+  /* hero */
+  .hero{padding:60px 0 80px}
+  .idx{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.04em;margin-bottom:34px;display:flex;gap:18px}
+  .idx .b{color:var(--acc-text)}
+  h1{font-family:var(--disp);font-weight:800;font-size:clamp(58px,11vw,168px);line-height:.86;letter-spacing:-.045em;text-transform:none}
+  h1 .o{-webkit-text-stroke:2px var(--text);color:transparent}
+  h1 .a{color:var(--acc-text)}
+  .heronote{display:flex;justify-content:flex-end;margin-top:40px}
+  .heronote p{font-size:20px;line-height:1.55;color:var(--muted);max-width:40ch}
+  .heronote p a{color:var(--text);border-bottom:2px solid var(--acc)}
+
+  /* index of work */
+  .sec{padding:70px 0;border-top:1px solid var(--line)}
+  .sectop{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:30px}
+  .sectop .t{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .sectop .t b{color:var(--acc-text);font-weight:400}
+  .work a{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .25s}
+  .work a:hover{padding-left:18px}
+  .work .no{font-family:var(--mono);font-size:14px;color:var(--acc-text);align-self:start;padding-top:14px}
+  .work .nm{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5vw,62px);letter-spacing:-.03em;line-height:1}
+  .work .sc{font-size:15px;color:var(--muted);max-width:30ch;text-align:right}
+  .work a:hover .nm{color:var(--acc-text)}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .cell{background:var(--bg);padding:38px}
+  .cell .n{font-family:var(--mono);font-size:13px;color:var(--acc-text)}
+  .cell h3{font-family:var(--disp);font-weight:700;font-size:28px;letter-spacing:-.02em;margin-top:14px}
+  .cell p{color:var(--muted);font-size:15px;margin-top:10px}
+  .cell .pr{font-family:var(--mono);font-size:15px;margin-top:18px;color:var(--text)}
+
+  /* close */
+  .close{padding:96px 0;text-align:center}
+  .close h2{font-family:var(--disp);font-weight:800;font-size:clamp(40px,7vw,104px);line-height:.92;letter-spacing:-.04em}
+  .close h2 .a{color:var(--acc-text)}
+  .close .cta{margin-top:46px;display:inline-flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .close .go{background:var(--acc);color:var(--acc-ink);font-family:var(--disp);font-weight:700;font-size:18px;padding:16px 30px;border-radius:999px}
+  .close .ph{font-family:var(--disp);font-weight:700;font-size:26px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 60px;font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+
+  @media(max-width:860px){
+    .edge{padding:0 24px}
+    .heronote{justify-content:flex-start}
+    .work a{grid-template-columns:auto 1fr;gap:8px 18px}.work .sc{display:none}
+    .svc{grid-template-columns:1fr}
+    .nav .r .hide{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="edge nav">
+  <span class="wm">Bertrand Brands<span class="d">.</span></span>
+  <nav class="r">
+    <a href="#work" class="hide">Work</a><a href="#services" class="hide">Services</a><a href="#" class="hide">About</a>
+    <a href="#">(705) 413-3705</a><a href="#" class="q">Get a quote</a>
+    <button class="tg" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">Day / Night</button>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="edge">
+  <div class="idx"><span class="b">Studio</span><span>Brand · Web · Systems</span><span>Greater Sudbury, ON</span></div>
+  <h1>Find.<br>Trust.<br><span class="a">Run.</span></h1>
+  <div class="heronote"><p>A Sudbury studio building the website <em>and</em> the working structure behind it — so a business is easier to find, trust, and run. <a href="#work">See the work.</a></p></div>
+</div></section>
+
+<section class="sec" id="work"><div class="edge">
+  <div class="sectop"><span class="t">Selected work — <b>2026</b></span><span class="t">04 / records</span></div>
+  <div class="work">
+    <a href="#"><span class="no">26·04</span><span class="nm">NCP Electrical</span><span class="sc">Website, brand refinement, local search, cleaner intake.</span></a>
+    <a href="#"><span class="no">26·03</span><span class="nm">TheraKeep</span><span class="sc">Product site and positioning, practice-records tool.</span></a>
+    <a href="#"><span class="no">26·02</span><span class="nm">B·POS</span><span class="sc">Point-of-sale product brand and launch one-pager.</span></a>
+    <a href="#"><span class="no">26·01</span><span class="nm">Group CRM</span><span class="sc">Internal lead, client and invoicing platform — our own.</span></a>
+  </div>
+</div></section>
+
+<section class="sec" id="services"><div class="edge">
+  <div class="sectop"><span class="t">How to engage</span><span class="t">Fixed scope · honest pricing</span></div>
+  <div class="svc">
+    <div class="cell"><div class="n">01</div><h3>Website Foundation</h3><p>A fast, findable site built to convert — the groundwork every business needs first.</p><div class="pr">$2,500 CAD · 3–4 weeks</div></div>
+    <div class="cell"><div class="n">02</div><h3>Website + Lead System</h3><p>The site plus the intake, routing and follow-up that turn visits into booked work.</p><div class="pr">from $5,000 · 5–8 weeks</div></div>
+    <div class="cell"><div class="n">03</div><h3>Custom Business Systems</h3><p>Portals, workflows and internal tools that make the whole operation easier to run.</p><div class="pr">from $8,500 · 8–16 weeks</div></div>
+    <div class="cell"><div class="n">+</div><h3>Ongoing Studio Support</h3><p>A standing line to the studio after launch — changes, upkeep, and the next thing.</p><div class="pr">from $350/mo · post-launch</div></div>
+  </div>
+</div></section>
+
+<section><div class="edge close">
+  <h2>Let's make it<br>easier to <span class="a">run.</span></h2>
+  <div class="cta"><a href="#" class="go">Get a quote</a><span class="ph">or call (705) 413-3705</span></div>
+</div></section>
+
+<footer><div class="edge" style="display:flex;justify-content:space-between;width:100%">
+  <span>© 2026 Bertrand Brands — Bertrand Group Canada</span><span>Sudbury, ON · Dir.F — Atelier</span>
+</div></footer>
+
+</body>
+</html>

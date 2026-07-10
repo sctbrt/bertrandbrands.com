@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V16 emblem — depth · Bertrand Brands</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--mono:'Geist',monospace}
+  body{background:radial-gradient(120% 90% at 50% 34%,#141319 0,#08080b 76%);color:#EDEBE5;
+    font-family:"aktiv-grotesk",sans-serif;-webkit-font-smoothing:antialiased;padding:60px 40px 90px}
+  h1{font-weight:700;font-size:22px;letter-spacing:-.01em;text-align:center}
+  .sub{color:#8a857c;font-family:var(--mono);font-size:12px;text-align:center;margin-top:6px;margin-bottom:56px}
+  .row{display:flex;gap:70px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .cell .lab{font-family:var(--mono);font-size:12px;color:#cfcabf}
+  .cell .lab small{display:block;color:#8a857c;margin-top:4px}
+
+  .stage{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center}
+  .glow{position:absolute;width:280px;height:280px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;filter:blur(40px);opacity:.7;
+    background:radial-gradient(35% 38% at 30% 32%,rgba(238,164,74,.5),transparent 60%),radial-gradient(35% 38% at 74% 32%,rgba(162,122,242,.46),transparent 60%),radial-gradient(44% 44% at 50% 82%,rgba(82,134,248,.44),transparent 62%)}
+
+  .seal{position:relative;width:190px;height:190px;border-radius:50%;z-index:2}
+  .face{position:absolute;border-radius:50%;overflow:hidden}
+  .dot{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+  .dome{position:absolute;inset:0;border-radius:50%;z-index:6;pointer-events:none}
+
+  /* A · flat (current) */
+  .flat{background:radial-gradient(circle at 50% 42%,#26272e,#131418 84%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -2px 6px rgba(0,0,0,.45),0 18px 44px -16px #000}
+  .flat .face{inset:0}
+  .flat .ring{position:absolute;inset:20%;border-radius:50%;border:1px solid rgba(222,235,255,.2);z-index:5}
+
+  /* B · struck medallion — raised bezel + recessed well */
+  .medallion{background:linear-gradient(155deg,#34353d,#191a1f 72%);
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.18),inset 0 -6px 13px rgba(0,0,0,.6),0 22px 50px -16px #000}
+  .medallion .face{inset:12%;background:radial-gradient(circle at 50% 44%,#202127,#0c0d11 82%);
+    box-shadow:inset 0 4px 10px rgba(0,0,0,.85),inset 0 -2px 3px rgba(255,255,255,.05)}
+
+  /* C · domed crystal — depth + convex glass sheen */
+  .domed{background:linear-gradient(155deg,#34353d,#191a1f 72%);
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.18),inset 0 -6px 13px rgba(0,0,0,.6),0 22px 50px -16px #000}
+  .domed .face{inset:12%;background:radial-gradient(circle at 50% 44%,#202127,#0c0d11 82%);
+    box-shadow:inset 0 4px 10px rgba(0,0,0,.85),inset 0 -2px 3px rgba(255,255,255,.05)}
+  .domed .dome{background:radial-gradient(135% 100% at 50% 2%,rgba(255,255,255,.2),rgba(255,255,255,.04) 26%,transparent 50%)}
+</style>
+</head>
+<body>
+  <h1>Emblem — depth study</h1>
+  <div class="sub">flat vs struck medallion vs domed crystal</div>
+  <div class="row">
+    <div class="cell"><div class="stage"><div class="glow"></div><div class="seal flat" id="s1"><div class="face"></div><div class="ring"></div></div></div><div class="lab">A · Flat <small>current</small></div></div>
+    <div class="cell"><div class="stage"><div class="glow"></div><div class="seal medallion" id="s2"><div class="face"></div></div></div><div class="lab">B · Struck medallion <small>raised bezel · recessed well</small></div></div>
+    <div class="cell"><div class="stage"><div class="glow"></div><div class="seal domed" id="s3"><div class="face"></div><div class="dome"></div></div></div><div class="lab">C · Domed crystal <small>+ convex glass sheen</small></div></div>
+  </div>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  const POOLS=[[0.16,0.16,[231,162,74]],[0.86,0.20,[140,107,230]],[0.50,0.94,[53,133,238]]];
+  function mix(nx,ny){let ws=0,r=0,g=0,b=0;for(const[px,py,col]of POOLS){const dx=nx-px,dy=ny-py,dist=Math.sqrt(dx*dx+dy*dy),w=1/Math.pow(dist+0.05,2.4);ws+=w;r+=col[0]*w;g+=col[1]*w;b+=col[2]*w;}return`rgb(${Math.round(r/ws)},${Math.round(g/ws)},${Math.round(b/ws)})`;}
+  function dots(face){
+    const S=face.offsetWidth, u=S/214;
+    const cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u), ds=18*u;
+    for(let r=0;r<7;r++)for(const c of ON[r]){
+      const i=document.createElement('i'); i.className='dot';
+      i.style.left=cols[c]+'px'; i.style.top=rows[r]+'px'; i.style.width=i.style.height=ds+'px'; i.style.background=mix(c/4,r/6);
+      face.appendChild(i);
+    }
+  }
+  ['s1','s2','s3'].forEach(id=>dots(document.querySelector('#'+id+' .face')));
+</script>
+</body>
+</html>

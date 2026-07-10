@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stamp study — round · Bertrand Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0B0C10;--ink:#F1EEE8;--ink-2:#9a958c;--faint:#6b6760;--mono:'Geist',monospace}
+  body{background:radial-gradient(120% 90% at 50% 28%,#131318 0,var(--bg) 74%);color:var(--ink);
+    font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto;padding:44px 40px 90px;text-align:center}
+  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
+  h1{font-family:'Archivo';font-weight:800;font-size:25px;letter-spacing:-.01em;margin-top:12px}
+  .sub{color:var(--ink-2);font-size:14px;margin-top:8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px 40px;margin-top:48px;place-items:center}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .clabel{font-family:var(--mono);font-size:12px;color:var(--ink-2);letter-spacing:.03em}
+  .clabel small{display:block;color:var(--faint);font-size:11px;margin-top:3px}
+
+  /* ---- dots (tuned, lit) ---- */
+  .stamp{position:relative;width:214px;height:214px}
+  .dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;z-index:2;
+    background:radial-gradient(circle at 50% 36%,#191a1f,#0a0b0e);
+    box-shadow:inset 0 1px 1px rgba(0,0,0,.85),inset 0 -1px 1px rgba(255,255,255,.06)}
+  .dot::after{content:"";position:absolute;inset:-13%;border-radius:50%;
+    background:radial-gradient(circle,rgba(240,246,255,.98),rgba(202,225,255,.3) 42%,transparent 62%)}
+  .dot::before{content:"";position:absolute;inset:13%;border-radius:50%;background:#FBFDFF;
+    box-shadow:0 0 5px rgba(216,232,255,.95),0 0 11px rgba(188,214,255,.55)}
+  .aura{position:absolute;inset:22%;border-radius:50%;opacity:.85;z-index:0;pointer-events:none;
+    background:radial-gradient(circle,rgba(204,225,255,.4),rgba(190,214,255,.12) 45%,transparent 66%);filter:blur(16px)}
+
+  /* ---- 1 · spun-metal coin ---- */
+  .v-coin{border-radius:50%;
+    background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.05) 0deg 1deg,rgba(0,0,0,.05) 1deg 2deg),
+              radial-gradient(circle at 50% 38%,#3a3b42,#242530 66%,#191a20);
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -5px 12px rgba(0,0,0,.5),0 20px 48px -14px #000}
+
+  /* ---- 2 · stepped die face ---- */
+  .v-die{border-radius:50%;
+    background:radial-gradient(circle at 50% 42%,#282a30,#1a1b20 72%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 9px rgba(0,0,0,.24),inset 0 0 0 10px rgba(255,255,255,.05),0 18px 44px -14px #000}
+
+  /* ---- 3 · inscribed seal (border ring) ---- */
+  .v-seal{border-radius:50%;
+    background:radial-gradient(circle at 50% 40%,#25262c,#191a1f 74%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -3px 9px rgba(0,0,0,.45),0 18px 44px -14px #000}
+  .v-seal::before{content:"";position:absolute;inset:15%;border-radius:50%;pointer-events:none;z-index:1;
+    border:1px solid rgba(222,235,255,.18);box-shadow:inset 0 0 0 3px rgba(0,0,0,.15)}
+
+  /* ---- 4 · square chamfer (reference) ---- */
+  .v-chamfer{
+    background:linear-gradient(158deg,#26272d,#1a1b20);
+    clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 7px rgba(0,0,0,.22);
+    filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+
+  .hint{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:50px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Bertrand Brands · Stamp study — round</div>
+  <h1>Round substrates for the mark</h1>
+  <div class="sub">A stamp, a seal, a punch, a coin — all round. Same lit dot-B; square chamfer bottom-right for comparison.</div>
+
+  <div class="grid">
+    <div class="cell"><div class="stamp v-coin" id="s1"><div class="aura"></div></div><div class="clabel">1 · Spun-metal coin <small>turned-metal face, cool rim</small></div></div>
+    <div class="cell"><div class="stamp v-die" id="s2"><div class="aura"></div></div><div class="clabel">2 · Stepped die face <small>concentric machined step</small></div></div>
+    <div class="cell"><div class="stamp v-seal" id="s3"><div class="aura"></div></div><div class="clabel">3 · Inscribed seal <small>border ring — can hold perimeter type later</small></div></div>
+    <div class="cell"><div class="stamp v-chamfer" id="s4"><div class="aura"></div></div><div class="clabel">4 · Square chamfer <small>the previous favorite, for comparison</small></div></div>
+  </div>
+
+  <span class="hint">All shown lit / studio-at-night.</span>
+</div>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  function build(stamp,S){
+    const u=S/214;
+    const cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u);
+    const ds=17*u;
+    for(let r=0;r<7;r++)for(const c of ON[r]){
+      const i=document.createElement('i');
+      i.className='dot';
+      i.style.left=cols[c]+'px'; i.style.top=rows[r]+'px';
+      i.style.width=i.style.height=ds+'px';
+      stamp.appendChild(i);
+    }
+  }
+  ['s1','s2','s3','s4'].forEach(id=>build(document.getElementById(id),214));
+</script>
+</body>
+</html>

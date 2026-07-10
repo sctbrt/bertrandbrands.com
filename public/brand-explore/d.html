@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction D — Studio Dossier · Bertrand Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --paper:#F1EBDF; --panel:#E9E1D2; --ink:#1B1714; --ink-2:#4C453C; --faint:#8C8376;
+    --rule:rgba(27,23,20,.20); --rule-2:rgba(27,23,20,.42);
+    --accent:#C0412A; --accent-2:#9A311F;
+    --disp:'Bricolage Grotesque',serif; --body:'Geist',system-ui,sans-serif; --mono:'DM Mono',monospace;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  html[data-theme=dark]{
+    --paper:#15120D; --panel:#1D190F; --ink:#EFE8DA; --ink-2:#B3AA98; --faint:#776f60;
+    --rule:rgba(239,232,218,.16); --rule-2:rgba(239,232,218,.40);
+    --accent:#DB5836; --accent-2:#F2855E;
+  }
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.5;position:relative}
+  body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;background-image:var(--grain);opacity:.05;mix-blend-mode:multiply}
+  html[data-theme=dark] body::after{mix-blend-mode:screen;opacity:.04}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .disp{font-family:var(--disp)}
+  a{color:inherit;text-decoration:none}
+  .edge{max-width:1280px;margin:0 auto;padding:0 48px}
+
+  /* ---- utility header ---- */
+  .topbar{border-bottom:1px solid var(--rule)}
+  .topbar .in{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .id{display:flex;align-items:center;gap:14px}
+  .id .stamp{width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:16px;line-height:1}
+  .id .nm{font-family:var(--disp);font-weight:600;font-size:17px;letter-spacing:-.01em}
+  .id .sub{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-left:1px solid var(--rule);padding-left:14px;margin-left:4px}
+  .util{display:flex;align-items:center;gap:26px;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+  .util a{color:var(--ink-2)}.util a:hover{color:var(--accent)}
+  .util .quote{color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px}
+  .tg{cursor:pointer;background:none;border:1px solid var(--rule);border-radius:0;padding:6px 11px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+
+  /* ---- masthead ---- */
+  .mast{padding:88px 0 64px;border-bottom:1px solid var(--rule);position:relative}
+  .mast .grid{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:end}
+  h1{font-family:var(--disp);font-weight:600;font-size:clamp(46px,6.6vw,104px);line-height:.96;letter-spacing:-.035em;max-width:15ch}
+  h1 .em{font-style:italic;font-weight:500;color:var(--accent)}
+  .lead{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:46ch;margin-top:34px}
+  .lead a{border-bottom:1px solid var(--accent);color:var(--ink)}
+  /* title block (drawing-sheet style) */
+  .block{border:1px solid var(--rule-2);font-family:var(--mono);font-size:12px}
+  .block .r{display:grid;grid-template-columns:84px 1fr;border-bottom:1px solid var(--rule)}
+  .block .r:last-child{border-bottom:0}
+  .block .k{padding:11px 12px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;font-size:10px;border-right:1px solid var(--rule)}
+  .block .v{padding:11px 12px;color:var(--ink)}
+  .block .v.acc{color:var(--accent)}
+
+  /* section heading */
+  .shead{display:flex;align-items:baseline;gap:16px;padding-top:54px;margin-bottom:8px}
+  .shead .no{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .shead h2{font-family:var(--disp);font-weight:600;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em}
+  .shead .meta{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.06em}
+
+  /* ---- ledger ---- */
+  .ledger{border-top:2px solid var(--ink);margin-top:14px}
+  .lrow{display:grid;grid-template-columns:96px 1.5fr 2fr 1fr;gap:24px;align-items:baseline;padding:22px 8px;border-bottom:1px solid var(--rule);transition:background .2s,padding .2s}
+  .lrow.head{padding:10px 8px;border-bottom:1px solid var(--rule-2)}
+  .lrow.head span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .lrow:not(.head):hover{background:var(--panel);padding-left:18px;padding-right:18px}
+  .lrow .jb{font-family:var(--mono);font-size:14px;color:var(--accent);font-weight:500}
+  .lrow .cl{font-family:var(--disp);font-weight:600;font-size:23px;letter-spacing:-.01em}
+  .lrow .sc{color:var(--ink-2);font-size:15px}
+  .lrow .fl{font-family:var(--mono);font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;text-align:right}
+
+  /* ---- services spec list ---- */
+  .spec{border-top:2px solid var(--ink);margin-top:14px}
+  .srow{display:grid;grid-template-columns:64px 1fr 220px;gap:28px;align-items:start;padding:30px 8px;border-bottom:1px solid var(--rule)}
+  .srow .sn{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .srow .body h3{font-family:var(--disp);font-weight:600;font-size:27px;letter-spacing:-.02em}
+  .srow .body p{color:var(--ink-2);font-size:15.5px;max-width:54ch;margin-top:8px}
+  .srow .pr{text-align:right;font-family:var(--mono);font-size:14px;color:var(--ink)}
+  .srow .pr small{display:block;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+
+  /* ---- close ---- */
+  .close{margin:72px 0;border:1px solid var(--rule-2);padding:60px 56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .close h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.03em;max-width:18ch}
+  .close .em{font-style:italic;color:var(--accent);font-weight:500}
+  .close .act{text-align:right;font-family:var(--mono);font-size:13px}
+  .close .ph{font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+  .close .qn{display:inline-block;margin-top:18px;border-bottom:2px solid var(--accent);padding-bottom:2px;color:var(--ink)}
+
+  footer{border-top:1px solid var(--rule);padding:30px 0 56px}
+  footer .in{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.04em}
+
+  @media(max-width:860px){
+    .edge{padding:0 24px}
+    .mast .grid{grid-template-columns:1fr;gap:36px}
+    .block{max-width:340px}
+    .lrow{grid-template-columns:70px 1fr;gap:10px 16px}.lrow .sc,.lrow .fl,.lrow.head{display:none}
+    .srow{grid-template-columns:44px 1fr;gap:14px}.srow .pr{grid-column:2;text-align:left}
+    .close{grid-template-columns:1fr;text-align:left}.close .act{text-align:left}
+    .util .hide{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="edge in">
+  <div class="id">
+    <span class="stamp">B</span>
+    <span class="nm">Bertrand&nbsp;Brands</span>
+    <span class="sub">Brand · Web · Systems</span>
+  </div>
+  <nav class="util">
+    <a href="#work" class="hide">Work</a>
+    <a href="#services" class="hide">Services</a>
+    <a href="#" class="hide">About</a>
+    <a href="#">(705)&nbsp;413-3705</a>
+    <a href="#" class="quote">Get a quote</a>
+    <button class="tg" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light'">Day / Night</button>
+  </nav>
+</div></header>
+
+<section class="mast"><div class="edge grid">
+  <div>
+    <h1>We make a business easier to find, trust, and <span class="em">run.</span></h1>
+    <p class="lead">A Sudbury studio for the public-facing website <em>and</em> the working structure behind it — local search, intake, customer flow, internal tools. <a href="#work">See the record below.</a></p>
+  </div>
+  <div class="block">
+    <div class="r"><div class="k">Studio</div><div class="v">Bertrand Brands</div></div>
+    <div class="r"><div class="k">Of</div><div class="v">Bertrand Group Canada</div></div>
+    <div class="r"><div class="k">Field</div><div class="v">Brand · Web · Systems</div></div>
+    <div class="r"><div class="k">Base</div><div class="v">Greater Sudbury, ON</div></div>
+    <div class="r"><div class="k">Status</div><div class="v acc">Taking work — 2026</div></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="edge">
+  <div class="shead"><span class="no">§01</span><h2>The record</h2><span class="meta">Selected jobs · 2026</span></div>
+  <div class="ledger">
+    <div class="lrow head"><span>Job</span><span>Client</span><span>Scope</span><span>Field</span></div>
+    <a class="lrow" href="#">
+      <span class="jb">26&#8209;04</span>
+      <span class="cl">NCP Electrical</span>
+      <span class="sc">Website, brand refinement, local search groundwork, cleaner intake.</span>
+      <span class="fl">Electrical</span>
+    </a>
+    <a class="lrow" href="#">
+      <span class="jb">26&#8209;03</span>
+      <span class="cl">TheraKeep</span>
+      <span class="sc">Product site and positioning for a practice-records tool.</span>
+      <span class="fl">Health · Product</span>
+    </a>
+    <a class="lrow" href="#">
+      <span class="jb">26&#8209;02</span>
+      <span class="cl">B·POS</span>
+      <span class="sc">Point-of-sale product brand and launch one-pager.</span>
+      <span class="fl">Hospitality · Product</span>
+    </a>
+    <a class="lrow" href="#">
+      <span class="jb">26&#8209;01</span>
+      <span class="cl">Bertrand Group CRM</span>
+      <span class="sc">Internal lead, client, and invoicing platform — the studio's own system.</span>
+      <span class="fl">Internal System</span>
+    </a>
+  </div>
+</div></section>
+
+<section id="services"><div class="edge">
+  <div class="shead"><span class="no">§02</span><h2>How to engage</h2><span class="meta">Fixed scope · honest pricing</span></div>
+  <div class="spec">
+    <div class="srow">
+      <span class="sn">01</span>
+      <div class="body"><h3>Website Foundation</h3><p>A fast, findable site built to convert — the groundwork every business needs before anything else.</p></div>
+      <div class="pr">$2,500 CAD<small>3–4 weeks</small></div>
+    </div>
+    <div class="srow">
+      <span class="sn">02</span>
+      <div class="body"><h3>Website + Lead System</h3><p>The site plus the intake, routing, and follow-up that turn visits into booked work.</p></div>
+      <div class="pr">from $5,000<small>5–8 weeks</small></div>
+    </div>
+    <div class="srow">
+      <span class="sn">03</span>
+      <div class="body"><h3>Custom Business Systems</h3><p>Portals, workflows, and internal tools that make the whole operation easier to run.</p></div>
+      <div class="pr">from $8,500<small>8–16 weeks</small></div>
+    </div>
+    <div class="srow">
+      <span class="sn">+</span>
+      <div class="body"><h3>Ongoing Studio Support</h3><p>A standing line to the studio after launch — changes, upkeep, and the next thing.</p></div>
+      <div class="pr">from $350/mo<small>after launch</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="edge">
+  <div class="close">
+    <h2>Start with a call. Leave with a <span class="em">plan.</span></h2>
+    <div class="act">
+      <span class="ph">(705) 413-3705</span>
+      <a href="#" class="qn">or get a quote →</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="edge in">
+  <span>© 2026 Bertrand Brands — A division of Bertrand Group Canada</span>
+  <span>Greater Sudbury, Ontario · Direction D — Studio Dossier</span>
+</div></footer>
+
+</body>
+</html>

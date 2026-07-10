@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap');
+  @font-face{font-family:'Geist';src:url('../../public/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1600px;height:1040px}
+  :root{
+    --ground:#0E1116; --ground-2:#141923;
+    --paper:#F4F1E9; --ink:#15171C;
+    --bone:#E9E6DD; --bone-dim:#A7AAB2;
+    --primary:#2D5BFF; --primary-hi:#5C82FF;
+    --spark:#F4B65C;
+    --line:rgba(233,230,221,.12);
+  }
+  body{
+    position:relative; overflow:hidden; font-family:'Geist',sans-serif; color:var(--bone);
+    background:
+      radial-gradient(1100px 640px at 24% 20%, rgba(45,91,255,.16), transparent 60%),
+      radial-gradient(820px 560px at 88% 92%, rgba(244,182,92,.06), transparent 60%),
+      linear-gradient(155deg,#0c0f15,#0E1116 55%,#10141c);
+    padding:76px 90px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  /* engineering graph grid pattern */
+  body::before{content:"";position:absolute;inset:0;z-index:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(45,91,255,.05) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(45,91,255,.05) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(0deg, rgba(45,91,255,.08) 0 1px, transparent 1px 200px),
+      repeating-linear-gradient(90deg, rgba(45,91,255,.08) 0 1px, transparent 1px 200px);
+  }
+  .z{position:relative;z-index:2}
+  .row{display:flex;align-items:flex-start;justify-content:space-between;gap:48px}
+  .eyebrow{font-family:'DM Mono',monospace;font-size:17px;letter-spacing:.24em;text-transform:uppercase;color:#7f96d6}
+  .dir{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--spark);margin-top:6px}
+  .lockup{display:flex;align-items:center;gap:26px;margin-top:30px}
+  .word{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:74px;letter-spacing:-.02em;color:var(--bone);line-height:1}
+  .tag{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:500;letter-spacing:-.02em;color:#f1efe9;margin-top:30px}
+  .tag b{color:var(--primary-hi);font-weight:700}
+
+  /* MARK A — datum / registration frame around B */
+  .mark{position:relative;width:200px;height:200px;border:2px solid var(--primary);display:grid;place-items:center;background:rgba(45,91,255,.04)}
+  .mark.lg{width:230px;height:230px}
+  .mark .b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:128px;color:var(--bone);line-height:1}
+  .mark.lg .b{font-size:148px}
+  .mark .tick{position:absolute;background:var(--spark)}
+  .mark .tick.tl-h{top:-2px;left:-12px;width:24px;height:2px}.mark .tick.tl-v{top:-12px;left:-2px;width:2px;height:24px}
+  .mark .tick.br-h{bottom:-2px;right:-12px;width:24px;height:2px}.mark .tick.br-v{bottom:-12px;right:-2px;width:2px;height:24px}
+  .mark .cross{position:absolute;background:rgba(45,91,255,.28)}
+  .mark .cross.h{left:14%;right:14%;height:1px;top:50%}.mark .cross.v{top:14%;bottom:14%;width:1px;left:50%}
+
+  .panels{display:flex;gap:22px;margin-top:6px}
+  .panel{flex:1;border-radius:6px;border:1px solid var(--line);padding:26px 28px;display:flex;align-items:center;gap:20px}
+  .panel.dark{background:var(--ground-2)}
+  .panel.light{background:var(--paper);border-color:#d9d3c6}
+  .panel .mini{width:54px;height:54px;border:2px solid var(--primary);display:grid;place-items:center;flex:none}
+  .panel .mini .b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px}
+  .panel.dark .mini .b{color:var(--bone)} .panel.light .mini .b{color:var(--ink)} .panel.light .mini{border-color:var(--primary)}
+  .panel .pw{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:26px;letter-spacing:-.01em}
+  .panel.dark .pw{color:var(--bone)} .panel.light .pw{color:var(--ink)}
+  .panel .note{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;margin-left:auto}
+  .panel.dark .note{color:#6f7280}.panel.light .note{color:#8a8474}
+
+  .swatches{display:flex;gap:16px;margin-top:4px}
+  .sw{width:188px}
+  .sw .chip{height:74px;border-radius:8px;border:1px solid rgba(255,255,255,.09)}
+  .sw .lbl{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.04em;color:#d2d0c9;margin-top:9px}
+  .sw .nm{font-size:12px;color:#878a90;margin-top:2px}
+  .meta{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.02em;color:#a9acb4;line-height:1.7;margin-top:6px}
+  .meta b{color:var(--bone);font-weight:500}.meta .pr{color:var(--primary-hi)}
+</style>
+</head>
+<body>
+  <div class="row z">
+    <div>
+      <div class="eyebrow">Bertrand Brands · brand direction · Greater Sudbury</div>
+      <div class="dir">Direction A — “Drafting”</div>
+      <div class="lockup">
+        <div class="mark"><span class="b">B</span>
+          <span class="tick tl-h"></span><span class="tick tl-v"></span><span class="tick br-h"></span><span class="tick br-v"></span>
+          <span class="cross h"></span><span class="cross v"></span>
+        </div>
+        <div class="word">Bertrand&nbsp;Brands</div>
+      </div>
+      <div class="tag">Plans your business can <b>build on.</b></div>
+    </div>
+    <div class="mark lg"><span class="b">B</span>
+      <span class="tick tl-h"></span><span class="tick tl-v"></span><span class="tick br-h"></span><span class="tick br-v"></span>
+      <span class="cross h"></span><span class="cross v"></span>
+    </div>
+  </div>
+
+  <div class="panels z">
+    <div class="panel dark">
+      <div class="mini"><span class="b">B</span></div>
+      <div class="pw">Bertrand&nbsp;Brands</div>
+      <div class="note">studio at night</div>
+    </div>
+    <div class="panel light">
+      <div class="mini"><span class="b">B</span></div>
+      <div class="pw">Bertrand&nbsp;Brands</div>
+      <div class="note">workshop in daylight</div>
+    </div>
+  </div>
+
+  <div class="z">
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#2D5BFF"></div><div class="lbl">#2D5BFF</div><div class="nm">Drafting Blue — primary</div></div>
+      <div class="sw"><div class="chip" style="background:#5C82FF"></div><div class="lbl">#5C82FF</div><div class="nm">Blue — highlight</div></div>
+      <div class="sw"><div class="chip" style="background:#F4B65C"></div><div class="lbl">#F4B65C</div><div class="nm">Tick — spark (sparingly)</div></div>
+      <div class="sw"><div class="chip" style="background:#E9E6DD"></div><div class="lbl">#E9E6DD</div><div class="nm">Bone — light/text</div></div>
+      <div class="sw"><div class="chip" style="background:#0E1116;border-color:rgba(255,255,255,.18)"></div><div class="lbl">#0E1116</div><div class="nm">Ink — ground</div></div>
+    </div>
+    <div class="meta">
+      <b>Type:</b> Space&nbsp;Grotesk (display + wordmark) · <span class="pr">Geist</span> (body / UI) · DM&nbsp;Mono (figures, specs)<br>
+      <b>Mark:</b> datum frame — a registration window around the B, warm corner ticks · <b>Pattern:</b> engineering graph grid (blue, low-opacity, background only) · <b>Voice:</b> precise, measured, calm
+    </div>
+  </div>
+</body>
+</html>

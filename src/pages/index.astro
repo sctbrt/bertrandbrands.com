@@ -7,12 +7,17 @@ import VisitorNotify from '../components/VisitorNotify.astro';
 import VersionStamp from '../components/VersionStamp.astro';
 import GesturePrevention from '../components/GesturePrevention.astro';
 import FAQ from '../components/FAQ.astro';
-import DotLogo from '../components/DotLogo.astro';
 import DotStamp from '../components/DotStamp.astro';
+import V16Seal from '../components/V16Seal.astro';
 import { breadcrumbList, schemaGraph, AREA_SERVED } from '../lib/schema';
 import { studioOffers } from '../data/offers';
 import ncpBefore from '../assets/work/ncp-before.jpeg';
 import ncpAfter from '../assets/work/ncp-after.jpeg';
+import ncpLockupLight from '../assets/work/ncp-lockup-light.png';
+import ncpLockupDark from '../assets/work/ncp-lockup-dark.jpeg';
+import ncpSticker from '../assets/work/ncp-sticker-contact.png';
+import ncpTeamBack from '../assets/work/ncp-team-back.jpeg';
+import ncpTeamFront from '../assets/work/ncp-team-front.jpeg';
 
 const currentYear = new Date().getFullYear();
 const serviceDoorMeta = {
@@ -40,7 +45,7 @@ const homepageFAQ = [
   },
   {
     question: 'Do you only build websites?',
-    answer: "No. The website is often the first piece. We also build intake flows, CRM setup, booking pathways, dashboards, internal tools, and the operating structure around them.",
+    answer: "No. The website is often the first piece. We also build intake flows, CRM setup, booking pathways, private back-office portals, and the operating structure around them.",
   },
   {
     question: 'How long does a project take?',
@@ -125,7 +130,7 @@ const schemaJson = schemaGraph(
   ogTitle="Sudbury Website Design & Business Systems | Bertrand Brands"
   ogDescription="Websites and systems that make local businesses easier to find, trust, and run. Built in Greater Sudbury for service businesses across Northern Ontario."
   schemaJson={schemaJson}
-  bodyClass="homepage-v15"
+  bodyClass="homepage-v15 homepage-v16"
 >
   <Fragment slot="head">
     <link rel="stylesheet" href="/styles/homepage.css" />
@@ -177,7 +182,7 @@ const schemaJson = schemaGraph(
     <div class="intro__glow intro__glow--blue"></div>
     <div class="intro__fade"></div>
     <div class="intro__grid"></div>
-    <DotLogo class="intro__logo" />
+    <V16Seal class="intro__seal" label="Bertrand Brands" glow boot size="clamp(8rem, 16vw, 12rem)" />
     <div class="intro__brand">
       <span class="intro__brand-main">Bertrand Brands</span>
       <span class="intro__brand-sub">Brand &amp; Web Systems</span>
@@ -206,6 +211,9 @@ const schemaJson = schemaGraph(
 
           <div class="studio-hero__layout">
             <div class="studio-hero__copy">
+              <div class="studio-hero__mark studio-reveal" aria-hidden="true">
+                <V16Seal glow boot size="clamp(4.8rem, 9vw, 7.6rem)" />
+              </div>
               <p class="studio-kicker studio-reveal">Sudbury website design for trades &amp; local operators</p>
               <h1 class="studio-hero__title studio-reveal">
                 Make your Sudbury business easier to <span>find, trust, and run.</span>
@@ -229,6 +237,16 @@ const schemaJson = schemaGraph(
                 <p class="studio-hero__note-label">Featured client work</p>
                 <h2>NCP Electrical</h2>
                 <p>Sudbury contractor website, brand refinement, Google groundwork, and clearer intake path.</p>
+              </div>
+              <div class="hero-proof__brand" aria-hidden="true">
+                <Image
+                  src={ncpLockupDark}
+                  alt=""
+                  width={760}
+                  height={184}
+                  format="webp"
+                  loading="eager"
+                />
               </div>
               <div class="hero-proof__shots" aria-label="NCP Electrical before and after website views">
                 <figure>
@@ -280,15 +298,22 @@ const schemaJson = schemaGraph(
                 <div class="job-record__client">
                   <p class="job-record__type">Client work</p>
                   <div class="job-record__lockup" aria-hidden="true">
-                    <span class="ncp-lockup">
-                      <span class="ncp-lockup__mark">
-                        <span class="ncp-lockup__n">N</span>
-                        <span class="ncp-lockup__c">C</span>
-                        <span class="ncp-lockup__p">P</span>
-                      </span>
-                      <span class="ncp-lockup__divider"></span>
-                      <strong class="ncp-lockup__word">Electrical</strong>
-                    </span>
+                    <Image
+                      src={ncpLockupLight}
+                      alt=""
+                      class="ncp-lockup-art ncp-lockup-art--light"
+                      width={760}
+                      height={184}
+                      format="webp"
+                    />
+                    <Image
+                      src={ncpLockupDark}
+                      alt=""
+                      class="ncp-lockup-art ncp-lockup-art--dark"
+                      width={760}
+                      height={184}
+                      format="webp"
+                    />
                   </div>
                   <h3 class="job-record__client-name">NCP Electrical</h3>
                 </div>
@@ -309,6 +334,42 @@ const schemaJson = schemaGraph(
               <li>Intake &amp; call flow</li>
               <li>Operational planning</li>
             </ul>
+
+            <div class="job-record__field-assets" aria-label="NCP Electrical field and brand references">
+              <figure class="job-field-card job-field-card--photo">
+                <Image
+                  src={ncpTeamFront}
+                  alt="The NCP Electrical crew standing beside their branded service van."
+                  width={900}
+                  height={506}
+                  format="webp"
+                  loading="lazy"
+                />
+                <figcaption><span>Real photo</span> Crew and service vehicle</figcaption>
+              </figure>
+              <figure class="job-field-card job-field-card--brand">
+                <Image
+                  src={ncpSticker}
+                  alt="NCP Electrical round licensed electrical contractor contact sticker."
+                  width={520}
+                  height={520}
+                  format="webp"
+                  loading="lazy"
+                />
+                <figcaption><span>Brand asset</span> Contact sticker system</figcaption>
+              </figure>
+              <figure class="job-field-card job-field-card--photo">
+                <Image
+                  src={ncpTeamBack}
+                  alt="The NCP Electrical crew from behind wearing branded shirts."
+                  width={900}
+                  height={506}
+                  format="webp"
+                  loading="lazy"
+                />
+                <figcaption><span>Real photo</span> Crew shirts in the field</figcaption>
+              </figure>
+            </div>
 
             <div class="job-record__exhibits" aria-label="Project exhibits">
               <figure class="job-exhibit">
@@ -348,7 +409,7 @@ const schemaJson = schemaGraph(
               </div>
               <div>
                 <p class="job-record__column-label">Growth path</p>
-                <p>A stronger public presence and a base for dedicated phone, intake, and demand systems.</p>
+                <p>A stronger public presence and a path toward a private back-office portal for jobs, tasks, documents, and team visibility.</p>
               </div>
             </div>
 
@@ -418,8 +479,8 @@ const schemaJson = schemaGraph(
                 When you call the studio, you are calling the person responsible for the work.
               </p>
               <p>
-                Devin Major handles full-stack architecture, performance, data, and security.
-                Together, the studio connects how the business looks with how it actually operates.
+                Deeper systems work is scoped around stable architecture, performance, data, and security from the start.
+                The studio connects how the business looks with how it actually operates.
               </p>
               <div class="studio-profile__actions">
                 <a href="tel:+17054133705">(705) 413-3705</a>
@@ -516,7 +577,7 @@ const schemaJson = schemaGraph(
     <footer class="studio-footer">
       <div class="studio-shell studio-footer__inner">
         <div class="studio-footer__brand">
-          <img src="/assets/dot-logomark.svg" alt="" width="30" height="30" loading="lazy" />
+          <V16Seal size="30px" />
           <span>Bertrand Brands</span>
         </div>
         <div class="studio-footer__links">

@@ -18,9 +18,49 @@ const currentYear = new Date().getFullYear();
 const localDescriptions: Record<StudioOffer['id'], string> = {
   'website-foundation': 'Sudbury web design for service businesses. A $2,500 Website Foundation with local SEO groundwork, clear service pages, proof, FAQ, and call path.',
   'lead-system': 'Sudbury website and lead intake systems from $5,000 for service businesses that need quote flow, booking, tracking, and follow-up.',
-  'business-systems': 'Custom business systems from $8,500 for Sudbury and Northern Ontario operators who need dashboards, portals, workflows, or automation.',
+  'business-systems': 'Custom business systems from $8,500 for Sudbury and Northern Ontario operators who need a private portal for jobs, records, tasks, documents, and team visibility.',
 };
 const pageDescription = localDescriptions[offer.id];
+const isBusinessSystems = offer.id === 'business-systems';
+const portalModules = [
+  {
+    name: 'Dashboard',
+    description: 'Active work, upcoming tasks, recent records, status counts, and quick actions.',
+  },
+  {
+    name: 'Clients / Contacts',
+    description: 'Names, companies, phone, email, address, notes, related jobs, and history.',
+  },
+  {
+    name: 'Jobs / Projects',
+    description: 'Status, priority, dates, assigned people, documents, tasks, photos, and notes.',
+  },
+  {
+    name: 'Tasks',
+    description: 'Assigned work with due dates, priorities, status filters, and related jobs.',
+  },
+  {
+    name: 'Documents',
+    description: 'Estimates, invoices, contracts, photos, safety files, permits, and internal records.',
+  },
+  {
+    name: 'Notes',
+    description: 'General and job-specific notes that stay searchable and tied to the right record.',
+  },
+  {
+    name: 'Settings',
+    description: 'Company details, logo, brand colour, module names, and status labels.',
+  },
+  {
+    name: 'User Roles',
+    description: 'Owner, manager, team member, and read-only access with simple permissions.',
+  },
+];
+const portalPrinciples = [
+  'Reusable modules can be enabled, disabled, renamed, or lightly customized per business.',
+  'The first version stays focused on operational foundation before advanced automation.',
+  'Each business keeps its own data, uploaded files, customer records, and company content.',
+];
 const schemaJson = schemaGraph(
   breadcrumbList([
     { name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' },
@@ -86,6 +126,58 @@ const schemaJson = schemaGraph(
         </div>
       </div>
     </section>
+
+    {isBusinessSystems && (
+      <section class="portal-framework" aria-labelledby="portal-framework-title">
+        <div class="studio-shell portal-framework__grid">
+          <div class="portal-framework__intro">
+            <p class="studio-kicker">Private operations portal</p>
+            <h2 id="portal-framework-title">A private back-office system built around how your business actually works.</h2>
+            <p>
+              For operators who have outgrown texts, spreadsheets, inboxes, and paper notes,
+              this scope can become a branded internal portal for jobs, customer records,
+              documents, notes, tasks, and team visibility.
+            </p>
+            <div class="portal-framework__ownership" aria-label="Ownership model">
+              <div>
+                <span>Client keeps</span>
+                <strong>Business data, files, customer records, project information, and company content.</strong>
+              </div>
+              <div>
+                <span>Studio maintains</span>
+                <strong>The reusable portal structure, modules, design system, and implementation.</strong>
+              </div>
+            </div>
+            <ul class="portal-framework__principles">
+              {portalPrinciples.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+
+          <div class="portal-workspace" aria-label="Portal module preview">
+            <div class="portal-workspace__bar">
+              <span>Core portal foundation</span>
+              <span>Branded / modular / role-based</span>
+            </div>
+            <div class="portal-workspace__summary" aria-label="Example portal overview">
+              <div><span>Active jobs</span><strong>12</strong></div>
+              <div><span>Open tasks</span><strong>28</strong></div>
+              <div><span>Documents</span><strong>146</strong></div>
+            </div>
+            <div class="portal-module-list">
+              {portalModules.map((module, index) => (
+                <div class="portal-module-list__item">
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{module.name}</h3>
+                    <p>{module.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
 
     <section class="offer-sheet__body">
       <div class="studio-shell offer-sheet__body-grid">

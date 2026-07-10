@@ -2,7 +2,7 @@
 > Greater Sudbury studio building credible websites, local SEO foundations, lead systems, and custom business tools.
 
 ## About
-Bertrand Brands is led by Scott Bertrand and Devin Major in Greater Sudbury, Ontario. The studio serves Sudbury service businesses, Northern Ontario operators, and clients across Canada with fixed-scope, async-friendly engagements.
+Bertrand Brands is led by Scott Bertrand in Greater Sudbury, Ontario. The studio serves Sudbury service businesses, Northern Ontario operators, and clients across Canada with fixed-scope, async-friendly engagements.
 
 ## Public Engagements
 - **Website Foundation** — $2,500 CAD, typically 3–4 weeks. Sudbury web design for service businesses that need a credible website, clear structure, responsive design, local SEO groundwork, contact flow, launch support, and straightforward ownership.
@@ -29,5 +29,4 @@ Bertrand Brands is led by Scott Bertrand and Devin Major in Greater Sudbury, Ont
 - Local website service: https://bertrandbrands.ca/sudbury
 
 ## Team
-- **Scott Bertrand** — Brand strategy, UX direction, design, client communication, and operations.
-- **Devin Major** — Full-stack architecture, development, performance, data, and security.
+- **Scott Bertrand** — Founder; brand strategy, UX direction, design, client communication, and operations.

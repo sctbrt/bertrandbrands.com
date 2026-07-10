@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+  @font-face{font-family:'Geist';src:url('../../public/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1600px;height:1040px}
+  :root{
+    --ground:#16141A; --ground-2:#1F1C24;
+    --concrete:#EAE3D6; --ink:#1A1714;
+    --bone:#ECE7DC; --bone-dim:#ABA79D;
+    --primary:#B85C2B; --primary-hi:#D67B41;
+    --spark:#FFC233;
+    --line:rgba(236,231,220,.12);
+  }
+  body{
+    position:relative; overflow:hidden; font-family:'Geist',sans-serif; color:var(--bone);
+    background:
+      radial-gradient(1100px 660px at 22% 18%, rgba(184,92,43,.18), transparent 60%),
+      radial-gradient(760px 520px at 90% 94%, rgba(255,194,51,.05), transparent 60%),
+      linear-gradient(155deg,#151218,#16141A 55%,#191620);
+    padding:76px 90px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  /* coursed-block (ashlar) pattern */
+  body::before{content:"";position:absolute;inset:0;z-index:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(236,231,220,.05) 0 1px, transparent 1px 74px),
+      repeating-linear-gradient(90deg, rgba(236,231,220,.045) 0 1px, transparent 1px 148px);
+    background-position:0 0;}
+  body::after{content:"";position:absolute;inset:0;z-index:0;
+    background-image:repeating-linear-gradient(90deg, rgba(236,231,220,.045) 0 1px, transparent 1px 148px);
+    background-position:74px 74px;}
+  .z{position:relative;z-index:2}
+  .row{display:flex;align-items:flex-start;justify-content:space-between;gap:48px}
+  .eyebrow{font-family:'DM Mono',monospace;font-size:17px;letter-spacing:.24em;text-transform:uppercase;color:#b98a5f}
+  .dir{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--spark);margin-top:6px}
+  .lockup{display:flex;align-items:center;gap:26px;margin-top:30px}
+  .word{font-family:'Archivo',sans-serif;font-weight:800;font-size:70px;letter-spacing:-.025em;color:var(--bone);line-height:1;text-transform:uppercase}
+  .tag{font-family:'Archivo',sans-serif;font-size:42px;font-weight:800;letter-spacing:-.02em;color:#f1ece2;margin-top:30px}
+  .tag b{color:var(--primary-hi)}
+
+  /* MARK B — keystone block, B cut out */
+  .mark{position:relative;width:200px;height:200px;border-radius:20px;
+    background:linear-gradient(165deg,#cf6c34,#B85C2B 52%,#9a4a20);
+    display:grid;place-items:center;box-shadow:inset 0 3px 0 rgba(255,255,255,.18), 0 24px 50px -18px rgba(0,0,0,.7)}
+  .mark.lg{width:236px;height:236px}
+  .mark .b{font-family:'Archivo',sans-serif;font-weight:900;font-size:140px;color:var(--ground);line-height:1}
+  .mark.lg .b{font-size:166px}
+  .mark .seam{position:absolute;left:14%;right:14%;bottom:20px;height:2px;background:rgba(0,0,0,.22)}
+
+  .panels{display:flex;gap:22px;margin-top:6px}
+  .panel{flex:1;border-radius:6px;border:1px solid var(--line);padding:24px 28px;display:flex;align-items:center;gap:20px}
+  .panel.dark{background:var(--ground-2)}
+  .panel.light{background:var(--concrete);border-color:#d6cdba}
+  .panel .mini{width:56px;height:56px;border-radius:10px;background:linear-gradient(165deg,#cf6c34,#9a4a20);display:grid;place-items:center;flex:none}
+  .panel .mini .b{font-family:'Archivo',sans-serif;font-weight:900;font-size:38px;color:var(--ground)}
+  .panel.light .mini .b{color:var(--concrete)}
+  .panel .pw{font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em;text-transform:uppercase}
+  .panel.dark .pw{color:var(--bone)} .panel.light .pw{color:var(--ink)}
+  .panel .note{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;margin-left:auto}
+  .panel.dark .note{color:#75716a}.panel.light .note{color:#8c8472}
+
+  .swatches{display:flex;gap:16px;margin-top:4px}
+  .sw{width:188px}
+  .sw .chip{height:74px;border-radius:8px;border:1px solid rgba(255,255,255,.09)}
+  .sw .lbl{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.04em;color:#d5d1c8;margin-top:9px}
+  .sw .nm{font-size:12px;color:#8b8780;margin-top:2px}
+  .meta{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.02em;color:#aaa69d;line-height:1.7;margin-top:6px}
+  .meta b{color:var(--bone);font-weight:500}.meta .pr{color:var(--primary-hi)}
+</style>
+</head>
+<body>
+  <div class="row z">
+    <div>
+      <div class="eyebrow">Bertrand Brands · brand direction · Greater Sudbury</div>
+      <div class="dir">Direction B — “Foundation”</div>
+      <div class="lockup">
+        <div class="mark"><span class="b">B</span><span class="seam"></span></div>
+        <div class="word">Bertrand&nbsp;Brands</div>
+      </div>
+      <div class="tag">Built on <b>solid ground.</b></div>
+    </div>
+    <div class="mark lg"><span class="b">B</span><span class="seam"></span></div>
+  </div>
+
+  <div class="panels z">
+    <div class="panel dark">
+      <div class="mini"><span class="b">B</span></div>
+      <div class="pw">Bertrand&nbsp;Brands</div>
+      <div class="note">studio at night</div>
+    </div>
+    <div class="panel light">
+      <div class="mini"><span class="b">B</span></div>
+      <div class="pw">Bertrand&nbsp;Brands</div>
+      <div class="note">workshop in daylight</div>
+    </div>
+  </div>
+
+  <div class="z">
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#B85C2B"></div><div class="lbl">#B85C2B</div><div class="nm">Clay — primary</div></div>
+      <div class="sw"><div class="chip" style="background:#D67B41"></div><div class="lbl">#D67B41</div><div class="nm">Clay — highlight</div></div>
+      <div class="sw"><div class="chip" style="background:#FFC233"></div><div class="lbl">#FFC233</div><div class="nm">Hazard — spark (sparingly)</div></div>
+      <div class="sw"><div class="chip" style="background:#EAE3D6"></div><div class="lbl">#EAE3D6</div><div class="nm">Concrete — light/text</div></div>
+      <div class="sw"><div class="chip" style="background:#16141A;border-color:rgba(255,255,255,.18)"></div><div class="lbl">#16141A</div><div class="nm">Graphite — ground</div></div>
+    </div>
+    <div class="meta">
+      <b>Type:</b> Archivo&nbsp;800/900 (display + wordmark, all-caps) · <span class="pr">Geist</span> (body / UI) · DM&nbsp;Mono (figures, job codes)<br>
+      <b>Mark:</b> keystone block — the B cut from a load-bearing stone · <b>Pattern:</b> coursed ashlar (offset block grid, low-opacity) · <b>Voice:</b> grounded, dependable, plain-spoken
+    </div>
+  </div>
+</body>
+</html>

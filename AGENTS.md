@@ -12,17 +12,17 @@ This document is the **Bertrand Brands** studio site guide. For full ecosystem c
 
 ### 1.1 Role & Boundaries
 
-**Bertrand Brands** is a Sudbury-based brand, web, and systems studio led by Scott Bertrand and Devin Major. A division of Bertrand Group Canada.
+**Bertrand Brands** is a Sudbury-based brand, web, and systems studio led by Scott Bertrand. A division of Bertrand Group Canada.
 
 **Scott handles:**
 - Brand strategy, UX direction, and design taste
 - Client communication, scoping, and operations
 - Final judgment on all brand decisions
 
-**Devin Major (human, full-stack developer/architect):**
-- Architecture, performance, and data/security
-- Technical feasibility assessments
-- Full-stack implementation and infrastructure
+**Technical implementation is scoped per project:**
+- Architecture, performance, and data/security remain explicit delivery responsibilities
+- External specialists may support implementation when a scope requires it
+- Scott remains accountable for client communication, scoping, and final judgment
 
 **Codex handles:**
 - Coding, refactors, audits

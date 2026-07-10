@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struck — soft light-up · Bertrand Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Spectral:ital@1&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#08080B;--ink:#F1EEE8;--ink-2:#9a958c;--faint:#6b6760;--cool:#E8F0FF;--mono:'Geist',monospace}
+  body{background:radial-gradient(120% 90% at 50% 42%,#101116 0%,var(--bg) 74%);color:var(--ink);
+    font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 40px 80px;text-align:center}
+  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
+  h1{font-family:'Archivo';font-weight:800;font-size:26px;letter-spacing:-.01em;margin-top:12px}
+  .sub{color:var(--ink-2);font-size:14px;margin-top:8px}
+
+  /* ---------- stage ---------- */
+  .stage{margin:56px auto 20px;position:relative;width:340px;height:300px;display:flex;align-items:center;justify-content:center}
+  .halo{position:absolute;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(214,230,255,.24),transparent 62%);
+    opacity:0;filter:blur(10px);pointer-events:none}
+  /* matte graphite plate — minimal bevel, no gloss */
+  .plate{position:relative;width:196px;height:196px;border-radius:20px;overflow:hidden;
+    background:linear-gradient(160deg,#26272d 0%,#1b1c21 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -2px 6px rgba(0,0,0,.4),0 22px 54px -16px #000}
+  .plate::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:repeating-linear-gradient(122deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3.5px)}
+  /* ambient light field that rises within the face */
+  .lightfield{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:0;
+    background:radial-gradient(62% 58% at 50% 46%,rgba(224,236,255,.20),transparent 72%)}
+  .b{font-family:'Archivo';font-weight:900;font-size:132px;line-height:1;position:absolute;top:50%;left:50%;transform:translate(-50%,-52%)}
+  .b.base{color:#2c2d33;text-shadow:0 1.5px 0 rgba(255,255,255,.10),0 -1px 2px rgba(0,0,0,.6)}
+  .b.glow{color:var(--cool);opacity:0}
+
+  .wordmark{font-family:'Archivo';font-weight:800;font-size:34px;letter-spacing:-.01em;margin-top:12px;opacity:0}
+  .tagline{font-family:'Spectral';font-style:italic;color:var(--ink-2);font-size:15px;margin-top:8px;opacity:0}
+
+  /* ---------- motions (diffuse, no specular) ---------- */
+  .play .plate{animation:settle .6s ease-out}
+  .play .wordmark{animation:wordIn 1.6s ease-out .2s forwards}
+  .play .tagline{animation:wordIn 1.7s ease-out .34s forwards}
+
+  /* A — Illuminate: even soft bloom */
+  .m-illum.play .lightfield{animation:fieldOn 1.7s ease-out forwards}
+  .m-illum.play .halo{animation:haloOn 1.7s ease-out forwards}
+  .m-illum.play .glow{animation:softOn 1.7s ease-out .12s forwards}
+
+  /* B — Backlit rise: light grows outward from the B */
+  .m-backlit.play .lightfield{animation:fieldOn 1.8s ease-out forwards}
+  .m-backlit.play .halo{animation:haloRise 1.8s cubic-bezier(.22,.61,.36,1) forwards}
+  .m-backlit.play .glow{animation:softOn 1.8s ease-out forwards}
+
+  @keyframes softOn{
+    0%{opacity:0;text-shadow:none}
+    100%{opacity:1;text-shadow:0 0 10px rgba(232,240,255,.6),0 0 28px rgba(200,222,255,.34)}}
+  @keyframes fieldOn{0%{opacity:0}100%{opacity:1}}
+  @keyframes haloOn{0%{opacity:0}100%{opacity:.85}}
+  @keyframes haloRise{0%{opacity:0;transform:scale(.35)}100%{opacity:.85;transform:scale(1)}}
+  @keyframes settle{0%{transform:scale(1)}10%{transform:scale(.99)}30%{transform:scale(1.003)}100%{transform:scale(1)}}
+  @keyframes wordIn{0%,40%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:translateY(0)}}
+
+  /* steady lit hold */
+  .lit .glow{opacity:1;text-shadow:0 0 10px rgba(232,240,255,.6),0 0 28px rgba(200,222,255,.34)}
+  .lit .lightfield{opacity:1}.lit .halo{opacity:.85}
+  .lit .wordmark,.lit .tagline{opacity:1;transform:none}
+
+  /* ---------- controls ---------- */
+  .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .btn{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:10px 18px;border-radius:22px;
+    border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
+  .btn:hover{border-color:var(--cool);color:var(--cool)}
+  .btn.primary{background:var(--cool);color:#14161c;border-color:var(--cool);font-weight:600}
+  .hint{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Bertrand Brands · Struck · soft light-up</div>
+  <h1>The mark lights, diffuse</h1>
+  <div class="sub">No glint, no gloss — a soft light blooms and the engraved B reads backlit. Matte face.</div>
+
+  <div class="scene m-illum" id="scene">
+    <div class="stage">
+      <div class="halo"></div>
+      <div class="plate">
+        <div class="lightfield"></div>
+        <span class="b base">B</span>
+        <span class="b glow">B</span>
+      </div>
+    </div>
+    <div class="wordmark" id="word">Bertrand Brands</div>
+    <div class="tagline" id="tag">Built to be worth the stamp.</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" data-m="m-illum">▶ Illuminate <span style="opacity:.6">· even bloom</span></button>
+    <button class="btn" data-m="m-backlit">▶ Backlit rise <span style="opacity:.6">· grows from the B</span></button>
+  </div>
+  <div class="hint">Autoplays on load. Click a motion to replay it.</div>
+</div>
+
+<script>
+  const scene=document.getElementById('scene');
+  function play(motion){
+    scene.classList.remove('play','lit','m-illum','m-backlit');
+    void scene.offsetWidth;
+    scene.classList.add(motion,'play');
+    clearTimeout(window._litT);
+    window._litT=setTimeout(()=>scene.classList.add('lit'),1900);
+  }
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.btn').forEach(x=>x.classList.remove('primary'));
+      b.classList.add('primary');
+      play(b.dataset.m);
+    });
+  });
+  window.addEventListener('load',()=>setTimeout(()=>play('m-illum'),350));
+</script>
+</body>
+</html>

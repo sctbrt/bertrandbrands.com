@@ -1,6 +1,6 @@
 /* ============================================================
-   BERTRAND GROUP — Design System Tokens
-   V12.0 — Infrastructure Modernization
+   BERTRAND GROUP - Design System Tokens
+   V16 identity layer over the V15 relaunch architecture.
    ============================================================ */
 
 :root {
@@ -18,6 +18,22 @@
   --text-muted: #a3a3a3;
   --text-subtle: #737373;
   --text-warm: #f3efe8;            /* V14 — warm off-white for editorial headings */
+
+  /* V16 spectral identity */
+  --v16-bg: #08080b;
+  --v16-surface: #141319;
+  --v16-ink: #edebe5;
+  --v16-muted: #9a958c;
+  --v16-faint: #6b6760;
+  --v16-cool-light: #e8f0ff;
+  --v16-amber: #e7a24a;
+  --v16-violet: #8c6be6;
+  --v16-blue: #3585ee;
+  --v16-spectrum:
+    radial-gradient(46% 60% at 16% 40%, var(--v16-amber), transparent 62%),
+    radial-gradient(46% 60% at 52% 30%, var(--v16-violet), transparent 60%),
+    radial-gradient(52% 66% at 84% 66%, var(--v16-blue), transparent 64%),
+    linear-gradient(120deg, #c98a44, #7a63c0 50%, #3e80d8);
 
   /* Slate — cool blue-grey for technical/meta details (V14) */
   --slate: #8b94a7;
@@ -88,7 +104,10 @@
      ========================================================== */
 
   /* Font Families */
-  --font-wordmark: halyard-display, 'Geist', sans-serif;
+  --font-v16-head: aktiv-grotesk, 'Geist', sans-serif;
+  --font-v16-body: kepler-std, Georgia, serif;
+  --font-v16-mono: 'Geist', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-wordmark: var(--font-v16-head);
   --font-body: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: var(--font-body);
   --font-accent-display: 'Clash Display', 'Geist', sans-serif;

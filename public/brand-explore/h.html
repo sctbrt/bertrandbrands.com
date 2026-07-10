@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction H — Risograph · Bertrand Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    /* PRIMARY = warm paper (light) */
+    --paper:#F4EFE3; --paper-2:#ECE5D4; --card:#FBF8EF;
+    --ink:#181410; --ink-2:#463F35; --faint:#6e6657;
+    --rule:rgba(24,20,16,.22); --rule-2:rgba(24,20,16,.50);
+    /* two spot inks */
+    --oj:#FF5A1F; --bl:#2433E0;
+    --oj-soft:#FF5A1F; --bl-soft:#2433E0;
+    /* darkened amber for small informational text (AA on paper) */
+    --oj-txt:#B33A0E; --bl-txt:#2433E0;
+    --ink-blend:multiply;            /* overprint mode on paper */
+    --disp:'Darker Grotesque',sans-serif;
+    --body:'Geist',system-ui,sans-serif;
+    --mono:'DM Mono',monospace;
+    /* halftone dot field */
+    --dotsize:9px;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  html[data-theme=dark]{
+    /* ink ground; inks read luminous via screen */
+    --paper:#0E0D14; --paper-2:#15131F; --card:#161420;
+    --ink:#F3EFE6; --ink-2:#C2BBAB; --faint:#938da0;
+    --rule:rgba(243,239,230,.18); --rule-2:rgba(243,239,230,.42);
+    --oj:#FF7A3C; --bl:#5B6BFF;
+    --oj-soft:#FF6A2A; --bl-soft:#4C5CFF;
+    /* on ink, the inks are luminous and pass AA — accent text uses them directly */
+    --oj-txt:#FF8A52; --bl-txt:#8A96FF;
+    --ink-blend:screen;
+  }
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);
+    -webkit-font-smoothing:antialiased;line-height:1.55;position:relative;overflow-x:hidden}
+  /* paper grain overlay */
+  body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;
+    background-image:var(--grain);opacity:.07;mix-blend-mode:multiply}
+  html[data-theme=dark] body::after{mix-blend-mode:screen;opacity:.05}
+
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .edge{max-width:1240px;margin:0 auto;padding:0 44px;position:relative;z-index:2}
+
+  /* ===== reusable ink primitives ===== */
+  /* a flat ink shape that overprints whatever is under it */
+  .ink-oj{background:var(--oj);mix-blend-mode:var(--ink-blend)}
+  .ink-bl{background:var(--bl);mix-blend-mode:var(--ink-blend)}
+  /* halftone dot fill (orange / blue), used as a texture inside shapes */
+  .halftone{
+    background-image:radial-gradient(var(--hc) 28%, transparent 30%);
+    background-size:var(--dotsize) var(--dotsize);
+    mix-blend-mode:var(--ink-blend);
+  }
+
+  /* ===== header ===== */
+  .top{border-bottom:2px solid var(--ink)}
+  .top .in{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
+  .brand{display:flex;align-items:center;gap:13px}
+  /* overprinting B mark: two offset ink squares with halftone */
+  .mark{position:relative;width:34px;height:34px;flex:none}
+  .mark .sq{position:absolute;inset:0;border-radius:3px}
+  .mark .a{background:var(--oj);mix-blend-mode:var(--ink-blend)}
+  .mark .b{background:var(--bl);mix-blend-mode:var(--ink-blend);transform:translate(3px,3px)}
+  .mark .gl{position:absolute;inset:0;display:grid;place-items:center;
+    font-family:var(--disp);font-weight:900;font-size:24px;color:var(--paper);
+    mix-blend-mode:normal;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+  html[data-theme=dark] .mark .gl{color:var(--paper)}
+  .wm{font-family:var(--disp);font-weight:800;font-size:25px;letter-spacing:-.01em;line-height:.9}
+  .wm small{display:block;font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint);margin-top:2px}
+  .nav{display:flex;align-items:center;gap:24px;font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+  .nav a{color:var(--ink-2)}.nav a:hover{color:var(--oj)}
+  .nav .ph{color:var(--ink)}
+  .nav .quote{background:var(--ink);color:var(--paper);padding:8px 14px;font-weight:500;letter-spacing:.03em}
+  .nav .quote:hover{background:var(--oj);color:#fff}
+  .tg{cursor:pointer;background:none;border:1.5px solid var(--ink);padding:7px 11px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .tg:hover{background:var(--bl);color:#fff;border-color:var(--bl)}
+
+  /* ===== HERO / poster ===== */
+  .hero{position:relative;padding:64px 0 30px;border-bottom:2px solid var(--ink);overflow:hidden}
+  /* big overlapping ink blobs behind the type */
+  .hero .stage{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .blob{position:absolute;border-radius:50%}
+  /* off-grid registration: the two inks sit at different angles + sizes so the
+     overlap reads as a mis-set press plate, not two stacked circles */
+  .blob.o{width:560px;height:560px;right:-130px;top:-200px;background:var(--oj);
+    mix-blend-mode:var(--ink-blend);opacity:.92;transform:rotate(-7deg)}
+  .blob.b{width:440px;height:500px;right:78px;top:18px;
+    background:var(--bl);mix-blend-mode:var(--ink-blend);opacity:.92;
+    border-radius:48% 52% 55% 45%/52% 46% 54% 48%}
+  /* a third halftone disc tucked under the overlap — reads as the registration dot */
+  .blob.h{width:210px;height:210px;right:130px;top:-22px;--hc:var(--bl);--dotsize:8px;
+    background-image:radial-gradient(var(--hc) 28%, transparent 30%);
+    background-size:var(--dotsize) var(--dotsize);
+    mix-blend-mode:var(--ink-blend);opacity:.7}
+  /* halftone wedge bottom-left — intrudes further up into the headline column */
+  .htwedge{position:absolute;left:-40px;bottom:-90px;width:520px;height:420px;
+    --hc:var(--oj);--dotsize:11px;
+    background-image:radial-gradient(var(--hc) 30%, transparent 32%);
+    background-size:var(--dotsize) var(--dotsize);
+    -webkit-mask-image:linear-gradient(54deg,#000 22%,transparent 72%);
+    mask-image:linear-gradient(54deg,#000 22%,transparent 72%);
+    mix-blend-mode:var(--ink-blend);opacity:.85}
+  .hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:end}
+  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--oj-txt);margin-bottom:20px}
+  h1{font-family:var(--disp);font-weight:800;font-size:clamp(58px,9.2vw,148px);line-height:.82;
+    letter-spacing:-.02em;text-transform:uppercase}
+  /* overprinted words: outlined word with a misregistered colored ghost */
+  .op{position:relative;display:inline-block}
+  .op[data-w]{}
+  .op[data-w]::before{content:attr(data-w);position:absolute;left:2px;top:3px;
+    color:var(--oj);mix-blend-mode:var(--ink-blend);z-index:-1}
+  .op.b2[data-w]::before{color:var(--bl)}
+  .lead{font-size:18px;line-height:1.62;color:var(--ink-2);max-width:42ch;margin-top:30px}
+  .lead em{font-style:normal;color:var(--ink);border-bottom:2px solid var(--oj)}
+  .hcta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;align-items:center}
+  .hcta .b1{background:var(--oj);color:#fff;font-family:var(--mono);font-size:13px;font-weight:500;
+    padding:13px 22px;letter-spacing:.03em}
+  .hcta .b1:hover{background:var(--ink)}
+  .hcta .ph{font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:-.01em;color:var(--ink)}
+  /* spec chip stack on right */
+  .chips{font-family:var(--mono);font-size:12px;border:2px solid var(--ink);background:var(--card)}
+  .chips .r{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid var(--rule)}
+  .chips .r:last-child{border-bottom:0}
+  .chips .k{color:var(--faint);text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+  .chips .v{color:var(--ink);text-align:right}
+  .chips .v.oj{color:var(--oj-txt)}
+
+  /* ===== section heading ===== */
+  .shead{display:flex;align-items:flex-end;gap:18px;padding-top:66px;margin-bottom:18px}
+  .shead .no{font-family:var(--mono);font-size:13px;color:var(--bl);letter-spacing:.1em;padding-bottom:7px}
+  .shead h2{font-family:var(--disp);font-weight:800;font-size:clamp(40px,5.4vw,78px);
+    line-height:.85;letter-spacing:-.015em;text-transform:uppercase}
+  .shead .meta{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint);
+    letter-spacing:.06em;padding-bottom:9px;text-align:right}
+
+  /* ===== WORK — proof sheet ===== */
+  .proof{border:2px solid var(--ink);background:var(--card)}
+  .jrow{display:grid;grid-template-columns:118px 1fr 1.6fr 150px;gap:22px;align-items:center;
+    padding:22px 22px;border-bottom:1px solid var(--rule);transition:background .18s,transform .18s;position:relative}
+  .jrow:last-child{border-bottom:0}
+  .jrow:hover{background:var(--paper-2)}
+  /* job number rendered as a halftone-stamped chip */
+  .jno{position:relative;font-family:var(--mono);font-weight:500;font-size:13px;color:#fff;
+    background:var(--bl);padding:7px 0;text-align:center;letter-spacing:.04em;
+    box-shadow:2px 2px 0 var(--oj)}
+  html[data-theme=dark] .jno{color:#0E0D14;background:var(--bl);box-shadow:2px 2px 0 var(--oj)}
+  .jrow:nth-child(odd) .jno{background:var(--oj);box-shadow:2px 2px 0 var(--bl)}
+  html[data-theme=dark] .jrow:nth-child(odd) .jno{color:#0E0D14}
+  .jcl{font-family:var(--disp);font-weight:800;font-size:30px;letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+  .jsc{color:var(--ink-2);font-size:14.5px;max-width:46ch}
+  .jfl{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--faint);text-align:right}
+  .jfl b{display:block;color:var(--ink);font-weight:500;margin-bottom:3px}
+
+  /* ===== SERVICES — poster blocks (NOT cards) ===== */
+  .svc{border:2px solid var(--ink)}
+  .srow{display:grid;grid-template-columns:1fr 230px;align-items:stretch;border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+  .srow:last-child{border-bottom:0}
+  .sL{padding:30px 30px 30px 0;display:flex;gap:26px;align-items:baseline}
+  .srow .sno{font-family:var(--disp);font-weight:900;font-size:62px;line-height:.8;
+    width:110px;text-align:center;flex:none;color:var(--paper);
+    background:var(--ink);align-self:stretch;display:grid;place-items:center}
+  .srow:nth-child(1) .sno{background:var(--oj);color:#fff}
+  .srow:nth-child(2) .sno{background:var(--bl);color:#fff}
+  .srow:nth-child(3) .sno{position:relative;color:#fff}
+  .srow:nth-child(3) .sno{background:var(--oj)}
+  .srow:nth-child(3) .sno::after{content:"";position:absolute;inset:0;background:var(--bl);
+    mix-blend-mode:var(--ink-blend)}
+  .srow:nth-child(3) .sno span{position:relative;z-index:2}
+  .srow:nth-child(4) .sno{background:var(--card);color:var(--ink);
+    --hc:var(--bl);
+    background-image:radial-gradient(var(--bl) 26%,transparent 28%);background-size:8px 8px}
+  .srow .stx{flex:1;min-width:0}
+  .srow h3{font-family:var(--disp);font-weight:800;font-size:clamp(28px,3vw,42px);
+    line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+  .srow p{color:var(--ink-2);font-size:15px;margin-top:8px;max-width:54ch}
+  .sR{border-left:2px solid var(--ink);padding:30px 28px;display:flex;flex-direction:column;
+    justify-content:center;background:var(--card)}
+  .sR .price{font-family:var(--disp);font-weight:800;font-size:40px;line-height:.9;letter-spacing:-.01em}
+  .sR .price .pre{font-size:18px;font-weight:600;color:var(--faint);display:block;letter-spacing:.04em}
+  .sR .time{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--oj-txt);margin-top:10px}
+
+  /* ===== CLOSE — poster panel ===== */
+  .close{position:relative;margin:74px 0 0;border:2px solid var(--ink);background:var(--card);
+    padding:62px 52px;overflow:hidden}
+  .close .stage{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .close .cb{position:absolute;width:300px;height:300px;border-radius:50%;mix-blend-mode:var(--ink-blend)}
+  .close .cb.o{background:var(--oj);right:-130px;top:-120px;opacity:.9}
+  .close .cb.b{background:var(--bl);right:-30px;bottom:-150px;opacity:.9}
+  .close .inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .close h2{font-family:var(--disp);font-weight:800;font-size:clamp(40px,5.6vw,80px);
+    line-height:.84;letter-spacing:-.02em;text-transform:uppercase;max-width:13ch}
+  .close .act{text-align:right}
+  .close .ph{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4vw,52px);
+    letter-spacing:-.02em;color:var(--ink);white-space:nowrap;line-height:.9}
+  .close .qn{display:inline-block;margin-top:18px;background:var(--oj);color:#fff;
+    font-family:var(--mono);font-size:13px;padding:13px 22px;letter-spacing:.03em}
+  .close .qn:hover{background:var(--ink)}
+
+  footer{border-top:2px solid var(--ink);margin-top:74px;padding:26px 0 56px}
+  footer .in{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;
+    color:var(--faint);letter-spacing:.04em;gap:16px;flex-wrap:wrap}
+
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  @media(max-width:900px){
+    .edge{padding:0 22px}
+    .hero .grid{grid-template-columns:1fr;gap:34px}
+    .chips{max-width:340px}
+    .blob.o{width:360px;height:360px;right:-90px;top:-130px}
+    .blob.b{width:280px;height:320px;right:14px;top:8px}
+    .blob.h{width:140px;height:140px;right:40px;top:-10px}
+    .htwedge{width:360px;height:300px}
+    .shead{flex-wrap:wrap;gap:10px}.shead .meta{margin-left:0;width:100%;text-align:left}
+    .jrow{grid-template-columns:96px 1fr;gap:8px 16px;align-items:start}
+    .jrow .jsc,.jrow .jfl{display:none}
+    .srow{grid-template-columns:1fr}
+    .sL{padding:0 0 22px 0;flex-direction:column;gap:14px}
+    .srow .sno{width:100%;height:80px;font-size:48px;align-self:auto}
+    .srow .stx{padding:0 22px}
+    .sR{border-left:0;border-top:2px solid var(--ink);align-items:flex-start}
+    .close{padding:44px 26px}
+    .close .inner{grid-template-columns:1fr;text-align:left}.close .act{text-align:left}
+    .nav .hide{display:none}
+  }
+  @media(max-width:480px){
+    h1{font-size:clamp(48px,15vw,72px)}
+    .wm small{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="edge in">
+  <a href="#" class="brand">
+    <span class="mark"><span class="sq a"></span><span class="sq b"></span><span class="gl">B</span></span>
+    <span class="wm">Bertrand Brands<small>Brand · Web · Systems</small></span>
+  </a>
+  <nav class="nav">
+    <a href="#work" class="hide">Work</a>
+    <a href="#services" class="hide">Services</a>
+    <a href="#" class="ph">(705)&nbsp;413-3705</a>
+    <a href="#" class="quote">Get a quote</a>
+    <button class="tg" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light'">Day / Night</button>
+  </nav>
+</div></header>
+
+<section class="hero">
+  <div class="stage">
+    <span class="blob o"></span>
+    <span class="blob b"></span>
+    <span class="blob h"></span>
+    <span class="htwedge"></span>
+  </div>
+  <div class="edge grid">
+    <div>
+      <div class="kick">Print-shop studio · Greater Sudbury</div>
+      <h1>Find.<br><span class="op" data-w="Trust.">Trust.</span><br><span class="op b2" data-w="Run.">Run.</span></h1>
+      <p class="lead">A studio that makes a business easier to <em>find, trust, and run</em> — the public website and the working structure behind it. Built like a press run: deliberate, layered, made by hand.</p>
+      <div class="hcta">
+        <a href="#" class="b1">Get a quote →</a>
+        <span class="ph">(705) 413-3705</span>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="r"><span class="k">Studio</span><span class="v">Bertrand Brands</span></div>
+      <div class="r"><span class="k">Of</span><span class="v">Bertrand Group Canada</span></div>
+      <div class="r"><span class="k">Field</span><span class="v">Brand·Web·Systems</span></div>
+      <div class="r"><span class="k">Base</span><span class="v">Sudbury, ON</span></div>
+      <div class="r"><span class="k">Status</span><span class="v oj">Taking work · 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work"><div class="edge">
+  <div class="shead">
+    <span class="no">§01</span>
+    <h2>The proof<br>sheet</h2>
+    <span class="meta">SELECTED JOBS<br>2026 · YEAR-CODED</span>
+  </div>
+  <div class="proof">
+    <a class="jrow" href="#">
+      <span class="jno">JOB&nbsp;26-04</span>
+      <span class="jcl">NCP Electrical</span>
+      <span class="jsc">Website, brand refinement, local-search groundwork, and a cleaner intake.</span>
+      <span class="jfl"><b>Electrical</b>Client work</span>
+    </a>
+    <a class="jrow" href="#">
+      <span class="jno">JOB&nbsp;26-03</span>
+      <span class="jcl">TheraKeep</span>
+      <span class="jsc">Product site and positioning for a practice-records tool.</span>
+      <span class="jfl"><b>Health</b>Product</span>
+    </a>
+    <a class="jrow" href="#">
+      <span class="jno">JOB&nbsp;26-02</span>
+      <span class="jcl">B·POS</span>
+      <span class="jsc">Point-of-sale product brand and the launch one-pager.</span>
+      <span class="jfl"><b>Hospitality</b>Product</span>
+    </a>
+    <a class="jrow" href="#">
+      <span class="jno">JOB&nbsp;26-01</span>
+      <span class="jcl">Group CRM</span>
+      <span class="jsc">Internal lead, client, and invoicing platform — the studio's own system.</span>
+      <span class="jfl"><b>Internal</b>System</span>
+    </a>
+  </div>
+</div></section>
+
+<section id="services"><div class="edge">
+  <div class="shead">
+    <span class="no">§02</span>
+    <h2>How to<br>engage</h2>
+    <span class="meta">FIXED SCOPE<br>HONEST PRICING</span>
+  </div>
+  <div class="svc">
+    <div class="srow">
+      <div class="sL">
+        <span class="sno"><span>01</span></span>
+        <div class="stx">
+          <h3>Website Foundation</h3>
+          <p>A fast, findable site built to convert — the groundwork every business needs before anything else.</p>
+        </div>
+      </div>
+      <div class="sR"><span class="price"><span class="pre">$</span>2,500</span><span class="time">CAD · 3–4 weeks</span></div>
+    </div>
+    <div class="srow">
+      <div class="sL">
+        <span class="sno"><span>02</span></span>
+        <div class="stx">
+          <h3>Website + Lead System</h3>
+          <p>The site plus the intake, routing, and follow-up that turn visits into booked work.</p>
+        </div>
+      </div>
+      <div class="sR"><span class="price"><span class="pre">from $</span>5,000</span><span class="time">CAD · 5–8 weeks</span></div>
+    </div>
+    <div class="srow">
+      <div class="sL">
+        <span class="sno"><span>03</span></span>
+        <div class="stx">
+          <h3>Custom Business Systems</h3>
+          <p>Portals, workflows, and internal tools that make the whole operation easier to run.</p>
+        </div>
+      </div>
+      <div class="sR"><span class="price"><span class="pre">from $</span>8,500</span><span class="time">CAD · 8–16 weeks</span></div>
+    </div>
+    <div class="srow">
+      <div class="sL">
+        <span class="sno"><span>+</span></span>
+        <div class="stx">
+          <h3>Ongoing Studio Support</h3>
+          <p>A standing line to the studio after launch — changes, upkeep, and the next thing.</p>
+        </div>
+      </div>
+      <div class="sR"><span class="price"><span class="pre">from $</span>350<span style="font-size:20px">/mo</span></span><span class="time">After launch</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="edge">
+  <div class="close">
+    <div class="stage"><span class="cb o"></span><span class="cb b"></span></div>
+    <div class="inner">
+      <h2>Start with a call. Leave with a plan.</h2>
+      <div class="act">
+        <div class="ph">(705)&nbsp;413-3705</div>
+        <a href="#" class="qn">or get a quote →</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="edge in">
+  <span>© 2026 Bertrand Brands — A division of Bertrand Group Canada</span>
+  <span>Greater Sudbury, Ontario · Direction H — Risograph</span>
+</div></footer>
+
+</body>
+</html>

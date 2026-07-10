@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>V16 Google Ads render</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --head:"aktiv-grotesk",Arial,sans-serif;
+    --body:"portada-text",Georgia,serif;
+    --mono:'Geist',ui-monospace,monospace;
+    --orbit:conic-gradient(from 250deg,rgba(231,162,74,.96),rgba(140,107,230,.96),rgba(53,133,238,.96),transparent 78%);
+    --tri:linear-gradient(96deg,#E7A24A,#8C6BE6 52%,#3585EE);
+    --ink:#F3F1EB;
+    --muted:#BDB7AD;
+    --soft:#8f8a80;
+    --cool:#E8F0FF;
+  }
+  html,body{width:100%;height:100%;overflow:hidden;background:#08080b}
+  body{font-family:var(--head);-webkit-font-smoothing:antialiased}
+  .asset{display:none;position:fixed;inset:0;overflow:hidden;color:var(--ink)}
+  .asset.on{display:flex}
+  .night{background:
+    radial-gradient(42% 52% at 16% 20%,rgba(231,162,74,.24),transparent 68%),
+    radial-gradient(42% 50% at 76% 18%,rgba(140,107,230,.22),transparent 68%),
+    radial-gradient(50% 58% at 78% 80%,rgba(53,133,238,.2),transparent 70%),
+    radial-gradient(120% 100% at 50% 44%,#15151b,#08080b 76%)}
+  .paper{background:radial-gradient(120% 90% at 50% 38%,#f5efe4 0,#e9dfcf 82%,#d8cbb7 100%);color:#151312}
+  .noise{position:absolute;inset:0;opacity:.11;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E")}
+  .thread{position:absolute;height:1px;background:var(--tri);opacity:.72;filter:drop-shadow(0 0 6px rgba(140,107,230,.38))}
+  .thread.top{left:7%;right:7%;top:7%}.thread.bottom{left:7%;right:7%;bottom:7%}
+
+  .seal{position:relative;border-radius:50%;flex:0 0 auto;isolation:isolate}
+  .seal .core{position:absolute;inset:0;border-radius:50%;background:radial-gradient(74% 64% at 38% 22%,rgba(255,255,255,.11),transparent 54%),radial-gradient(circle at 50% 42%,#23242a,#15161b 74%,#0d0e12 100%);box-shadow:0 20px 50px -24px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -4px 14px rgba(0,0,0,.48);z-index:2;overflow:hidden}
+  .seal.paper .core{background:radial-gradient(74% 64% at 38% 22%,rgba(255,255,255,.76),transparent 54%),radial-gradient(circle at 50% 42%,#eee6d8,#d6cbb9 78%,#bfb19c 100%);box-shadow:0 20px 50px -24px rgba(72,54,28,.38),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -4px 14px rgba(72,54,28,.14)}
+  .seal .ring{position:absolute;inset:20%;border-radius:50%;border:1px solid rgba(222,235,255,.18);z-index:4}
+  .seal.paper .ring{border-color:rgba(45,38,28,.3)}
+  .dot{position:absolute;z-index:3;width:8.55%;height:8.55%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 28%,color-mix(in srgb,var(--dot) 78%,#fff) 0 10%,var(--dot) 56%,color-mix(in srgb,var(--dot) 58%,#090a0e) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 1px rgba(0,0,0,.26)}
+  .dot::after{content:"";position:absolute;inset:-32%;z-index:-1;border-radius:50%;opacity:.22;background:radial-gradient(circle,color-mix(in srgb,var(--dot) 74%,#fff) 0 18%,transparent 65%)}
+  .dot::before{content:"";position:absolute;inset:18% 20% 54% 18%;border-radius:50%;opacity:.32;background:rgba(255,255,255,.8)}
+  .rim{position:absolute;inset:-4px;border-radius:50%;z-index:6;background:var(--orbit);-webkit-mask:radial-gradient(circle,transparent 64%,#000 68%,#000 72%,transparent 76%);mask:radial-gradient(circle,transparent 64%,#000 68%,#000 72%,transparent 76%);filter:drop-shadow(0 0 8px rgba(140,110,230,.42))}
+
+  .brand{display:flex;align-items:center;gap:22px;position:relative;z-index:2}
+  .word{font-family:var(--head);font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:#F4F8FF;text-shadow:0 0 5px rgba(232,240,255,.48),0 0 16px rgba(200,222,255,.34);white-space:nowrap}
+  .paper .word{color:#151312;text-shadow:none}
+  h1{position:relative;z-index:2;font-family:var(--head);font-weight:700;letter-spacing:-.026em;line-height:1.02;color:var(--ink)}
+  .paper h1{color:#151312}
+  .hi{background:var(--tri);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .kicker,.meta{position:relative;z-index:2;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+  .lede{position:relative;z-index:2;font-family:var(--body);color:var(--muted);line-height:1.38}
+  .paper .lede,.paper .meta,.paper .kicker{color:#5f574d}
+  .pill{display:inline-flex;position:relative;z-index:2;align-items:center;gap:10px;border:1px solid rgba(232,240,255,.18);border-radius:999px;padding:13px 18px;font-family:var(--mono);font-size:18px;letter-spacing:.03em;color:#DDE7FF;background:rgba(255,255,255,.045)}
+  .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#F4F8FF;box-shadow:0 0 12px rgba(232,240,255,.85)}
+  .diagnostic{position:relative;z-index:2;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:rgba(10,10,14,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 26px 70px -40px #000;overflow:hidden}
+  .diagnostic::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 46% at 24% 18%,rgba(231,162,74,.18),transparent 68%),radial-gradient(48% 58% at 76% 82%,rgba(53,133,238,.2),transparent 70%);pointer-events:none}
+  .orbit{position:relative;display:block;border-radius:50%;filter:drop-shadow(0 0 15px rgba(140,107,230,.34))}
+  .orbit::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--orbit);-webkit-mask:radial-gradient(circle,transparent 58%,#000 61%,#000 66%,transparent 69%);mask:radial-gradient(circle,transparent 58%,#000 61%,#000 66%,transparent 69%)}
+  .orbit::after{content:"";position:absolute;left:50%;top:50%;width:8%;height:8%;border-radius:50%;background:#F4F8FF;box-shadow:0 0 16px rgba(232,240,255,.9);transform:translate(-50%,-50%)}
+  .rows{position:relative;z-index:2;display:grid}
+  .row{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid rgba(255,255,255,.09);font-family:var(--mono);letter-spacing:.05em;color:var(--soft);text-transform:uppercase}
+  .row b{font-family:var(--head);font-weight:600;letter-spacing:0;text-transform:none;color:#F4F1EA}
+  .row i{width:.65em;height:.65em;border-radius:50%;background:#E7A24A;box-shadow:0 0 12px rgba(231,162,74,.58)}
+  .row:nth-child(2) i{background:#8C6BE6;box-shadow:0 0 12px rgba(140,107,230,.58)}
+  .row:nth-child(3) i{background:#3585EE;box-shadow:0 0 12px rgba(53,133,238,.58)}
+  .portrait{position:absolute;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 34px 80px -46px #000;background:#0c0c10}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 24%;filter:saturate(.96) contrast(1.03) brightness(.98)}
+  .portrait::after{content:"";position:absolute;inset:0;background:radial-gradient(66% 34% at 50% 16%,rgba(232,240,255,.08),transparent 62%),linear-gradient(180deg,transparent 56%,rgba(5,5,8,.36) 100%)}
+
+  [data-a="logosq"]{align-items:center;justify-content:center}
+  [data-a="logosqday"]{align-items:center;justify-content:center}
+  [data-a="logowide"]{align-items:center;justify-content:center;gap:44px}
+  [data-a="imglandscape"]{padding:62px 74px;align-items:stretch;justify-content:space-between;gap:54px}
+  [data-a="imglandscape"] .copy{display:flex;flex-direction:column;justify-content:center;max-width:660px}
+  [data-a="imglandscape"] .diagnostic{width:332px;padding:28px;align-self:center}
+  [data-a="imgsquare"]{padding:88px;flex-direction:column;justify-content:space-between}
+  [data-a="imgsquare"] .diagnostic{padding:36px}
+  [data-a="imgportrait"]{padding:78px 64px;flex-direction:column;justify-content:space-between}
+  [data-a="imgportrait"] .portrait{right:64px;top:78px;width:295px;height:390px;border-radius:26px}
+</style>
+</head>
+<body>
+  <div class="asset night" data-a="logosq">
+    <span class="noise"></span>
+    <div class="seal" data-seal style="width:560px;height:560px"></div>
+  </div>
+
+  <div class="asset paper" data-a="logosqday">
+    <span class="noise"></span>
+    <div class="seal paper" data-seal style="width:560px;height:560px"></div>
+  </div>
+
+  <div class="asset night" data-a="logowide">
+    <span class="noise"></span>
+    <div class="seal" data-seal style="width:184px;height:184px"></div>
+    <div class="word" style="font-size:72px">Bertrand Brands</div>
+  </div>
+
+  <div class="asset night" data-a="imglandscape">
+    <span class="noise"></span><span class="thread top"></span><span class="thread bottom"></span>
+    <div class="copy">
+      <div class="brand" style="margin-bottom:38px">
+        <div class="seal" data-seal style="width:78px;height:78px"></div>
+        <div class="word" style="font-size:25px">Bertrand Brands</div>
+      </div>
+      <div class="kicker" style="font-size:17px;margin-bottom:16px">Website Foundation · Sudbury</div>
+      <h1 style="font-size:62px;max-width:15ch">Make the business easier to <span class="hi">find, trust, and run.</span></h1>
+      <div class="lede" style="font-size:27px;margin-top:22px;max-width:28ch">A credible website with clear structure, local SEO groundwork, and an obvious quote path.</div>
+    </div>
+    <div class="diagnostic">
+      <span class="orbit" style="width:138px;height:138px;margin:0 auto 24px"></span>
+      <div class="rows" style="gap:0">
+        <span class="row" style="padding:15px 0;font-size:14px"><b>Find</b><i></i></span>
+        <span class="row" style="padding:15px 0;font-size:14px"><b>Trust</b><i></i></span>
+        <span class="row" style="padding:15px 0;font-size:14px"><b>Run</b><i></i></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset night" data-a="imgsquare">
+    <span class="noise"></span><span class="thread top"></span><span class="thread bottom"></span>
+    <div class="brand">
+      <div class="seal" data-seal style="width:92px;height:92px"></div>
+      <div>
+        <div class="word" style="font-size:29px">Bertrand Brands</div>
+        <div class="meta" style="font-size:18px;margin-top:9px">Sudbury website design</div>
+      </div>
+    </div>
+    <h1 style="font-size:86px;max-width:11.5ch">Website design for <span class="hi">Sudbury service businesses.</span></h1>
+    <div class="diagnostic">
+      <div class="rows">
+        <span class="row" style="padding:24px 28px;font-size:18px"><b>Credible site</b><i></i></span>
+        <span class="row" style="padding:24px 28px;font-size:18px"><b>Local search base</b><i></i></span>
+        <span class="row" style="padding:24px 28px;font-size:18px"><b>Clear quote path</b><i></i></span>
+      </div>
+    </div>
+    <div class="meta" style="font-size:27px">Clear site · local SEO base · quote path</div>
+  </div>
+
+  <div class="asset night" data-a="imgportrait">
+    <span class="noise"></span><span class="thread top"></span><span class="thread bottom"></span>
+    <div class="portrait"><img src="/brand-assets/portrait-scott-smiling-v16.png" alt=""></div>
+    <div class="brand">
+      <div class="seal" data-seal style="width:86px;height:86px"></div>
+      <div class="word" style="font-size:26px">Bertrand Brands</div>
+    </div>
+    <div>
+      <div class="kicker" style="font-size:17px;margin-bottom:18px">No handoff chain</div>
+      <h1 style="font-size:76px;max-width:8ch">Talk directly with <span class="hi">Scott.</span></h1>
+      <div class="lede" style="font-size:28px;max-width:17ch;margin-top:22px">A fixed-scope website foundation for Sudbury service businesses.</div>
+    </div>
+    <div>
+      <span class="pill">From $2,500 CAD</span>
+      <div class="meta" style="font-size:23px;margin-top:26px">bertrandbrands.ca · Sudbury</div>
+    </div>
+  </div>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  const ROWS=[51.5,70,88.5,107,125.5,144,162.5].map(v=>v/214*100);
+  const COLS=[70,88.5,107,125.5,144].map(v=>v/214*100);
+  const POOLS=[[0.16,0.16,[231,162,74]],[0.86,0.20,[140,107,230]],[0.50,0.94,[53,133,238]]];
+  function mix(nx,ny){let ws=0,r=0,g=0,b=0;for(const[px,py,col]of POOLS){const dx=nx-px,dy=ny-py,dist=Math.sqrt(dx*dx+dy*dy),w=1/Math.pow(dist+0.05,2.35);ws+=w;r+=col[0]*w;g+=col[1]*w;b+=col[2]*w;}return`rgb(${Math.round(r/ws)},${Math.round(g/ws)},${Math.round(b/ws)})`;}
+  function buildSeal(el){
+    const core=document.createElement('span');core.className='core';
+    for(let r=0;r<ON.length;r++)for(const c of ON[r]){
+      const dot=document.createElement('i');dot.className='dot';
+      dot.style.left=COLS[c]+'%';dot.style.top=ROWS[r]+'%';dot.style.setProperty('--dot',mix(c/4,r/6));
+      core.appendChild(dot);
+    }
+    const ring=document.createElement('span');ring.className='ring';core.appendChild(ring);el.appendChild(core);
+    const rim=document.createElement('span');rim.className='rim';el.appendChild(rim);
+  }
+  const asset=new URLSearchParams(location.search).get('a')||'imglandscape';
+  const el=document.querySelector(`.asset[data-a="${asset}"]`);
+  if(el){el.classList.add('on');el.querySelectorAll('[data-seal]').forEach(buildSeal);}
+  document.fonts?.ready?.then(()=>{window.__ready=true});
+  setTimeout(()=>{window.__ready=true},900);
+</script>
+</body>
+</html>

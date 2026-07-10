@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V16 theme + scroll · Bertrand Brands</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--mono:'Geist',monospace;--head:"aktiv-grotesk",sans-serif;--body:"kepler-std",Georgia,serif;--cool:#E8F0FF}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--head);-webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease}
+  .night{background:#08080b;color:#EDEBE5}
+  .day{background:#ece5d6;color:#211d17}
+
+  /* ---------- sticky header ---------- */
+  .hdr{position:sticky;top:0;z-index:50;transition:background .4s ease,backdrop-filter .4s ease,box-shadow .4s ease}
+  .hdr-inner{max-width:1000px;margin:0 auto;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .lock{display:flex;align-items:center;gap:14px}
+  .seal{position:relative;width:44px;height:44px;border-radius:50%;flex:0 0 44px}
+  .dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;z-index:2}
+  .wm{font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:-.01em;transition:color .5s ease,text-shadow .5s ease}
+  .themectl{display:flex;gap:3px;border:1px solid rgba(140,140,140,.4);border-radius:20px;padding:3px}
+  .themectl button{font-family:var(--mono);font-size:12px;padding:6px 13px;border-radius:16px;background:transparent;color:inherit;border:none;cursor:pointer;opacity:.6}
+  .themectl button.on{opacity:1}
+  .night .hdr.scrolled{background:rgba(12,12,16,.72);backdrop-filter:saturate(120%) blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  .day .hdr.scrolled{background:rgba(240,235,224,.8);backdrop-filter:saturate(120%) blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:34px 48px 90px;min-height:84vh}
+  .hero-inner{max-width:1000px;margin:0 auto;position:relative;z-index:2}
+  h1{font-family:var(--head);font-weight:700;font-size:58px;line-height:1.03;letter-spacing:-.025em;max-width:16ch;margin-top:36px}
+  .lede{font-family:var(--body);font-weight:400;font-size:20px;line-height:1.5;max-width:50ch;margin-top:22px}
+  .cta{display:flex;gap:14px;margin-top:32px}
+  .btn{font-family:var(--head);font-weight:600;font-size:15px;padding:13px 24px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+  .btn.ghost{background:transparent}
+  .status{font-family:var(--mono);font-size:12px;letter-spacing:.03em;margin-top:44px;opacity:.7}
+
+  /* filler sections for scroll */
+  .band{padding:80px 48px;border-top:1px solid rgba(128,128,128,.14)}
+  .band-inner{max-width:1000px;margin:0 auto}
+  .jobstamp{font-family:var(--mono);font-size:12px;letter-spacing:.02em;opacity:.5}
+  .band h2{font-family:var(--head);font-weight:700;font-size:34px;letter-spacing:-.02em;margin-top:14px}
+  .band p{font-family:var(--body);font-size:19px;line-height:1.55;max-width:54ch;margin-top:14px;opacity:.82}
+
+  /* ---------- NIGHT visuals ---------- */
+  .night .seal{background:radial-gradient(circle at 50% 40%,#25262c,#191a1f 74%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -2px 5px rgba(0,0,0,.45),0 6px 14px -6px #000}
+  .night .seal::before{content:"";position:absolute;inset:20%;border-radius:50%;z-index:1;
+    border:1px solid rgba(222,235,255,.2);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15)}
+  .night .dot{background:radial-gradient(circle at 50% 36%,#191a1f,#0a0b0e)}
+  .night .dot::after{content:"";position:absolute;inset:-12%;border-radius:50%;opacity:0;
+    background:radial-gradient(circle,rgba(240,246,255,.98),rgba(202,225,255,.3) 42%,transparent 62%)}
+  .night .dot::before{content:"";position:absolute;inset:12%;border-radius:50%;opacity:0;background:#FBFDFF;box-shadow:0 0 3px rgba(216,232,255,.9)}
+  /* wordmark: lit at top → engraved tone-on-tone once scrolled */
+  .night .wm{color:#F4F8FF;text-shadow:0 0 4px rgba(232,240,255,.55),0 0 12px rgba(200,222,255,.4)}
+  .night .hdr.scrolled .wm{color:#111219;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.10)}
+  .night h1{color:#F3F1EB}.night h1 .hi{filter:drop-shadow(0 0 14px rgba(150,130,230,.32))}
+  .night .lede{color:#b9b4aa}
+  .night .btn.solid{background:var(--cool);color:#14161c}.night .btn.ghost{border-color:rgba(255,255,255,.22);color:#EDEBE5}
+  .night .themectl button.on{background:#E8F0FF;color:#14161c}
+
+  /* NIGHT boot reveal */
+  .night .wm,.night h1,.night .lede,.night .cta{opacity:0}
+  .night.play .dot::after,.night.play .dot::before{animation:dotOn .9s cubic-bezier(.22,.68,.2,1) forwards}
+  .night.play .wm{animation:rise 1s ease-out .55s forwards}
+  .night.play h1{animation:rise 1s ease-out .8s forwards}
+  .night.play .lede{animation:rise 1s ease-out 1.0s forwards}
+  .night.play .cta{animation:rise 1s ease-out 1.2s forwards}
+  @keyframes dotOn{0%{opacity:0;transform:scale(.72)}100%{opacity:1;transform:scale(1)}}
+  @keyframes rise{0%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:translateY(0)}}
+
+  /* ---------- DAY visuals ---------- */
+  .day .seal{background:radial-gradient(circle at 50% 40%,#efe9dd,#e0d9c9 78%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 5px rgba(0,0,0,.12),0 5px 12px -6px rgba(60,50,30,.4)}
+  .day .seal::before{content:"";position:absolute;inset:20%;border-radius:50%;z-index:1;
+    border:1px solid rgba(60,52,38,.34);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+  .day .dot{background:radial-gradient(circle at 50% 34%,#cbc4b3,#b4ac99);box-shadow:inset 0 1px 1.5px rgba(0,0,0,.34),inset 0 -1px 0 rgba(255,255,255,.7)}
+  /* wordmark: legible struck ink at top → tone-on-tone engraved into the paper header once scrolled */
+  .day .wm{color:#33291b;text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.14)}
+  .day .hdr.scrolled .wm{color:#e9e2d3;text-shadow:0 -1px 1px rgba(92,74,48,.45),0 1px 0 rgba(255,255,255,.9)}
+  .day h1{color:#1c1811}
+  .day h1 .hi{background:linear-gradient(96deg,#B45309 0%,#6D28D9 48%,#2563EB 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .day .lede{color:#5c5346}
+  .day .btn.solid{background:#211d17;color:#f2ede3}.day .btn.ghost{border-color:rgba(33,29,23,.28);color:#211d17}
+  .day .themectl button.on{background:#211d17;color:#f2ede3}
+
+  /* shared accent word — organic amber→violet→blue */
+  h1 .hi{background:linear-gradient(96deg,#E3A048 0%,#AC80DC 50%,#5E86D6 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+  /* atmospheric accent field — organic, breathing, night only */
+  .accent-field{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(84px);mix-blend-mode:screen;opacity:0;transition:opacity 1.4s ease}
+  .night .blob{opacity:1}
+  .blob.amber{width:520px;height:520px;left:15%;top:30%;background:radial-gradient(circle,rgba(224,150,60,.40),transparent 64%);animation:bA 19s ease-in-out infinite}
+  .blob.violet{width:470px;height:470px;left:31%;top:18%;background:radial-gradient(circle,rgba(150,110,230,.36),transparent 64%);animation:bV 23s ease-in-out infinite -4s}
+  .blob.blue{width:560px;height:560px;left:23%;top:48%;background:radial-gradient(circle,rgba(70,120,235,.34),transparent 64%);animation:bB 21s ease-in-out infinite -9s}
+  @keyframes bA{0%,100%{transform:translate(-50%,-50%) scale(1)}20%{transform:translate(calc(-50% + 26px),calc(-50% - 18px)) scale(1.08)}45%{transform:translate(calc(-50% - 14px),calc(-50% + 16px)) scale(.94)}70%{transform:translate(calc(-50% + 12px),calc(-50% + 9px)) scale(1.03)}}
+  @keyframes bV{0%,100%{transform:translate(-50%,-50%) scale(1)}25%{transform:translate(calc(-50% - 20px),calc(-50% + 15px)) scale(1.06)}55%{transform:translate(calc(-50% + 16px),calc(-50% - 12px)) scale(.93)}80%{transform:translate(calc(-50% + 8px),calc(-50% + 10px)) scale(1.02)}}
+  @keyframes bB{0%,100%{transform:translate(-50%,-50%) scale(1)}18%{transform:translate(calc(-50% + 18px),calc(-50% + 14px)) scale(1.05)}48%{transform:translate(calc(-50% - 16px),calc(-50% - 10px)) scale(.95)}75%{transform:translate(calc(-50% - 6px),calc(-50% + 12px)) scale(1.03)}}
+  @media (prefers-reduced-motion: reduce){.blob{animation:none!important}}
+</style>
+</head>
+<body class="night">
+
+<header class="hdr" id="hdr">
+  <div class="hdr-inner">
+    <div class="lock"><div class="seal" id="seal"></div><span class="wm">Bertrand Brands</span></div>
+    <div class="themectl">
+      <button data-set="auto">Auto</button>
+      <button data-set="day">☀ Day</button>
+      <button data-set="night">☾ Night</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="accent-field" aria-hidden="true"><span class="blob amber"></span><span class="blob violet"></span><span class="blob blue"></span></div>
+  <div class="hero-inner">
+    <h1>Digital foundations your business can <span class="hi">operate on.</span></h1>
+    <p class="lede">Websites, intake systems, and the internal tools that keep a Sudbury business easier to find, trust, and run — built once, built to last.</p>
+    <div class="cta"><span class="btn solid">Get a quote</span><span class="btn ghost">Call the studio</span></div>
+    <div class="status" id="status"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-inner">
+    <div class="jobstamp">Job 26-04</div>
+    <h2>NCP Electrical</h2>
+    <p>A working electrical contractor with no real web presence. We built the foundation — a site that shows up, earns trust, and routes the call. (Scroll up and watch the wordmark light back up at the top.)</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-inner">
+    <h2>Three ways in</h2>
+    <p>Website Foundation, Website + Lead System, and Custom Business Systems — one clear price, one clear scope, no open-ended anything.</p>
+  </div>
+</section>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  function build(seal,S){
+    seal.querySelectorAll('.dot').forEach(d=>d.remove());
+    const u=S/214;
+    const cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u);
+    const ds=17*u;
+    for(let r=0;r<7;r++)for(const c of ON[r]){
+      const i=document.createElement('i'); i.className='dot';
+      i.style.left=cols[c]+'px'; i.style.top=rows[r]+'px'; i.style.width=i.style.height=ds+'px'; seal.appendChild(i);
+    }
+  }
+  const body=document.body, seal=document.getElementById('seal'), status=document.getElementById('status'), hdr=document.getElementById('hdr');
+  const darkMQ=matchMedia('(prefers-color-scheme: dark)'), lightMQ=matchMedia('(prefers-color-scheme: light)');
+  function resolve(){
+    const m=localStorage.getItem('bb_theme');
+    if(m==='day'||m==='night') return {theme:m, source:'manual override (persists)'};
+    if(darkMQ.matches)  return {theme:'night', source:'your device preference (dark)'};
+    if(lightMQ.matches) return {theme:'day',   source:'your device preference (light)'};
+    const d=new Date(), hh=String(d.getHours()).padStart(2,'0'), mm=String(d.getMinutes()).padStart(2,'0');
+    return {theme:(d.getHours()>=7&&d.getHours()<19)?'day':'night', source:'your local time '+hh+':'+mm};
+  }
+  function apply(){
+    const {theme,source}=resolve();
+    body.classList.remove('night','day','play');
+    body.classList.add(theme);
+    build(seal,44);
+    if(theme==='night'){ void body.offsetWidth; body.classList.add('play'); }
+    status.textContent='● '+theme.toUpperCase()+' — '+source;
+    const m=localStorage.getItem('bb_theme');
+    document.querySelectorAll('.themectl button').forEach(b=>b.classList.toggle('on', m?b.dataset.set===m:b.dataset.set==='auto'));
+  }
+  document.querySelectorAll('.themectl button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.set==='auto') localStorage.removeItem('bb_theme'); else localStorage.setItem('bb_theme',b.dataset.set);
+    apply();
+  }));
+  darkMQ.addEventListener('change',()=>{ if(!localStorage.getItem('bb_theme')) apply(); });
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled', scrollY>40), {passive:true});
+  window.addEventListener('load',()=>setTimeout(apply,300));
+</script>
+</body>
+</html>

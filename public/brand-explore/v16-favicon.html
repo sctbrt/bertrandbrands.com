@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V16 favicon — small mark · Bertrand Brands</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--head:"aktiv-grotesk",sans-serif;--mono:'Geist',monospace;--violet:#9F80E8;--bone:#EFEDE7}
+  body{background:#0b0b0f;color:#EDEBE5;font-family:var(--head);-webkit-font-smoothing:antialiased;padding:48px}
+  h1{font-weight:700;font-size:22px;letter-spacing:-.01em}
+  .sub{color:#8a857c;font-family:var(--mono);font-size:12px;margin-top:6px;margin-bottom:34px}
+  .block{margin-bottom:38px}
+  .rowlabel{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:#cfcabf;text-transform:uppercase;margin-bottom:16px}
+  .set{display:flex;gap:38px;align-items:flex-end;flex-wrap:wrap}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:9px}
+  .cell .lab{font-family:var(--mono);font-size:10px;color:#8a857c}
+
+  .mk{position:relative;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 42%,#26272e,#141519 80%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .mk.ring::after{content:"";position:absolute;inset:16%;border-radius:50%;border:1px solid rgba(222,235,255,.16)}
+  .mk.bare{background:none;box-shadow:none}
+  .solid{font-family:var(--head);font-weight:800;line-height:1}
+  .dotwrap{position:relative}
+  .d{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+
+  .tabrow{display:flex;gap:16px;align-items:center;margin-top:8px}
+  .tab{display:inline-flex;align-items:center;gap:7px;background:#1c1d22;border:1px solid rgba(255,255,255,.08);
+    border-radius:8px 8px 0 0;padding:8px 12px;font-family:var(--head);font-size:12px;color:#c9c4ba}
+</style>
+</head>
+<body>
+  <h1>Simplified small-mark — favicon / tab</h1>
+  <div class="sub">the spectral dot-B dies ≤32px · these read. violet resting tone + white, dot-B vs solid-B, on-seal + bare</div>
+
+  <div class="block"><div class="rowlabel">A · Reduced dot-B (3×5, keeps the DNA) — violet</div><div class="set" id="a"></div></div>
+  <div class="block"><div class="rowlabel">B · Reduced dot-B — white</div><div class="set" id="b"></div></div>
+  <div class="block"><div class="rowlabel">C · Solid B (Aktiv) — violet</div><div class="set" id="c"></div></div>
+  <div class="block"><div class="rowlabel">D · Solid B — white</div><div class="set" id="d"></div></div>
+
+  <div class="block"><div class="rowlabel">In a browser tab (16px) — which one still reads?</div><div class="tabrow" id="tabs"></div></div>
+
+<script>
+  const ON3=[[0,1],[0,2],[0,1],[0,2],[0,1]]; // 3x5 B
+  function dotB(mk, S, color){
+    const wrap=document.createElement('div'); wrap.className='dotwrap';
+    const W=S*0.5, H=S*0.62; wrap.style.width=W+'px'; wrap.style.height=H+'px';
+    const cx=[0,.5,1].map(t=>t*W), cy=[0,.25,.5,.75,1].map(t=>t*H);
+    const dia=Math.max(2, S*0.15);
+    for(let r=0;r<5;r++)for(const c of ON3[r]){
+      const d=document.createElement('i'); d.className='d';
+      d.style.left=cx[c]+'px'; d.style.top=cy[r]+'px'; d.style.width=d.style.height=dia+'px';
+      d.style.background=color;
+      wrap.appendChild(d);
+    }
+    mk.appendChild(wrap);
+  }
+  function solidB(mk,S,color){
+    const b=document.createElement('div'); b.className='solid'; b.textContent='B';
+    b.style.fontSize=(S*0.62)+'px'; b.style.color=color; mk.appendChild(b);
+  }
+  function make(S,kind,color,bare){
+    const mk=document.createElement('div'); mk.className='mk'+(bare?' bare':' ring');
+    mk.style.width=mk.style.height=S+'px';
+    if(kind==='dot') dotB(mk,S,color); else solidB(mk,S,color);
+    return mk;
+  }
+  const V='var(--violet)', WH='var(--bone)';
+  function fill(id,kind,color){
+    const set=document.getElementById(id);
+    [[48,'48'],[32,'32 · favicon'],[16,'16 · tab']].forEach(([S,l])=>{
+      const cell=document.createElement('div'); cell.className='cell';
+      cell.appendChild(make(S,kind,color,false));
+      const lab=document.createElement('div'); lab.className='lab'; lab.textContent=l+'px'; cell.appendChild(lab);
+      set.appendChild(cell);
+    });
+    // bare variants at 32/16
+    [[32,'32 bare'],[16,'16 bare']].forEach(([S,l])=>{
+      const cell=document.createElement('div'); cell.className='cell';
+      cell.appendChild(make(S,kind,color,true));
+      const lab=document.createElement('div'); lab.className='lab'; lab.textContent=l; cell.appendChild(lab);
+      set.appendChild(cell);
+    });
+  }
+  fill('a','dot',V); fill('b','dot',WH); fill('c','solid',V); fill('d','solid',WH);
+
+  // tab mocks
+  const tabs=document.getElementById('tabs');
+  [['dot',V,'dot·violet'],['dot',WH,'dot·white'],['solid',V,'solid·violet'],['solid',WH,'solid·white']].forEach(([k,c,l])=>{
+    const t=document.createElement('div'); t.className='tab';
+    t.appendChild(make(16,k,c,false));
+    const s=document.createElement('span'); s.textContent='Bertrand Brands'; t.appendChild(s);
+    tabs.appendChild(t);
+  });
+</script>
+</body>
+</html>

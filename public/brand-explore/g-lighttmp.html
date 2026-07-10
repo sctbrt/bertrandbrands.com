@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction G — Blueprint · Bertrand Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    /* DARK — studio at night: blueprint-blue ground */
+    --blue:#0C2143; --blue-2:#0E2950; --blue-3:#11315F;
+    --paperish:#0A1C39;
+    --line:rgba(186,214,255,.22);      /* fine cyan-white linework */
+    --line-2:rgba(186,214,255,.40);
+    --line-3:rgba(186,214,255,.62);
+    --cyan:#7FB4E8;                      /* structural cyan, never neon */
+    --ink:#EAF2FF;                       /* white drawn text */
+    --ink-2:#AFC6E6;
+    --faint:#6E8AB4;
+    --pencil:#F2A33C;                    /* construction-pencil amber, sparing */
+    --pencil-2:#FFB95A;
+    --grid:rgba(150,186,236,.10);
+    --grid-bold:rgba(150,186,236,.16);
+    --disp:'Saira Condensed',sans-serif;
+    --body:'Geist',system-ui,sans-serif;
+    --fig:'DM Mono',monospace;
+  }
+  html[data-theme=light]{
+    /* LIGHT — workshop in daylight: white drafting paper, blue ink */
+    --blue:#FBFCFE; --blue-2:#F4F7FC; --blue-3:#ECF1F9;
+    --paperish:#FFFFFF;
+    --line:rgba(20,62,128,.26);
+    --line-2:rgba(20,62,128,.42);
+    --line-3:rgba(20,62,128,.66);
+    --cyan:#2E6FB5;
+    --ink:#0E2C57;
+    --ink-2:#3A5784;
+    --faint:#7E92B2;
+    --pencil:#D9761A;
+    --pencil-2:#B85E0C;
+    --grid:rgba(20,62,128,.07);
+    --grid-bold:rgba(20,62,128,.12);
+  }
+  html,body{background:var(--blue)}
+  body{
+    color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.55;
+    position:relative;
+    /* drawing grid: fine 16px + bold 80px */
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(var(--grid-bold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-bold) 1px, transparent 1px);
+    background-size:16px 16px,16px 16px,80px 80px,80px 80px;
+    background-position:0 0,0 0,0 0,0 0;
+  }
+  .fig{font-family:var(--fig);font-variant-numeric:tabular-nums}
+  .disp{font-family:var(--disp)}
+  a{color:inherit;text-decoration:none}
+  .sheet{max-width:1260px;margin:0 auto;padding:0 56px;position:relative}
+
+  /* ===== outer drawing border (double rule) ===== */
+  .frame{position:fixed;inset:14px;border:1.5px solid var(--line-2);pointer-events:none;z-index:40}
+  .frame::before{content:"";position:absolute;inset:5px;border:1px solid var(--line)}
+  /* corner registration ticks */
+  .frame .reg{position:absolute;width:11px;height:11px;border:1.5px solid var(--cyan);border-radius:50%}
+  .frame .reg.tl{top:-6px;left:-6px}.frame .reg.tr{top:-6px;right:-6px}
+  .frame .reg.bl{bottom:-6px;left:-6px}.frame .reg.br{bottom:-6px;right:-6px}
+  @media(max-width:760px){.frame{inset:8px}}
+
+  /* ===== title bar (top) ===== */
+  .bar{position:relative;z-index:5;border-bottom:1px solid var(--line-2)}
+  .bar .in{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .mark{display:flex;align-items:center;gap:14px}
+  .mark .logo{width:34px;height:34px;flex:none}
+  .mark .nm{font-family:var(--disp);font-weight:600;font-size:21px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+  .mark .scale{font-family:var(--fig);font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;border-left:1px solid var(--line);padding-left:13px;margin-left:3px}
+  .nav{display:flex;align-items:center;gap:24px}
+  .nav a{font-family:var(--fig);font-size:12px;letter-spacing:.04em;color:var(--ink-2)}
+  .nav a:hover{color:var(--pencil)}
+  .nav .ph{color:var(--ink)}
+  .nav .q{color:var(--blue);background:var(--pencil);padding:8px 14px;font-family:var(--disp);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+  html[data-theme=light] .nav .q{color:#fff}
+  .tg{cursor:pointer;background:none;border:1px solid var(--line-2);padding:7px 12px;font-family:var(--fig);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);transition:border-color .2s,color .2s}
+  .tg:hover{border-color:var(--cyan);color:var(--ink)}
+
+  /* ===== hero — the main view on the sheet ===== */
+  .hero{position:relative;z-index:5;padding:74px 0 30px;display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
+  .htxt{position:relative}
+  .designation{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .designation .bub{width:30px;height:30px;border:1.5px solid var(--cyan);border-radius:50%;display:grid;place-items:center;font-family:var(--fig);font-size:11px;color:var(--cyan);flex:none}
+  .designation .t{font-family:var(--fig);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(46px,6.6vw,96px);line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+  h1 .run{color:var(--pencil);position:relative;white-space:nowrap}
+  /* underline the accent like a dimension witness */
+  h1 .run::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:2px;background:var(--pencil)}
+  .lead{font-size:18px;line-height:1.62;color:var(--ink-2);max-width:46ch;margin-top:30px;font-family:var(--body)}
+  .lead a{color:var(--ink);border-bottom:1px solid var(--pencil);padding-bottom:1px}
+  /* overall horizontal dimension line under the headline */
+  .dimrow{display:flex;align-items:center;gap:0;margin-top:34px;max-width:560px}
+  .dim{flex:1;display:flex;align-items:center}
+  .dim .arr{width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent}
+  .dim .arr.l{border-right:7px solid var(--line-3)}
+  .dim .arr.r{border-left:7px solid var(--line-3)}
+  .dim .ln{flex:1;height:1px;background:var(--line-3)}
+  .dim .val{font-family:var(--fig);font-size:11px;color:var(--faint);letter-spacing:.06em;padding:0 12px;white-space:nowrap}
+
+  /* hero drawing: sectioned B elevation */
+  .elev{position:relative}
+  .elev svg{width:100%;height:auto;display:block;overflow:visible}
+  .elev .callout{position:absolute;font-family:var(--fig);font-size:10.5px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+  .elev .c-top{top:-10px;left:0}
+  .elev .c-rt{top:46%;right:-6px;color:var(--cyan)}
+  .elev .c-bot{bottom:-12px;right:0}
+
+  /* ===== section heading ===== */
+  .shead{position:relative;z-index:5;display:flex;align-items:flex-end;gap:18px;padding-top:64px;margin-bottom:20px;border-bottom:1px solid var(--line-2);padding-bottom:14px}
+  .shead .det{width:42px;height:42px;flex:none;border:1.5px solid var(--cyan);border-radius:50%;display:grid;place-items:center;font-family:var(--fig);font-size:13px;color:var(--cyan);position:relative}
+  .shead .det::before{content:"";position:absolute;left:50%;top:-1.5px;width:1.5px;height:calc(50% - 1px);background:var(--cyan)}
+  .shead h2{font-family:var(--disp);font-weight:700;font-size:clamp(28px,3.4vw,46px);letter-spacing:.02em;text-transform:uppercase;line-height:.95}
+  .shead .meta{margin-left:auto;font-family:var(--fig);font-size:11px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;text-align:right;padding-bottom:3px}
+
+  /* ===== work — drawing index callouts ===== */
+  .index{position:relative;z-index:5;display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+  .job{position:relative;padding:30px 30px 30px 34px;border-bottom:1px solid var(--line);transition:background .18s}
+  .job:nth-child(odd){border-right:1px solid var(--line)}
+  .job:hover{background:var(--blue-2)}
+  .job .tag{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .job .bub{width:50px;height:50px;flex:none;border:1.5px solid var(--cyan);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-family:var(--fig)}
+  .job .bub .b1{font-size:9px;letter-spacing:.1em;color:var(--cyan)}
+  .job .bub .b2{font-size:15px;color:var(--ink);margin-top:2px}
+  .job .field{font-family:var(--fig);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .job h3{font-family:var(--disp);font-weight:600;font-size:30px;letter-spacing:.01em;text-transform:uppercase;line-height:1;margin-bottom:9px}
+  .job p{color:var(--ink-2);font-size:14.5px;line-height:1.55;max-width:42ch}
+  .job .lead-line{position:absolute;left:0;top:30px;bottom:30px;width:3px;background:var(--pencil);opacity:.0;transition:opacity .18s}
+  .job:hover .lead-line{opacity:1}
+
+  /* ===== services — schedule of work (spec table) ===== */
+  .schedule{position:relative;z-index:5;border:1px solid var(--line-2);margin-top:6px}
+  .srow{display:grid;grid-template-columns:70px 1fr 230px;align-items:stretch;border-bottom:1px solid var(--line)}
+  .srow:last-child{border-bottom:0}
+  .srow.hd{background:var(--blue-2)}
+  .srow.hd span{font-family:var(--fig);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:11px 16px}
+  .srow .mk{font-family:var(--fig);font-size:14px;color:var(--cyan);padding:28px 16px;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .srow.plus .mk{color:var(--pencil)}
+  .srow .desc{padding:26px 20px 26px 22px;border-right:1px solid var(--line)}
+  .srow .desc h3{font-family:var(--disp);font-weight:600;font-size:25px;letter-spacing:.01em;text-transform:uppercase;line-height:1;margin-bottom:7px}
+  .srow .desc p{color:var(--ink-2);font-size:14.5px;max-width:56ch;line-height:1.5}
+  .srow .price{padding:26px 22px;display:flex;flex-direction:column;justify-content:center}
+  .srow .price .amt{font-family:var(--fig);font-size:18px;color:var(--ink);font-weight:500;letter-spacing:.01em}
+  .srow.plus .price .amt{color:var(--pencil)}
+  .srow .price .dur{font-family:var(--fig);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;display:flex;align-items:center;gap:8px}
+  .srow .price .dur .tick{width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid var(--faint)}
+
+  /* ===== closing — call out detail ===== */
+  .close{position:relative;z-index:5;margin:78px 0 12px;border:1.5px solid var(--line-2);padding:54px 52px;display:grid;grid-template-columns:1fr auto;gap:44px;align-items:center;background:var(--blue-2);overflow:hidden}
+  .close::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:6px;background:var(--pencil)}
+  .close h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,3.8vw,54px);letter-spacing:.01em;text-transform:uppercase;line-height:.96;max-width:16ch}
+  .close h2 em{font-style:normal;color:var(--pencil)}
+  .close .act{text-align:right}
+  .close .ph{font-family:var(--fig);font-size:clamp(22px,2.4vw,30px);color:var(--ink);letter-spacing:.01em;white-space:nowrap}
+  .close .ph .lab{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+  .close .qn{display:inline-block;margin-top:22px;background:var(--pencil);color:var(--blue);padding:11px 20px;font-family:var(--disp);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:14px}
+  html[data-theme=light] .close .qn{color:#fff}
+
+  /* ===== footer — title block strip ===== */
+  footer{position:relative;z-index:5;border-top:1px solid var(--line-2);margin-top:34px}
+  .tblock{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--fig);font-size:11px}
+  .tblock .cell{padding:18px 16px;border-right:1px solid var(--line)}
+  .tblock .cell:last-child{border-right:0}
+  .tblock .k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .tblock .v{color:var(--ink-2);letter-spacing:.02em}
+  .tblock .v.acc{color:var(--cyan)}
+
+  @media(max-width:900px){
+    .sheet{padding:0 28px}
+    .hero{grid-template-columns:1fr;gap:40px}
+    .elev{max-width:340px}
+    .index{grid-template-columns:1fr}
+    .job:nth-child(odd){border-right:0}
+    .srow{grid-template-columns:50px 1fr}
+    .srow .desc{border-right:0}
+    .srow .price{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:14px;padding-bottom:18px}
+    .srow.hd{display:none}
+    .close{grid-template-columns:1fr;text-align:left}.close .act{text-align:left}
+    .tblock{grid-template-columns:1fr 1fr}.tblock .cell:nth-child(2){border-right:0}.tblock .cell{border-bottom:1px solid var(--line)}
+    .nav .hide{display:none}
+  }
+  @media(max-width:520px){
+    .sheet{padding:0 18px}
+    .bar .in{height:54px}
+    .mark .scale{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="frame"><span class="reg tl"></span><span class="reg tr"></span><span class="reg bl"></span><span class="reg br"></span></div>
+
+<header class="bar"><div class="sheet in">
+  <div class="mark">
+    <!-- sectioned dot-matrix B logomark, drawn -->
+    <svg class="logo" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="32" height="32" stroke="var(--line-3)" stroke-width="1"/>
+      <path d="M9 8 H18 a5 5 0 0 1 0 10 H9 Z M9 18 H19 a5 5 0 0 1 0 10 H9 Z" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+      <line x1="9" y1="18" x2="24" y2="18" stroke="var(--cyan)" stroke-width="1" stroke-dasharray="2 2"/>
+      <circle cx="9" cy="8" r="1.4" fill="var(--pencil)"/>
+    </svg>
+    <span class="nm">Bertrand&nbsp;Brands</span>
+    <span class="scale">Sheet&nbsp;G&nbsp;·&nbsp;Brand&nbsp;Web&nbsp;Systems</span>
+  </div>
+  <nav class="nav">
+    <a href="#work" class="hide">Work</a>
+    <a href="#services" class="hide">Services</a>
+    <a href="#">(705)&nbsp;413-3705</a>
+    <a href="#" class="q">Get a quote</a>
+    <button class="tg" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">Day / Night</button>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="sheet" style="display:contents"></div>
+  <div class="sheet" style="display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;grid-column:1/-1">
+  <div class="htxt">
+    <div class="designation"><span class="bub">A</span><span class="t">Greater Sudbury, ON · Studio &amp; Workshop</span></div>
+    <h1>Drawn to<br>find, trust,<br>&amp; <span class="run">run.</span></h1>
+    <p class="lead">A studio that builds the public-facing website <em>and</em> the working structure behind it — local search, intake, customer flow, internal tools. <a href="#work">See the drawings on file.</a></p>
+    <div class="dimrow"><div class="dim"><span class="arr l"></span><span class="ln"></span><span class="val">SCOPE · WEBSITE → LEAD SYSTEM → BUSINESS SYSTEMS</span><span class="ln"></span><span class="arr r"></span></div></div>
+  </div>
+
+  <div class="elev">
+    <span class="callout c-top">Fig. 1 — Studio, section</span>
+    <span class="callout c-rt">CYAN · construction lines</span>
+    <span class="callout c-bot">Scale 1:1 · drawn 2026</span>
+    <svg viewBox="0 0 360 340" fill="none" stroke-linecap="square" aria-label="Sectioned elevation of the letter B">
+      <!-- construction grid bubbles + witness lines -->
+      <line x1="20" y1="14" x2="20" y2="326" stroke="var(--cyan)" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+      <line x1="340" y1="14" x2="340" y2="326" stroke="var(--cyan)" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+      <!-- top dimension line -->
+      <line x1="60" y1="26" x2="300" y2="26" stroke="var(--line-3)" stroke-width="1"/>
+      <path d="M60 22 L60 30 M300 22 L300 30" stroke="var(--line-3)" stroke-width="1"/>
+      <polygon points="60,26 67,22.5 67,29.5" fill="var(--line-3)"/>
+      <polygon points="300,26 293,22.5 293,29.5" fill="var(--line-3)"/>
+      <!-- the B, drawn as an elevation -->
+      <path d="M96 52 H210 a58 58 0 0 1 0 116 H96 Z" stroke="var(--ink)" stroke-width="2.4" fill="none"/>
+      <path d="M96 168 H224 a60 60 0 0 1 0 120 H96 Z" stroke="var(--ink)" stroke-width="2.4" fill="none"/>
+      <!-- inner counters as hidden lines -->
+      <path d="M132 84 H206 a26 26 0 0 1 0 52 H132 Z" stroke="var(--cyan)" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+      <path d="M132 200 H214 a28 28 0 0 1 0 56 H132 Z" stroke="var(--cyan)" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+      <!-- spine -->
+      <line x1="96" y1="52" x2="96" y2="288" stroke="var(--ink)" stroke-width="2.4"/>
+      <!-- centerline of structure -->
+      <line x1="96" y1="168" x2="284" y2="168" stroke="var(--pencil)" stroke-width="1" stroke-dasharray="10 4 2 4"/>
+      <!-- right-side dimension -->
+      <line x1="316" y1="52" x2="316" y2="288" stroke="var(--line-3)" stroke-width="1"/>
+      <path d="M312 52 L320 52 M312 288 L320 288" stroke="var(--line-3)" stroke-width="1"/>
+      <polygon points="316,52 312.5,59 319.5,59" fill="var(--line-3)"/>
+      <polygon points="316,288 312.5,281 319.5,281" fill="var(--line-3)"/>
+      <!-- detail bubble on the spine -->
+      <circle cx="96" cy="168" r="11" fill="var(--blue)" stroke="var(--pencil)" stroke-width="1.5"/>
+      <circle cx="96" cy="168" r="3" fill="var(--pencil)"/>
+    </svg>
+  </div>
+  </div>
+</section>
+
+<section id="work"><div class="sheet">
+  <div class="shead">
+    <span class="det">01</span>
+    <h2>Drawings on file</h2>
+    <span class="meta">Selected jobs<br>Year-coded · 2026</span>
+  </div>
+  <div class="index">
+    <a class="job" href="#">
+      <span class="lead-line"></span>
+      <div class="tag"><span class="bub"><span class="b1">JOB</span><span class="b2">26-04</span></span><span class="field">Electrical · Sudbury</span></div>
+      <h3>NCP Electrical</h3>
+      <p>Website, brand refinement, local-search groundwork, and a cleaner intake — built so the phone rings for the right work.</p>
+    </a>
+    <a class="job" href="#">
+      <span class="lead-line"></span>
+      <div class="tag"><span class="bub"><span class="b1">JOB</span><span class="b2">26-03</span></span><span class="field">Health · Product</span></div>
+      <h3>TheraKeep</h3>
+      <p>Product site and positioning for a practice-records tool — making a complex offer simple to read and trust.</p>
+    </a>
+    <a class="job" href="#">
+      <span class="lead-line"></span>
+      <div class="tag"><span class="bub"><span class="b1">JOB</span><span class="b2">26-02</span></span><span class="field">Hospitality · Product</span></div>
+      <h3>B·POS</h3>
+      <p>Point-of-sale product brand and a launch one-pager — a new product given a name, a face, and a reason to buy.</p>
+    </a>
+    <a class="job" href="#">
+      <span class="lead-line"></span>
+      <div class="tag"><span class="bub"><span class="b1">JOB</span><span class="b2">26-01</span></span><span class="field">Internal System</span></div>
+      <h3>Group CRM</h3>
+      <p>The studio's own lead, client, and invoicing platform — proof the systems we sell are the systems we run on.</p>
+    </a>
+  </div>
+</div></section>
+
+<section id="services"><div class="sheet">
+  <div class="shead">
+    <span class="det">02</span>
+    <h2>Schedule of work</h2>
+    <span class="meta">Fixed scope<br>Honest pricing · CAD</span>
+  </div>
+  <div class="schedule">
+    <div class="srow hd"><span>Mk</span><span>Engagement</span><span>Price · Duration</span></div>
+    <div class="srow">
+      <span class="mk">01</span>
+      <div class="desc"><h3>Website Foundation</h3><p>A fast, findable site built to convert — the groundwork every business needs before anything else.</p></div>
+      <div class="price"><span class="amt">$2,500</span><span class="dur"><span class="tick"></span>3–4 weeks</span></div>
+    </div>
+    <div class="srow">
+      <span class="mk">02</span>
+      <div class="desc"><h3>Website + Lead System</h3><p>The site plus the intake, routing, and follow-up that turn visits into booked work.</p></div>
+      <div class="price"><span class="amt">from $5,000</span><span class="dur"><span class="tick"></span>5–8 weeks</span></div>
+    </div>
+    <div class="srow">
+      <span class="mk">03</span>
+      <div class="desc"><h3>Custom Business Systems</h3><p>Portals, workflows, and internal tools that make the whole operation easier to run.</p></div>
+      <div class="price"><span class="amt">from $8,500</span><span class="dur"><span class="tick"></span>8–16 weeks</span></div>
+    </div>
+    <div class="srow plus">
+      <span class="mk">+</span>
+      <div class="desc"><h3>Ongoing Studio Support</h3><p>A standing line to the studio after launch — changes, upkeep, and the next thing.</p></div>
+      <div class="price"><span class="amt">from $350/mo</span><span class="dur"><span class="tick"></span>after launch</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="sheet"><div class="close">
+  <h2>Bring the rough idea. Leave with the <em>drawing.</em></h2>
+  <div class="act">
+    <span class="ph"><span class="lab">Direct line</span>(705) 413-3705</span>
+    <br><a href="#" class="qn">Get a quote →</a>
+  </div>
+</div></div></section>
+
+<footer><div class="sheet"><div class="tblock">
+  <div class="cell"><div class="k">Studio</div><div class="v">Bertrand Brands</div></div>
+  <div class="cell"><div class="k">Division of</div><div class="v">Bertrand Group Canada</div></div>
+  <div class="cell"><div class="k">Base</div><div class="v">Greater Sudbury, Ontario</div></div>
+  <div class="cell"><div class="k">Sheet</div><div class="v acc">G — Blueprint · 2026</div></div>
+</div></div></footer>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bertrand Brands — V16 Brand System</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --head:"aktiv-grotesk",sans-serif; --body:"kepler-std",Georgia,serif; --mono:'Geist',monospace;
+    --bg:#08080b; --elev:#141319; --line:rgba(255,255,255,.09); --ink:#EDEBE5; --ink2:#9a958c; --faint:#6b6760;
+    --amber:#E7A24A; --violet:#8C6BE6; --blue:#3585EE;
+    --field:radial-gradient(52% 58% at 18% 28%, #E7A24A, transparent 60%),
+      radial-gradient(48% 54% at 80% 26%, #8C6BE6, transparent 58%),
+      radial-gradient(58% 64% at 48% 90%, #3585EE, transparent 64%),
+      linear-gradient(122deg,#D48E42 0%,#8A6AD4 48%,#3A82E6 100%);
+  }
+  body{background:var(--bg);color:var(--ink);font-family:var(--head);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 48px}
+
+  /* masthead */
+  .mast{padding:70px 0 40px;display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--line)}
+  .mast .txt h1{font-weight:700;font-size:30px;letter-spacing:-.02em}
+  .mast .txt p{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:6px;letter-spacing:.03em}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-weight:700;font-size:13px;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  h2 b{color:var(--ink);font-weight:700}
+  .lead{font-family:var(--body);font-size:19px;line-height:1.5;color:var(--ink2);max-width:56ch;margin-top:16px}
+
+  /* seal */
+  .seal{position:relative;border-radius:50%;flex:0 0 auto;background:radial-gradient(circle at 50% 42%,#26272e,#131418 84%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .seal.lite{background:radial-gradient(circle at 50% 40%,#efe9dd,#e0d9c9 80%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .seal .ring{position:absolute;inset:20%;border-radius:50%;border:1px solid rgba(222,235,255,.2);z-index:3}
+  .seal.lite .ring{border-color:rgba(60,52,38,.34)}
+  .d{position:absolute;border-radius:50%;transform:translate(-50%,-50%);z-index:2}
+  .aura{position:absolute;inset:-14%;border-radius:50%;z-index:0;filter:blur(30px);opacity:.8;
+    background:radial-gradient(40% 40% at 30% 34%,rgba(224,150,60,.5),transparent 62%),
+              radial-gradient(40% 40% at 74% 32%,rgba(150,110,230,.46),transparent 62%),
+              radial-gradient(46% 46% at 50% 82%,rgba(70,120,235,.44),transparent 64%)}
+
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:26px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+  @media(max-width:760px){.grid3,.grid2{grid-template-columns:1fr}}
+  .card{background:var(--elev);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .card .cl{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:14px;letter-spacing:.02em;line-height:1.6}
+  .row{display:flex;align-items:center;gap:34px;flex-wrap:wrap;margin-top:26px}
+  .spec{font-family:var(--mono);font-size:11px;color:var(--ink2);text-align:center;margin-top:8px}
+
+  /* wordmark */
+  .wm{font-family:var(--head);font-weight:700;letter-spacing:-.01em}
+  .wm.glow{color:#F4F8FF;text-shadow:0 0 4px rgba(232,240,255,.5),0 0 13px rgba(200,222,255,.4)}
+  .wm.ink{color:#33291b;text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(0,0,0,.14)}
+  .lockrow{display:flex;align-items:center;gap:16px}
+
+  /* colour */
+  .sw{border-radius:10px;height:96px;display:flex;align-items:flex-end;padding:12px;font-family:var(--mono);font-size:11px}
+  .sw .hx{background:rgba(0,0,0,.35);padding:3px 7px;border-radius:5px;color:#fff}
+  .swset{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .swset.six{grid-template-columns:repeat(6,1fr)}
+  @media(max-width:760px){.swset,.swset.six{grid-template-columns:repeat(2,1fr)}}
+  .lbl{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:7px;letter-spacing:.02em}
+  .accentbar{height:120px;border-radius:12px;margin-top:22px;background:
+    radial-gradient(46% 60% at 16% 40%,#E7A24A,transparent 62%),
+    radial-gradient(46% 60% at 52% 30%,#8C6BE6,transparent 60%),
+    radial-gradient(52% 66% at 84% 66%,#3585EE,transparent 64%),
+    linear-gradient(120deg,#C98A44,#7A63C0 50%,#3E80D8)}
+
+  /* type */
+  .spec-h1{font-family:var(--head);font-weight:700;font-size:56px;line-height:1.04;letter-spacing:-.025em}
+  .spec-h2{font-family:var(--head);font-weight:700;font-size:34px;letter-spacing:-.02em;margin-top:20px}
+  .spec-h3{font-family:var(--head);font-weight:600;font-size:23px;letter-spacing:-.01em;margin-top:16px}
+  .spec-body{font-family:var(--body);font-size:19px;line-height:1.55;color:var(--ink2);margin-top:16px;max-width:58ch}
+  .spec-lab{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:16px;letter-spacing:.03em}
+  .typemeta{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:10px}
+
+  /* components */
+  .btn{font-family:var(--head);font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;border:1px solid transparent;cursor:pointer;display:inline-block}
+  .btn.solid{background:#E8F0FF;color:#14161c}
+  .btn.ghost{background:transparent;border-color:rgba(255,255,255,.24);color:var(--ink)}
+  .input{width:100%;background:transparent;border:1px solid var(--line);border-bottom:1px solid rgba(255,255,255,.28);border-radius:8px;padding:12px 14px;color:var(--ink);font-family:var(--head);font-size:15px;margin-top:14px}
+  .navbar{display:flex;align-items:center;justify-content:space-between;background:rgba(12,12,16,.72);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin-top:22px}
+  .navlinks{display:flex;gap:20px;font-size:14px;color:var(--ink2)}
+
+  /* applications */
+  .app{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--elev)}
+  .app .frame{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .app .cap{font-family:var(--mono);font-size:11px;color:var(--ink2);padding:12px 14px;border-top:1px solid var(--line)}
+  .app img{width:100%;height:100%;object-fit:cover}
+
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-top:24px;font-family:var(--body);font-size:16px;line-height:1.5}
+  @media(max-width:760px){.rules{grid-template-columns:1fr}}
+  .rules .do::before{content:"✓  ";color:#7fce9a}
+  .rules .no::before{content:"✕  ";color:#e08a8a}
+  .rules div{color:var(--ink2)}
+
+  footer{padding:40px 0 90px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+  a{color:#adb8d8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="mast">
+    <div class="seal" id="mastSeal" style="width:64px;height:64px"><div class="ring"></div></div>
+    <div class="txt"><h1>Bertrand Brands</h1><p>V16 Brand System · source of truth · Sudbury</p></div>
+  </div>
+
+  <!-- 1 · MARK -->
+  <section>
+    <h2><b>01 · The Mark</b> — struck dot-matrix seal</h2>
+    <p class="lead">Always the full 5×7 dot-B on the circular seal. The mark <b>is</b> the brand's light — one organic amber→violet→blue spectrum sampled through the dots. The finish scales with size.</p>
+    <div class="row" style="gap:48px;margin-top:34px">
+      <div><div class="seal" id="heroSeal" style="width:180px;height:180px"><div class="aura"></div><div class="ring"></div></div><div class="spec">lit / hero — glowing spectral</div></div>
+      <div><div class="seal" id="s96" style="width:96px;height:96px"><div class="ring"></div></div><div class="spec">96 · avatar</div></div>
+      <div><div class="seal" id="s48" style="width:48px;height:48px"><div class="ring"></div></div><div class="spec">48 · favicon</div></div>
+      <div><div class="seal" id="s32" style="width:32px;height:32px"><div class="ring"></div></div><div class="spec">32</div></div>
+      <div><div class="seal" id="s16" style="width:16px;height:16px"></div><div class="spec">16 · white</div></div>
+      <div><div class="seal lite" id="sLite" style="width:96px;height:96px"><div class="ring"></div></div><div class="spec">day · drilled</div></div>
+    </div>
+    <div class="rules" style="margin-top:34px">
+      <div class="do">Full dotted B at every size — never simplify to a solid letter</div>
+      <div class="no">Never let the glowing spectral version shrink below 40px (it turns to mush)</div>
+      <div class="do">Clearspace = one dot-gap of the seal's own grid on all sides</div>
+      <div class="no">Never recolour to a single flat hue — the spectrum is the identity</div>
+    </div>
+  </section>
+
+  <!-- 2 · WORDMARK -->
+  <section>
+    <h2><b>02 · Wordmark &amp; Lockups</b></h2>
+    <p class="lead">Aktiv Grotesk 700. Struck into the surface — <b>glows cool-white on dark, engraves into paper on light.</b> In the header it settles to a tone-on-tone engrave as you scroll.</p>
+    <div class="grid2">
+      <div class="card"><div class="lockrow"><div class="seal" id="lkN" style="width:48px;height:48px"><div class="ring"></div></div><span class="wm glow" style="font-size:24px">Bertrand Brands</span></div><div class="cl">Horizontal lockup · night</div></div>
+      <div class="card" style="background:#efe9dd"><div class="lockrow"><div class="seal lite" id="lkD" style="width:48px;height:48px"><div class="ring"></div></div><span class="wm ink" style="font-size:24px">Bertrand Brands</span></div><div class="cl" style="color:#8a7f6b">Horizontal lockup · day</div></div>
+    </div>
+  </section>
+
+  <!-- 3 · COLOUR -->
+  <section>
+    <h2><b>03 · Colour</b></h2>
+    <p class="lead">One organic amber→violet→blue accent — atmospheric, used sparingly. The three brand hues are the seal's spectrum. Never the three as separate tier badges.</p>
+    <div class="accentbar"></div>
+    <div class="swset" style="margin-top:14px">
+      <div><div class="sw" style="background:#E7A24A"><span class="hx">#E7A24A</span></div><div class="lbl">Amber</div></div>
+      <div><div class="sw" style="background:#8C6BE6"><span class="hx">#8C6BE6</span></div><div class="lbl">Violet</div></div>
+      <div><div class="sw" style="background:#3585EE"><span class="hx">#3585EE</span></div><div class="lbl">Blue</div></div>
+      <div><div class="sw" style="background:#8C6BE6;opacity:.85"><span class="hx">violet</span></div><div class="lbl">Resting anchor</div></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:26px">NIGHT — studio</div>
+    <div class="swset six">
+      <div><div class="sw" style="background:#08080b;border:1px solid var(--line)"><span class="hx">#08080b</span></div><div class="lbl">bg</div></div>
+      <div><div class="sw" style="background:#141319"><span class="hx">#141319</span></div><div class="lbl">elevated</div></div>
+      <div><div class="sw" style="background:#EDEBE5"><span class="hx" style="color:#111">#EDEBE5</span></div><div class="lbl">ink</div></div>
+      <div><div class="sw" style="background:#9a958c"><span class="hx">#9a958c</span></div><div class="lbl">muted</div></div>
+      <div><div class="sw" style="background:#6b6760"><span class="hx">#6b6760</span></div><div class="lbl">faint</div></div>
+      <div><div class="sw" style="background:#E8F0FF"><span class="hx" style="color:#111">#E8F0FF</span></div><div class="lbl">cool light</div></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:26px">DAY — workshop</div>
+    <div class="swset six">
+      <div><div class="sw" style="background:#ece5d6"><span class="hx" style="color:#111">#ece5d6</span></div><div class="lbl">bg</div></div>
+      <div><div class="sw" style="background:#f7f2e9"><span class="hx" style="color:#111">#f7f2e9</span></div><div class="lbl">paper</div></div>
+      <div><div class="sw" style="background:#211d17"><span class="hx">#211d17</span></div><div class="lbl">ink</div></div>
+      <div><div class="sw" style="background:#5c5346"><span class="hx">#5c5346</span></div><div class="lbl">muted</div></div>
+      <div><div class="sw" style="background:#B45309"><span class="hx">#B45309</span></div><div class="lbl">amber AA</div></div>
+      <div><div class="sw" style="background:#6D28D9"><span class="hx">#6D28D9</span></div><div class="lbl">violet AA</div></div>
+    </div>
+    <p class="typemeta">Accent word ramps are theme-aware: night bright (#E3A048→#AC80DC→#5E86D6), day deeper for AA on paper (#B45309→#6D28D9→#2563EB).</p>
+  </section>
+
+  <!-- 4 · TYPOGRAPHY -->
+  <section>
+    <h2><b>04 · Typography</b> — flipped: sans heads, serif body</h2>
+    <div class="spec-h1">Digital foundations your business can operate on.</div>
+    <div class="typemeta">Aktiv Grotesk · 700 · headlines &amp; wordmark</div>
+    <div class="spec-h2">Website Foundation</div>
+    <div class="spec-h3">Websites, lead systems & business tools.</div>
+    <div class="spec-body">Kepler for body — warm, editorial, easy to read at length. The flip (sans headline over serif body) is unusual, which is what makes it ownable and un-generic.</div>
+    <div class="typemeta">Kepler (kepler-std) · 400 · body</div>
+    <div class="spec-lab">JOB 26-04 · SUDBURY · 705-413-3705</div>
+    <div class="typemeta">Geist mono · labels, figures, job numbers · no decorative eyebrows</div>
+  </section>
+
+  <!-- 5 · MOTION -->
+  <section>
+    <h2><b>05 · Motion</b> — premium, restrained, Apple-esque</h2>
+    <div class="grid3">
+      <div class="card"><b>Cinematic intro</b><div class="cl">Rim light traces the seal edge → full spectrum performs across the dots → settles to a calm balanced spectrum + steady rim.<br><a href="/brand-explore/v16-wow.html">▸ view</a></div></div>
+      <div class="card"><b>Boot-on</b><div class="cl">One confident bloom (not a per-dot cascade) + subtle scale-settle. The mark arrives.<br><a href="/brand-explore/v16-seal.html">▸ view</a></div></div>
+      <div class="card"><b>Scroll-engrave</b><div class="cl">Wordmark glows lit at the top, cross-fades to a tone-on-tone engrave as you scroll into the surface.<br><a href="/brand-explore/v16-theme.html">▸ view</a></div></div>
+      <div class="card"><b>Breathe</b><div class="cl">Night only — the amber/violet/blue accent drifts organically (19–23s, counter-rhythm). Diffuse light, never glint.</div></div>
+    </div>
+  </section>
+
+  <!-- 6 · COMPONENTS -->
+  <section>
+    <h2><b>06 · Components</b></h2>
+    <div class="grid2">
+      <div class="card">
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="btn solid">Get a quote</span><span class="btn ghost">Call the studio</span></div>
+        <div class="cl">Buttons · solid + hairline-ghost · 10px soft-rectangle · 44px min · restrained hover</div>
+      </div>
+      <div class="card">
+        <input class="input" placeholder="you@business.ca">
+        <div class="cl">Inputs · thin-line, same radius family</div>
+      </div>
+    </div>
+    <div class="navbar">
+      <div class="lockrow"><div class="seal" id="navSeal" style="width:34px;height:34px"><div class="ring"></div></div><span class="wm glow" style="font-size:17px">Bertrand Brands</span></div>
+      <div class="navlinks"><span>Services</span><span>Work</span><span>About</span></div>
+    </div>
+    <p class="typemeta">Surfaces are hairline-ruled + tone-on-tone engraved — <b>not</b> floating drop-shadow cards. Ledger / work-order precision.</p>
+  </section>
+
+  <!-- 7 · APPLICATIONS -->
+  <section>
+    <h2><b>07 · Applications</b></h2>
+    <div class="grid3">
+      <div class="app"><div class="frame"><img src="google-ads-2026-07/ad-landscape-1200x628.png" alt="ad"></div><div class="cap">Google Ads · landscape (⚠ re-render in crisp seal)</div></div>
+      <div class="app"><div class="frame" style="background:#0a0a0d"><div class="seal" id="appFav" style="width:76px;height:76px"><div class="ring"></div></div></div><div class="cap">Favicon / avatar · locked</div></div>
+      <div class="app"><div class="frame"><img src="favicon/favicon-512.png" alt="favicon" style="object-fit:contain;padding:20px"></div><div class="cap">App icon · 512</div></div>
+    </div>
+  </section>
+
+  <!-- 8 · PRINCIPLES -->
+  <section style="border-bottom:none">
+    <h2><b>08 · Principles</b></h2>
+    <div class="rules">
+      <div class="do">Full dotted B, always. Spectrum is the identity.</div>
+      <div class="no">No eyebrows / mono kickers (an AI tell)</div>
+      <div class="do">Struck into the surface; night lights it</div>
+      <div class="no">No floating drop-shadow cards</div>
+      <div class="do">Minimal texture; material only sparingly</div>
+      <div class="no">No single-flat-colour marks; no tier badges</div>
+      <div class="do">AA contrast in both themes; reduced-motion respected</div>
+      <div class="no">Motion never glints or shouts — diffuse, premium</div>
+    </div>
+    <p class="lead" style="margin-top:26px">Every choice serves <b>BRIGHTS</b> and “structure reduces anxiety.” The look is the vehicle — the goal is that bertrandbrands.ca produces clients.</p>
+  </section>
+
+  <footer>Bertrand Brands · V16 Brand System · living document · built from the locked spectral seal</footer>
+</div>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  const POOLS=[[0.16,0.16,[231,162,74]],[0.86,0.20,[140,107,230]],[0.50,0.94,[53,133,238]]];
+  function mix(nx,ny){let ws=0,r=0,g=0,b=0;for(const[px,py,col]of POOLS){const dx=nx-px,dy=ny-py,dist=Math.sqrt(dx*dx+dy*dy),w=1/Math.pow(dist+0.05,2.4);ws+=w;r+=col[0]*w;g+=col[1]*w;b+=col[2]*w;}return`rgb(${Math.round(r/ws)},${Math.round(g/ws)},${Math.round(b/ws)})`;}
+  function build(seal,white,dark){
+    const S=seal.offsetWidth, pad=S*0.13, innerH=S-2*pad, sp=innerH/6, ds=sp*0.86, bw=4*sp, cx0=(S-bw)/2;
+    for(let r=0;r<7;r++)for(const c of ON[r]){
+      const x=cx0+c*sp, y=pad+r*sp;
+      const d=document.createElement('i'); d.className='d';
+      d.style.left=x+'px'; d.style.top=y+'px'; d.style.width=d.style.height=ds+'px';
+      d.style.background = white ? '#F3F1EB' : (dark ? '#3a3128' : mix(c/4,r/6));
+      seal.appendChild(d);
+    }
+  }
+  ['mastSeal','heroSeal','s96','s48','s32','navSeal','appFav','lkN'].forEach(id=>build(document.getElementById(id),false,false));
+  build(document.getElementById('s16'),true,false);
+  build(document.getElementById('sLite'),false,true);
+  build(document.getElementById('lkD'),false,true);
+</script>
+</body>
+</html>

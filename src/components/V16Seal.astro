@@ -1,0 +1,311 @@
+---
+/**
+ * V16Seal - sticker emblem dot-matrix seal.
+ * Dot positions follow the locked render assets (214 unit master).
+ */
+interface Props {
+  class?: string;
+  label?: string;
+  size?: string;
+  glow?: boolean;
+  boot?: boolean;
+}
+
+const {
+  class: className = '',
+  label = '',
+  size = '',
+  glow = false,
+  boot = false,
+} = Astro.props;
+
+const rows = [51.5, 70, 88.5, 107, 125.5, 144, 162.5].map((value) => value / 214 * 100);
+const cols = [70, 88.5, 107, 125.5, 144].map((value) => value / 214 * 100);
+const on = [
+  [0, 1, 2, 3],
+  [0, 1, 3, 4],
+  [0, 1, 3, 4],
+  [0, 1, 2, 3],
+  [0, 1, 3, 4],
+  [0, 1, 3, 4],
+  [0, 1, 2, 3],
+];
+
+const dots = on.flatMap((row, rowIndex) => row.map((col) => ({
+  x: cols[col],
+  y: rows[rowIndex],
+  color: mixDotColor(col / 4, rowIndex / 6),
+})));
+
+function mixDotColor(nx: number, ny: number) {
+  const pools = [
+    [0.16, 0.16, [231, 162, 74]],
+    [0.86, 0.2, [140, 107, 230]],
+    [0.5, 0.94, [53, 133, 238]],
+  ] as const;
+
+  let weightSum = 0;
+  let red = 0;
+  let green = 0;
+  let blue = 0;
+
+  pools.forEach(([px, py, color]) => {
+    const dx = nx - px;
+    const dy = ny - py;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    const weight = 1 / Math.pow(distance + 0.05, 2.35);
+    weightSum += weight;
+    red += color[0] * weight;
+    green += color[1] * weight;
+    blue += color[2] * weight;
+  });
+
+  return `rgb(${Math.round(red / weightSum)}, ${Math.round(green / weightSum)}, ${Math.round(blue / weightSum)})`;
+}
+
+const style = [
+  size ? `--v16-seal-size: ${size}` : '',
+].filter(Boolean).join('; ');
+
+const accessibility = label
+  ? { role: 'img', 'aria-label': label }
+  : { 'aria-hidden': 'true' };
+---
+
+<span
+  {...accessibility}
+  class:list={[
+    'v16-seal',
+    glow && 'v16-seal--glow',
+    boot && 'v16-seal--boot',
+    className,
+  ]}
+  style={style}
+>
+  {glow && (
+    <>
+      <span class="v16-seal__aura v16-seal__aura--wide"></span>
+      <span class="v16-seal__aura v16-seal__aura--tight"></span>
+    </>
+  )}
+  <span class="v16-seal__core">
+    <span class="v16-seal__ring"></span>
+    {dots.map((dot) => (
+      <span
+        class="v16-seal__dot"
+        style={`left: ${dot.x}%; top: ${dot.y}%; --v16-dot-color: ${dot.color};`}
+      />
+    ))}
+  </span>
+  {boot && <span class="v16-seal__trace"></span>}
+  <span class="v16-seal__rim"></span>
+</span>
+
+<style is:global>
+  .v16-seal {
+    --v16-seal-size: 2.5rem;
+    --v16-seal-dot-size: 8.55%;
+    --v16-dot-glow: 0.22;
+    position: relative;
+    display: inline-block;
+    width: var(--v16-seal-size);
+    height: var(--v16-seal-size);
+    flex: 0 0 auto;
+    isolation: isolate;
+    vertical-align: middle;
+  }
+
+  .v16-seal__core,
+  .v16-seal__ring,
+  .v16-seal__rim,
+  .v16-seal__trace,
+  .v16-seal__aura {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .v16-seal__core {
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    background:
+      radial-gradient(74% 64% at 38% 22%, rgba(255, 255, 255, 0.11), transparent 54%),
+      radial-gradient(circle at 50% 42%, #23242a, #15161b 74%, #0d0e12 100%);
+    box-shadow:
+      0 20px 50px -24px rgba(0, 0, 0, 0.82),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -4px 14px rgba(0, 0, 0, 0.48);
+  }
+
+  .v16-seal__dot {
+    position: absolute;
+    z-index: 3;
+    display: block;
+    width: var(--v16-seal-dot-size);
+    height: var(--v16-seal-dot-size);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 38% 28%,
+        color-mix(in srgb, var(--v16-dot-color) 78%, #ffffff) 0 10%,
+        var(--v16-dot-color) 56%,
+        color-mix(in srgb, var(--v16-dot-color) 58%, #090a0e) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.26);
+    filter: saturate(1.12) contrast(1.04);
+  }
+
+  .v16-seal__dot::after,
+  .v16-seal__dot::before {
+    position: absolute;
+    border-radius: 50%;
+    content: '';
+  }
+
+  .v16-seal__dot::after {
+    inset: -32%;
+    z-index: -1;
+    opacity: var(--v16-dot-glow);
+    background: radial-gradient(circle, color-mix(in srgb, var(--v16-dot-color) 74%, #ffffff) 0 18%, transparent 65%);
+  }
+
+  .v16-seal__dot::before {
+    inset: 18% 20% 54% 18%;
+    z-index: 1;
+    opacity: 0.32;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: none;
+  }
+
+  .v16-seal__ring {
+    inset: 20%;
+    z-index: 4;
+    border: 1px solid rgba(222, 235, 255, 0.16);
+    opacity: 0.78;
+  }
+
+  .v16-seal__rim {
+    inset: 0;
+    z-index: 5;
+    opacity: 0.86;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.16) inset,
+      0 0 0 1px rgba(0, 0, 0, 0.32),
+      0 0 18px -8px rgba(162, 122, 242, 0.72);
+    animation: v16SealRim 8s ease-in-out infinite;
+  }
+
+  .v16-seal__trace {
+    inset: -2px;
+    z-index: 6;
+    opacity: 0;
+    background: conic-gradient(from 0deg, transparent 298deg, rgba(224, 214, 255, 0.6) 338deg, #fff 352deg, transparent 360deg);
+    -webkit-mask: radial-gradient(circle, transparent 66%, #000 69%, #000 73%, transparent 75%);
+    mask: radial-gradient(circle, transparent 66%, #000 69%, #000 73%, transparent 75%);
+    animation: v16SealSpin 1.9s cubic-bezier(0.4, 0, 0.2, 1) 0.2s, v16SealTrace 2.1s ease 0.2s forwards;
+  }
+
+  .v16-seal__aura {
+    left: 50%;
+    top: 50%;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    background:
+      radial-gradient(35% 38% at 30% 32%, rgba(238, 164, 74, 0.62), transparent 60%),
+      radial-gradient(35% 38% at 74% 32%, rgba(162, 122, 242, 0.56), transparent 60%),
+      radial-gradient(44% 44% at 50% 82%, rgba(82, 134, 248, 0.54), transparent 62%);
+    will-change: transform;
+  }
+
+  .v16-seal__aura--tight {
+    width: 160%;
+    height: 160%;
+    opacity: 0.88;
+    filter: blur(46px);
+    animation: v16SealGlow 20s ease-in-out infinite;
+  }
+
+  .v16-seal__aura--wide {
+    width: 230%;
+    height: 230%;
+    opacity: 0.46;
+    filter: blur(80px);
+    animation: v16SealGlow 26s ease-in-out infinite;
+  }
+
+  html[data-theme='light'] .v16-seal__core {
+    background:
+      radial-gradient(74% 64% at 38% 22%, rgba(255, 255, 255, 0.13), transparent 54%),
+      radial-gradient(circle at 50% 42%, #25262c, #17181d 74%, #101115 100%);
+    box-shadow:
+      0 13px 24px -16px rgba(60, 50, 30, 0.54),
+      0 1px 0 rgba(255, 255, 255, 0.72) inset,
+      inset 0 -4px 14px rgba(0, 0, 0, 0.42);
+  }
+
+  html[data-theme='light'] .v16-seal__ring {
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: none;
+  }
+
+  html[data-theme='light'] .v16-seal__rim,
+  html[data-theme='light'] .v16-seal__trace,
+  html[data-theme='light'] .v16-seal__aura {
+    opacity: 0;
+    animation: none;
+  }
+
+  .v16-seal.header__logo-icon,
+  .v16-seal.intake-header__logo-icon {
+    width: var(--v16-seal-size);
+    height: var(--v16-seal-size);
+    filter: none !important;
+  }
+
+  .header__logo:hover .header__logo-icon.v16-seal {
+    filter: none !important;
+  }
+
+  .v16-seal.header__logo-icon {
+    --v16-seal-size: 32px;
+    --v16-seal-dot-size: 11.5%;
+    --v16-dot-glow: 0;
+  }
+
+  .v16-seal.intake-header__logo-icon {
+    --v16-seal-size: 24px;
+    --v16-seal-dot-size: 12%;
+    --v16-dot-glow: 0;
+  }
+
+  @keyframes v16SealRim {
+    0%, 100% { opacity: 0.76; }
+    50% { opacity: 0.52; }
+  }
+
+  @keyframes v16SealSpin {
+    to { transform: rotate(400deg); }
+  }
+
+  @keyframes v16SealTrace {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    62% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes v16SealGlow {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.08); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v16-seal__rim,
+    .v16-seal__trace,
+    .v16-seal__aura {
+      animation: none !important;
+    }
+  }
+</style>

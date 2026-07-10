@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V16 mark — dot-matrix, lit · Bertrand Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Spectral:ital@1&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#08080B;--ink:#F1EEE8;--ink-2:#9a958c;--faint:#6b6760;--cool:#E8F0FF;--amber:#F5B44E;--mono:'Geist',monospace}
+  body{background:radial-gradient(120% 90% at 50% 38%,#101116 0%,var(--bg) 76%);color:var(--ink);
+    font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 40px 80px;text-align:center}
+  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
+  h1{font-family:'Archivo';font-weight:800;font-size:26px;letter-spacing:-.01em;margin-top:12px}
+  .sub{color:var(--ink-2);font-size:14px;margin-top:8px;max-width:60ch;margin-left:auto;margin-right:auto}
+
+  /* ---------- plates & dots ---------- */
+  .plate{position:relative;border-radius:20px;overflow:hidden;
+    background:linear-gradient(160deg,#25262c 0%,#191a1f 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -2px 6px rgba(0,0,0,.42),0 22px 54px -16px #000}
+  .plate::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:repeating-linear-gradient(122deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3.5px)}
+  .dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle at 50% 36%,#191a1f,#0a0b0e);
+    box-shadow:inset 0 1px 1px rgba(0,0,0,.85),inset 0 -1px 1px rgba(255,255,255,.06)}
+  .dot::after{content:"";position:absolute;inset:-13%;border-radius:50%;opacity:0;
+    background:radial-gradient(circle,rgba(240,246,255,.98),rgba(202,225,255,.3) 42%,transparent 62%)}
+  .dot::before{content:"";position:absolute;inset:13%;border-radius:50%;opacity:0;background:#FBFDFF;
+    box-shadow:0 0 5px rgba(216,232,255,.95),0 0 11px rgba(188,214,255,.55)}
+  .dot.sig::after{background:radial-gradient(circle,rgba(255,221,147,.92),rgba(245,180,78,.16) 46%,transparent 64%)}
+  .dot.sig::before{background:#FFD483;box-shadow:0 0 2px rgba(245,180,78,.85)}
+  .dot.on::after,.dot.on::before{opacity:1}
+  .dot{z-index:1}
+  .aura{position:absolute;inset:19%;border-radius:50%;pointer-events:none;opacity:0;z-index:0;
+    background:radial-gradient(circle,rgba(204,225,255,.42),rgba(190,214,255,.12) 45%,transparent 66%);filter:blur(17px)}
+  .scene.play .aura{animation:auraOn 1.15s cubic-bezier(.22,.68,.2,1) forwards}
+  .scene.lit .aura{opacity:.85}
+  @keyframes auraOn{0%{opacity:0}100%{opacity:.85}}
+
+  /* day plate = drilled holes in warm paper, no light */
+  .day.plate{background:linear-gradient(160deg,#efe9dd,#e2dccd)}
+  .day.plate::after{background:repeating-linear-gradient(122deg,rgba(0,0,0,.02) 0 1px,transparent 1px 3.5px)}
+  .day .dot{background:radial-gradient(circle at 50% 34%,#cfc8b8,#bab2a0);
+    box-shadow:inset 0 1.5px 2px rgba(0,0,0,.34),inset 0 -1px 0 rgba(255,255,255,.7)}
+  .day .dot::after,.day .dot::before{display:none}
+
+  /* ---------- hero (animated night) ---------- */
+  .scene{margin:52px auto 8px;display:flex;flex-direction:column;align-items:center}
+  .hero{width:284px;height:284px}
+  .scene.play .hero{animation:markIn 1.2s cubic-bezier(.22,.68,.2,1)}
+  .scene.play .dot::after,.scene.play .dot::before{animation:dotOn .9s cubic-bezier(.22,.68,.2,1) forwards}
+  .scene.play .dot.sig::after,.scene.play .dot.sig::before{animation:dotOn .9s cubic-bezier(.22,.68,.2,1) .42s forwards}
+  @keyframes dotOn{0%{opacity:0;transform:scale(.72)}100%{opacity:1;transform:scale(1)}}
+  @keyframes markIn{0%{transform:scale(.965);opacity:.78}100%{transform:scale(1);opacity:1}}
+  .wordmark{font-family:'Archivo';font-weight:800;font-size:34px;letter-spacing:-.01em;margin-top:22px;opacity:0}
+  .tagline{font-family:'Spectral';font-style:italic;color:var(--ink-2);font-size:15px;margin-top:8px;opacity:0}
+  .scene.play .wordmark{animation:wordIn 1.4s ease-out .95s forwards}
+  .scene.play .tagline{animation:wordIn 1.5s ease-out 1.12s forwards}
+  .scene.lit .dot::after,.scene.lit .dot::before{opacity:1}
+  .scene.lit .wordmark,.scene.lit .tagline{opacity:1;transform:none}
+  @keyframes wordIn{0%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:translateY(0)}}
+
+  /* ---------- two lighting conditions ---------- */
+  .conds{margin-top:56px;border-top:1px solid rgba(255,255,255,.08);padding-top:34px}
+  .conds .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+  .pair{display:flex;gap:26px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+  .cond{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .cond .cp{width:130px;height:130px}
+  .cond .cname{font-family:var(--mono);font-size:11px;color:var(--ink-2);letter-spacing:.08em}
+
+  /* controls */
+  .controls{display:flex;gap:10px;justify-content:center;margin-top:30px}
+  .btn{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:10px 18px;border-radius:22px;
+    border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
+  .btn:hover{border-color:var(--cool);color:var(--cool)}
+  .btn.primary{background:var(--cool);color:#14161c;border-color:var(--cool);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Bertrand Brands · V16 mark · dot-matrix, lit</div>
+  <h1>Your mark, coming online</h1>
+  <div class="sub">The dot-matrix B — your real logomark — struck into the plate, lighting dot by dot. One node lights amber: the signal.</div>
+
+  <div class="scene" id="scene">
+    <div class="hero plate" id="hero"><div class="aura"></div></div>
+    <div class="wordmark">Bertrand Brands</div>
+    <div class="tagline">A system worth the stamp.</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" id="replay">▶ Replay boot-on</button>
+  </div>
+
+  <div class="conds">
+    <div class="lbl">One mark · two lighting conditions</div>
+    <div class="pair">
+      <div class="cond"><div class="cp day plate" id="dayplate"></div><div class="cname">workshop in daylight — drilled</div></div>
+      <div class="cond"><div class="cp plate" id="nightplate"></div><div class="cname">studio at night — lit</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  function build(plate,S,{animate=false,lit=false}={}){
+    plate.querySelectorAll('.dot').forEach(d=>d.remove());
+    const u=S/210;
+    const cols=[65,85,105,125,145].map(x=>x*u), rows=[45,65,85,105,125,145,165].map(y=>y*u);
+    const ds=18*u;
+    for(let r=0;r<7;r++)for(const c of ON[r]){
+      const i=document.createElement('i');
+      i.className='dot'+((lit&&!animate)?' on':'');
+      i.style.left=cols[c]+'px'; i.style.top=rows[r]+'px';
+      i.style.width=i.style.height=ds+'px';
+      if(animate) i.style.setProperty('--d',(r*0.075+c*0.02).toFixed(3)+'s');
+      plate.appendChild(i);
+    }
+  }
+  const scene=document.getElementById('scene'), hero=document.getElementById('hero');
+  function boot(){
+    scene.classList.remove('play','lit'); build(hero,284,{animate:true}); void scene.offsetWidth;
+    scene.classList.add('play');
+    clearTimeout(window._t); window._t=setTimeout(()=>scene.classList.add('lit'),1700);
+  }
+  build(document.getElementById('dayplate'),130,{lit:false});
+  build(document.getElementById('nightplate'),130,{lit:true});
+  document.getElementById('replay').addEventListener('click',boot);
+  window.addEventListener('load',()=>setTimeout(boot,350));
+</script>
+</body>
+</html>

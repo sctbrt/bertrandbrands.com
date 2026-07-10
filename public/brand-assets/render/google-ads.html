@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GA render</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<style>
+  @font-face{font-family:'Geist';src:url('/fonts/geist-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--head:"aktiv-grotesk",sans-serif;--body:"kepler-std",Georgia,serif;--mono:'Geist',monospace}
+  html,body{width:100%;height:100%;overflow:hidden;background:#08080b}
+  .asset{display:none;position:fixed;inset:0;overflow:hidden}
+  .asset.on{display:flex}
+  .night-bg{color:#EDEBE5;background:
+    radial-gradient(42% 52% at 20% 30%, rgba(224,150,60,.22), transparent 70%),
+    radial-gradient(40% 50% at 44% 18%, rgba(150,110,230,.18), transparent 70%),
+    radial-gradient(46% 56% at 26% 60%, rgba(70,120,235,.17), transparent 70%),
+    radial-gradient(120% 100% at 50% 40%, #141319, #08080b 80%)}
+  .day-bg{color:#211d17;background:radial-gradient(120% 100% at 50% 40%,#f7f2e9 0,#ece5d6 92%)}
+
+  .seal{position:relative;border-radius:50%;flex:0 0 auto;
+    background:radial-gradient(circle at 50% 40%,#25262c,#191a1f 74%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.06),inset 0 -3px 10px rgba(0,0,0,.45)}
+  .seal::before{content:"";position:absolute;inset:20%;border-radius:50%;z-index:1;
+    border:2px solid rgba(222,235,255,.22);box-shadow:inset 0 0 0 3px rgba(0,0,0,.15)}
+  .dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;z-index:2;
+    background:radial-gradient(circle at 50% 36%,#191a1f,#0a0b0e)}
+  .dot::after{content:"";position:absolute;inset:-14%;border-radius:50%;
+    background:radial-gradient(circle,rgba(240,246,255,.98),rgba(202,225,255,.32) 44%,transparent 64%)}
+  .dot::before{content:"";position:absolute;inset:14%;border-radius:50%;background:#FBFDFF;box-shadow:0 0 6px rgba(216,232,255,.9)}
+  .seal.day{background:radial-gradient(circle at 50% 40%,#efe9dd,#e0d9c9 78%);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 8px rgba(0,0,0,.12)}
+  .seal.day::before{border-color:rgba(60,52,38,.34);box-shadow:inset 0 0 0 3px rgba(255,255,255,.4)}
+  .seal.day .dot{background:radial-gradient(circle at 50% 34%,#cbc4b3,#b4ac99);box-shadow:inset 0 2px 2px rgba(0,0,0,.34),inset 0 -1px 0 rgba(255,255,255,.7)}
+  .seal.day .dot::after,.seal.day .dot::before{display:none}
+
+  .wm{font-family:var(--head);font-weight:700;letter-spacing:-.01em;color:#F4F8FF;
+    text-shadow:0 0 6px rgba(232,240,255,.5),0 0 18px rgba(200,222,255,.38)}
+  .hi{background:linear-gradient(96deg,#E3A048,#AC80DC 52%,#5E86D6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .kline{font-family:var(--body);color:#c9c4ba}
+  .meta{font-family:var(--mono);color:#9b968c}
+  h1{font-family:var(--head);font-weight:700;letter-spacing:-.022em;line-height:1.05;color:#F3F1EB}
+</style>
+</head>
+<body>
+  <!-- logo square 1200x1200 (night) -->
+  <div class="asset night-bg" data-a="logosq" style="align-items:center;justify-content:center">
+    <div class="seal" data-seal style="width:560px;height:560px"></div>
+  </div>
+  <!-- logo square 1200x1200 (day) -->
+  <div class="asset day-bg" data-a="logosqday" style="align-items:center;justify-content:center">
+    <div class="seal day" data-seal style="width:560px;height:560px"></div>
+  </div>
+  <!-- logo wide 1200x300 (night) -->
+  <div class="asset night-bg" data-a="logowide" style="align-items:center;justify-content:center;gap:44px">
+    <div class="seal" data-seal style="width:190px;height:190px"></div>
+    <div class="wm" style="font-size:78px">Bertrand Brands</div>
+  </div>
+  <!-- image landscape 1200x628 (night) -->
+  <div class="asset night-bg" data-a="imglandscape" style="flex-direction:column;justify-content:center;padding:78px 90px">
+    <div style="display:flex;align-items:center;gap:26px;margin-bottom:40px">
+      <div class="seal" data-seal style="width:104px;height:104px"></div>
+      <div class="wm" style="font-size:40px">Bertrand Brands</div>
+    </div>
+    <h1 style="font-size:66px;max-width:15ch">Website design for <span class="hi">Sudbury businesses.</span></h1>
+    <div class="kline" style="font-size:30px;margin-top:22px">Foundations you can build on — from $2,500.</div>
+  </div>
+  <!-- image square 1200x1200 (night) -->
+  <div class="asset night-bg" data-a="imgsquare" style="flex-direction:column;justify-content:space-between;padding:96px 90px">
+    <div style="display:flex;align-items:center;gap:24px">
+      <div class="seal" data-seal style="width:104px;height:104px"></div>
+      <div class="wm" style="font-size:40px">Bertrand Brands</div>
+    </div>
+    <h1 style="font-size:96px">Easier to <span class="hi">find, trust, and run.</span></h1>
+    <div class="meta" style="font-size:30px">Sudbury · bertrandbrands.ca · 705·413·3705</div>
+  </div>
+  <!-- image portrait 960x1200 (night) -->
+  <div class="asset night-bg" data-a="imgportrait" style="flex-direction:column;justify-content:space-between;padding:96px 80px">
+    <div class="seal" data-seal style="width:120px;height:120px"></div>
+    <h1 style="font-size:82px">Built once.<br><span class="hi">Maintained to last.</span></h1>
+    <div>
+      <div class="kline" style="font-size:30px;margin-bottom:14px">Websites · lead systems · business tools.</div>
+      <div class="meta" style="font-size:26px">Sudbury · bertrandbrands.ca</div>
+    </div>
+  </div>
+
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  function build(seal){
+    const S=seal.offsetWidth, u=S/214;
+    const cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u);
+    const ds=17*u;
+    for(let r=0;r<7;r++)for(const c of ON[r]){
+      const i=document.createElement('i'); i.className='dot';
+      i.style.left=cols[c]+'px'; i.style.top=rows[r]+'px'; i.style.width=i.style.height=ds+'px'; seal.appendChild(i);
+    }
+  }
+  const a=new URLSearchParams(location.search).get('a')||'logosq';
+  const el=document.querySelector('.asset[data-a="'+a+'"]');
+  if(el){ el.classList.add('on'); el.querySelectorAll('[data-seal]').forEach(build); }
+  window.__ready=true;
+</script>
+</body>
+</html>

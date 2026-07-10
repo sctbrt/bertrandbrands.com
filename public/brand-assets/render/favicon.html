@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>favicon render</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden}
+  .seal{position:fixed;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,#26272e,#131418 84%)}
+  .d{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+</style>
+</head>
+<body>
+<div class="seal" id="seal"></div>
+<script>
+  const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+  // three brand pools in the B box: amber upper-left, violet upper-right, blue bottom
+  const POOLS=[[0.16,0.16,[231,162,74]],[0.86,0.20,[140,107,230]],[0.50,0.94,[53,133,238]]];
+  function mix(nx,ny){
+    let ws=0,r=0,g=0,b=0;
+    for(const [px,py,col] of POOLS){
+      const dx=nx-px, dy=ny-py, dist=Math.sqrt(dx*dx+dy*dy);
+      const w=1/Math.pow(dist+0.05, 2.4);
+      ws+=w; r+=col[0]*w; g+=col[1]*w; b+=col[2]*w;
+    }
+    return `rgb(${Math.round(r/ws)},${Math.round(g/ws)},${Math.round(b/ws)})`;
+  }
+  const m=new URLSearchParams(location.search).get('m')||'spectral';
+  const seal=document.getElementById('seal');
+  const S=Math.min(window.innerWidth, window.innerHeight);
+  const pad=S*0.13, innerH=S-2*pad, sp=innerH/6, ds=sp*0.86, bw=4*sp, cx0=(S-bw)/2;
+  for(let r=0;r<7;r++)for(const c of ON[r]){
+    const x=cx0+c*sp, y=pad+r*sp;
+    const d=document.createElement('i'); d.className='d';
+    d.style.left=x+'px'; d.style.top=y+'px'; d.style.width=d.style.height=ds+'px';
+    d.style.background = (m==='white') ? '#F3F1EB' : mix(c/4, r/6);
+    seal.appendChild(d);
+  }
+  window.__ready=true;
+</script>
+</body>
+</html>

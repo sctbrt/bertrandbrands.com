@@ -55,12 +55,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bertrandbrands.ca/privacy</loc>
-    <lastmod>2026-06-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://bertrandbrands.ca/scottbertrand</loc>
     <lastmod>2026-03-11</lastmod>
     <changefreq>monthly</changefreq>
