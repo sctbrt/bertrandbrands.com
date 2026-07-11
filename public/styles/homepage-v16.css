@@ -47,7 +47,7 @@
   .hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tri);
     pointer-events:none;z-index:1;opacity:calc(.55 * var(--p));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 
-  .hdr-in{--gut:44px;--wmx:90px;position:relative;max-width:1080px;margin:0 auto;height:calc(150px - 88px * var(--p))}
+  .hdr-in{--gut:44px;--wmx:90px;position:relative;max-width:1120px;margin:0 auto;height:calc(150px - 88px * var(--p))}
   @media(max-width:560px){.hdr-in{--gut:20px;--wmx:64px}}
   @media(max-width:720px){.hdr-in{height:calc(124px - 62px * var(--p))}}
   /* the mark never leaves: it travels from centre to left and the lockup gathers around it.
@@ -132,14 +132,14 @@
     background:rgba(255,255,255,.045);backdrop-filter:blur(22px) saturate(120%);-webkit-backdrop-filter:blur(22px) saturate(120%);
     border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 30px 80px -34px rgba(0,0,0,.7)}
   @media(max-width:820px){.glasshero{grid-template-columns:1fr;text-align:center;padding:40px 30px;min-height:0}}
-  @media(max-width:560px){.hero{padding:16px 16px 56px}.glasshero{padding:32px 20px;border-radius:22px}}
+  @media(max-width:560px){.hero{padding:16px 20px 56px}.glasshero{padding:32px 20px;border-radius:22px}}
   /* fluid type: a fixed 56px headline forces "foundations" wider than a 375px viewport */
   h1{font-family:var(--head);font-weight:700;font-size:clamp(31px,8.4vw,56px);line-height:1.04;letter-spacing:-.025em}
   .night h1{color:#F3F1EB}
   h1 .hi{background:linear-gradient(96deg,#E3A048,#AC80DC 52%,#5E86D6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .lede{font-family:var(--body);font-size:clamp(15.5px,3.4vw,17px);line-height:1.55;max-width:48ch;margin-top:22px}
+  .lede{font-family:var(--body);font-size:clamp(15.5px,3.4vw,17px);line-height:1.55;max-width:48ch;margin-top:16px}
   .night .lede{color:#b9b4aa}
-  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
   @media(max-width:820px){.cta{justify-content:center}.heromark{margin:0 auto}}
   /* the seal must shrink with the viewport — at a fixed 232px it owns half a phone screen */
   .heromark .lseal{width:clamp(140px,42vw,232px);height:clamp(140px,42vw,232px)}
@@ -147,7 +147,7 @@
   .btn:focus-visible{outline:2px solid rgba(232,240,255,.86);outline-offset:3px}
   .night .btn.solid{background:var(--cool);color:#14161c}
   .btn.ghost{background:transparent}.night .btn.ghost{border-color:rgba(255,255,255,.24);color:#EDEBE5}
-  .meta{font-family:var(--mono);font-size:12px;margin-top:26px;letter-spacing:.03em}
+  .meta{font-family:var(--mono);font-size:13px;margin-top:24px;letter-spacing:.03em}
   /* AA: this line carries the phone number. #6b6760 measured 3.31:1 (needs 4.5). */
   .night .meta{color:#8f8a80}
   .heromark{justify-self:center}
@@ -211,21 +211,21 @@
   /* content is ALWAYS visible at rest — no reveal that can hide it (a paused/hidden tab must never blank the hero) */
 
   /* bands */
-  .band{padding:74px 44px}
+  .band{padding:clamp(58px,6vw,96px) 44px}
   @media(max-width:560px){.band{padding:56px 20px}}
   .band::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--tri);opacity:.34;
     pointer-events:none;z-index:1;-webkit-mask-image:var(--fade);mask-image:var(--fade)}
-  .band-in{max-width:1080px;margin:0 auto}
-  .jobstamp{font-family:var(--mono);font-size:12px;letter-spacing:.02em;opacity:.55}
+  .band-in{max-width:1120px;margin:0 auto}
+  .jobstamp{font-family:var(--mono);font-size:12px;letter-spacing:.02em;opacity:.72}
   .band h2{font-family:var(--head);font-weight:700;font-size:34px;letter-spacing:-.02em;margin-top:10px}
   .band p{font-family:var(--body);font-size:16px;line-height:1.6;max-width:60ch;margin-top:14px;opacity:.82}
   .svc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:26px}
   @media(max-width:720px){.svc{grid-template-columns:1fr}}
   .svc .c{border:1px solid rgba(128,128,128,.18);border-radius:12px;padding:22px}
-  .svc .c h3{font-family:var(--head);font-weight:700;font-size:19px}
-  .svc .c .ln{font-family:var(--body);font-size:15px;line-height:1.45;opacity:.75;margin-top:9px}
+  .svc .c h3{font-family:var(--head);font-weight:700;font-size:20px}
+  .svc .c .ln{font-family:var(--body);font-size:15px;line-height:1.5;opacity:.75;margin-top:9px}
   .svc-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;font-family:var(--body-sm);font-size:16px;opacity:.85}
-  .svc-cta a{font-family:var(--head);font-weight:700;font-size:14px;padding:11px 20px;border-radius:10px;cursor:pointer;text-decoration:none}
+  .svc-cta a{font-family:var(--head);font-weight:700;font-size:15px;padding:11px 20px;border-radius:10px;cursor:pointer;text-decoration:none}
   .night .svc-cta a.p{background:var(--cool);color:#14161c}
   .svc-cta a.g{border:1px solid rgba(140,140,140,.4);color:inherit}
   /* ===== below-hero sections ===== */
@@ -236,21 +236,21 @@
   .wo-head{display:flex;align-items:center;gap:14px;padding-bottom:16px;position:relative;z-index:2}
   .wo-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tri);opacity:.42;
     -webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
-  .wo-type{font-family:var(--mono);font-size:12px;opacity:.5;letter-spacing:.03em}
+  .wo-type{font-family:var(--mono);font-size:12px;opacity:.65;letter-spacing:.03em}
   .proof-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center;margin-top:34px;position:relative;z-index:2}
   @media(max-width:820px){.proof-grid{grid-template-columns:1fr;gap:28px}}
   /* .band .X beats the generic `.band h2` (0-1-1), which was silently flattening this to 34px */
-  .band .proof-copy h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,6vw,40px);letter-spacing:-.02em}
+  .band .proof-copy h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.02em}
   .lede2{font-family:var(--body);font-size:16px;line-height:1.6;opacity:.82;margin-top:16px;max-width:48ch}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .chips span{font-family:var(--mono);font-size:11px;letter-spacing:.02em;padding:6px 11px;border:1px solid rgba(128,128,128,.28);border-radius:20px;opacity:.82}
+  .chips span{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:6px 11px;border:1px solid rgba(128,128,128,.28);border-radius:20px;opacity:.85}
   .outcome{position:relative;font-family:var(--body);font-style:italic;font-size:15px;opacity:.62;margin-top:22px;max-width:46ch;padding-left:16px}
   .outcome::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:2px;border-radius:2px;background:var(--tri-v);opacity:.8}
   .exhibits{display:grid;grid-template-columns:1fr;gap:14px}
   .plate{position:relative;border:1px solid rgba(128,128,128,.22);border-radius:12px;overflow:hidden;background:#0d0d10;box-shadow:0 26px 54px -26px rgba(0,0,0,.7)}
   .plate img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
   .night .plate img{filter:saturate(.94) brightness(.97)}
-  .plate figcaption{position:absolute;left:0;bottom:0;right:0;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#e8e8ee;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+  .plate figcaption{position:absolute;left:0;bottom:0;right:0;padding:9px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#e8e8ee;background:linear-gradient(transparent,rgba(0,0,0,.72))}
   .sec-intro{font-family:var(--body);font-size:16px;line-height:1.55;opacity:.72;margin-top:12px;max-width:56ch}
   .doors{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:30px}
   @media(max-width:720px){.doors{grid-template-columns:1fr}}
@@ -261,7 +261,7 @@
   .door:focus-visible{outline:2px solid rgba(232,240,255,.86);outline-offset:-2px}
   .door .dn{font-family:var(--mono);font-size:12px;opacity:.62}
   .door h3{font-family:var(--head);font-weight:700;font-size:20px;margin-top:12px;letter-spacing:-.01em}
-  .door p{font-family:var(--body-sm);font-size:15px;line-height:1.45;opacity:.75;margin-top:9px}
+  .door p{font-family:var(--body-sm);font-size:15px;line-height:1.5;opacity:.75;margin-top:9px}
   .door .go{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#8f8a80;margin-top:16px;opacity:.7;transition:opacity .3s,color .3s}
   .door:hover .go,.door:focus-visible .go{opacity:1;color:#cfcabf}
   .door .edge{position:absolute;left:0;top:-1px;height:2px;width:0;background:linear-gradient(90deg,#E7A24A,#8C6BE6,#3585EE);transition:width .35s ease}
@@ -274,7 +274,7 @@
   @media(prefers-reduced-motion:reduce){.whoglow{animation:none}}
   .who-grid{position:relative;z-index:2;display:grid;grid-template-columns:.62fr 1.38fr;gap:48px;align-items:center}
   @media(max-width:820px){.who-grid{grid-template-columns:1fr;gap:26px}}
-  .who h2,.band h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5.6vw,34px);letter-spacing:-.02em}
+  .who h2,.band h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5.6vw,34px);line-height:1.1;letter-spacing:-.02em}
   .portrait{max-width:300px;isolation:isolate}
   .portrait::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(70% 42% at 50% 18%,rgba(232,240,255,.08),transparent 58%),linear-gradient(180deg,transparent 56%,rgba(5,5,8,.5) 100%)}
   .portrait .portrait-img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover;object-position:center 24%;filter:saturate(.96) contrast(1.03) brightness(.98)}
@@ -303,7 +303,7 @@
   .step{padding:24px 20px 28px;border-bottom:1px solid rgba(128,128,128,.18);border-right:1px solid rgba(128,128,128,.12)}
   .step .dn{font-family:var(--mono);font-size:12px;opacity:.62}
   .step h3{font-family:var(--head);font-weight:700;font-size:17px;margin-top:10px;letter-spacing:-.01em}
-  .step p{font-family:var(--body-sm);font-size:14.5px;line-height:1.45;opacity:.72;margin-top:8px}
+  .step p{font-family:var(--body-sm);font-size:15px;line-height:1.5;opacity:.72;margin-top:8px}
   .close{overflow:hidden;text-align:center;padding:96px 44px}
   @media(max-width:560px){.close{padding:72px 20px}}
   .closeglow{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:760px;max-width:94%;height:360px;z-index:0;pointer-events:none;filter:blur(76px);opacity:.34;

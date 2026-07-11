@@ -37,7 +37,7 @@ body.studio-subpage::before {
 }
 
 .studio-subpage .studio-shell {
-  width: min(100% - clamp(2rem, 8vw, 8rem), 1180px);
+  width: min(100% - clamp(2rem, 8vw, 8rem), 1120px);
   margin-inline: auto;
 }
 
@@ -347,7 +347,7 @@ html[data-theme='dark'] .local-hero::before {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.42) inset,
     0 26px 64px -48px rgba(0, 0, 0, 0.72);
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-size: clamp(1rem, 1.2vw, 1.0625rem);
   line-height: 1.72;
   backdrop-filter: blur(14px) saturate(1.08);
   -webkit-backdrop-filter: blur(14px) saturate(1.08);
@@ -431,7 +431,7 @@ html[data-theme='dark'] .local-hero::before {
   max-width: 42rem;
   margin: 0;
   color: var(--surface-muted);
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-size: clamp(1rem, 1.2vw, 1.0625rem);
   line-height: 1.7;
 }
 
@@ -472,7 +472,7 @@ html[data-theme='dark'] .local-hero::before {
   display: grid;
   grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
   gap: clamp(2rem, 7vw, 8rem);
-  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
 }
 
 .catalog-section-heading h2,
@@ -676,13 +676,14 @@ html[data-theme='dark'] .local-hero::before {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0.8rem 1.15rem;
+  padding: 0.8rem 1.35rem;
   color: var(--surface-ink);
   border: 1px solid var(--surface-line);
-  border-radius: 999px;
+  border-radius: 10px;
   background: transparent;
-  font-size: 0.875rem;
-  font-weight: 550;
+  font-family: var(--font-v16-head);
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
 .studio-action--primary {
@@ -785,7 +786,7 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
 
 .offer-sheet__content {
   display: grid;
-  gap: 1rem;
+  gap: 1.75rem;
 }
 
 .work-order {
@@ -922,9 +923,9 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
   margin: 0.75rem 0 0;
   color: var(--surface-ink);
   font-family: var(--font-body);
-  font-size: 2.65rem;
+  font-size: clamp(1.9rem, 3.4vw, 3.1rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: 0;
 }
 
@@ -1739,7 +1740,7 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
   gap: 0.5rem;
   width: 100%;
   color: var(--surface-ink);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 550;
 }
 
@@ -2096,7 +2097,7 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
   max-width: 38rem;
   margin: 0;
   color: var(--surface-muted);
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-size: clamp(1rem, 1.1vw, 1.0625rem);
   line-height: 1.72;
 }
 
@@ -2901,6 +2902,9 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
 .local-hero__offer dt,
 .local-case__header span {
   letter-spacing: 0.08em;
+  /* floor the uppercase micro-labels at 11px so they don't drop to ~10px when the
+     root shrinks to 15px on mobile (no change on desktop, where 0.6875rem = 11px) */
+  font-size: max(0.6875rem, 11px);
 }
 
 .catalog-hero h1,
@@ -2909,11 +2913,11 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
 .studio-intake h1,
 .confirmation-page__message h1,
 .utility-page h1 {
-  max-width: 14ch;
+  max-width: 15ch;
   font-family: var(--font-body);
-  font-size: clamp(2.65rem, 5.5vw, 5.25rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.03;
   letter-spacing: -0.024em;
 }
 
@@ -2923,9 +2927,9 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
 .offer-intake h2,
 .local-case__header h3 {
   font-family: var(--font-body);
-  font-size: clamp(2rem, 3.8vw, 3.6rem);
+  font-size: clamp(1.9rem, 3.4vw, 3.1rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.018em;
 }
 
@@ -2951,6 +2955,7 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
 
 .studio-intake__panel-head h2 {
   font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+  font-weight: 700;
   line-height: 1.08;
 }
 

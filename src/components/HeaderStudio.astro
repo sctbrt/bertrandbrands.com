@@ -83,7 +83,7 @@ import V16Seal from './V16Seal.astro';
   .hdr::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--hdr-tri);
     pointer-events: none; z-index: 1; opacity: calc(.55 * var(--p)); -webkit-mask-image: var(--hdr-fade); mask-image: var(--hdr-fade); }
 
-  .hdr-in { --gut: 44px; --wmx: 90px; position: relative; max-width: 1080px; margin: 0 auto; height: calc(150px - 88px * var(--p)); }
+  .hdr-in { --gut: 44px; --wmx: 90px; position: relative; max-width: 1120px; margin: 0 auto; height: calc(150px - 88px * var(--p)); }
   @media (max-width: 560px) { .hdr-in { --gut: 20px; --wmx: 64px; } }
   @media (max-width: 720px) { .hdr-in { height: calc(124px - 62px * var(--p)); } }
 
