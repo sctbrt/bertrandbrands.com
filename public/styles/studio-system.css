@@ -1152,10 +1152,6 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
   color: #fff;
 }
 
-html[data-theme='light'] .offer-intake .inline-intake__submit {
-  color: #fffdf8;
-}
-
 @media (max-width: 1024px) {
   .studio-subpage .header {
     --mobile-edge: var(--nav-mobile-edge);
@@ -1557,16 +1553,6 @@ html[data-theme='light'] .offer-intake .inline-intake__submit {
     0 20px 50px -24px rgba(0, 0, 0, 0.82),
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 0 -4px 14px rgba(0, 0, 0, 0.48);
-}
-
-html[data-theme='light'] .studio-subpage .v16-seal__core {
-  background:
-    radial-gradient(74% 64% at 38% 22%, rgba(255, 255, 255, 0.13), transparent 54%),
-    radial-gradient(circle at 50% 42%, #25262c, #17181d 74%, #101115 100%);
-  box-shadow:
-    0 13px 24px -16px rgba(60, 50, 30, 0.54),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    inset 0 -4px 14px rgba(0, 0, 0, 0.42);
 }
 
 .studio-subpage .header__logo-icon.v16-seal .v16-seal__ring,

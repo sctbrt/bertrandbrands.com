@@ -1,16 +1,13 @@
 ---
 /**
- * IntakeLayout — Layout for the 5 intake form pages.
- * Extends BaseLayout. Includes HeaderIntake, SkipLink, VisitorNotify.
- * No announcement banner on intake forms.
- *
- * Props: same as BaseLayout, plus:
- *   backHref — where the header back button navigates
- *   backLabel — text for back button
+ * IntakeLayout — Layout for the intake form page.
+ * Extends BaseLayout. Uses the universal HeaderStudio (V16.1) so the intake
+ * reads as the same site as every other page; "Services" in the header nav
+ * covers the old back-to-services affordance.
  */
 import BaseLayout from './BaseLayout.astro';
 import SkipLink from '../components/SkipLink.astro';
-import HeaderIntake from '../components/HeaderIntake.astro';
+import HeaderStudio from '../components/HeaderStudio.astro';
 import VisitorNotify from '../components/VisitorNotify.astro';
 import VersionStamp from '../components/VersionStamp.astro';
 
@@ -19,8 +16,6 @@ interface Props {
     description?: string;
     canonical?: string;
     robots?: string;
-    backHref?: string;
-    backLabel?: string;
 }
 
 const {
@@ -28,8 +23,6 @@ const {
     description,
     canonical,
     robots,
-    backHref = '/',
-    backLabel = 'Back',
 } = Astro.props;
 ---
 
@@ -50,7 +43,7 @@ const {
     </Fragment>
 
     <SkipLink />
-    <HeaderIntake backHref={backHref} backLabel={backLabel} />
+    <HeaderStudio />
     <slot />
     <VisitorNotify />
     <VersionStamp />
