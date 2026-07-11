@@ -34,8 +34,6 @@ const schemaJson = schemaGraph(
         '@type': 'Offer',
         name: offer.name,
         url: `https://bertrandbrands.ca${offer.route}`,
-        price: String(offer.priceValue),
-        priceCurrency: 'CAD',
         description: offer.summary,
       })),
     },
@@ -44,10 +42,10 @@ const schemaJson = schemaGraph(
 ---
 
 <BaseLayout
-  title="Sudbury Web Design Services & Pricing | Bertrand Brands"
-  description="Website Foundation for $2,500, Website + Lead System from $5,000, and Custom Business Systems from $8,500 for Sudbury service businesses."
+  title="Sudbury Web Design & Business Systems | Bertrand Brands"
+  description="Three clear engagements for Sudbury service businesses — a credible website foundation, a website with a lead system, and custom business systems. Tell us what needs to work better and get a quote."
   canonical="https://bertrandbrands.ca/services"
-  ogTitle="Sudbury Web Design Services & Pricing | Bertrand Brands"
+  ogTitle="Sudbury Web Design & Business Systems | Bertrand Brands"
   ogDescription="Three clear engagements for Sudbury websites, lead systems, and business systems."
   schemaJson={schemaJson}
   bodyClass="studio-subpage catalog-body"
@@ -64,7 +62,7 @@ const schemaJson = schemaGraph(
         <a href="/?skip" class="studio-back" data-astro-reload><span aria-hidden="true">←</span> Studio home</a>
         <div class="catalog-hero__grid">
           <div>
-            <p class="studio-kicker">Sudbury services and pricing</p>
+            <p class="studio-kicker">Sudbury services</p>
             <h1>Three useful ways to move a local business forward.</h1>
           </div>
           <div class="catalog-hero__aside">
@@ -109,7 +107,7 @@ const schemaJson = schemaGraph(
                     </ul>
                   </div>
                   <div class="offer-ledger__meta">
-                    <div><span>Investment</span><strong>{offer.price}</strong></div>
+                    <div><span>Investment</span><strong>By fixed quote</strong></div>
                     <div><span>Working timeline</span><strong>{offer.timeline}</strong></div>
                     <span class="offer-ledger__arrow" aria-hidden="true">↗</span>
                   </div>
@@ -129,7 +127,7 @@ const schemaJson = schemaGraph(
         </div>
         <div class="catalog-support__content">
           <p>{studioSupport.summary}</p>
-          <strong>{studioSupport.price}</strong>
+          <strong>Reserved monthly capacity</strong>
           <ul>
             {studioSupport.points.map((point) => <li>{point}</li>)}
           </ul>
@@ -148,7 +146,7 @@ const schemaJson = schemaGraph(
           <div class="crossroad-grid crossroad-grid--three">
             {studioOffers.map((offer) => (
               <a href={offer.route} class="crossroad-card" style={`--crossroad-accent:${offer.accent};`}>
-                <span>{offer.price}</span>
+                <span>By fixed quote</span>
                 <h3>{offer.name}</h3>
                 <p>{offer.summary}</p>
                 <strong>View scope <span aria-hidden="true">→</span></strong>

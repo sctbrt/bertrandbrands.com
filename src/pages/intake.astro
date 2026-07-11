@@ -88,7 +88,7 @@ const validService = studioOffers.some((offer) => offer.id === requestedService)
                 <input type="radio" name="service" value={offer.id} checked={validService === offer.id} />
                 <span>
                   <strong>{offer.name}</strong>
-                  <small>{offer.price}</small>
+                  <small>{offer.timeline}</small>
                 </span>
               </label>
             ))}
@@ -96,7 +96,7 @@ const validService = studioOffers.some((offer) => offer.id === requestedService)
               <input type="radio" name="service" value="ongoing-support" checked={validService === 'ongoing-support'} />
               <span>
                 <strong>{studioSupport.name}</strong>
-                <small>{studioSupport.price}</small>
+                <small>After launch</small>
               </span>
             </label>
             <label>

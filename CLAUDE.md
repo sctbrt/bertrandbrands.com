@@ -1,10 +1,10 @@
 # CLAUDE.md - Bertrand Brands
 
-## Version 15.0.0 (Current)
+## Version 16.0.0 (Current)
 
 This document is the **Bertrand Brands** studio site guide. For full ecosystem context, see `/Users/scottbertrand/Sites/Personal/scottbertrand.com/CLAUDE.md` (note: the ecosystem doc is several versions stale — where the two conflict, THIS document wins for this repo).
 
-> **V15 RELAUNCH IN PROGRESS (since Jun 12, 2026):** goal — **make bertrandbrands.ca produce clients.** §27 is the governing constitution (strategy, locked verdicts, phase plan). Track A (conversion + proof) deployed as v14.1.0; the relaunch homepage, dual theme, and three-role type system are in local preview. Read §27 before making design, copy, or architecture decisions.
+> **V16 OVERHAUL — local preview, not yet deployed (as of Jul 10, 2026):** goal — **make bertrandbrands.ca produce clients.** §27 is the governing constitution (strategy, locked verdicts, phase plan). Track A (conversion + proof) deployed as v14.1.0. **Two V16 course-corrections supersede the V15 direction and win where they conflict with the body of this doc:** (1) **Dark-only** — the V15 dual light/dark theme is abandoned; the site ships dark only (see §27.2 Move 2). (2) **Conversation-first pricing** — public prices are removed sitewide; services are scope-led with "get a quote / call the studio" (see §1.4). Read §27 before making design, copy, or architecture decisions.
 
 ---
 
@@ -95,7 +95,7 @@ Scott explicitly unlocked the V11 tiers, offers, and pricing on June 15, 2026. T
 
 **Commercial baseline:** since launching February 6, 2026, Bertrand Brands has sold one $2,500 website through a personal referral (NCP Electrical), with no other leads and no website-generated leads. The immediate objective is the first qualified inbound opportunity, not catalog breadth.
 
-| Engagement | Slug | Public price | Timeline | Primary route |
+| Engagement | Slug | Internal price ref (not shown publicly — see V16 rules below) | Timeline | Primary route |
 |------------|------|--------------|----------|---------------|
 | Website Foundation | `website-foundation` | $2,500 CAD | 3–4 weeks | `/services/website-foundation` |
 | Website + Lead System | `lead-system` | From $5,000 CAD | 5–8 weeks | `/services/lead-system` |
@@ -111,12 +111,12 @@ Scott explicitly unlocked the V11 tiers, offers, and pricing on June 15, 2026. T
 - Async-first policy: meetings are useful checkpoints, not defaults
 - No hourly or time-based pricing language
 
-**Pricing Display Rules:**
-- Show the validated Website Foundation price exactly: **$2,500 CAD**
-- Show larger engagements with honest starting prices: **from $5,000** and **from $8,500**
-- Show support as **from $350/mo**, with final scope confirmed after launch
-- Do not restore $750 starter pricing, bronze/silver/gold plans, pricing gates, or "contact for pricing" ambiguity
-- A custom quote may exceed the displayed starting price when scope clearly requires it
+**Pricing Display Rules (V16 — conversation-first, supersedes the V15.1 "show prices" rules below):**
+- **Do NOT show public prices anywhere on the site.** Services are scope-led. The visitor-facing value is "get a clear quote" / "call the studio," with **"By fixed quote"** as the standard price-slot phrase and **timelines kept** (3–4 / 5–8 / 8–16 weeks). Support shows "Reserved monthly capacity," not a monthly figure.
+- The price figures in the table above are an **internal reference** (Scott's real validated quotes; still held in `src/data/offers.ts` as `price`/`priceValue`) — they must not surface in page copy, meta titles/descriptions, or JSON-LD schema. Schema `Offer` objects carry no `price`/`priceCurrency`.
+- The one exception is internal-only: `intake.astro`'s `priceByService` map still tags the lead notification sent to Scott, which the visitor never sees.
+- Still forbidden: $750 starter pricing, bronze/silver/gold plans, pricing gates. "Get a quote" is the intended ask — it is **not** the banned "contact for pricing" ambiguity, because scope and timeline are shown plainly.
+- Retired V15.1 rules (do not reinstate): "Show the validated Website Foundation price exactly $2,500," "show from $5,000 / from $8,500," "show support from $350/mo."
 
 **Legacy Routes:**
 - `/build`, `/transform`, `/care`, `/compare`, and the old detail URLs remain compatibility surfaces only
@@ -143,10 +143,10 @@ Scott explicitly unlocked the V11 tiers, offers, and pricing on June 15, 2026. T
 
 **Homepage Section Order (Top to Bottom):**
 1. **Intro** — Cinematic brand signature, once per session
-2. **Header** — Compact material header with Services, Work, theme control, phone, and quote CTA
+2. **Header** — Compact material header with Services, Work, phone, and quote CTA (V16: no theme toggle — dark-only)
 3. **Hero** — "Make the business easier to find, trust, and run."
 4. **Job Record 26-04 (#work)** — NCP Electrical proof before promises, with before/after exhibits
-5. **Services (#services)** — Three project engagements with visible pricing
+5. **Services (#services)** — Three scope-led project engagements (V16: no visible pricing — "By fixed quote")
 6. **Who you're calling (#about)** — Scott, Sudbury, direct contact, and operating context
 7. **How it works (#process)** — Five plain-language steps
 8. **Common questions (#faq)** — Trimmed objections and commercial clarity
@@ -1258,6 +1258,7 @@ Added `contain: layout style` to:
 | 14.0.2 | Jun 2026 | **CLAUDE.md redefinition for V15 (PATCH, docs).** Adopted the V15 Visual Language Reset as governing direction — new §27 (thesis: "one studio, two lighting conditions"; three moves: mixed-case wordmark, dual light/dark theme, material textures; material roles table; light-mode accent ramp; phase plan + pre-V15 bug gate). Scoped §5.3's living-light hard rule to dark mode only; marked §6.1 tokens as the dark half of future V15 pairs. Accuracy fixes: §22 rewritten to the actual v13.10/V14 header (Menu dropdown pill, dot-logomark.svg, single-span wordmark, portal in footer at `clients.bertrandbrands.ca` — doc previously showed the pre-v13.10 7-link nav and the wrong portal domain); §13 system-build domains corrected to `dash.bertrandbrands.ca`/`clients.bertrandbrands.ca` and ecosystem cross-refs fixed (sections 13–15, not 14–16); §4 tree updated (removed deleted `OfferCard`/`TierGroupHeader`/`BPOSSection`, added `ServiceDetailLayout`/`IntakeLayout` + 9 undocumented pages); §7.4 coverage table 27→34 pages (all verified); §16 gained Product/Utility/Private routes block; §18.5 offer-card note marked removed. Header banner now flags the stale ecosystem CLAUDE.md. `VersionStamp.astro` bumped. Docs-only — no site changes, not deployed. |
 | 14.1.0 | Jun 2026 | **Track A — conversion + proof batch (MINOR).** First batch of the V15 relaunch strategy ("make the site produce clients"). (1) **Phone CTAs fixed**: all five desktop `phone-link__desktop` spans (hero, process CTA, paths footer, contact, footer) converted to real `tel:` anchors; misleading `aria-label="Phone number"` removed (screen readers now hear the digits); `cursor: default; user-select: all` → `cursor: pointer`. (2) **Mobile drawer**: scrim 0.5 → 0.72, glass pill alpha 0.65 → 0.92 (blur no longer load-bearing), and the nested Menu dropdown **flattened** — trigger hidden ≤1024px, section links render directly in the drawer (BaseLayout + shared.css in sync). (3) **Contrast floor**: `--text-subtle` → `--text-muted` on `.phone-cta__note`, `.case-foot__note`, `.process-journey__hint` (also dropped its 0.6 opacity), and the contact mailto (also xs → sm). (4) **44px touch targets**: `.path-card__cta`, `.path-card__detail`, mobile + desktop `.header__dropdown-item`. (5) **NCP proof**: before/after exhibit images added to the case study (`.case-exhibits` grid, `public/assets/work/`, lazy-loaded; consent granted Jun 2026 — see projects/NCP Electrical/showcase/README); case label "Case Study — 001" → **"Job 26-04 · Client Work"** (year-coded job numbering standard — no lifetime-count tell). (6) **About moved up** from position 8 → directly after the case study (proof → person → process). (7) Intro deliberately untouched (Scott: keep once-per-session). Also: discreet "Site by Bertrand Brands" credit added to ncpelectrical.ca footer legal line (NCP repo, deploys with Mike's site). Clears the §27.3 pre-V15 bug gate. Deployed to production Jun 12, 2026. |
 | 15.0.0 | Jun 2026 | **V15 Phase 1 — mixed-case wordmark + relaunch constitution.** Wordmark `BERTRAND BRANDS` → `Bertrand Brands` in all three wordmark-bearing header variants (Canonical / Universal / Minimal — Intake and TierBadge render no wordmark text). CSS in `BaseLayout.astro` + `shared.css`: `text-transform: uppercase` + 0.2em tracking retired → Inter (`--font-body`) 500, 1.0625rem, −0.01em tracking. §27 rewritten as the relaunch constitution — goal "make bertrandbrands.ca produce clients"; three levers (traffic/trust/ask); locked verdicts (Fraunces-led headlines sitewide, `JOB YY-NN` stamps on job records only, intro kept once-per-session); 7-section Phase 3 homepage spec; Phase 4 demand surfaces incl. the §23 demand-capture exemption; ads gate (resume at 3 sales, 1/3). §22 synced to mixed case. Header banner now reads "relaunch in progress." **Type system locked (same version, "Plotter"):** Fraunces rescinded by Scott ("far too generic / overused") hours after the interim intro pass adopted it; replaced with **Clash Display 600** for wordmark (all header variants, 1.125rem, zero tracking) + intro brand moment; **Tanker** self-hosted and sanctioned for caps poster/stamp moments only; **DotStamp** custom dot-matrix numeral renderer (logomark's 5×7 grid, full digit set) prototyped in `/v15-lab` Device 07 with usage rules — production debut at Phase 3; both faces self-hosted from Fontshare (ITF FFL) in `fonts.css` (`clash-display-500/600.woff2`, `tanker-400.woff2`). Audit pass (same version): intro brand converted to Fraunces 400 mixed case landing at 0.01em (`pullFocusBrand` end-state retuned from the caps-era 0.2em; container's `text-transform: uppercase` + dead `halyard-display` removed — sub/division utility lines keep their own explicit treatments); case-study exhibits converted to `astro:assets` `<Image>` (1152×720 WebP, ~200 KB JPEG → ~47 KB, files moved `public/assets/work/` → `src/assets/work/`); `/v15-lab` wordmark specimen relabeled "RETIRED — V14 CAPS"; OG image verified mark-only (no caps to retire). Not yet deployed. |
+| 16.0.0 | Jul 2026 | **V16 overhaul — dark-only lock + conversation-first de-pricing (MAJOR).** Two course-corrections that supersede V15 direction. (1) **Dark-only.** The V15 dual light/dark theme is abandoned (see §27.2 Move 2, now RESCINDED). `BaseLayout.astro` theme init rewritten to force `data-theme="dark"` unconditionally and clear any legacy stored `bb_theme` — previously it resolved `prefers-color-scheme`, so every `studio-subpage` was silently serving the half-finished light theme to OS-light visitors. Theme toggle removed from all three headers (`HeaderCanonical`, `HeaderUniversal`, `HeaderIntake`); dead `showThemeToggle` prop + its three call sites (`bpos`, `therakeep`, `scottbertrand`) removed. Leftover light-mode CSS in `studio-system.css` / `V16Seal.astro` left in place as vestigial cleanup candidates. See memory `v16-dark-only-decision`. (2) **Conversation-first pricing** (§1.4 rewritten). All public prices removed sitewide — homepage + `/services` catalog were already de-priced; this pass finished the rest: offer detail pages (`OfferDetailPage.astro` "Investment" → "By fixed quote"), `/services` catalog cards + support block ("By fixed quote" / "Reserved monthly capacity"), `/sudbury` (hero stat, "What the Website Foundation produces", sticky CTA, meta + og descriptions), `/intake` service options (price → timeline; "After launch" for support), `sitemapX` price suffixes. JSON-LD `Offer` objects stripped of `price`/`priceCurrency` on services catalog, offer detail, and sudbury. Meta titles/descriptions de-priced (`/services` title dropped "& Pricing"; eyebrow "Sudbury services and pricing" → "Sudbury services"). Internal price ref retained in `src/data/offers.ts` (`price`/`priceValue`, now unused by rendering) and `intake.astro`'s `priceByService` lead-notification map (visitor never sees it). Verified: build green (43 pages); `/services`, `/services/website-foundation`, `/intake`, `/sudbury` show zero dollar figures, dark, no toggles; mobile homepage + `/services` + drawer clean. Not yet deployed. |
 
 ---
 
@@ -1834,12 +1835,12 @@ Strategic ground: clients are trades businesses — people who work in wood, met
 - The dot-matrix B, divider, and wordmark form one lockup on a shared baseline
 - The earlier mixed-case Clash experiment is superseded
 
-**Move 2 — Dual theme (light + dark)**
-- **Tokens-first.** Every color token becomes a light/dark pair in `tokens.css`. No bolt-on theme stylesheets, no ad hoc light values.
-- §6.1 values are the dark half. Light starting palette: warm paper bg (~`#F7F4EE` range), elevated `#FFFDF8`, ink text (~`#1F1C18`), muted `#5C564E`
-- **Light-mode accent ramp (AA on paper):** amber → `#B45309` (= existing `--accent-hover`, 4.7:1), violet → ~`#6D28D9`, blue `#2563EB` passes as-is. Tier identity is preserved; only luminance shifts.
-- **Switching stack:** `prefers-color-scheme` respected first → manual toggle (persisted in `localStorage`) → time-of-day (Canada/Eastern) as the default only when no explicit preference exists
-- §5.3's living-light hard rule applies to **dark mode only**. Light mode's equivalent: depth must come from material (grain, shadow, edge); any light-mode ambient motion must be even subtler than dark mode's
+**Move 2 — Dual theme (light + dark) — RESCINDED (V16, Jul 10 2026). The site is DARK-ONLY.**
+- Scott dropped the dual-theme direction. There is no light mode: `BaseLayout` forces `data-theme="dark"` and clears any legacy stored `bb_theme`; no theme toggle renders in any header. Do not treat the missing light mode as a bug and do not reintroduce a toggle. See memory `v16-dark-only-decision`.
+- Leftover light-mode CSS still exists in `studio-system.css` / `V16Seal.astro` and is vestigial — a cleanup candidate, not a feature to restore.
+- The V15 dual-theme plan (light/dark token pairs, warm-paper palette, light accent ramp, `prefers-color-scheme` → toggle → time-of-day switching stack) is **retired** and kept below only as historical record:
+  - ~~Every color token becomes a light/dark pair; light palette warm paper `#F7F4EE`, elevated `#FFFDF8`, ink `#1F1C18`, muted `#5C564E`; light accents amber `#B45309`, violet `#6D28D9`, blue `#2563EB`.~~
+- §5.3's living-light hard rule now simply governs the (only) dark theme.
 
 **Move 3 — Real textures (glass, paper, wood, metal)**
 - **Texture is substrate, never wallpaper:** grain at 2–4% opacity, material reads at edges and moments, never behind body text

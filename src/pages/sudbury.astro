@@ -13,7 +13,7 @@ import ncpAfter from '../assets/work/ncp-after.jpeg';
 
 const offer = getOffer('website-foundation');
 const currentYear = new Date().getFullYear();
-const sudburyDescription = 'Sudbury web design for contractors, trades, clinics, and local service businesses. $2,500 Website Foundation, fixed scope, typically launched in 3–4 weeks.';
+const sudburyDescription = 'Sudbury web design for contractors, trades, clinics, and local service businesses. A Website Foundation with fixed scope, typically launched in 3–4 weeks, quoted after a short call.';
 const heroSummary = 'A complete website for Sudbury service businesses that need to look established, explain the work clearly, and make calling or requesting a quote obvious.';
 const schemaJson = schemaGraph(
   breadcrumbList([
@@ -30,8 +30,6 @@ const schemaJson = schemaGraph(
     serviceType: 'Sudbury website design and local SEO foundation',
     offers: {
       '@type': 'Offer',
-      price: String(offer.priceValue),
-      priceCurrency: 'CAD',
       availability: 'https://schema.org/InStock',
     },
   },
@@ -43,7 +41,7 @@ const schemaJson = schemaGraph(
   description={sudburyDescription}
   canonical="https://bertrandbrands.ca/sudbury"
   ogTitle="Sudbury Website Design for Service Businesses"
-  ogDescription="A $2,500 Website Foundation for Sudbury businesses that need a credible website, local SEO groundwork, and a clearer call path."
+  ogDescription="A Website Foundation for Sudbury businesses that need a credible website, local SEO groundwork, and a clearer call path."
   schemaJson={schemaJson}
   bodyClass="studio-subpage local-landing"
 >
@@ -61,7 +59,7 @@ const schemaJson = schemaGraph(
         <div class="local-hero__offer">
           <p>{heroSummary}</p>
           <dl>
-            <div><dt>Fixed investment</dt><dd>{offer.price}</dd></div>
+            <div><dt>Investment</dt><dd>By fixed quote</dd></div>
             <div><dt>Working timeline</dt><dd>{offer.timeline}</dd></div>
           </dl>
           <div class="offer-sheet__actions">
@@ -138,7 +136,7 @@ const schemaJson = schemaGraph(
             <header class="work-order__header">
               <div>
                 <span>Fixed scope</span>
-                <h2>What your $2,500 produces</h2>
+                <h2>What the Website Foundation produces</h2>
               </div>
               <span class="work-order__status">No hourly billing</span>
             </header>
@@ -190,6 +188,6 @@ const schemaJson = schemaGraph(
     </div>
     <VersionStamp />
   </footer>
-  <StickyMobileCTA href={offer.intakeHref} heroSelector=".local-hero" formSelector=".studio-close" text="Request Website Foundation" subtext="Fixed $2,500 scope" />
+  <StickyMobileCTA href={offer.intakeHref} heroSelector=".local-hero" formSelector=".studio-close" text="Request Website Foundation" subtext="Fixed scope, by quote" />
   <VisitorNotify />
 </BaseLayout>

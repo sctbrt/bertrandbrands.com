@@ -16,9 +16,9 @@ interface Props {
 const { offer } = Astro.props;
 const currentYear = new Date().getFullYear();
 const localDescriptions: Record<StudioOffer['id'], string> = {
-  'website-foundation': 'Sudbury web design for service businesses. A $2,500 Website Foundation with local SEO groundwork, clear service pages, proof, FAQ, and call path.',
-  'lead-system': 'Sudbury website and lead intake systems from $5,000 for service businesses that need quote flow, booking, tracking, and follow-up.',
-  'business-systems': 'Custom business systems from $8,500 for Sudbury and Northern Ontario operators who need a private portal for jobs, records, tasks, documents, and team visibility.',
+  'website-foundation': 'Sudbury web design for service businesses. A Website Foundation with local SEO groundwork, clear service pages, proof, FAQ, and call path. Fixed scope, quoted after a short call.',
+  'lead-system': 'Sudbury website and lead intake systems for service businesses that need quote flow, booking, tracking, and follow-up. Fixed scope, quoted after a short call.',
+  'business-systems': 'Custom business systems for Sudbury and Northern Ontario operators who need a private portal for jobs, records, tasks, documents, and team visibility. Fixed scope, quoted after a short call.',
 };
 const pageDescription = localDescriptions[offer.id];
 const isBusinessSystems = offer.id === 'business-systems';
@@ -78,8 +78,6 @@ const schemaJson = schemaGraph(
     offers: {
       '@type': 'Offer',
       url: `https://bertrandbrands.ca${offer.route}`,
-      price: offer.priceValue ? String(offer.priceValue) : undefined,
-      priceCurrency: offer.priceValue ? 'CAD' : undefined,
       availability: 'https://schema.org/InStock',
     },
   },
@@ -115,7 +113,7 @@ const schemaJson = schemaGraph(
           <div class="offer-sheet__summary">
             <p>{offer.summary}</p>
             <div class="offer-sheet__commercial">
-              <div><span>Investment</span><strong>{offer.price}</strong></div>
+              <div><span>Investment</span><strong>By fixed quote</strong></div>
               <div><span>Working timeline</span><strong>{offer.timeline}</strong></div>
             </div>
             <div class="offer-sheet__actions">

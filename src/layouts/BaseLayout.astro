@@ -85,27 +85,11 @@ const effectiveOgDescription = ogDescription || description;
     (function () {
       if (!themeEnabled) return;
       var html = document.documentElement;
-      var stored = null;
-      try { stored = localStorage.getItem('bb_theme'); } catch (e) {}
-
-      var theme = stored === 'light' || stored === 'dark'
-        ? stored
-        : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-          ? 'light'
-          : 'dark';
-
-      if (!stored && !window.matchMedia) {
-        try {
-          var hour = Number(new Intl.DateTimeFormat('en-CA', {
-            hour: 'numeric',
-            hour12: false,
-            timeZone: 'America/Toronto',
-          }).format(new Date()));
-          theme = hour >= 7 && hour < 19 ? 'light' : 'dark';
-        } catch (e) {}
-      }
-
-      html.setAttribute('data-theme', theme);
+      // V16 is dark-only. Ignore stored/OS/time-of-day preferences and clear any
+      // legacy 'light' value a returning visitor may still carry from the retired
+      // dual theme, so subpages never resolve to the abandoned light styles.
+      try { localStorage.removeItem('bb_theme'); } catch (e) {}
+      html.setAttribute('data-theme', 'dark');
     })();
   </script>
 

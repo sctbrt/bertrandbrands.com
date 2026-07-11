@@ -6,16 +6,9 @@
  * and compact all-caps Halyard wordmark: Bertrand Brands.
  * Pages using this header need the landing-page header visibility override CSS.
  *
- * showThemeToggle — render the light/dark control (default true). Set false on
- *   pages that are intentionally locked to dark (e.g. /bpos, /therakeep) so the
- *   control isn't shown where it would do nothing.
+ * V16 is dark-only — there is no light/dark toggle in the header.
  */
 import V16Seal from './V16Seal.astro';
-
-interface Props {
-    showThemeToggle?: boolean;
-}
-const { showThemeToggle = true } = Astro.props;
 ---
 
 <header class="header">
@@ -48,17 +41,6 @@ const { showThemeToggle = true } = Astro.props;
                 </div>
                 <a href="/services" class="header__link header__link--direct">Services</a>
                 <a href="/?skip#work" class="header__link header__link--direct" data-astro-reload>Work</a>
-                {showThemeToggle && (
-                  <button class="header__theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true">
-                    <svg class="header__theme-icon header__theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="3.5"></circle>
-                      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
-                    </svg>
-                    <svg class="header__theme-icon header__theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
-                    </svg>
-                  </button>
-                )}
                 <a href="tel:+17054133705" class="header__link header__link--cta header__link--cta-call">Call Now</a>
                 <a href="/intake" class="header__link header__link--cta header__link--cta-form">Get a Quote</a>
               </div>
