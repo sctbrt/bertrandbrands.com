@@ -922,7 +922,7 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
   max-width: 12ch;
   margin: 0.75rem 0 0;
   color: var(--surface-ink);
-  font-family: var(--font-body);
+  font-family: var(--font-v16-head);
   font-size: clamp(1.9rem, 3.4vw, 3.1rem);
   font-weight: 700;
   line-height: 1.1;
@@ -2914,7 +2914,7 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
 .confirmation-page__message h1,
 .utility-page h1 {
   max-width: 15ch;
-  font-family: var(--font-body);
+  font-family: var(--font-v16-head);
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
   line-height: 1.03;
@@ -2926,7 +2926,7 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
 .studio-close h2,
 .offer-intake h2,
 .local-case__header h3 {
-  font-family: var(--font-body);
+  font-family: var(--font-v16-head);
   font-size: clamp(1.9rem, 3.4vw, 3.1rem);
   font-weight: 700;
   line-height: 1.1;
@@ -2938,7 +2938,7 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
 .work-order__header h2,
 .studio-intake__panel-head h2,
 .catalog-support__content > strong {
-  font-family: var(--font-body);
+  font-family: var(--font-v16-head);
   letter-spacing: -0.014em;
 }
 
@@ -2957,6 +2957,48 @@ html[data-theme='dark'] .studio-subpage .studio-action--primary {
   font-size: clamp(1.85rem, 3.4vw, 2.9rem);
   font-weight: 700;
   line-height: 1.08;
+}
+
+/* V16 system = Aktiv Grotesk (headings, above) + Portada (body). Subpages were on
+   Geist for both; this opts the running prose into Portada to match the homepage.
+   Only prose — micro-labels/kickers/meta and form inputs stay Geist (no serif leak). */
+.catalog-hero__aside p,
+.offer-sheet__summary p,
+.catalog-support__content > p,
+.confirmation-page__lede,
+.confirmation-page__message > p,
+.studio-intake__lede,
+.studio-intake__intro > p,
+.studio-intake__standards dd,
+.offer-ledger__summary,
+.offer-ledger__fit li,
+.work-order__list li p,
+.work-order__steps li p,
+.local-case__header p,
+.local-case__result p,
+.local-hero__offer > p,
+.offer-sheet__rail li,
+.offer-sheet__rail-note,
+.offer-sheet__body p,
+.portal-framework__intro > p,
+.portal-framework__principles li,
+.portal-module-list__item p,
+.crossroad-card p,
+.studio-close p,
+.utility-page p,
+.utility-page li,
+.privacy-page p,
+.privacy-page li {
+  font-family: portada-text, Georgia, serif;
+}
+
+/* every sub-page heading is Aktiv — catches document pages (privacy, utility, 404)
+   that use their own classes; only sets the face, so their own sizes are preserved. */
+.studio-subpage h1,
+.studio-subpage h2,
+.studio-subpage h3,
+.studio-subpage h4 {
+  font-family: var(--font-v16-head);
 }
 
 .catalog-hero__aside,
