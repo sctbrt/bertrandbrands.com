@@ -1,0 +1,290 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderStudio from '../components/HeaderStudio.astro';
+import SkipLink from '../components/SkipLink.astro';
+import DotStamp from '../components/DotStamp.astro';
+import VisitorNotify from '../components/VisitorNotify.astro';
+import VersionStamp from '../components/VersionStamp.astro';
+import { breadcrumbList, schemaGraph, PROVIDER_FULL, AREA_SERVED } from '../lib/schema';
+
+const currentYear = new Date().getFullYear();
+
+// Typed job ledger (§27.2). Year-coded JOB YY-NN — never lifetime counts. Newest first.
+const jobs = [
+  {
+    no: '26-04',
+    type: 'Client work',
+    accent: '#D97706',
+    name: 'NCP Electrical',
+    summary: 'A Greater Sudbury electrical contractor moved from a placeholder "coming soon" page to a credible website with a clear call path.',
+    detail: 'Website strategy, design, development, brand refinement, and local Google groundwork.',
+    status: 'Live',
+    href: '/sudbury',
+  },
+  {
+    no: '26-03',
+    type: 'Product',
+    accent: '#8B5CF6',
+    name: 'TheraKeep',
+    summary: 'Practice management built for psychotherapists — SOAP notes, scheduling, billing, and client records in one place.',
+    detail: 'In-house product design and build. Offline-capable, custom-tailored.',
+    status: 'Coming soon',
+    href: '/therakeep',
+  },
+  {
+    no: '26-02',
+    type: 'Product',
+    accent: '#8B5CF6',
+    name: 'B·POS',
+    summary: 'A point-of-sale system built for food service — offline-first, runs on any device, bring your own processor.',
+    detail: 'In-house product design and build.',
+    status: 'Coming soon',
+    href: '/bpos',
+  },
+  {
+    no: '26-01',
+    type: 'Internal system',
+    accent: '#2563EB',
+    name: 'Studio CRM platform',
+    summary: 'The studio’s own lead, client, project, and invoice system — the same kind of operational tooling we build as Custom Business Systems.',
+    detail: 'Full-stack internal platform. In daily use.',
+    status: 'In use',
+    href: '/services/business-systems',
+  },
+];
+
+const description = 'A record of what Bertrand Brands has built — client websites in Greater Sudbury, in-house products (TheraKeep, B·POS), and the internal systems that run the studio.';
+
+const schemaJson = schemaGraph(
+  breadcrumbList([
+    { name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' },
+    { name: 'Work', url: 'https://bertrandbrands.ca/work' },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    name: 'Selected work and products by Bertrand Brands',
+    url: 'https://bertrandbrands.ca/work',
+    description,
+    isPartOf: { '@type': 'WebSite', url: 'https://bertrandbrands.ca/' },
+    provider: PROVIDER_FULL,
+    areaServed: AREA_SERVED,
+  },
+);
+---
+
+<BaseLayout
+  title="Work & Products | Bertrand Brands"
+  description={description}
+  canonical="https://bertrandbrands.ca/work"
+  ogTitle="Work & Products — Bertrand Brands"
+  ogDescription={description}
+  schemaJson={schemaJson}
+  bodyClass="studio-subpage work-body"
+>
+  <SkipLink />
+  <HeaderStudio />
+
+  <main class="work-page" id="main-content">
+    <div class="material-light material-light--one" aria-hidden="true"></div>
+
+    <section class="work-hero">
+      <div class="studio-shell">
+        <a href="/?skip" class="studio-back" data-astro-reload><span aria-hidden="true">←</span> Studio home</a>
+        <p class="studio-kicker">The record</p>
+        <h1>What we have actually built.</h1>
+        <p class="work-hero__lede">
+          Client websites, in-house products, and the internal systems that run the studio —
+          each logged as a job record. Year-coded, honest, and free of invented metrics.
+        </p>
+      </div>
+    </section>
+
+    <section class="work-ledger-section" aria-label="Job ledger">
+      <div class="studio-shell">
+        <div class="job-ledger">
+          <div class="job-ledger__caption" aria-hidden="true">
+            <span>Record</span>
+            <span>Type</span>
+            <span>Status</span>
+          </div>
+          {jobs.map((job) => (
+            <a class="job-row" href={job.href} style={`--job-accent:${job.accent};`} aria-label={`${job.name} — job ${job.no}, ${job.type}`}>
+              <div class="job-row__no">
+                <DotStamp value={job.no} label={`Job ${job.no}`} class="job-row__stamp" />
+                <span class="job-row__no-text">JOB {job.no}</span>
+              </div>
+              <div class="job-row__body">
+                <div class="job-row__head">
+                  <span class="job-row__type">{job.type}</span>
+                  <h2>{job.name}</h2>
+                </div>
+                <p class="job-row__summary">{job.summary}</p>
+                <p class="job-row__detail">{job.detail}</p>
+              </div>
+              <div class="job-row__meta">
+                <span class="job-row__status">{job.status}</span>
+                <span class="job-row__arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-close work-close">
+      <div class="studio-shell studio-close__inner">
+        <div>
+          <p class="studio-kicker">Start a record</p>
+          <h2>Have work that needs building?</h2>
+        </div>
+        <div>
+          <p>Tell us what the business does and where the current setup falls short. We will tell you which scope fits before asking for a commitment.</p>
+          <div class="studio-close__actions">
+            <a href="/intake" class="studio-action studio-action--primary">Start a project</a>
+            <a href="tel:+17054133705" class="studio-action">Call the studio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-subfooter">
+    <div class="studio-shell studio-subfooter__inner">
+      <p>&copy; {currentYear} Bertrand Brands. Greater Sudbury, Ontario.</p>
+      <div><a href="/services">Services</a><a href="/privacy">Privacy</a><a href="https://clients.bertrandbrands.ca">Client Portal</a></div>
+    </div>
+    <VersionStamp />
+  </footer>
+  <VisitorNotify />
+</BaseLayout>
+
+<style>
+  .work-page { position: relative; overflow: clip; }
+
+  .work-hero { padding: clamp(7rem, 12vw, 10rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .work-hero h1 {
+    font-family: var(--font-display, 'Clash Display', sans-serif);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0.6rem 0 0;
+    max-width: 16ch;
+  }
+  .work-hero__lede {
+    margin-top: 1.4rem;
+    max-width: 52ch;
+    color: var(--text-muted);
+    font-size: clamp(1rem, 2.2vw, 1.18rem);
+    line-height: 1.6;
+  }
+
+  .work-ledger-section { padding: clamp(1rem, 3vw, 2rem) 0 clamp(4rem, 8vw, 7rem); }
+
+  .job-ledger {
+    border-top: 1px solid var(--surface-line-strong, rgba(255, 255, 255, 0.16));
+  }
+  .job-ledger__caption {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.4fr) minmax(0, 0.7fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: 0.75rem 0;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-subtle, #737373);
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  }
+  .job-ledger__caption span:last-child { text-align: right; }
+
+  .job-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.4fr) minmax(0, 0.7fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+    padding: clamp(1.6rem, 3vw, 2.4rem) 0;
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    transition: background 0.25s ease, padding-left 0.25s ease;
+  }
+  .job-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    bottom: -1px;
+    width: 2px;
+    background: var(--job-accent);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .job-row:hover {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--job-accent) 6%, transparent), transparent 60%);
+    padding-left: clamp(0.75rem, 2vw, 1.5rem);
+  }
+  .job-row:hover::before { opacity: 0.9; }
+  .job-row:focus-visible {
+    outline: 2px solid rgba(232, 240, 255, 0.86);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .job-row__no { display: flex; flex-direction: column; gap: 0.55rem; }
+  /* DotStamp is a child component — scoped rules don't reach it, so size it globally.
+     Numerals stay the record amber (DotStamp default); the type chip carries the per-type colour. */
+  :global(.job-row__stamp) { height: 16px; }
+  .job-row__no-text {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-subtle, #737373);
+    font-family: var(--font-body, 'Geist', sans-serif);
+  }
+
+  .job-row__head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+  .job-row__type {
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--job-accent);
+    border: 1px solid color-mix(in srgb, var(--job-accent) 40%, transparent);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    white-space: nowrap;
+  }
+  .job-row__body h2 {
+    font-family: var(--font-display, 'Clash Display', sans-serif);
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+  .job-row__summary { margin: 0; color: var(--text, #fafafa); font-size: 1rem; line-height: 1.55; max-width: 60ch; }
+  .job-row__detail { margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.5; }
+
+  .job-row__meta { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; }
+  .job-row__status {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .job-row__arrow { color: var(--job-accent); font-size: 1.1rem; transition: transform 0.25s ease; }
+  .job-row:hover .job-row__arrow { transform: translate(2px, -2px); }
+
+  .work-close { padding-top: clamp(3rem, 6vw, 5rem); }
+
+  @media (max-width: 720px) {
+    .job-ledger__caption { display: none; }
+    .job-row {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    .job-row__no { flex-direction: row; align-items: center; gap: 0.8rem; }
+    .job-row__meta { justify-content: flex-start; }
+    .job-row:hover { padding-left: 0.75rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .job-row, .job-row__arrow { transition: none; }
+  }
+</style>
