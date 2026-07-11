@@ -1,59 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeaderStudio from '../components/HeaderStudio.astro';
 import SkipLink from '../components/SkipLink.astro';
 import DotStamp from '../components/DotStamp.astro';
 import VisitorNotify from '../components/VisitorNotify.astro';
 import VersionStamp from '../components/VersionStamp.astro';
+import { getOffer } from '../data/offers';
 import { breadcrumbList, schemaGraph, PROVIDER_FULL, AREA_SERVED } from '../lib/schema';
+import ncpBefore from '../assets/work/ncp-before.jpeg';
+import ncpAfter from '../assets/work/ncp-after.jpeg';
 
+const offer = getOffer('website-foundation');
 const currentYear = new Date().getFullYear();
 
-// Typed job ledger (§27.2). Year-coded JOB YY-NN — never lifetime counts. Newest first.
-const jobs = [
-  {
-    no: '26-04',
-    type: 'Client work',
-    accent: '#D97706',
-    name: 'NCP Electrical',
-    summary: 'A Greater Sudbury electrical contractor moved from a placeholder "coming soon" page to a credible website with a clear call path.',
-    detail: 'Website strategy, design, development, brand refinement, and local Google groundwork.',
-    status: 'Live',
-    href: '/sudbury',
-  },
-  {
-    no: '26-03',
-    type: 'Product',
-    accent: '#8B5CF6',
-    name: 'TheraKeep',
-    summary: 'Practice management built for psychotherapists — SOAP notes, scheduling, billing, and client records in one place.',
-    detail: 'In-house product design and build. Offline-capable, custom-tailored.',
-    status: 'Coming soon',
-    href: '/therakeep',
-  },
-  {
-    no: '26-02',
-    type: 'Product',
-    accent: '#8B5CF6',
-    name: 'B·POS',
-    summary: 'A point-of-sale system built for food service — offline-first, runs on any device, bring your own processor.',
-    detail: 'In-house product design and build.',
-    status: 'Coming soon',
-    href: '/bpos',
-  },
-  {
-    no: '26-01',
-    type: 'Internal system',
-    accent: '#2563EB',
-    name: 'Studio CRM platform',
-    summary: 'The studio’s own lead, client, project, and invoice system — the same kind of operational tooling we build as Custom Business Systems.',
-    detail: 'Full-stack internal platform. In daily use.',
-    status: 'In use',
-    href: '/services/business-systems',
-  },
-];
-
-const description = 'A record of what Bertrand Brands has built — client websites in Greater Sudbury, in-house products (TheraKeep, B·POS), and the internal systems that run the studio.';
+const description = 'Recent client work by Bertrand Brands in Greater Sudbury — the NCP Electrical website build, shown in full with the work performed and no metrics we have not measured.';
 
 const schemaJson = schemaGraph(
   breadcrumbList([
@@ -62,7 +23,7 @@ const schemaJson = schemaGraph(
   ]),
   {
     '@type': 'CollectionPage',
-    name: 'Selected work and products by Bertrand Brands',
+    name: 'Selected client work by Bertrand Brands',
     url: 'https://bertrandbrands.ca/work',
     description,
     isPartOf: { '@type': 'WebSite', url: 'https://bertrandbrands.ca/' },
@@ -73,10 +34,10 @@ const schemaJson = schemaGraph(
 ---
 
 <BaseLayout
-  title="Work & Products | Bertrand Brands"
+  title="Work — NCP Electrical Case Study | Bertrand Brands"
   description={description}
   canonical="https://bertrandbrands.ca/work"
-  ogTitle="Work & Products — Bertrand Brands"
+  ogTitle="Recent Client Work — Bertrand Brands"
   ogDescription={description}
   schemaJson={schemaJson}
   bodyClass="studio-subpage work-body"
@@ -90,44 +51,73 @@ const schemaJson = schemaGraph(
     <section class="work-hero">
       <div class="studio-shell">
         <a href="/?skip" class="studio-back" data-astro-reload><span aria-hidden="true">←</span> Studio home</a>
-        <p class="studio-kicker">The record</p>
-        <h1>What we have actually built.</h1>
+        <p class="studio-kicker">Client work</p>
+        <h1>Recent work in Greater Sudbury.</h1>
         <p class="work-hero__lede">
-          Client websites, in-house products, and the internal systems that run the studio —
-          each logged as a job record. Year-coded, honest, and free of invented metrics.
+          We would rather show one real project done properly than pad a portfolio.
+          Here is the most recent client build, with the work we actually performed and
+          no results we have not measured.
         </p>
       </div>
     </section>
 
-    <section class="work-ledger-section" aria-label="Job ledger">
+    <section class="work-case" aria-label="Job record 26-04">
       <div class="studio-shell">
-        <div class="job-ledger">
-          <div class="job-ledger__caption" aria-hidden="true">
-            <span>Record</span>
-            <span>Type</span>
-            <span>Status</span>
+        <article class="local-case work-record">
+          <div class="work-record__stamp">
+            <DotStamp value="26-04" label="Job 26-04" class="work-record__no" />
+            <span>JOB 26-04</span>
           </div>
-          {jobs.map((job) => (
-            <a class="job-row" href={job.href} style={`--job-accent:${job.accent};`} aria-label={`${job.name} — job ${job.no}, ${job.type}`}>
-              <div class="job-row__no">
-                <DotStamp value={job.no} label={`Job ${job.no}`} class="job-row__stamp" />
-                <span class="job-row__no-text">JOB {job.no}</span>
-              </div>
-              <div class="job-row__body">
-                <div class="job-row__head">
-                  <span class="job-row__type">{job.type}</span>
-                  <h2>{job.name}</h2>
-                </div>
-                <p class="job-row__summary">{job.summary}</p>
-                <p class="job-row__detail">{job.detail}</p>
-              </div>
-              <div class="job-row__meta">
-                <span class="job-row__status">{job.status}</span>
-                <span class="job-row__arrow" aria-hidden="true">↗</span>
-              </div>
-            </a>
-          ))}
+          <header class="local-case__header">
+            <div>
+              <span>Client work / Greater Sudbury / Electrical contractor</span>
+              <h2>NCP Electrical</h2>
+            </div>
+            <p>Referred by relationship, then built into a credible public foundation — a placeholder “coming soon” page turned into a website that explains the work and gives customers an obvious way to call.</p>
+          </header>
+          <div class="local-case__images">
+            <figure>
+              <Image src={ncpBefore} alt="NCP Electrical's previous coming-soon web page before its Sudbury website rebuild." width={1152} height={720} format="webp" />
+              <figcaption>Before / placeholder presence</figcaption>
+            </figure>
+            <figure>
+              <Image src={ncpAfter} alt="The completed NCP Electrical website designed for a Greater Sudbury electrical contractor." width={1152} height={720} format="webp" />
+              <figcaption>After / completed foundation</figcaption>
+            </figure>
+          </div>
+          <div class="local-case__result">
+            <p><strong>Work performed</strong> Website strategy, design, development, brand refinement, Google groundwork, and a clearer customer path.</p>
+            <p><strong>What we do not claim</strong> Lead or revenue numbers that have not been measured yet.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-scope">
+      <div class="studio-shell">
+        <div class="catalog-section-heading">
+          <p class="studio-kicker">Engagement · Website Foundation</p>
+          <h2>What the build included.</h2>
         </div>
+        <section class="work-order">
+          <header class="work-order__header">
+            <div>
+              <span>Fixed scope</span>
+              <h2>A complete Website Foundation</h2>
+            </div>
+            <span class="work-order__status">By fixed quote</span>
+          </header>
+          <ol class="work-order__list">
+            {offer.outcomes.map((item, index) => (
+              <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
+            ))}
+          </ol>
+          <p class="offer-sheet__rail-note">
+            The same fixed-scope Website Foundation is the clear first step for most Greater Sudbury
+            businesses. <a href="/sudbury">See it framed for Sudbury businesses</a> or
+            <a href="/services/website-foundation"> read the full scope</a>.
+          </p>
+        </section>
       </div>
     </section>
 
@@ -172,119 +162,35 @@ const schemaJson = schemaGraph(
   }
   .work-hero__lede {
     margin-top: 1.4rem;
-    max-width: 52ch;
+    max-width: 54ch;
     color: var(--text-muted);
     font-size: clamp(1rem, 2.2vw, 1.18rem);
     line-height: 1.6;
   }
 
-  .work-ledger-section { padding: clamp(1rem, 3vw, 2rem) 0 clamp(4rem, 8vw, 7rem); }
+  .work-case { padding: clamp(1rem, 3vw, 2rem) 0 clamp(3rem, 6vw, 5rem); }
 
-  .job-ledger {
-    border-top: 1px solid var(--surface-line-strong, rgba(255, 255, 255, 0.16));
+  /* record number device above the case header */
+  .work-record { position: relative; }
+  .work-record__stamp {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
   }
-  .job-ledger__caption {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.4fr) minmax(0, 0.7fr);
-    gap: clamp(1rem, 3vw, 2.5rem);
-    padding: 0.75rem 0;
+  :global(.work-record__no) { height: 20px; }
+  .work-record__stamp span {
     font-size: 0.6875rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-subtle, #737373);
-    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-  }
-  .job-ledger__caption span:last-child { text-align: right; }
-
-  .job-row {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.4fr) minmax(0, 0.7fr);
-    gap: clamp(1rem, 3vw, 2.5rem);
-    align-items: start;
-    padding: clamp(1.6rem, 3vw, 2.4rem) 0;
-    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    text-decoration: none;
-    color: inherit;
-    position: relative;
-    transition: background 0.25s ease, padding-left 0.25s ease;
-  }
-  .job-row::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -1px;
-    bottom: -1px;
-    width: 2px;
-    background: var(--job-accent);
-    opacity: 0;
-    transition: opacity 0.25s ease;
-  }
-  .job-row:hover {
-    background: linear-gradient(90deg, color-mix(in srgb, var(--job-accent) 6%, transparent), transparent 60%);
-    padding-left: clamp(0.75rem, 2vw, 1.5rem);
-  }
-  .job-row:hover::before { opacity: 0.9; }
-  .job-row:focus-visible {
-    outline: 2px solid rgba(232, 240, 255, 0.86);
-    outline-offset: 4px;
-    border-radius: 6px;
   }
 
-  .job-row__no { display: flex; flex-direction: column; gap: 0.55rem; }
-  /* DotStamp is a child component — scoped rules don't reach it, so size it globally.
-     Numerals stay the record amber (DotStamp default); the type chip carries the per-type colour. */
-  :global(.job-row__stamp) { height: 16px; }
-  .job-row__no-text {
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-subtle, #737373);
-    font-family: var(--font-body, 'Geist', sans-serif);
-  }
+  .work-scope { padding: clamp(1rem, 3vw, 2rem) 0 clamp(4rem, 8vw, 7rem); }
+  .work-scope .offer-sheet__rail-note a { color: var(--accent, #d97706); text-decoration: none; }
+  .work-scope .offer-sheet__rail-note a:hover { text-decoration: underline; }
 
-  .job-row__head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
-  .job-row__type {
-    font-size: 0.625rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--job-accent);
-    border: 1px solid color-mix(in srgb, var(--job-accent) 40%, transparent);
-    border-radius: 999px;
-    padding: 0.2rem 0.6rem;
-    white-space: nowrap;
-  }
-  .job-row__body h2 {
-    font-family: var(--font-display, 'Clash Display', sans-serif);
-    font-size: clamp(1.35rem, 3vw, 1.8rem);
-    line-height: 1.1;
-    margin: 0;
-  }
-  .job-row__summary { margin: 0; color: var(--text, #fafafa); font-size: 1rem; line-height: 1.55; max-width: 60ch; }
-  .job-row__detail { margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.5; }
-
-  .job-row__meta { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; }
-  .job-row__status {
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-  .job-row__arrow { color: var(--job-accent); font-size: 1.1rem; transition: transform 0.25s ease; }
-  .job-row:hover .job-row__arrow { transform: translate(2px, -2px); }
-
-  .work-close { padding-top: clamp(3rem, 6vw, 5rem); }
-
-  @media (max-width: 720px) {
-    .job-ledger__caption { display: none; }
-    .job-row {
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-    }
-    .job-row__no { flex-direction: row; align-items: center; gap: 0.8rem; }
-    .job-row__meta { justify-content: flex-start; }
-    .job-row:hover { padding-left: 0.75rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .job-row, .job-row__arrow { transition: none; }
-  }
+  .work-close { padding-top: clamp(2rem, 5vw, 4rem); }
 </style>
