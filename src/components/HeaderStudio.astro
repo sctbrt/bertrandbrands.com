@@ -1,0 +1,177 @@
+---
+/**
+ * HeaderStudio — universal V16 studio header for all sub-pages.
+ * Reproduces the homepage header (index.astro) in its condensed/compact state:
+ * dot-matrix seal + wordmark + inline nav on desktop; on mobile the signal orb
+ * opens the full-screen numbered menu. Self-contained (own CSS + JS + V16Seal),
+ * dark-only.
+ *
+ * Why static (not the homepage's scroll-morph): the homepage header interpolates
+ * every property off a scroll-progress var (--p) AND flies its seal home from the
+ * cinematic intro (FLIP). That coupling stays on the homepage. Here --p is locked
+ * to 1 (the compact bar), which removes the condense scroll JS, the --hp scroll
+ * driver, and the overflow-anchor scroll-anchoring trap — only the menu open/close
+ * JS remains. The homepage keeps its own inline header; this matches its rest look.
+ *
+ * CSS/vars ported from homepage-v16.css (the .night colour scoping is dropped —
+ * dark-only everywhere — and the vars are namespaced --hdr-* so nothing leaks
+ * onto sub-page body text). No class names here collide with studio-system.css.
+ */
+import V16Seal from './V16Seal.astro';
+---
+
+<header class="hdr menu-ready" id="hdr">
+  <div class="hdr-plate"></div>
+  <div class="hdr-in">
+    <a class="sealw" href="/?skip" aria-label="Bertrand Brands — home" data-astro-reload>
+      <V16Seal class="hdr-seal" size="54px" />
+    </a>
+    <a class="wm" href="/?skip" data-astro-reload>Bertrand Brands</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/services">Services</a><a href="/?skip#work" data-astro-reload>Work</a><a href="/?skip#about" data-astro-reload>About</a>
+    </nav>
+    <button
+      class="menu-signal"
+      type="button"
+      aria-label="Open site navigation"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+    >
+      <span class="menu-node" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__panel" role="dialog" aria-label="Site navigation">
+    <div class="mobile-menu__top"><span class="mobile-menu__eyebrow">Site Signal</span></div>
+    <div class="mobile-menu__list">
+      <a href="/services"><span class="num">01</span><span>Services</span><span class="go">VIEW</span></a>
+      <a href="/?skip#work" data-astro-reload><span class="num">02</span><span>Work</span><span class="go">VIEW</span></a>
+      <a href="/?skip#about" data-astro-reload><span class="num">03</span><span>Who you're calling</span><span class="go">VIEW</span></a>
+      <a href="/?skip#process" data-astro-reload><span class="num">04</span><span>How it works</span><span class="go">VIEW</span></a>
+      <a href="/?skip#contact" data-astro-reload><span class="num">05</span><span>Contact</span><span class="go">OPEN</span></a>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  /* namespaced so nothing leaks onto sub-page text (studio-system.css defines none of these) */
+  :root {
+    --hdr-head: "aktiv-grotesk", sans-serif;
+    --hdr-mono: 'Geist', monospace;
+    --hdr-tri: linear-gradient(90deg, #E7A24A, #8C6BE6 52%, #3585EE);
+    --hdr-orbit: conic-gradient(from 250deg, rgba(231,162,74,.95), rgba(140,107,230,.95), rgba(53,133,238,.95), transparent 78%);
+    --hdr-fade: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    --hp: 1; /* compact: sits the menu panel just below the condensed bar */
+  }
+
+  /* --p locked to 1 = condensed bar. calc() kept from the homepage so positions match exactly.
+     position:fixed (not sticky like the homepage) so this reuses the fixed-header clearance
+     every sub-page already carries from the retired HeaderUniversal — no per-page padding edits.
+     Visually identical to the homepage's condensed bar; only flow-space handling differs. */
+  .hdr { --p: 1; --plate-gut: 44px; --plate-edge: max(var(--plate-gut), calc((100vw - 1120px) / 2 + var(--plate-gut))); position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
+  @media (max-width: 560px) { .hdr { --plate-gut: 16px; } }
+  .hdr-plate { position: absolute; z-index: 0; pointer-events: none;
+    top: calc(6px * (1 - var(--p))); bottom: calc(4px * (1 - var(--p)));
+    left: calc(var(--plate-edge) * (1 - var(--p))); right: calc(var(--plate-edge) * (1 - var(--p)));
+    border-radius: calc(28px * (1 - var(--p)));
+    background: rgba(16, 16, 20, calc(.3 + .36 * var(--p)));
+    backdrop-filter: blur(22px) saturate(120%); -webkit-backdrop-filter: blur(22px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, calc(.1 - .04 * var(--p)));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 24px 60px -34px rgba(0,0,0,calc(.8 * (1 - var(--p)))); }
+  .hdr::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--hdr-tri);
+    pointer-events: none; z-index: 1; opacity: calc(.55 * var(--p)); -webkit-mask-image: var(--hdr-fade); mask-image: var(--hdr-fade); }
+
+  .hdr-in { --gut: 44px; --wmx: 90px; position: relative; max-width: 1080px; margin: 0 auto; height: calc(150px - 88px * var(--p)); }
+  @media (max-width: 560px) { .hdr-in { --gut: 20px; --wmx: 64px; } }
+  @media (max-width: 720px) { .hdr-in { height: calc(124px - 62px * var(--p)); } }
+
+  .sealw { position: absolute; left: calc(50% - (50% - var(--gut)) * var(--p)); top: calc(18px - 14px * var(--p));
+    transform: translateX(calc(-50% * (1 - var(--p)))) scale(calc(1 - .38 * var(--p))); transform-origin: left center;
+    text-decoration: none; line-height: 0; }
+  .hdr-seal { --v16-dot-glow: 0; }
+  .wm { position: absolute; left: calc(50% - (50% - var(--wmx)) * var(--p)); top: calc(84px - 63px * var(--p));
+    transform: translateX(calc(-50% * (1 - var(--p)))) scale(calc(1 - .12 * var(--p))); transform-origin: left center;
+    font-family: var(--hdr-head); font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap;
+    text-decoration: none; color: #F4F8FF; text-shadow: 0 0 4px rgba(232,240,255,.5), 0 0 12px rgba(200,222,255,.38); }
+  .nav { position: absolute; left: calc(50% + (50% - var(--gut)) * var(--p)); top: calc(112px - 91px * var(--p));
+    transform: translateX(calc(-50% - 50% * var(--p))); display: flex; align-items: center; gap: 20px; font-size: 14px; line-height: 20px; }
+  .nav a { color: #9a958c; text-decoration: none; transition: color .2s ease; }
+  .nav a:hover { color: #F4F1EA; }
+  @media (max-width: 720px) { .nav a { display: none; } }
+
+  .menu-signal { position: absolute; right: var(--gut); top: calc(16px - 10px * var(--p)); display: none; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%;
+    background: rgba(16,16,20,.62); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 16px 34px -22px rgba(0,0,0,.9); backdrop-filter: blur(18px) saturate(120%); -webkit-backdrop-filter: blur(18px) saturate(120%);
+    cursor: pointer; color: inherit; overflow: hidden; z-index: 3; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-4px) scale(.82);
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease, opacity .28s ease, transform .28s cubic-bezier(.33,1,.68,1), visibility .28s ease; }
+  .menu-signal::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1px solid rgba(232,240,255,.18); box-shadow: 0 0 15px rgba(140,110,230,.22); }
+  .menu-signal::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--hdr-orbit);
+    -webkit-mask: radial-gradient(circle, transparent 61%, #000 64%, #000 67%, transparent 70%); mask: radial-gradient(circle, transparent 61%, #000 64%, #000 67%, transparent 70%);
+    opacity: .72; transition: transform .45s ease, opacity .25s ease; }
+  .menu-signal:focus-visible { outline: 2px solid rgba(232,240,255,.86); outline-offset: 4px; }
+  .menu-node { position: relative; z-index: 2; width: 8px; height: 8px; border-radius: 50%; background: #F4F8FF; box-shadow: 0 0 9px rgba(232,240,255,.82), 0 0 18px rgba(140,107,230,.42); }
+  .menu-signal[aria-expanded="true"] { background: rgba(24,24,30,.78); border-color: rgba(232,240,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 28px rgba(140,107,230,.2); }
+  .menu-signal[aria-expanded="true"]::after { transform: rotate(138deg); opacity: 1; }
+  .menu-signal[aria-expanded="true"] .menu-node { animation: signalPulse 1.4s ease-in-out infinite; }
+  .hdr.menu-ready .menu-signal, body.menu-open .menu-signal { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+  @keyframes signalPulse { 0%, 100% { filter: drop-shadow(0 0 6px rgba(140,107,230,.45)); transform: scale(1); } 50% { filter: drop-shadow(0 0 12px rgba(232,240,255,.72)); transform: scale(1.04); } }
+  /* on mobile the signal orb is the primary nav (inline links hidden) */
+  @media (max-width: 720px) { .menu-signal { display: grid; } }
+
+  .mobile-menu { position: fixed; inset: 0; z-index: 49; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility .28s; }
+  .mobile-menu::before { content: ""; position: absolute; inset: 0; background: rgba(5,5,8,.52); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .mobile-menu__panel { position: absolute; top: calc(154px - 80px * var(--hp, 0)); left: 44px; right: 44px; border-radius: 18px; padding: 18px; background: rgba(14,14,18,.82); border: 1px solid rgba(255,255,255,.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 30px 80px -34px rgba(0,0,0,.9); backdrop-filter: blur(24px) saturate(120%); -webkit-backdrop-filter: blur(24px) saturate(120%);
+    transform-origin: top right; transform: translateY(-12px) scale(.96); opacity: 0; transition: transform .3s cubic-bezier(.33,1,.68,1), opacity .22s ease; overflow: hidden; }
+  @media (max-width: 720px) { .mobile-menu__panel { top: calc(128px - 54px * var(--hp, 0)); } }
+  @media (max-width: 560px) { .mobile-menu__panel { left: 16px; right: 16px; } }
+  .mobile-menu__panel::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 1px; background: var(--hdr-tri); opacity: .72; }
+  .mobile-menu__top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .mobile-menu__eyebrow { font-family: var(--hdr-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8f8a80; }
+  .mobile-menu__top::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, rgba(232,240,255,.26), transparent); }
+  .mobile-menu__list { position: relative; display: grid; gap: 2px; margin-top: 6px; }
+  .mobile-menu__list::before { content: ""; position: absolute; left: 14px; top: 18px; bottom: 18px; width: 1px; background: linear-gradient(180deg, #E7A24A, #8C6BE6 52%, #3585EE); opacity: .44; }
+  .mobile-menu a { position: relative; display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 13px 0 13px 34px; color: #F4F1EA; text-decoration: none; font-family: var(--hdr-head); font-size: 18px; letter-spacing: -.01em; }
+  .mobile-menu a::before { content: ""; position: absolute; left: 9px; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: #111319; border: 1px solid rgba(232,240,255,.22); transform: translateY(-50%); box-shadow: 0 0 0 4px rgba(14,14,18,.86); }
+  .mobile-menu a:nth-child(1)::before { background: #E7A24A; }
+  .mobile-menu a:nth-child(2)::before { background: #C287A8; }
+  .mobile-menu a:nth-child(3)::before { background: #8C6BE6; }
+  .mobile-menu a:nth-child(4)::before { background: #5E78EA; }
+  .mobile-menu a:nth-child(5)::before { background: #3585EE; }
+  .mobile-menu .num { font-family: var(--hdr-mono); font-size: 11px; letter-spacing: .04em; color: #8f8a80; }
+  .mobile-menu .go { font-family: var(--hdr-mono); font-size: 12px; color: #8f8a80; }
+  body.menu-open { overflow: hidden; }
+  body.menu-open .mobile-menu { opacity: 1; visibility: visible; pointer-events: auto; }
+  body.menu-open .mobile-menu__panel { opacity: 1; transform: translateY(0) scale(1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-signal[aria-expanded="true"] .menu-node { animation: none; }
+    .mobile-menu, .mobile-menu__panel { transition: none; }
+  }
+</style>
+
+<script is:inline data-astro-rerun>
+  (function () {
+    var menuButton = document.querySelector('.menu-signal');
+    var mobileMenu = document.getElementById('mobileMenu');
+    if (!menuButton || !mobileMenu) return;
+    var menuLinks = [].slice.call(mobileMenu.querySelectorAll('a'));
+    function setMenu(open) {
+      document.body.classList.toggle('menu-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close site navigation' : 'Open site navigation');
+      mobileMenu.setAttribute('aria-hidden', String(!open));
+    }
+    menuButton.addEventListener('click', function () {
+      setMenu(!document.body.classList.contains('menu-open'));
+    });
+    menuLinks.forEach(function (link) {
+      link.addEventListener('click', function () { setMenu(false); });
+    });
+    mobileMenu.addEventListener('click', function (e) {
+      if (e.target === mobileMenu) setMenu(false);
+    });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  })();
+</script>

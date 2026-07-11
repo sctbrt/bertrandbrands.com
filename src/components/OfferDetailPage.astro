@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeaderUniversal from './HeaderUniversal.astro';
+import HeaderStudio from './HeaderStudio.astro';
 import InlineIntakeForm from './InlineIntakeForm.astro';
 import SkipLink from './SkipLink.astro';
 import StickyMobileCTA from './StickyMobileCTA.astro';
@@ -94,7 +94,7 @@ const schemaJson = schemaGraph(
   bodyClass={`studio-subpage offer-body offer-body--${offer.id}`}
 >
   <SkipLink />
-  <HeaderUniversal />
+  <HeaderStudio />
 
   <main class="offer-sheet" id="main-content" style={`--catalog-accent:${offer.accent};--catalog-rgb:${offer.accentRgb};`}>
     <div class="material-light material-light--one" aria-hidden="true"></div>
