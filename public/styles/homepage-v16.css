@@ -137,7 +137,7 @@
   h1{font-family:var(--head);font-weight:700;font-size:clamp(31px,8.4vw,56px);line-height:1.04;letter-spacing:-.025em}
   .night h1{color:#F3F1EB}
   h1 .hi{background:linear-gradient(96deg,#E3A048,#AC80DC 52%,#5E86D6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .lede{font-family:var(--body);font-size:clamp(17px,4.4vw,20px);line-height:1.5;max-width:46ch;margin-top:22px}
+  .lede{font-family:var(--body);font-size:clamp(15.5px,3.4vw,17px);line-height:1.55;max-width:48ch;margin-top:22px}
   .night .lede{color:#b9b4aa}
   .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
   @media(max-width:820px){.cta{justify-content:center}.heromark{margin:0 auto}}
@@ -218,7 +218,7 @@
   .band-in{max-width:1080px;margin:0 auto}
   .jobstamp{font-family:var(--mono);font-size:12px;letter-spacing:.02em;opacity:.55}
   .band h2{font-family:var(--head);font-weight:700;font-size:34px;letter-spacing:-.02em;margin-top:10px}
-  .band p{font-family:var(--body);font-size:19px;line-height:1.55;max-width:56ch;margin-top:14px;opacity:.82}
+  .band p{font-family:var(--body);font-size:16px;line-height:1.6;max-width:60ch;margin-top:14px;opacity:.82}
   .svc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:26px}
   @media(max-width:720px){.svc{grid-template-columns:1fr}}
   .svc .c{border:1px solid rgba(128,128,128,.18);border-radius:12px;padding:22px}
@@ -241,7 +241,7 @@
   @media(max-width:820px){.proof-grid{grid-template-columns:1fr;gap:28px}}
   /* .band .X beats the generic `.band h2` (0-1-1), which was silently flattening this to 34px */
   .band .proof-copy h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,6vw,40px);letter-spacing:-.02em}
-  .lede2{font-family:var(--body);font-size:19px;line-height:1.5;opacity:.82;margin-top:16px;max-width:44ch}
+  .lede2{font-family:var(--body);font-size:16px;line-height:1.6;opacity:.82;margin-top:16px;max-width:48ch}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
   .chips span{font-family:var(--mono);font-size:11px;letter-spacing:.02em;padding:6px 11px;border:1px solid rgba(128,128,128,.28);border-radius:20px;opacity:.82}
   .outcome{position:relative;font-family:var(--body);font-style:italic;font-size:15px;opacity:.62;margin-top:22px;max-width:46ch;padding-left:16px}
@@ -251,7 +251,7 @@
   .plate img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
   .night .plate img{filter:saturate(.94) brightness(.97)}
   .plate figcaption{position:absolute;left:0;bottom:0;right:0;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#e8e8ee;background:linear-gradient(transparent,rgba(0,0,0,.72))}
-  .sec-intro{font-family:var(--body);font-size:18px;line-height:1.5;opacity:.72;margin-top:12px;max-width:54ch}
+  .sec-intro{font-family:var(--body);font-size:16px;line-height:1.55;opacity:.72;margin-top:12px;max-width:56ch}
   .doors{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:30px}
   @media(max-width:720px){.doors{grid-template-columns:1fr}}
   /* doors are REAL LINKS into /services/* — the primary conversion path must be crawlable
