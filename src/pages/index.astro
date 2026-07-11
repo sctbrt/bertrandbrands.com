@@ -159,8 +159,8 @@ const schemaJson = schemaGraph(
   <header class="hdr" id="hdr">
     <div class="hdr-plate"></div>
     <div class="hdr-in rise" style="--rd:380ms">
-      <div class="sealw"><div class="lseal" id="navSeal" style="width:54px;height:54px"></div></div>
-      <span class="wm">Bertrand Brands</span>
+      <a class="sealw" href="/?skip" aria-label="Bertrand Brands — home" data-astro-reload><div class="lseal" id="navSeal" style="width:54px;height:54px"></div></a>
+      <a class="wm" href="/?skip" data-astro-reload>Bertrand Brands</a>
       <nav class="nav" aria-label="Primary">
         <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a>
       </nav>
@@ -486,6 +486,21 @@ const schemaJson = schemaGraph(
     }
     addEventListener('scroll',condense,{passive:true});
     condense();
+
+    // Home mark: seal + wordmark are <a href="/?skip"> (real home nav on sub-pages, and the
+    // no-JS fallback). But on the homepage itself the destination IS this page, so a full reload
+    // would white-flash and re-fire the ~2s seal boot. When already home, smooth-scroll to top
+    // instead. The href stays as the fallback.
+    [document.querySelector('.sealw'),document.querySelector('.wm')].forEach(el=>{
+      if(!el)return;
+      el.addEventListener('click',e=>{
+        if(location.pathname==='/'){
+          e.preventDefault();
+          setMenu(false);
+          window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});
+        }
+      });
+    });
 
     // ClientRouter belt: Astro's router skips inline scripts it has already run, so a
     // client-side swap BACK to this page would leave the seal empty and the menu dead.

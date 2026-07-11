@@ -50,12 +50,16 @@
   .hdr-in{--gut:44px;--wmx:90px;position:relative;max-width:1080px;margin:0 auto;height:calc(150px - 88px * var(--p))}
   @media(max-width:560px){.hdr-in{--gut:20px;--wmx:64px}}
   @media(max-width:720px){.hdr-in{height:calc(124px - 62px * var(--p))}}
-  /* the mark never leaves: it travels from centre to left and the lockup gathers around it */
+  /* the mark never leaves: it travels from centre to left and the lockup gathers around it.
+     both .sealw and .wm are home links (→ /?skip) — text-decoration/line-height keep the
+     anchor visually identical to the old div/span; the intro FLIP still targets #navSeal inside. */
   .sealw{position:absolute;left:calc(50% - (50% - var(--gut)) * var(--p));top:calc(18px - 14px * var(--p));
-    transform:translateX(calc(-50% * (1 - var(--p)))) scale(calc(1 - .38 * var(--p)));transform-origin:left center}
+    transform:translateX(calc(-50% * (1 - var(--p)))) scale(calc(1 - .38 * var(--p)));transform-origin:left center;
+    line-height:0;text-decoration:none;cursor:pointer}
   .wm{position:absolute;left:calc(50% - (50% - var(--wmx)) * var(--p));top:calc(84px - 63px * var(--p));
     transform:translateX(calc(-50% * (1 - var(--p)))) scale(calc(1 - .12 * var(--p)));transform-origin:left center;
-    font-family:var(--head);font-weight:400;font-size:16px;line-height:20px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+    font-family:var(--head);font-weight:400;font-size:16px;line-height:20px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
+    text-decoration:none;cursor:pointer}
   .nav{position:absolute;left:calc(50% + (50% - var(--gut)) * var(--p));top:calc(112px - 91px * var(--p));
     transform:translateX(calc(-50% - 50% * var(--p)));display:flex;align-items:center;gap:20px;font-size:14px;line-height:20px}
 
@@ -65,6 +69,14 @@
   /* the wordmark stays lit the whole way — engrave was the paper-mode counterpart, retired with day */
   .night .nav a{color:#9a958c}.nav a{text-decoration:none}
   @media(max-width:720px){.nav a{display:none}}
+  /* seal + wordmark are home links: house-style focus ring + subtle hover (matches the rest of the
+     header, which all define this outline), and a guard so a stray tap during the intro leave-window
+     — when the overlay is pointer-events:none but the mark is converging — can't fire a full reload. */
+  .sealw:focus-visible,.wm:focus-visible,.nav a:focus-visible{outline:2px solid rgba(232,240,255,.86);outline-offset:4px;border-radius:6px}
+  .sealw:hover{filter:brightness(1.12)}
+  .night .wm:hover{color:#fff}
+  .night .nav a:hover{color:#F4F1EA}
+  html.intro-run .sealw,html.intro-run .wm,html.intro-leave .sealw,html.intro-leave .wm{pointer-events:none}
   .menu-signal{position:absolute;right:var(--gut);top:calc(16px - 10px * var(--p));display:none;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.12);border-radius:50%;
     background:rgba(16,16,20,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 34px -22px rgba(0,0,0,.9);backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);
     cursor:pointer;color:inherit;overflow:hidden;z-index:3;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px) scale(.82);
