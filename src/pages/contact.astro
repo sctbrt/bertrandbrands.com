@@ -1,0 +1,212 @@
+---
+/**
+ * Northern Web Studio — Contact.
+ *
+ * The only ask on the site. Two ways to reach a person: the phone (preferred by most
+ * of this audience) and a short form. Six fields, one of them optional.
+ *
+ * Submits inline rather than redirecting to /thanks — /thanks is a Bertrand-branded
+ * confirmation page, and bouncing an NWS visitor onto it would leak the parent brand
+ * at the exact moment they've committed.
+ */
+import NwsLayout from '../layouts/NwsLayout.astro';
+import { northernWebStudio as brand } from '../config/brands';
+import { NWS_PROVIDER_FULL, AREA_SERVED, breadcrumbList, schemaGraph } from '../lib/schema';
+
+const schema = schemaGraph(
+  breadcrumbList([
+    { name: 'Home', url: brand.origin },
+    { name: 'Contact', url: `${brand.origin}/contact` },
+  ]),
+  { ...NWS_PROVIDER_FULL, areaServed: AREA_SERVED }
+);
+---
+
+<NwsLayout
+  title="Get a Quote — Sudbury website design | Northern Web Studio"
+  description="Tell me about your business and get a fixed quote and a timeline — not a sales pitch. Or call (705) 413-3705."
+  path="/contact"
+  schemaJson={schema}
+>
+  <section class="nws-hero">
+    <div class="nws-shell">
+      <p class="nws-kicker">Start here</p>
+      <h1 class="nws-h1">Let's talk about your <em>website</em>.</h1>
+      <p class="nws-lede">
+        The fastest way is to call. If it's easier to write it down, send a few lines and I'll come back to you with a
+        fixed quote and a timeline.
+      </p>
+      <a class="nws-phone" href={brand.phoneHref}>{brand.phone}</a>
+    </div>
+  </section>
+
+  <section class="nws-band nws-band--tint">
+    <div class="nws-shell">
+      <p class="nws-kicker">Or send a few lines</p>
+      <h2 class="nws-h2">Tell me about the business.</h2>
+
+      <form class="nws-form" id="nwsForm" novalidate>
+        <div class="nws-field">
+          <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="f-name" name="name" required autocomplete="name" />
+        </div>
+
+        <div class="nws-field">
+          <label for="f-business">Business name</label>
+          <input type="text" id="f-business" name="business" autocomplete="organization" />
+        </div>
+
+        <div class="nws-field">
+          <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="f-email" name="email" required autocomplete="email" />
+        </div>
+
+        <div class="nws-field">
+          <label for="f-phone">Phone</label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" />
+          <span class="nws-field__hint">If you'd rather I call you.</span>
+        </div>
+
+        <div class="nws-field">
+          <label for="f-need">What do you need?</label>
+          <select id="f-need" name="need">
+            <option value="website-foundation">A new website</option>
+            <option value="website-care">Looking after a website I already have</option>
+            <option value="not-sure">Not sure yet</option>
+          </select>
+        </div>
+
+        <div class="nws-field">
+          <label for="f-details">Tell me about it <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="f-details" name="details" required placeholder="What does the business do, and what's wrong with the website you've got (or don't have)?"></textarea>
+        </div>
+
+        <input type="text" name="_gotcha" class="nws-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div>
+          <button type="submit" class="nws-btn nws-btn--amber" id="nwsSubmit">Send it</button>
+          <p class="nws-form__status" id="nwsStatus" role="status" aria-live="polite" style="margin-top:12px"></p>
+        </div>
+      </form>
+
+      <div class="nws-success" id="nwsSuccess" hidden>
+        <h3 class="nws-h3">Got it.</h3>
+        <p class="nws-sub" style="margin-top:10px">
+          I'll come back to you within one business day. If it's urgent, call
+          <a href={brand.phoneHref} style="color:var(--nws-pine);font-weight:600">{brand.phone}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('nwsForm');
+      var status = document.getElementById('nwsStatus');
+      var submit = document.getElementById('nwsSubmit');
+      var success = document.getElementById('nwsSuccess');
+      if (!form) return;
+
+      var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function fail(field, message) {
+        var wrap = field.closest('.nws-field');
+        wrap.classList.add('nws-field--invalid');
+        if (!wrap.querySelector('.nws-field__error')) {
+          var e = document.createElement('span');
+          e.className = 'nws-field__error';
+          e.textContent = message;
+          wrap.appendChild(e);
+        }
+      }
+
+      function clearErrors() {
+        form.querySelectorAll('.nws-field--invalid').forEach(function (w) {
+          w.classList.remove('nws-field--invalid');
+          var e = w.querySelector('.nws-field__error');
+          if (e) e.remove();
+        });
+        status.textContent = '';
+        status.removeAttribute('data-state');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearErrors();
+
+        var name = form.name.value.trim();
+        var email = form.email.value.trim();
+        var details = form.details.value.trim();
+        var ok = true;
+
+        if (!name) { fail(form.name, 'Please tell me your name.'); ok = false; }
+        if (!EMAIL.test(email)) { fail(form.email, 'That email address does not look right.'); ok = false; }
+        if (!details) { fail(form.details, 'A sentence or two is plenty.'); ok = false; }
+        if (!ok) {
+          form.querySelector('.nws-field--invalid input, .nws-field--invalid textarea').focus();
+          return;
+        }
+
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+
+        var need = form.need.value;
+        var source = need === 'website-care' ? 'nws-care' : 'nws-intake';
+
+        var body = new FormData();
+        body.append('name', name);
+        body.append('business', form.business.value.trim());
+        body.append('email', email);
+        body.append('phone', form.phone.value.trim());
+        body.append('need', need);
+        body.append('details', details);
+        body.append('_gotcha', form._gotcha.value);
+        body.append('_subject', 'New Northern Web Studio enquiry — ' + (form.business.value.trim() || name));
+        body.append('source', source);
+        body.append('entry_type', 'NWS_ENQUIRY');
+
+        fetch('https://formspree.io/f/xnjjgoay', {
+          method: 'POST',
+          body: body,
+          headers: { Accept: 'application/json' },
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('Formspree ' + res.status);
+
+            // Fire-and-forget the Pushover ping. Never block the confirmation on it —
+            // a failed notification must not look like a failed enquiry to the customer.
+            try {
+              fetch('/api/notify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  type: 'intake',
+                  source: source,
+                  name: name,
+                  email: email,
+                  phone: form.phone.value.trim(),
+                  business: form.business.value.trim(),
+                  service: need,
+                  details: details,
+                }),
+                keepalive: true,
+              }).catch(function () {});
+            } catch (err) {}
+
+            if (window.bbConvert) window.bbConvert('nws_enquiry', source);
+
+            form.hidden = true;
+            success.hidden = false;
+            success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          })
+          .catch(function () {
+            submit.disabled = false;
+            submit.textContent = 'Send it';
+            status.setAttribute('data-state', 'error');
+            status.textContent =
+              'That did not send. Please call ' + '(705) 413-3705' + ' — or email hello@northernwebstudio.ca.';
+          });
+      });
+    })();
+  </script>
+</NwsLayout>

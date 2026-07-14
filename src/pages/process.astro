@@ -1,0 +1,91 @@
+---
+/**
+ * Northern Web Studio — Process.
+ * The five steps, expanded. Its job is to remove the fear of an open-ended project.
+ */
+import NwsLayout from '../layouts/NwsLayout.astro';
+import { nwsProcess } from '../data/nws-offers';
+import { northernWebStudio as brand } from '../config/brands';
+import { breadcrumbList, schemaGraph } from '../lib/schema';
+
+const schema = schemaGraph(
+  breadcrumbList([
+    { name: 'Home', url: brand.origin },
+    { name: 'Process', url: `${brand.origin}/process` },
+  ]),
+  {
+    '@type': 'HowTo',
+    name: 'How a Northern Web Studio website gets built',
+    step: nwsProcess.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.name,
+      text: s.long,
+    })),
+  }
+);
+---
+
+<NwsLayout
+  title="How It Works — five steps, no surprises | Northern Web Studio"
+  description="How a website gets built: a fifteen-minute call, a fixed quote in writing, a design you approve before anything is built, then launch. No hourly billing, no scope creep."
+  path="/process"
+  schemaJson={schema}
+>
+  <section class="nws-hero">
+    <div class="nws-shell">
+      <p class="nws-kicker">How it works</p>
+      <h1 class="nws-h1">Five steps. <em>No surprises.</em></h1>
+      <p class="nws-lede">
+        Most people who call have been burned before — by a project that never ended, a bill that kept growing, or a
+        designer who stopped answering. Here is exactly how this goes.
+      </p>
+    </div>
+  </section>
+
+  <section class="nws-band nws-band--tint">
+    <div class="nws-shell">
+      {nwsProcess.map((step, i) => (
+        <div style={i > 0 ? 'margin-top:52px' : ''}>
+          <p class="nws-kicker">{step.n}</p>
+          <h2 class="nws-h2">{step.name}</h2>
+          <p class="nws-sub">{step.long}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="nws-band">
+    <div class="nws-shell">
+      <p class="nws-kicker">Common questions</p>
+      <h2 class="nws-h2">The things people actually ask.</h2>
+
+      <div class="nws-offers" style="grid-template-columns:1fr">
+        <div class="nws-card">
+          <ul class="nws-checklist">
+            <li><strong>What does it cost?</strong> A fixed quote, given after a short call, once I know what the site
+              has to do. It doesn't change unless you ask for something new — and then I tell you before I do it.</li>
+            <li><strong>How long does it take?</strong> Three to four weeks from go-ahead, provided I can get photos and
+              answers from you when I need them.</li>
+            <li><strong>Do I have to write the copy?</strong> No. Writing the words is part of the job.</li>
+            <li><strong>Who owns the website?</strong> You do. Whether or not you take Website Care afterwards.</li>
+            <li><strong>Do you do SEO, ads, logos, social media?</strong> No. I build websites. If you need those, I'll
+              tell you honestly rather than sell you something I'm not.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nws-close">
+    <div class="nws-shell">
+      <p class="nws-kicker">Start here</p>
+      <h2 class="nws-h2">Step one is a phone call.</h2>
+      <p class="nws-sub">Fifteen minutes. No pitch. If I'm not the right fit, I'll say so on the call.</p>
+      <div class="nws-cta-row">
+        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
+        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
+      </div>
+    </div>
+  </section>
+</NwsLayout>

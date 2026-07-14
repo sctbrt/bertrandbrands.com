@@ -1,20 +1,24 @@
 ---
 /**
- * TradeLanderPage — shared template for the Phase 5 trade-specific demand landers
- * (/websites-for-{trade}-sudbury). Modeled on sudbury.astro. Buyer-language SEO is
- * intentional here (§23 demand-capture exemption). The offer is always the Website
- * Foundation; only the trade-facing copy varies (see src/data/trades.ts).
+ * TradeLanderPage — the trade-specific demand landers (/websites-for-{trade}-sudbury).
+ *
+ * V17: rebuilt onto the Northern Web Studio shell. These pages are NWS's answer to a
+ * competitor with a decade of per-town SEO pages, so they belong to the brand that
+ * actually sells websites — not to the parent.
+ *
+ * Buyer-language SEO is intentional here (§23 demand-capture exemption). The offer is
+ * always the Website Foundation; only the trade-facing copy varies (src/data/trades.ts).
+ *
+ * Honesty guardrail: NCP Electrical is an ELECTRICAL contractor. On the non-electrician
+ * pages the proof is framed as a fellow Greater Sudbury trade — never as a result for
+ * that trade. Do not let a copy edit blur this.
  */
 import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HeaderStudio from './HeaderStudio.astro';
-import SkipLink from './SkipLink.astro';
-import StickyMobileCTA from './StickyMobileCTA.astro';
-import VisitorNotify from './VisitorNotify.astro';
-import VersionStamp from './VersionStamp.astro';
-import { getOffer } from '../data/offers';
+import NwsLayout from '../layouts/NwsLayout.astro';
+import { websiteFoundation as offer, nwsProcess } from '../data/nws-offers';
+import { northernWebStudio as brand } from '../config/brands';
 import type { TradeLander } from '../data/trades';
-import { breadcrumbList, schemaGraph, PROVIDER_FULL, AREA_SERVED } from '../lib/schema';
+import { breadcrumbList, schemaGraph, NWS_PROVIDER_FULL, AREA_SERVED } from '../lib/schema';
 import ncpBefore from '../assets/work/ncp-before.jpeg';
 import ncpAfter from '../assets/work/ncp-after.jpeg';
 
@@ -23,13 +27,12 @@ interface Props {
 }
 
 const { trade } = Astro.props;
-const offer = getOffer('website-foundation');
-const currentYear = new Date().getFullYear();
-const url = `https://bertrandbrands.ca/${trade.slug}`;
+const path = `/${trade.slug}`;
+const url = `${brand.origin}${path}`;
 
 const schemaJson = schemaGraph(
   breadcrumbList([
-    { name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' },
+    { name: brand.name, url: brand.origin },
     { name: `Websites for ${trade.tradeCap}`, url },
   ]),
   {
@@ -37,169 +40,108 @@ const schemaJson = schemaGraph(
     name: `Website design for Sudbury ${trade.trade}`,
     url,
     description: trade.metaDescription,
-    provider: PROVIDER_FULL,
+    provider: { ...NWS_PROVIDER_FULL },
     areaServed: AREA_SERVED,
     serviceType: `Website design for ${trade.trade} in Greater Sudbury`,
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-    },
+    // No price / priceCurrency — conversation-first (§1.4).
+    offers: { '@type': 'Offer', availability: 'https://schema.org/InStock' },
   },
 );
 ---
 
-<BaseLayout
+<NwsLayout
   title={trade.title}
   description={trade.metaDescription}
-  canonical={url}
+  path={path}
   ogTitle={trade.ogTitle}
   ogDescription={trade.ogDescription}
   schemaJson={schemaJson}
-  bodyClass="studio-subpage local-landing"
 >
-  <SkipLink />
-  <HeaderStudio />
-
-  <main id="main-content">
-    <section class="local-hero">
-      <div class="material-light material-light--one" aria-hidden="true"></div>
-      <div class="studio-shell local-hero__grid">
-        <div>
-          <p class="studio-kicker">{trade.kicker}</p>
-          <h1>{trade.headline}</h1>
-        </div>
-        <div class="local-hero__offer">
-          <p>{trade.heroSummary}</p>
-          <dl>
-            <div><dt>Investment</dt><dd>By fixed quote</dd></div>
-            <div><dt>Working timeline</dt><dd>{offer.timeline}</dd></div>
-          </dl>
-          <div class="offer-sheet__actions">
-            <a href={offer.intakeHref} class="studio-action studio-action--primary">Request the Website Foundation</a>
-            <a href="tel:+17054133705" class="studio-action">Call (705) 413-3705</a>
-          </div>
-        </div>
+  <section class="nws-hero">
+    <div class="nws-shell">
+      <p class="nws-kicker">{trade.kicker}</p>
+      <h1 class="nws-h1">{trade.headline}</h1>
+      <p class="nws-lede">{trade.heroSummary}</p>
+      <div class="nws-cta-row">
+        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
+        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
       </div>
-    </section>
-
-    <section class="local-proof">
-      <div class="studio-shell">
-        <div class="catalog-section-heading">
-          <p class="studio-kicker">Recent work in Greater Sudbury</p>
-          <h2>{trade.proofHeading}</h2>
-        </div>
-
-        <article class="local-case">
-          <header class="local-case__header">
-            <div>
-              <span>Client work / Greater Sudbury</span>
-              <h3>NCP Electrical</h3>
-            </div>
-            <p>{trade.proofFraming}</p>
-          </header>
-          <div class="local-case__images">
-            <figure>
-              <Image src={ncpBefore} alt="A Sudbury trades contractor's previous placeholder web page before its website rebuild." width={1152} height={720} format="webp" />
-              <figcaption>Before / placeholder presence</figcaption>
-            </figure>
-            <figure>
-              <Image src={ncpAfter} alt="The completed website Bertrand Brands built for a Greater Sudbury trades contractor." width={1152} height={720} format="webp" />
-              <figcaption>After / completed foundation</figcaption>
-            </figure>
-          </div>
-          <div class="local-case__result">
-            <p><strong>Work performed</strong> Website strategy, design, development, brand refinement, Google groundwork, and a clearer customer path.</p>
-            <p><strong>What we do not claim</strong> Lead or revenue numbers that have not been measured yet.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="local-scope">
-      <div class="studio-shell offer-sheet__body-grid">
-        <aside class="offer-sheet__rail">
-          <p class="studio-kicker">Website Foundation</p>
-          <ul>
-            {offer.bestFor.map((item) => <li>{item}</li>)}
-          </ul>
-        </aside>
-        <div class="offer-sheet__content">
-          <section class="work-order">
-            <header class="work-order__header">
-              <div>
-                <span>Local search</span>
-                <h2>Why Sudbury {trade.trade} call us</h2>
-              </div>
-              <span class="work-order__status">Referral-ready</span>
-            </header>
-            <ol class="work-order__list">
-              {trade.whyCall.map((item, index) => (
-                <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
-              ))}
-            </ol>
-            <p class="offer-sheet__rail-note">
-              Based in Greater Sudbury and useful for {trade.trade} in New Sudbury, South End,
-              Lively, Chelmsford, Hanmer, Val Caron, and nearby Northern Ontario communities.
-            </p>
-          </section>
-
-          <section class="work-order">
-            <header class="work-order__header">
-              <div>
-                <span>Fixed scope</span>
-                <h2>What the Website Foundation produces</h2>
-              </div>
-              <span class="work-order__status">No hourly billing</span>
-            </header>
-            <ol class="work-order__list">
-              {offer.outcomes.map((item, index) => (
-                <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
-              ))}
-            </ol>
-          </section>
-
-          <section class="work-order">
-            <header class="work-order__header">
-              <div>
-                <span>Working path</span>
-                <h2>Four documented stages</h2>
-              </div>
-              <span class="work-order__status">Meetings optional</span>
-            </header>
-            <ol class="work-order__steps">
-              {offer.process.map((item, index) => (
-                <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
-              ))}
-            </ol>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <section class="studio-close">
-      <div class="studio-shell studio-close__inner">
-        <div>
-          <p class="studio-kicker">Based in Greater Sudbury</p>
-          <h2>{trade.closeHeading}</h2>
-        </div>
-        <div>
-          <p>Tell us what the business does, where customers come from, what they ask before buying, and where the current website falls short.</p>
-          <div class="studio-close__actions">
-            <a href={offer.intakeHref} class="studio-action studio-action--primary">Start the project intake</a>
-            <a href="tel:+17054133705" class="studio-action">Call the studio</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="studio-subfooter">
-    <div class="studio-shell studio-subfooter__inner">
-      <p>&copy; {currentYear} Bertrand Brands. Greater Sudbury, Ontario.</p>
-      <div><a href="/services">Services</a><a href="/work">Work</a><a href="/privacy">Privacy</a><a href="https://clients.bertrandbrands.ca">Client Portal</a></div>
+      <ul class="nws-trust">
+        <li>Built in Sudbury</li>
+        <li>Fixed quote, in writing</li>
+        <li>Live in 3–4 weeks</li>
+      </ul>
     </div>
-    <VersionStamp />
-  </footer>
-  <StickyMobileCTA href={offer.intakeHref} heroSelector=".local-hero" formSelector=".studio-close" text="Request Website Foundation" subtext="Fixed scope, by quote" />
-  <VisitorNotify />
-</BaseLayout>
+  </section>
+
+  <section class="nws-band nws-band--tint">
+    <div class="nws-shell">
+      <p class="nws-kicker">Recent work</p>
+      <h2 class="nws-h2">{trade.proofHeading}</h2>
+      <p class="nws-sub">{trade.proofFraming}</p>
+      <div class="nws-exhibits">
+        <figure class="nws-exhibit">
+          <Image src={ncpBefore} alt="NCP Electrical's previous website" widths={[560, 1120]} sizes="(max-width: 720px) 100vw, 50vw" />
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure class="nws-exhibit">
+          <Image src={ncpAfter} alt="NCP Electrical's rebuilt website" widths={[560, 1120]} sizes="(max-width: 720px) 100vw, 50vw" />
+          <figcaption>After</figcaption>
+        </figure>
+      </div>
+      <p class="nws-sub">
+        We don't publish traffic or lead numbers we haven't measured. What we can show you is the work.
+      </p>
+    </div>
+  </section>
+
+  <section class="nws-band">
+    <div class="nws-shell">
+      <p class="nws-kicker">Why {trade.trade} call</p>
+      <h2 class="nws-h2">What the website has to do for you.</h2>
+      <div class="nws-offers" style="grid-template-columns:1fr">
+        <div class="nws-card">
+          <ul class="nws-checklist">
+            {trade.whyCall.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nws-band nws-band--tint">
+    <div class="nws-shell">
+      <p class="nws-kicker">What you get</p>
+      <h2 class="nws-h2">{offer.name}. {offer.terms}, {offer.timeline.toLowerCase()}.</h2>
+      <div class="nws-offers">
+        <div class="nws-card nws-card--flag">
+          <h3 class="nws-h3">Included</h3>
+          <ul class="nws-checklist">
+            {offer.includes.map((item) => <li>{item}</li>)}
+          </ul>
+          <a class="nws-btn nws-btn--pine nws-btn--wide" href={offer.route}>See the full package</a>
+        </div>
+        <div class="nws-card">
+          <h3 class="nws-h3">How it works</h3>
+          <ul class="nws-checklist">
+            {nwsProcess.map((step) => <li><strong>{step.name}.</strong> {step.short}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nws-close">
+    <div class="nws-shell">
+      <p class="nws-kicker">Start here</p>
+      <h2 class="nws-h2">{trade.closeHeading}</h2>
+      <p class="nws-sub">
+        Call, or send a few lines about the business. You'll get a fixed quote and a timeline — not a sales pitch.
+      </p>
+      <div class="nws-cta-row">
+        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
+        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
+      </div>
+    </div>
+  </section>
+</NwsLayout>

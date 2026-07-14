@@ -1,5 +1,24 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "(www\\.)?bertrandbrands\\.ca" }],
+      "destination": "/bertrand-brands",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [{ "type": "host", "value": "(www\\.)?northernwebstudio\\.ca" }],
+      "destination": "/sitemap-northern-web-studio.xml",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-bertrand-brands.xml",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/pricing/access",

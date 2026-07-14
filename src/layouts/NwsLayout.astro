@@ -1,0 +1,60 @@
+---
+/**
+ * NwsLayout — the shell for every Northern Web Studio page.
+ *
+ * Wraps BaseLayout with the NWS brand (which drives <head>: canonical origin,
+ * og:image, theme-color, favicon title, data-brand, and the analytics allowlist),
+ * loads nws.css instead of the Bertrand stylesheets, and supplies the NWS header
+ * and footer.
+ *
+ * includeMainCss={false} is what keeps the two design systems apart: studio-system.css
+ * and tokens.css never load here, so NWS class names can never collide with them.
+ */
+import BaseLayout from './BaseLayout.astro';
+import HeaderNWS from '../components/HeaderNWS.astro';
+import FooterNWS from '../components/FooterNWS.astro';
+import VisitorNotify from '../components/VisitorNotify.astro';
+import GesturePrevention from '../components/GesturePrevention.astro';
+import { northernWebStudio, canonical as buildCanonical } from '../config/brands';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Root-relative path, e.g. '/work'. Canonical is derived from the brand origin. */
+  path: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  robots?: string;
+  schemaJson?: Record<string, unknown>;
+}
+
+const { title, description, path, ogTitle, ogDescription, robots, schemaJson } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={buildCanonical(northernWebStudio, path)}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  robots={robots}
+  schemaJson={schemaJson}
+  brand={northernWebStudio}
+  bodyClass="nws"
+  includeMainCss={false}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/styles/nws.css" />
+  </Fragment>
+
+  <a class="nws-skip" href="#main">Skip to content</a>
+  <HeaderNWS current={path} />
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <FooterNWS />
+  <GesturePrevention />
+  <VisitorNotify />
+</BaseLayout>

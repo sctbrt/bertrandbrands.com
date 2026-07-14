@@ -1,0 +1,92 @@
+---
+/**
+ * Northern Web Studio — About.
+ *
+ * The strategic point of this page: the competitor has no face and no name. A local
+ * owner is hiring a person, not a company. So put the person on the page.
+ */
+import { Image } from 'astro:assets';
+import NwsLayout from '../layouts/NwsLayout.astro';
+import { northernWebStudio as brand } from '../config/brands';
+import { NWS_PROVIDER_FULL, AREA_SERVED, breadcrumbList, schemaGraph } from '../lib/schema';
+import scottPortrait from '../assets/work/scott-portrait-smiling.png';
+
+const schema = schemaGraph(
+  breadcrumbList([
+    { name: 'Home', url: brand.origin },
+    { name: 'About', url: `${brand.origin}/about` },
+  ]),
+  { ...NWS_PROVIDER_FULL, areaServed: AREA_SERVED }
+);
+---
+
+<NwsLayout
+  title="About — who you're calling | Northern Web Studio"
+  description="Northern Web Studio is Scott Bertrand, in Sudbury. The person who answers the phone is the person who designs and builds your website."
+  path="/about"
+  schemaJson={schema}
+>
+  <section class="nws-hero">
+    <div class="nws-shell nws-about">
+      <Image src={scottPortrait} alt="Scott Bertrand" widths={[250, 500]} sizes="250px" />
+      <div>
+        <p class="nws-kicker">Who you're calling</p>
+        <h1 class="nws-h1">Scott Bertrand. <em>Sudbury.</em></h1>
+        <p class="nws-lede">
+          You're not calling a call centre or a sales rep. You're calling the person who will design and build your
+          website.
+        </p>
+        <a class="nws-phone" href={brand.phoneHref}>{brand.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="nws-band nws-band--tint">
+    <div class="nws-shell">
+      <p class="nws-kicker">Why the studio is narrow</p>
+      <h2 class="nws-h2">We build websites. That's the whole business.</h2>
+      <p class="nws-sub">
+        Most shops in this region sell websites and SEO and ads and logos and video and social media. It sounds like
+        more value. In practice it means nobody is especially good at any of it, and you end up with a website that was
+        an afterthought between two other invoices.
+      </p>
+      <p class="nws-sub">
+        Northern Web Studio does one thing. That's why the quote is fixed, the timeline is short, and I can tell you on
+        the first call whether I'm the right fit — because I'm not trying to find something else to sell you.
+      </p>
+    </div>
+  </section>
+
+  <section class="nws-band">
+    <div class="nws-shell">
+      <p class="nws-kicker">How I work</p>
+      <h2 class="nws-h2">Plainly.</h2>
+      <div class="nws-offers" style="grid-template-columns:1fr">
+        <div class="nws-card">
+          <ul class="nws-checklist">
+            <li>A fixed quote, in writing, before any work starts. No hourly billing.</li>
+            <li>You see the design before it gets built. Nothing is a surprise at the end.</li>
+            <li>I write the words and handle the photos. You keep running your business.</li>
+            <li>You own the website when it's done — whether or not you keep me around.</li>
+            <li>If your job isn't a good fit for me, I'll say so instead of taking the money.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="nws-sub">
+        Based in Greater Sudbury, working with businesses across Northern Ontario.
+      </p>
+    </div>
+  </section>
+
+  <section class="nws-close">
+    <div class="nws-shell">
+      <p class="nws-kicker">Start here</p>
+      <h2 class="nws-h2">Give me a call.</h2>
+      <p class="nws-sub">Fifteen minutes, no pitch. Tell me about the business and I'll tell you what I'd build.</p>
+      <div class="nws-cta-row">
+        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
+        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
+      </div>
+    </div>
+  </section>
+</NwsLayout>

@@ -37,3 +37,43 @@
   font-display: swap;
   src: url('/fonts/clash-display-600.woff2') format('woff2');
 }
+
+/* ==========================================================
+   NORTHERN WEB STUDIO — the "Daylight" identity (V17)
+   Zodiak (display serif, headings) + Switzer (sans, body/UI).
+   Self-hosted from Fontshare (ITF Free Font License), as Clash Display is.
+   Zodiak ships no semibold — 700 is the only heading weight available.
+   Loaded on NWS surfaces only; Bertrand Brands keeps Aktiv + Portada + Geist.
+   ========================================================== */
+
+@font-face {
+  font-family: 'Zodiak';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/zodiak-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Switzer';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/switzer-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Switzer';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/switzer-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Switzer';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/switzer-600.woff2') format('woff2');
+}

@@ -11,6 +11,11 @@ const isRateLimited = createRateLimiter(60_000, 10);
 
 // Source labels for intake notification titles
 const SOURCE_LABELS: Record<string, string> = {
+  // Northern Web Studio (V17) — the public-facing brand. These are the leads that
+  // matter; label them so a Pushover ping is unambiguous about which business it's for.
+  'nws-intake': 'Northern Web Studio — Website Enquiry',
+  'nws-care': 'Northern Web Studio — Website Care Enquiry',
+
   'exploratory-guided-intake': 'Exploratory Intake',
   'website_conversion_snapshot': 'Website Snapshot',
   'brand-clarity-diagnostic-intake': 'Brand Diagnostic',

@@ -1,0 +1,45 @@
+---
+/**
+ * FooterNWS — the Northern Web Studio footer.
+ *
+ * This is the one place on the customer-facing site where the parent company is
+ * named (§27 / V17 brief: "the only obvious reference to Bertrand Brands should
+ * appear in the footer, privacy policy, terms, invoices, proposals, legal pages").
+ * Do not surface Bertrand Brands above this line.
+ */
+import { northernWebStudio as brand } from '../config/brands';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="nws-foot">
+  <div class="nws-shell">
+    <div class="nws-foot__grid">
+      <div>
+        <p class="nws-h3">Northern Web Studio</p>
+        <p class="nws-sub" style="margin-top:10px;max-width:34ch">
+          Professional websites for Northern Ontario small businesses. Built in Sudbury.
+        </p>
+        <a class="nws-phone" href={brand.phoneHref} style="font-size:24px">{brand.phone}</a>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="nws-foot__nav">
+          {brand.nav.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="nws-foot__legal">
+      <span>© {year} Northern Web Studio</span>
+      <span aria-hidden="true">·</span>
+      <span class="nws-foot__parent">
+        Northern Web Studio is operated by <a href="/bertrand-brands">Bertrand Brands</a>.
+      </span>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</footer>

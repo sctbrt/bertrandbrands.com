@@ -1,198 +1,108 @@
 ---
+/**
+ * Northern Web Studio — Work.
+ *
+ * One real, delivered, live client project, shown honestly. Depth over breadth:
+ * a thin list of "coming soon" entries reads as an unfinished track record. And no
+ * invented metrics — the competitor's testimonials say "great job!" and prove nothing;
+ * ours show the work and say plainly what we haven't measured.
+ */
 import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HeaderStudio from '../components/HeaderStudio.astro';
-import SkipLink from '../components/SkipLink.astro';
-import DotStamp from '../components/DotStamp.astro';
-import VisitorNotify from '../components/VisitorNotify.astro';
-import VersionStamp from '../components/VersionStamp.astro';
-import { getOffer } from '../data/offers';
-import { breadcrumbList, schemaGraph, PROVIDER_FULL, AREA_SERVED } from '../lib/schema';
+import NwsLayout from '../layouts/NwsLayout.astro';
+import { websiteFoundation } from '../data/nws-offers';
+import { northernWebStudio as brand } from '../config/brands';
+import { NWS_PROVIDER_FULL, breadcrumbList, schemaGraph } from '../lib/schema';
 import ncpBefore from '../assets/work/ncp-before.jpeg';
 import ncpAfter from '../assets/work/ncp-after.jpeg';
 
-const offer = getOffer('website-foundation');
-const currentYear = new Date().getFullYear();
-
-const description = 'Recent client work by Bertrand Brands in Greater Sudbury — the NCP Electrical website build, shown in full with the work performed and no metrics we have not measured.';
-
-const schemaJson = schemaGraph(
+const schema = schemaGraph(
   breadcrumbList([
-    { name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' },
-    { name: 'Work', url: 'https://bertrandbrands.ca/work' },
+    { name: 'Home', url: brand.origin },
+    { name: 'Work', url: `${brand.origin}/work` },
   ]),
   {
-    '@type': 'CollectionPage',
-    name: 'Selected client work by Bertrand Brands',
-    url: 'https://bertrandbrands.ca/work',
-    description,
-    isPartOf: { '@type': 'WebSite', url: 'https://bertrandbrands.ca/' },
-    provider: PROVIDER_FULL,
-    areaServed: AREA_SERVED,
-  },
+    '@type': 'CreativeWork',
+    name: 'NCP Electrical — website',
+    creator: { ...NWS_PROVIDER_FULL },
+    about: 'Website design and build for a licensed electrical contractor in Greater Sudbury, Ontario.',
+  }
 );
 ---
 
-<BaseLayout
-  title="Work — NCP Electrical Case Study | Bertrand Brands"
-  description={description}
-  canonical="https://bertrandbrands.ca/work"
-  ogTitle="Recent Client Work — Bertrand Brands"
-  ogDescription={description}
-  schemaJson={schemaJson}
-  bodyClass="studio-subpage work-body"
+<NwsLayout
+  title="Our Work — NCP Electrical, Sudbury | Northern Web Studio"
+  description="A licensed Sudbury electrical contractor's website, rebuilt from the ground up. See the before and after."
+  path="/work"
+  schemaJson={schema}
 >
-  <SkipLink />
-  <HeaderStudio />
-
-  <main class="work-page" id="main-content">
-    <div class="material-light material-light--one" aria-hidden="true"></div>
-
-    <section class="work-hero">
-      <div class="studio-shell">
-        <a href="/?skip" class="studio-back" data-astro-reload><span aria-hidden="true">←</span> Studio home</a>
-        <p class="studio-kicker">Client work</p>
-        <h1>Recent work in Greater Sudbury.</h1>
-        <p class="work-hero__lede">
-          We would rather show one real project done properly than pad a portfolio.
-          Here is the most recent client build, with the work we actually performed and
-          no results we have not measured.
-        </p>
-      </div>
-    </section>
-
-    <section class="work-case" aria-label="Job record 26-04">
-      <div class="studio-shell">
-        <article class="local-case work-record">
-          <div class="work-record__stamp">
-            <DotStamp value="26-04" label="Job 26-04" class="work-record__no" />
-            <span>JOB 26-04</span>
-          </div>
-          <header class="local-case__header">
-            <div>
-              <span>Client work / Greater Sudbury / Electrical contractor</span>
-              <h2>NCP Electrical</h2>
-            </div>
-            <p>Referred by relationship, then built into a credible public foundation — a placeholder “coming soon” page turned into a website that explains the work and gives customers an obvious way to call.</p>
-          </header>
-          <div class="local-case__images">
-            <figure>
-              <Image src={ncpBefore} alt="NCP Electrical's previous coming-soon web page before its Sudbury website rebuild." width={1152} height={720} format="webp" />
-              <figcaption>Before / placeholder presence</figcaption>
-            </figure>
-            <figure>
-              <Image src={ncpAfter} alt="The completed NCP Electrical website designed for a Greater Sudbury electrical contractor." width={1152} height={720} format="webp" />
-              <figcaption>After / completed foundation</figcaption>
-            </figure>
-          </div>
-          <div class="local-case__result">
-            <p><strong>Work performed</strong> Website strategy, design, development, brand refinement, Google groundwork, and a clearer customer path.</p>
-            <p><strong>What we do not claim</strong> Lead or revenue numbers that have not been measured yet.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="work-scope">
-      <div class="studio-shell">
-        <div class="catalog-section-heading">
-          <p class="studio-kicker">Engagement · Website Foundation</p>
-          <h2>What the build included.</h2>
-        </div>
-        <section class="work-order">
-          <header class="work-order__header">
-            <div>
-              <span>Fixed scope</span>
-              <h2>A complete Website Foundation</h2>
-            </div>
-            <span class="work-order__status">By fixed quote</span>
-          </header>
-          <ol class="work-order__list">
-            {offer.outcomes.map((item, index) => (
-              <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
-            ))}
-          </ol>
-          <p class="offer-sheet__rail-note">
-            The same fixed-scope Website Foundation is the clear first step for most Greater Sudbury
-            businesses. <a href="/sudbury">See it framed for Sudbury businesses</a> or
-            <a href="/services/website-foundation"> read the full scope</a>.
-          </p>
-        </section>
-      </div>
-    </section>
-
-    <section class="studio-close work-close">
-      <div class="studio-shell studio-close__inner">
-        <div>
-          <p class="studio-kicker">Start a record</p>
-          <h2>Have work that needs building?</h2>
-        </div>
-        <div>
-          <p>Tell us what the business does and where the current setup falls short. We will tell you which scope fits before asking for a commitment.</p>
-          <div class="studio-close__actions">
-            <a href="/intake" class="studio-action studio-action--primary">Start a project</a>
-            <a href="tel:+17054133705" class="studio-action">Call the studio</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="studio-subfooter">
-    <div class="studio-shell studio-subfooter__inner">
-      <p>&copy; {currentYear} Bertrand Brands. Greater Sudbury, Ontario.</p>
-      <div><a href="/services">Services</a><a href="/privacy">Privacy</a><a href="https://clients.bertrandbrands.ca">Client Portal</a></div>
+  <section class="nws-hero">
+    <div class="nws-shell">
+      <p class="nws-kicker">Client work</p>
+      <h1 class="nws-h1">NCP Electrical, <em>Greater Sudbury</em>.</h1>
+      <p class="nws-lede">
+        A family-run licensed electrical contractor — everything from house rewiring to underground mine work. The work
+        was excellent. The website did not say so.
+      </p>
     </div>
-    <VersionStamp />
-  </footer>
-  <VisitorNotify />
-</BaseLayout>
+  </section>
 
-<style>
-  .work-page { position: relative; overflow: clip; }
+  <section class="nws-band nws-band--tint">
+    <div class="nws-shell">
+      <p class="nws-kicker">Before and after</p>
+      <h2 class="nws-h2">What changed.</h2>
+      <div class="nws-exhibits">
+        <figure class="nws-exhibit">
+          <Image src={ncpBefore} alt="NCP Electrical's previous website — a placeholder page" widths={[560, 1120]} sizes="(max-width: 720px) 100vw, 50vw" />
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure class="nws-exhibit">
+          <Image src={ncpAfter} alt="NCP Electrical's rebuilt website" widths={[560, 1120]} sizes="(max-width: 720px) 100vw, 50vw" />
+          <figcaption>After</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-  .work-hero { padding: clamp(7rem, 12vw, 10rem) 0 clamp(2.5rem, 5vw, 4rem); }
-  .work-hero h1 {
-    font-family: var(--font-v16-head);
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    font-weight: 700;
-    line-height: 1.03;
-    letter-spacing: -0.024em;
-    margin: 0.6rem 0 0;
-    max-width: 16ch;
-  }
-  .work-hero__lede {
-    margin-top: 1.4rem;
-    max-width: 56ch;
-    color: var(--text-muted);
-    font-family: portada-text, Georgia, serif;
-    font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
-    line-height: 1.6;
-  }
+  <section class="nws-band">
+    <div class="nws-shell">
+      <p class="nws-kicker">The work</p>
+      <h2 class="nws-h2">What we did.</h2>
+      <div class="nws-offers">
+        <div class="nws-card nws-card--flag">
+          <h3 class="nws-h3">Performed</h3>
+          <ul class="nws-checklist">
+            <li>A complete website, designed and built from scratch</li>
+            <li>Services written out plainly — residential, commercial, industrial, mining</li>
+            <li>Real photographs of the crew and the work, not stock images</li>
+            <li>Phone number on every screen, tappable, above the fold</li>
+            <li>Built to load fast on a phone with one bar of signal</li>
+            <li>Set up so Google can find them across Greater Sudbury</li>
+          </ul>
+        </div>
+        <div class="nws-card">
+          <h3 class="nws-h3">What we don't claim</h3>
+          <ul class="nws-checklist">
+            <li>No traffic numbers. We haven't measured them.</li>
+            <li>No lead-count claims. We won't invent one.</li>
+            <li>What we can show you is the work, and the client's phone number if you want to ask them yourself.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  .work-case { padding: clamp(1rem, 3vw, 2rem) 0 clamp(3rem, 6vw, 5rem); }
-
-  /* record number device above the case header */
-  .work-record { position: relative; }
-  .work-record__stamp {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 1.4rem;
-    padding-bottom: 1.1rem;
-    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-  }
-  :global(.work-record__no) { height: 20px; }
-  .work-record__stamp span {
-    font-size: 0.6875rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-subtle, #737373);
-  }
-
-  .work-scope { padding: clamp(1rem, 3vw, 2rem) 0 clamp(4rem, 8vw, 7rem); }
-  .work-scope .offer-sheet__rail-note a { color: var(--accent, #d97706); text-decoration: none; }
-  .work-scope .offer-sheet__rail-note a:hover { text-decoration: underline; }
-
-  .work-close { padding-top: clamp(2rem, 5vw, 4rem); }
-</style>
+  <section class="nws-close">
+    <div class="nws-shell">
+      <p class="nws-kicker">Start here</p>
+      <h2 class="nws-h2">Want one like it?</h2>
+      <p class="nws-sub">
+        This was a <a href={websiteFoundation.route} style="color:#E9B27A">{websiteFoundation.name}</a> — the same
+        package you'd get. Fixed quote, live in 3–4 weeks.
+      </p>
+      <div class="nws-cta-row">
+        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
+        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
+      </div>
+    </div>
+  </section>
+</NwsLayout>

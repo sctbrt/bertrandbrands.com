@@ -1,0 +1,116 @@
+---
+/**
+ * Northern Web Studio — Website Foundation (the flagship).
+ * Everything on this site exists to sell this page.
+ */
+import NwsLayout from '../layouts/NwsLayout.astro';
+import { websiteFoundation as offer, websiteCare, nwsProcess } from '../data/nws-offers';
+import { northernWebStudio as brand } from '../config/brands';
+import { NWS_PROVIDER_FULL, AREA_SERVED, breadcrumbList, schemaGraph } from '../lib/schema';
+
+const schema = schemaGraph(
+  breadcrumbList([
+    { name: 'Home', url: brand.origin },
+    { name: offer.name, url: `${brand.origin}${offer.route}` },
+  ]),
+  {
+    '@type': 'Service',
+    name: offer.name,
+    serviceType: 'Website design',
+    description: offer.summary,
+    provider: { ...NWS_PROVIDER_FULL },
+    areaServed: AREA_SERVED,
+    // No price / priceCurrency: conversation-first (§1.4).
+    offers: { '@type': 'Offer', availability: 'https://schema.org/InStock' },
+  }
+);
+---
+
+<NwsLayout
+  title="Website Foundation — a complete website, by fixed quote | Northern Web Studio"
+  description="A complete professional website for your Northern Ontario business. Designed, written, built, and launched in 3–4 weeks. Fixed quote before any work starts."
+  path="/website-foundation"
+  schemaJson={schema}
+>
+  <section class="nws-hero">
+    <div class="nws-shell">
+      <p class="nws-kicker">{offer.terms} · {offer.timeline}</p>
+      <h1 class="nws-h1">{offer.headline}</h1>
+      <p class="nws-lede">{offer.summary}</p>
+      <div class="nws-cta-row">
+        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
+        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="nws-band nws-band--tint">
+    <div class="nws-shell">
+      <p class="nws-kicker">What you get</p>
+      <h2 class="nws-h2">Everything a small business needs from a website.</h2>
+      <div class="nws-offers">
+        <div class="nws-card nws-card--flag">
+          <h3 class="nws-h3">Included</h3>
+          <ul class="nws-checklist">
+            {offer.includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="nws-card">
+          <h3 class="nws-h3">Best for</h3>
+          <ul class="nws-checklist">
+            {offer.bestFor.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nws-band">
+    <div class="nws-shell">
+      <p class="nws-kicker">How it works</p>
+      <h2 class="nws-h2">Five steps. No surprises.</h2>
+      <ol class="nws-steps">
+        {nwsProcess.map((step) => (
+          <li class="nws-step">
+            <span class="nws-step__n">{step.n}</span>
+            <strong>{step.name}</strong>
+            <p>{step.short}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="nws-band nws-band--tint">
+    <div class="nws-shell">
+      <p class="nws-kicker">What this is not</p>
+      <h2 class="nws-h2">The scope, stated up front.</h2>
+      <p class="nws-sub">
+        Most bad website projects go wrong because nobody said where the work stopped. So here it is, before you pay
+        anything.
+      </p>
+      <ul class="nws-checklist" style="max-width:62ch">
+        {offer.boundaries.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="nws-sub">
+        After launch, <a href={websiteCare.route} style="color:var(--nws-pine)">{websiteCare.name}</a> is available if
+        you'd rather not touch the site yourself. It's optional, and the website is yours either way.
+      </p>
+    </div>
+  </section>
+
+  <section class="nws-close">
+    <div class="nws-shell">
+      <p class="nws-kicker">Start here</p>
+      <h2 class="nws-h2">Tell me about the business.</h2>
+      <p class="nws-sub">
+        A fifteen-minute call, then a fixed quote and a date in writing. If I'm not the right fit, I'll say so on the
+        call.
+      </p>
+      <div class="nws-cta-row">
+        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
+        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
+      </div>
+    </div>
+  </section>
+</NwsLayout>

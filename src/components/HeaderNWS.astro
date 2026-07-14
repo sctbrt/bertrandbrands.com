@@ -1,0 +1,86 @@
+---
+/**
+ * HeaderNWS — the Northern Web Studio header.
+ *
+ * Deliberately NOT a variant of HeaderStudio: that component's CSS class names
+ * (.hdr, .wm, .nav) are declared `is:global` on :root, so a second header sharing
+ * them would collide. This one is namespaced .nws-* and styled from nws.css.
+ *
+ * Nav comes from the brand config so a route rename happens in one place.
+ */
+import { northernWebStudio as brand } from '../config/brands';
+
+interface Props {
+  /** Current path, e.g. '/work' — marks the active nav item. */
+  current?: string;
+}
+const { current = '' } = Astro.props;
+---
+
+<header class="nws-hdr">
+  <div class="nws-shell nws-hdr__in">
+    <a class="nws-lockup" href="/" aria-label={`${brand.name} — home`}>
+      <span class="nws-mark" aria-hidden="true"></span>
+      <span class="nws-wm">Northern Web Studio<small>Sudbury, Ontario</small></span>
+    </a>
+
+    <nav class="nws-nav" aria-label="Primary">
+      {brand.nav.map((item) => (
+        <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <a class="nws-btn nws-btn--amber nws-btn--sm" href="/contact">Get a quote</a>
+    </nav>
+
+    <button
+      class="nws-burger"
+      type="button"
+      id="nwsBurger"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="nwsDrawer"
+    >
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nws-drawer" id="nwsDrawer" data-open="false">
+    <div class="nws-shell">
+      <ul>
+        {brand.nav.map((item) => (
+          <li><a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="nws-btn nws-btn--amber nws-btn--wide" href="/contact">Get a quote</a>
+      <a class="nws-btn nws-btn--ghost nws-btn--wide" href={brand.phoneHref} style="margin-top:10px">Call {brand.phone}</a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var burger = document.getElementById('nwsBurger');
+    var drawer = document.getElementById('nwsDrawer');
+    if (!burger || !drawer) return;
+
+    function setOpen(open) {
+      drawer.setAttribute('data-open', open ? 'true' : 'false');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    burger.addEventListener('click', function () {
+      setOpen(drawer.getAttribute('data-open') !== 'true');
+    });
+
+    // Close on nav, on Escape, and if the viewport widens past the drawer breakpoint
+    // (an orientation change with the drawer open would otherwise strand it).
+    drawer.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1000) setOpen(false);
+    }, { passive: true });
+  })();
+</script>

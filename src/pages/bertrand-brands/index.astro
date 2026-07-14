@@ -1,0 +1,632 @@
+---
+/**
+ * V16 HOMEPAGE — ported 1:1 from the canon prototype (public/brand-explore/v16-page.html).
+ * Dark-only. The prototype remains the design source of truth; change it first, port second.
+ *
+ * Contract this page honours (do not break):
+ * - VisitorNotify on every page; GesturePrevention; SkipLink -> #main-content
+ * - Anchors other pages/redirects target: #work #services #about #process #faq #contact
+ *   plus legacy aliases #packages and #portal (astro.config redirects point at them)
+ * - ?skip bypasses the intro (HeaderStudio links use /?skip#anchor); ?intro replays it
+ * - Conversation-first: NO prices anywhere on this page, including schema (no priceRange)
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkipLink from '../../components/SkipLink.astro';
+import VisitorNotify from '../../components/VisitorNotify.astro';
+import VersionStamp from '../../components/VersionStamp.astro';
+import GesturePrevention from '../../components/GesturePrevention.astro';
+import { breadcrumbList, schemaGraph, AREA_SERVED } from '../../lib/schema';
+import { studioOffers } from '../../data/offers';
+import ncpBefore from '../../assets/work/ncp-before.jpeg';
+import ncpAfter from '../../assets/work/ncp-after.jpeg';
+import scottPortrait from '../../assets/work/scott-portrait-smiling.png';
+
+const currentYear = new Date().getFullYear();
+
+// Conversation-first FAQ — no dollar amounts, grade-3 plain language, no em dashes.
+const homepageFAQ = [
+  {
+    question: 'How much does a website cost?',
+    answer:
+      'Every business needs different things, so we do not sell packages. You tell us what you need, we scope it, and you get a fixed price in writing before any work starts. No hourly billing, no surprises.',
+  },
+  {
+    question: 'How long does it take?',
+    answer:
+      'Most websites launch in a few weeks. Bigger systems take longer. You get a real date with your quote, and you always know where things stand.',
+  },
+  {
+    question: 'Do I need to write anything?',
+    answer:
+      'No. We pull what we need from a short call and from what you already have. You approve everything before it goes live.',
+  },
+  {
+    question: 'What happens after launch?',
+    answer:
+      'The work is maintained to last. Updates, fixes, and changes are handled by the same person who built it. You keep one number to call.',
+  },
+  {
+    question: 'Do you only work with trades?',
+    answer:
+      'No. We work with Sudbury businesses of all kinds. Trades and service businesses are where we have the deepest proof.',
+  },
+];
+
+const schemaJson = schemaGraph(
+  breadcrumbList([{ name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' }]),
+  {
+    '@type': 'ProfessionalService',
+    name: 'Bertrand Brands - Sudbury Website Design & Business Systems',
+    description:
+      'Websites, lead systems, and business tools for Sudbury trades and service businesses. One person, start to finish.',
+    url: 'https://bertrandbrands.ca',
+    email: 'hello@bertrandgroup.ca',
+    telephone: '+17054133705',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Greater Sudbury',
+      addressRegion: 'Ontario',
+      addressCountry: 'CA',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 46.4917, longitude: -80.993 },
+    areaServed: AREA_SERVED,
+    sameAs: ['https://linkedin.com/in/sudburyon'],
+    serviceType: [
+      'Sudbury website design',
+      'Local SEO foundation',
+      'Small business website design',
+      'Lead intake systems',
+      'Custom business systems',
+    ],
+    knowsAbout: [
+      'Greater Sudbury service businesses',
+      'Northern Ontario trades and contractors',
+      'Website design',
+      'Local SEO',
+      'Customer intake systems',
+      'Business systems',
+    ],
+    founder: { '@type': 'Person', name: 'Scott Bertrand', url: 'https://scottbertrand.com' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Studio engagements',
+      itemListElement: studioOffers.map((offer) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: offer.name },
+        url: `https://bertrandbrands.ca${offer.route}`,
+      })),
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: homepageFAQ.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+);
+---
+
+<BaseLayout
+  title="Sudbury Website Design & Business Systems | Bertrand Brands"
+  description="Websites, lead systems, and business tools for Sudbury trades and service businesses. One person, start to finish. Fixed quotes in writing, no hourly billing."
+  canonical="https://bertrandbrands.ca/bertrand-brands"
+  ogTitle="Sudbury Website Design & Business Systems | Bertrand Brands"
+  ogDescription="Websites and systems that make local businesses easier to find, trust, and run. Built in Greater Sudbury. Built once. Maintained to last."
+  schemaJson={schemaJson}
+  bodyClass="night"
+  includeMainCss={false}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/styles/homepage-v16.css" />
+    <script is:inline>
+      /* intro gate — runs before first paint. Sets the class the overlay needs, or nothing
+         happens. The failsafe here is INDEPENDENT of the main script: a dead script can't
+         strand the overlay. Once per session; ?intro replays; ?skip and reduced motion and
+         automated renderers (Googlebot WRS, Lighthouse) never see it. */
+      (function () {
+        var q;
+        try { q = new URLSearchParams(location.search); } catch (e) { return; }
+        if (q.has('skip')) {
+          /* no intro — and keep /?skip out of bookmarks and shares (subpage headers send users here with it) */
+          try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+          return;
+        }
+        try {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (!q.has('intro') && (navigator.webdriver || sessionStorage.getItem('bb_v16_intro'))) return;
+          sessionStorage.setItem('bb_v16_intro', '1'); /* at START — bailing mid-intro still counts as seen */
+          document.documentElement.classList.add('intro-run');
+          setTimeout(function () {
+            document.documentElement.classList.remove('intro-run', 'intro-leave');
+          }, 5200);
+        } catch (e) {}
+      })();
+    </script>
+  </Fragment>
+
+  <SkipLink />
+
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-stage">
+      <div class="intro-seal-w" id="introSealW"><div class="lseal" id="introSeal"></div></div>
+      <span class="intro-wm">Bertrand Brands</span>
+    </div>
+  </div>
+
+  <header class="hdr" id="hdr">
+    <div class="hdr-plate"></div>
+    <div class="hdr-in rise" style="--rd:380ms">
+      <a class="sealw" href="/bertrand-brands?skip" aria-label="Bertrand Brands — home" data-astro-reload><div class="lseal" id="navSeal" style="width:54px;height:54px"></div></a>
+      <a class="wm" href="/bertrand-brands?skip" data-astro-reload>Bertrand Brands</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a>
+      </nav>
+      <button
+        class="menu-signal"
+        type="button"
+        aria-label="Open site navigation"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="menu-node" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__panel" role="dialog" aria-label="Site navigation">
+      <div class="mobile-menu__top"><span class="mobile-menu__eyebrow">Site Signal</span></div>
+      <div class="mobile-menu__list">
+        <a href="#services"><span class="num">01</span><span>Services</span><span class="go">VIEW</span></a>
+        <a href="#work"><span class="num">02</span><span>Work</span><span class="go">VIEW</span></a>
+        <a href="#about"><span class="num">03</span><span>Who you're calling</span><span class="go">VIEW</span></a>
+        <a href="#process"><span class="num">04</span><span>How it works</span><span class="go">VIEW</span></a>
+        <a href="#contact"><span class="num">05</span><span>Contact</span><span class="go">OPEN</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="heroglow"></div>
+      <div class="glasshero">
+        <div>
+          <h1 class="rise" style="--rd:270ms">
+            Make your business easier to <span class="hi">find, trust, and run.</span>
+          </h1>
+          <p class="lede rise" style="--rd:180ms">
+            We build websites for Sudbury businesses, and the working systems behind them: intake,
+            call flow, project records, and tools that keep the work moving. Built once. Maintained
+            to last.
+          </p>
+          <div class="cta rise" style="--rd:90ms">
+            <a class="btn solid" href="/intake">Get a clear quote</a>
+            <a class="btn ghost" href="tel:+17054133705">Call the studio</a>
+          </div>
+          <div class="meta rise" style="--rd:0ms">Sudbury · bertrandbrands.ca · 705·413·3705</div>
+        </div>
+        <div class="heromark rise" style="--rd:200ms">
+          <div class="hero-system" aria-label="Find, trust, and run diagnostic">
+            <span class="system-orbit"><span class="system-core"></span></span>
+            <div class="system-rows">
+              <span class="system-row"><span>01</span><strong>Find</strong><i></i></span>
+              <span class="system-row"><span>02</span><strong>Trust</strong><i></i></span>
+              <span class="system-row"><span>03</span><strong>Run</strong><i></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF · Job 26-04 -->
+    <section class="band proof" id="work">
+      <div class="proofglow"></div>
+      <div class="band-in">
+        <div class="wo-head">
+          <span class="jobstamp">JOB 26-04</span><span class="wo-type">Client work · Greater Sudbury</span>
+        </div>
+        <div class="proof-grid">
+          <div class="proof-copy">
+            <h2>NCP Electrical</h2>
+            <p class="lede2">
+              NCP Electrical was winning work through reputation, referrals, and a personal cell
+              number. They needed a real web presence, a clearer path for quote requests, and a
+              foundation for the systems behind future growth.
+            </p>
+            <div class="chips">
+              <span>Electrical contractor</span><span>Website Foundation</span><span>Live 2026</span>
+            </div>
+            <p class="outcome">
+              Shown with the owner's permission. Numbers get published when they exist, not before.
+              The site is live, Google has a clearer business to index, and customers have an
+              obvious path to call.
+            </p>
+          </div>
+          <div class="exhibits">
+            <!-- exhibits ship as the ORIGINAL files, byte-identical to the approved prototype.
+                 These are UI screenshots full of fine text: lossy recompression visibly smears
+                 them (the optimizer produced a 3kB variant). Do not route them through <Image>. -->
+            <figure class="plate">
+              <img
+                src={ncpBefore.src}
+                width={ncpBefore.width}
+                height={ncpBefore.height}
+                alt="Before: NCP Electrical's old website, a coming-soon placeholder with no services or contact path"
+                loading="lazy"
+              />
+              <figcaption>26-04 · BEFORE</figcaption>
+            </figure>
+            <figure class="plate">
+              <img
+                src={ncpAfter.src}
+                width={ncpAfter.width}
+                height={ncpAfter.height}
+                alt="After: NCP Electrical's new website homepage, showing services from homes to underground mines, service area, and a call button"
+                loading="lazy"
+              />
+              <figcaption>26-04 · AFTER</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="band" id="services">
+      <span id="packages" aria-hidden="true"></span>
+      <div class="band-in">
+        <h2>Three clear scopes</h2>
+        <p class="sec-intro">
+          Most businesses start with a Website Foundation. Larger scopes exist when the problem is
+          not just the website, but the way inquiries, records, and operations move behind it.
+        </p>
+        <div class="doors">
+          <a class="door" href="/services/website-foundation">
+            <span class="dn">01</span>
+            <h3>Website Foundation</h3>
+            <p>A credible website that explains the work, loads fast, and makes calling or requesting a quote obvious.</p>
+            <span class="go">VIEW SCOPE</span><span class="edge"></span>
+          </a>
+          <a class="door" href="/services/lead-system">
+            <span class="dn">02</span>
+            <h3>Website + Lead System</h3>
+            <p>Quote intake, booking, tracking, and follow-up shaped into one customer path.</p>
+            <span class="go">VIEW SCOPE</span><span class="edge"></span>
+          </a>
+          <a class="door" href="/services/business-systems">
+            <span class="dn">03</span>
+            <h3>Custom Business Systems</h3>
+            <p>Private portals and internal tools for jobs, records, tasks, documents, and team visibility.</p>
+            <span class="go">VIEW SCOPE</span><span class="edge"></span>
+          </a>
+        </div>
+        <div class="svc-cta">
+          <span>Tell us what needs to work better:</span>
+          <a class="p" href="/intake">Get a clear quote</a>
+          <a class="g" href="tel:+17054133705">Call the studio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO YOU'RE CALLING -->
+    <section class="band who" id="about">
+      <div class="whoglow"></div>
+      <div class="band-in">
+        <div class="who-grid">
+          <figure class="plate portrait">
+            <!-- the portrait is a real photo, so optimization is right here — but at proper
+                 quality and full source resolution (638w covers the 300px slot at 2x retina) -->
+            <Image
+              src={scottPortrait}
+              alt="Scott Bertrand, owner of Bertrand Brands in Sudbury, smiling"
+              class="portrait-img"
+              quality={90}
+              loading="lazy"
+            />
+            <figcaption>SCOTT BERTRAND · SUDBURY</figcaption>
+          </figure>
+          <div>
+            <h2>Who you're calling</h2>
+            <p class="sec-intro">
+              You talk directly with Scott Bertrand, the person responsible for strategy, design
+              direction, and the client relationship. Deeper systems work is scoped around stable
+              architecture, data, security, and maintainability from the start.
+            </p>
+            <p class="sec-intro" style="margin-top:14px">
+              No account managers. No call centre. Most of the work happens async by email and
+              text, with calls when they are useful. You always know where things stand.
+            </p>
+            <div class="cta" style="margin-top:26px">
+              <a class="btn solid" href="tel:+17054133705">Call 705·413·3705</a>
+              <a class="btn ghost" href="mailto:hello@bertrandgroup.ca">hello@bertrandgroup.ca</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="band" id="process">
+      <div class="band-in">
+        <h2>How it works</h2>
+        <p class="sec-intro">Five plain-language steps from current problem to working system.</p>
+        <div class="steps">
+          <div class="step"><span class="dn">01</span><h3>Talk</h3><p>A short call, or a few lines by email. We work out if we are a fit.</p></div>
+          <div class="step"><span class="dn">02</span><h3>Scope</h3><p>You get a fixed price and a date, in writing. No hourly billing.</p></div>
+          <div class="step"><span class="dn">03</span><h3>Build</h3><p>We build the agreed scope and keep the work visible as it moves.</p></div>
+          <div class="step"><span class="dn">04</span><h3>Launch</h3><p>We go through it together, then it goes live.</p></div>
+          <div class="step"><span class="dn">05</span><h3>Stand behind it</h3><p>After launch, you keep the same direct relationship for fixes, support, and next moves.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMON QUESTIONS -->
+    <section class="band" id="faq">
+      <div class="band-in">
+        <h2>Common questions</h2>
+        <div class="faq">
+          {homepageFAQ.map((f) => (
+            <details>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSE -->
+    <section class="band close" id="contact">
+      <div class="closeglow"></div>
+      <div class="band-in close-in">
+        <h2 class="close-h">Tell us what needs to <span class="hi">work better.</span></h2>
+        <p class="sec-intro">
+          Call the studio, or send a few lines by email. We will tell you straight if we are not
+          the right fit.
+        </p>
+        <div class="cta close-cta">
+          <a class="btn solid" href="/intake">Get a clear quote</a>
+          <a class="btn ghost" href="tel:+17054133705">705·413·3705</a>
+        </div>
+        <div class="close-rule"></div>
+        <div class="meta">Bertrand Brands · Sudbury · Call or email</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="phone-dialog" id="phoneDialog" role="dialog" aria-modal="true" aria-label="Call the studio" aria-hidden="true">
+    <div class="phone-dialog__panel">
+      <span class="phone-dialog__label">Call the studio</span>
+      <a class="phone-dialog__number" href="tel:+17054133705">705·413·3705</a>
+      <div class="phone-dialog__row">
+        <button type="button" class="btn solid" data-phone-copy>Copy number</button>
+        <button type="button" class="btn ghost" data-phone-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot" id="portal">
+    <span>© {currentYear} Bertrand Brands · a division of Bertrand Group Canada</span>
+    <span class="sep">·</span>
+    <a href="https://clients.bertrandbrands.ca" rel="noopener noreferrer">Client Portal</a>
+    <span class="sep">·</span>
+    <a href="/privacy">Privacy</a>
+  </footer>
+  <VersionStamp />
+
+  <script is:inline>
+    const ON=[[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3],[0,1,3,4],[0,1,3,4],[0,1,2,3]];
+
+    // The dot mask is generated in px from the seal's measured size. A fluid seal must therefore
+    // REPAINT its mask whenever that size changes, or the B keeps the geometry of the old box.
+    function paintMask(el){
+      const field=el.querySelector('.lfield'); if(!field) return;
+      const S=el.offsetWidth; if(!S) return;
+      const u=S/214, cols=[70,88.5,107,125.5,144].map(x=>x*u), rows=[51.5,70,88.5,107,125.5,144,162.5].map(y=>y*u), R=10*u;
+      const mask=[];
+      for(let r=0;r<7;r++)for(const c of ON[r]) mask.push(`radial-gradient(circle ${R}px at ${cols[c]}px ${rows[r]}px,#000 72%,transparent 74%)`);
+      field.style.webkitMaskImage=field.style.maskImage=mask.join(',');
+    }
+    function makeSeal(el, glow, boot){
+      if(!el) return;
+      if(glow){
+        const g2=document.createElement('div'); g2.className='lglow2'; el.appendChild(g2);
+        const g=document.createElement('div'); g.className='lglow'; el.appendChild(g);
+      }
+      const core=document.createElement('div'); core.className='core';
+      const field=document.createElement('div'); field.className='lfield';
+      field.innerHTML='<span class="lblob a"></span><span class="lblob v"></span><span class="lblob b"></span>';
+      core.appendChild(field); el.appendChild(core);
+      if(boot){
+        const orbit=document.createElement('div');orbit.className='lrim-deposit';el.appendChild(orbit);
+        const rt=document.createElement('div');rt.className='lrim-trace';el.appendChild(rt);
+        const rs=document.createElement('div');rs.className='lrim-steady';el.appendChild(rs);
+      }
+      const ring=document.createElement('div'); ring.className='ring'; el.appendChild(ring);
+      paintMask(el);
+      if(window.ResizeObserver) new ResizeObserver(()=>paintMask(el)).observe(el);
+    }
+    makeSeal(document.getElementById('navSeal'), true, true);
+    const hdr=document.getElementById('hdr');
+
+    const menuButton=document.querySelector('.menu-signal');
+    const mobileMenu=document.getElementById('mobileMenu');
+    const menuLinks=[...mobileMenu.querySelectorAll('a')];
+    function setMenu(open){
+      document.body.classList.toggle('menu-open',open);
+      hdr.classList.toggle('menu-ready',open || scrollY > 22);
+      menuButton.setAttribute('aria-expanded',String(open));
+      menuButton.setAttribute('aria-label',open?'Close site navigation':'Open site navigation');
+      mobileMenu.setAttribute('aria-hidden',String(!open));
+      if(!open) condense();
+    }
+    menuButton.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+    menuLinks.forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+    mobileMenu.addEventListener('click',event=>{if(event.target===mobileMenu)setMenu(false)});
+    addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});
+
+    // dark-only: no theme resolution, no toggle, no storage. The studio is always at night.
+    // condense: scroll-linked progress, not a threshold. No trigger point means nothing can flicker,
+    // and the header reverses exactly with the user's scroll. rAF-throttled; smoothstep-eased.
+    const RANGE=110, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    let ticking=false;
+    function condense(){
+      if(ticking)return; ticking=true;
+      requestAnimationFrame(()=>{
+        const t=Math.min(1,Math.max(0,scrollY/RANGE));
+        const p=reduce.matches?(t>.5?1:0):t*t*(3-2*t); // smoothstep
+        hdr.style.setProperty('--p',p.toFixed(4));
+        hdr.classList.toggle('menu-ready',p>.14 || document.body.classList.contains('menu-open'));
+        document.documentElement.style.setProperty('--hp',p.toFixed(4));
+        ticking=false;
+      });
+    }
+    addEventListener('scroll',condense,{passive:true});
+    condense();
+
+    // Home mark: seal + wordmark are <a href="/bertrand-brands?skip"> (real home nav on sub-pages, and the
+    // no-JS fallback). But on the homepage itself the destination IS this page, so a full reload
+    // would white-flash and re-fire the ~2s seal boot. When already home, smooth-scroll to top
+    // instead. The href stays as the fallback.
+    [document.querySelector('.sealw'),document.querySelector('.wm')].forEach(el=>{
+      if(!el)return;
+      el.addEventListener('click',e=>{
+        if(location.pathname==='/'){
+          e.preventDefault();
+          setMenu(false);
+          window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});
+        }
+      });
+    });
+
+    // ClientRouter belt: Astro's router skips inline scripts it has already run, so a
+    // client-side swap BACK to this page would leave the seal empty and the menu dead.
+    // Known links here use /?skip (full reload), but any future bare link to `/` must
+    // not ship a dead page — detect the un-initialized seal and reload once.
+    addEventListener('astro:page-load',()=>{
+      const s=document.getElementById('navSeal');
+      if(s && !s.childElementCount) location.reload();
+    });
+
+    // ===== cinematic intro (runs only if the sync gate armed it) =====
+    (()=>{
+      const html=document.documentElement;
+      if(!html.classList.contains('intro-run'))return;
+      const intro=document.getElementById('intro');
+      const sealW=document.getElementById('introSealW');
+      makeSeal(document.getElementById('introSeal'),true,true);
+      let done=false;
+      const finish=()=>{ if(done)return; done=true;
+        html.classList.remove('intro-run','intro-leave');
+        intro.remove();
+      };
+      const leave=()=>{ if(done||html.classList.contains('intro-leave'))return;
+        // FLIP: fly the emblem home into the header crest, measured, not guessed.
+        // The crest is measured WHILE .hdr-in still carries its .rise translateY pre-state,
+        // so subtract that offset or the seal lands exactly that far below its true home.
+        const from=sealW.getBoundingClientRect();
+        const to=document.getElementById('navSeal').getBoundingClientRect();
+        const hdrT=getComputedStyle(document.querySelector('.hdr-in')).transform;
+        const riseY=hdrT&&hdrT!=='none'?new DOMMatrixReadOnly(hdrT).f:0;
+        sealW.style.transform=
+          `translate(${(to.left+to.width/2)-(from.left+from.width/2)}px,`+
+          `${(to.top+to.height/2)-riseY-(from.top+from.height/2)}px) scale(${to.width/from.width})`;
+        html.classList.add('intro-leave');   // overlay releases, page begins its bottom-up draw
+        html.classList.remove('intro-run');  // scroll stays locked via .intro-leave until finish
+        setTimeout(finish,1150);
+      };
+      setTimeout(leave,2450);                          // after the boot has performed
+      intro.addEventListener('click',leave);           // a tap always hurries it along
+      addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
+      addEventListener('pageshow',e=>{if(e.persisted)finish()}); // bfcache: never a frozen frame
+    })();
+
+    // ===== desktop phone dialog: raw tel: handoff on a desktop reads as an error =====
+    (()=>{
+      const dlg=document.getElementById('phoneDialog');
+      if(!dlg)return;
+      const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+      let lastFocus=null;
+      const setOpen=open=>{
+        dlg.classList.toggle('open',open);
+        dlg.setAttribute('aria-hidden',String(!open));
+        if(open){lastFocus=document.activeElement;setTimeout(()=>{var b=dlg.querySelector('[data-phone-copy]');if(b)b.focus();},260);} /* after the .24s visibility transition — focus on a still-hidden element dies silently */
+        else if(lastFocus&&lastFocus.focus){lastFocus.focus();lastFocus=null;}
+      };
+      addEventListener('click',e=>{
+        const tel=e.target.closest&&e.target.closest('a[href^="tel:"]');
+        // the dialog's own number stays a live tel: link — the deliberate escape hatch
+        if(tel&&finePointer.matches&&!dlg.contains(tel)){e.preventDefault();setOpen(true);return;}
+        if(e.target===dlg||e.target.closest('[data-phone-close]'))setOpen(false);
+      });
+      dlg.querySelector('[data-phone-copy]').addEventListener('click',async e=>{
+        try{
+          await navigator.clipboard.writeText('705-413-3705');
+          e.target.textContent='Copied';
+          setTimeout(()=>{e.target.textContent='Copy number'},1600);
+        }catch(err){}
+      });
+      addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+    })();
+
+    // ===== scroll float-in (additive — structurally unable to gate content) =====
+    (()=>{
+      if(reduce.matches || !('IntersectionObserver' in window)) return;
+      // [selector, per-sibling stagger ms] — hero and header are never touched
+      const SETS=[
+        ['.wo-head',0],['.proof-copy',0],['.exhibits .plate',110],
+        ['#services .band-in > h2',0],['#services .sec-intro',0],['.door',90],['.svc-cta',0],
+        ['.portrait',0],['#about .who-grid > div:last-child > *',80],
+        ['#process .band-in > h2',0],['#process .sec-intro',0],['.step',70],
+        ['#faq .band-in > h2',0],['.faq details',70],
+        ['.close-in > *',80]
+      ];
+      const pending=new Set();
+      const reveal=el=>{
+        el.classList.remove('fl-pre');
+        pending.delete(el); io.unobserve(el);
+        // hand transitions back to the component once the float lands. transitionend can
+        // legitimately never fire (reduced-motion toggled mid-session cancels transitions),
+        // so cancel + a worst-case timeout (750ms + 320ms max stagger + slack) back it up.
+        const done=()=>el.classList.remove('fl');
+        el.addEventListener('transitionend',done,{once:true});
+        el.addEventListener('transitioncancel',done,{once:true});
+        setTimeout(done,1200);
+      };
+      const io=new IntersectionObserver(entries=>{
+        for(const e of entries) if(e.isIntersecting) reveal(e.target);
+      },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+      for(const [sel,step] of SETS){
+        document.querySelectorAll(sel).forEach((el,i)=>{
+          // anything visible at setup is left alone — the guard line must be the TRUE fold
+          // (a .9 factor blanked content sitting in the bottom 10% of the viewport at rest)
+          if(el.getBoundingClientRect().top <= innerHeight) return;
+          el.style.setProperty('--fld',(Math.min(i,6)*step)+'ms');
+          el.classList.add('fl','fl-pre');
+          pending.add(el); io.observe(el);
+        });
+      }
+      // watchdog: if the observer ever misses, anything reached or scrolled past gets revealed.
+      // Started on first scroll — nothing armed can be on screen before then (guard above),
+      // and this way a visitor who never scrolls never pays for an idle interval.
+      let guard=null;
+      addEventListener('scroll',()=>{
+        if(guard!==null) return;
+        guard=setInterval(()=>{
+          if(!pending.size){clearInterval(guard);return}
+          for(const el of [...pending]){
+            // anything at OR ABOVE the fold has been reached or flick-scrolled past — it must be
+            // visible for the trip back up. Only strictly-below-the-fold elements stay armed.
+            if(el.getBoundingClientRect().top<innerHeight) reveal(el);
+          }
+        },1500);
+      },{once:true,passive:true});
+    })();
+  </script>
+
+  <GesturePrevention />
+  <VisitorNotify />
+</BaseLayout>

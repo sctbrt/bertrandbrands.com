@@ -15,11 +15,16 @@ export default defineConfig({
     },
   },
   redirects: {
-    // Homepage anchors (temporary)
-    '/about': { destination: '/#about', status: 302 },
-    '/process': { destination: '/#process', status: 302 },
-    '/how-it-works': { destination: '/#process', status: 302 },
-    '/contact': { destination: '/#contact', status: 302 },
+    // V17: /about, /process and /contact are now REAL Northern Web Studio pages at the
+    // site root. The old redirects to the Bertrand homepage anchors are gone — leaving
+    // them would have shadowed three of NWS's seven pages.
+    '/how-it-works': { destination: '/process', status: 301 },
+
+    // V17: the Bertrand Brands homepage moved off the root to make room for NWS.
+    '/bertrand-brands/about': { destination: '/bertrand-brands#about', status: 302 },
+    '/bertrand-brands/process': { destination: '/bertrand-brands#process', status: 302 },
+    '/bertrand-brands/contact': { destination: '/bertrand-brands#contact', status: 302 },
+
     '/portal': { destination: 'https://clients.bertrandbrands.ca', status: 302 },
     '/client-portal': { destination: 'https://clients.bertrandbrands.ca', status: 302 },
     '/login': { destination: 'https://clients.bertrandbrands.ca', status: 302 },

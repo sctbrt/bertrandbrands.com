@@ -1,0 +1,252 @@
+---
+/**
+ * NORTHERN WEB STUDIO — Identity Direction A: "Reskin"
+ * The V16 studio language (aktiv-grotesk + portada-text, dark glass, spectral
+ * thread, luminous seal) wearing an NWS wordmark and nav.
+ * Fastest path. Risk: a prospect who sees both sites recognises the same hand.
+ * Self-contained, noindex, unlinked. Throwaway exploration surface.
+ */
+import { Image } from 'astro:assets';
+import ncpBefore from '../../assets/work/ncp-before.jpeg';
+import ncpAfter from '../../assets/work/ncp-after.jpeg';
+import scott from '../../assets/work/scott-portrait-smiling.png';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Direction A — Reskin | Northern Web Studio</title>
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css" />
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      color-scheme:dark;
+      --head:"aktiv-grotesk",sans-serif;
+      --body:"portada-text",Georgia,serif;
+      --mono:ui-monospace,'SF Mono',Menlo,monospace;
+      --bg:#08080b; --ink:#EDEBE5; --dim:#9a958c; --cool:#E8F0FF;
+      --tri:linear-gradient(90deg,#E7A24A,#8C6BE6 52%,#3585EE);
+      --fade:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font-family:var(--head);-webkit-font-smoothing:antialiased;overflow-x:clip}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 44px}
+    @media(max-width:560px){.wrap{padding:0 20px}}
+
+    /* header */
+    .hdr{position:sticky;top:0;z-index:50;background:rgba(10,10,14,.72);backdrop-filter:blur(20px) saturate(120%);-webkit-backdrop-filter:blur(20px) saturate(120%);border-bottom:1px solid rgba(255,255,255,.07)}
+    .hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tri);opacity:.5;-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+    .hdr-in{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+    .lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .wm{font-family:var(--head);font-weight:400;font-size:14px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:#F4F8FF;text-shadow:0 0 4px rgba(232,240,255,.5),0 0 12px rgba(200,222,255,.34)}
+    .nav{display:flex;align-items:center;gap:22px;font-size:14px}
+    .nav a{color:var(--dim);text-decoration:none}
+    .nav a:hover{color:#F4F1EA}
+    @media(max-width:860px){.nav{display:none}}
+
+    /* the seal — V16's luminous disc, needle instead of dot-B */
+    .seal{display:block;position:relative;width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+      background:radial-gradient(circle at 50% 40%,#26272e,#131418 84%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 22px -6px rgba(140,107,230,.55)}
+    .seal::before{content:"";position:absolute;inset:18%;border-radius:50%;border:1px solid rgba(222,235,255,.22)}
+    .seal::after{content:"";position:absolute;left:50%;top:50%;width:26%;height:58%;transform:translate(-50%,-50%);
+      background:linear-gradient(180deg,#F4F8FF 0 50%,#7B6FC4 50% 100%);
+      clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);filter:drop-shadow(0 0 6px rgba(232,240,255,.7))}
+    .seal.big{width:184px;height:184px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 90px -18px rgba(140,107,230,.75)}
+    .seal.big::after{filter:drop-shadow(0 0 18px rgba(232,240,255,.7))}
+
+    /* hero */
+    .hero{position:relative;padding:64px 0 88px;overflow-x:clip}
+    .glow{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:900px;max-width:96%;height:520px;z-index:0;pointer-events:none;filter:blur(72px);opacity:.44;
+      background:radial-gradient(30% 52% at 24% 40%,rgba(226,152,62,.44),transparent 62%),radial-gradient(30% 52% at 54% 32%,rgba(150,110,230,.4),transparent 60%),radial-gradient(34% 58% at 80% 66%,rgba(72,122,236,.4),transparent 64%)}
+    .glasshero{position:relative;z-index:1;border-radius:28px;padding:52px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;
+      background:rgba(255,255,255,.045);backdrop-filter:blur(22px) saturate(120%);-webkit-backdrop-filter:blur(22px) saturate(120%);
+      border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 30px 80px -34px rgba(0,0,0,.7)}
+    @media(max-width:860px){.glasshero{grid-template-columns:1fr;text-align:center;padding:38px 26px}.mark{margin:0 auto}}
+    h1{font-family:var(--head);font-weight:700;font-size:clamp(30px,7.2vw,52px);line-height:1.05;letter-spacing:-.025em;color:#F3F1EB}
+    h1 .hi{background:linear-gradient(96deg,#E3A048,#AC80DC 52%,#5E86D6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .lede{font-family:var(--body);font-size:17px;line-height:1.55;max-width:46ch;margin-top:18px;color:#b9b4aa}
+    .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+    @media(max-width:860px){.cta{justify-content:center}}
+    .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:15px;padding:13px 24px;min-height:44px;border-radius:10px;border:1px solid transparent;text-decoration:none;cursor:pointer}
+    .btn.solid{background:var(--cool);color:#14161c}
+    .btn.ghost{border-color:rgba(255,255,255,.24);color:var(--ink)}
+    .meta{font-family:var(--mono);font-size:13px;margin-top:24px;letter-spacing:.03em;color:#8f8a80}
+    .mark{justify-self:center}
+
+    /* bands */
+    .band{padding:88px 0;border-top:1px solid rgba(255,255,255,.07)}
+    .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8f8a80;margin-bottom:14px}
+    h2{font-family:var(--head);font-weight:700;font-size:clamp(26px,4.4vw,38px);line-height:1.1;letter-spacing:-.02em;max-width:22ch}
+    .sub{font-family:var(--body);font-size:16.5px;line-height:1.6;color:#b9b4aa;max-width:56ch;margin-top:14px}
+
+    /* offers */
+    .offers{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-top:36px}
+    @media(max-width:860px){.offers{grid-template-columns:1fr}}
+    .card{border:1px solid rgba(255,255,255,.11);border-radius:18px;padding:30px;background:rgba(255,255,255,.03);position:relative;overflow:hidden}
+    .card.flag::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--tri)}
+    .card h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+    .card .price{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8f8a80;margin-top:8px}
+    .card ul{list-style:none;margin-top:20px;display:grid;gap:11px}
+    .card li{font-family:var(--body);font-size:15.5px;line-height:1.45;color:#c8c3b9;padding-left:20px;position:relative}
+    .card li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#E7A24A}
+    .card.care li::before{background:#3585EE}
+    .card .btn{margin-top:24px}
+
+    /* proof */
+    .exhibits{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+    @media(max-width:720px){.exhibits{grid-template-columns:1fr}}
+    figure{margin:0;border:1px solid rgba(255,255,255,.11);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+    figure img{display:block;width:100%;height:auto}
+    figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8f8a80;padding:12px 14px;border-top:1px solid rgba(255,255,255,.08)}
+
+    /* process */
+    .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:36px}
+    @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.steps{grid-template-columns:1fr}}
+    .step{border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+    .step .n{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#8f8a80}
+    .step strong{display:block;font-size:16px;font-weight:700;margin-top:8px}
+    .step p{font-family:var(--body);font-size:14.5px;line-height:1.5;color:#9a958c;margin-top:6px}
+
+    /* about */
+    .about{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center}
+    @media(max-width:720px){.about{grid-template-columns:1fr;gap:24px}}
+    .about img{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
+
+    /* close */
+    .close{padding:96px 0;text-align:left;border-top:1px solid rgba(255,255,255,.07)}
+    .foot{padding:36px 0 60px;border-top:1px solid rgba(255,255,255,.07);font-family:var(--mono);font-size:12px;color:#6f6b64;display:flex;flex-wrap:wrap;gap:10px 18px}
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="lockup" href="#"><span class="seal"></span><span class="wm">Northern Web Studio</span></a>
+      <nav class="nav">
+        <a href="#foundation">Website Foundation</a>
+        <a href="#care">Website Care</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn solid" style="padding:9px 18px;min-height:0;font-size:14px">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="wrap">
+      <div class="glasshero">
+        <div>
+          <h1>Professional websites for <span class="hi">Northern Ontario</span> small businesses.</h1>
+          <p class="lede">One complete website package. A fixed quote, a clear timeline, and someone in Sudbury who picks up the phone.</p>
+          <div class="cta">
+            <a class="btn solid" href="#contact">Get a quote</a>
+            <a class="btn ghost" href="tel:+17054133705">Call (705) 413-3705</a>
+          </div>
+          <p class="meta">Built in Sudbury · Serving Northern Ontario</p>
+        </div>
+        <div class="mark"><span class="seal big"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="foundation">
+    <div class="wrap">
+      <p class="kicker">What we build</p>
+      <h2>One website package. Nothing else to decide.</h2>
+      <p class="sub">You don't need a marketing plan, a branding workshop, or six services bundled together. You need a website that makes your business easy to find, easy to trust, and easy to call.</p>
+      <div class="offers">
+        <div class="card flag">
+          <h3>Website Foundation</h3>
+          <p class="price">By fixed quote · 3–4 weeks</p>
+          <ul>
+            <li>A complete, professional website — designed and built for your business, not a template</li>
+            <li>Fast on a phone, because that's where your customers are</li>
+            <li>Set up so Google can find you in your town</li>
+            <li>Your phone number and contact form working properly on every page</li>
+            <li>Photos, copy, and structure handled — you don't have to write it</li>
+            <li>Launched, tested, and yours</li>
+          </ul>
+          <a class="btn solid" href="#contact">Get a quote</a>
+        </div>
+        <div class="card care" id="care">
+          <h3>Website Care</h3>
+          <p class="price">Optional · after launch</p>
+          <ul>
+            <li>Hosting, backups, and updates handled</li>
+            <li>Small changes when your business changes</li>
+            <li>Someone to call when something looks wrong</li>
+          </ul>
+          <a class="btn ghost" href="#contact">Ask about Care</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <p class="kicker">Recent work</p>
+      <h2>NCP Electrical, Greater Sudbury</h2>
+      <p class="sub">A licensed electrical contractor with a site that didn't represent the work. Rebuilt from the ground up — clear services, real photos of the crew, and a phone number you can't miss.</p>
+      <div class="exhibits">
+        <figure><Image src={ncpBefore} alt="NCP Electrical's previous website" widths={[560, 1120]} /><figcaption>Before</figcaption></figure>
+        <figure><Image src={ncpAfter} alt="NCP Electrical's rebuilt website" widths={[560, 1120]} /><figcaption>After</figcaption></figure>
+      </div>
+      <p class="sub" style="margin-top:22px">We don't publish traffic or lead numbers we haven't measured. What we can show you is the work.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>Five steps. No surprises.</h2>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><strong>Call</strong><p>Tell me about the business. Fifteen minutes.</p></div>
+        <div class="step"><span class="n">02</span><strong>Quote</strong><p>A fixed price and a date. In writing.</p></div>
+        <div class="step"><span class="n">03</span><strong>Design</strong><p>You see it before it's built.</p></div>
+        <div class="step"><span class="n">04</span><strong>Build</strong><p>I build it. You keep working.</p></div>
+        <div class="step"><span class="n">05</span><strong>Launch</strong><p>Live, tested, and yours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap about">
+      <Image src={scott} alt="Scott Bertrand" widths={[220, 440]} />
+      <div>
+        <p class="kicker">Who you're calling</p>
+        <h2>Scott Bertrand. Sudbury.</h2>
+        <p class="sub">You're not calling a call centre or a sales rep. You're calling the person who will design and build your website. If something breaks two years from now, you're calling the same number.</p>
+        <p class="meta"><a href="tel:+17054133705" style="color:inherit">(705) 413-3705</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="contact">
+    <div class="wrap">
+      <p class="kicker">Start here</p>
+      <h2>Let's talk about your website.</h2>
+      <p class="sub">Call, or send a few lines about the business. You'll get a fixed quote and a timeline — not a sales pitch.</p>
+      <div class="cta">
+        <a class="btn solid" href="#">Get a quote</a>
+        <a class="btn ghost" href="tel:+17054133705">Call (705) 413-3705</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:10px 18px">
+      <span>© 2026 Northern Web Studio</span>
+      <span>·</span>
+      <span>Northern Web Studio is operated by Bertrand Brands.</span>
+      <span>·</span>
+      <a href="/privacy" style="color:inherit">Privacy</a>
+    </div>
+  </footer>
+</body>
+</html>

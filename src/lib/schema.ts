@@ -30,6 +30,42 @@ export const PROVIDER_FULL = {
   "sameAs": ["https://linkedin.com/in/sudburyon"]
 };
 
+// --- Northern Web Studio (V17) ---
+// The public-facing business unit. Its Organization schema declares the parent
+// explicitly (parentOrganization), which is how the relationship should be
+// discoverable — structurally, not in the marketing copy.
+
+export const NWS_PROVIDER = {
+  "@type": "ProfessionalService" as const,
+  "@id": "https://northernwebstudio.ca/#organization",
+  "name": "Northern Web Studio",
+  "description": "Professional website design for small businesses in Greater Sudbury and Northern Ontario. One complete website package, by fixed quote.",
+  "url": "https://northernwebstudio.ca"
+};
+
+export const NWS_PROVIDER_FULL = {
+  ...NWS_PROVIDER,
+  "telephone": "+17054133705",
+  "email": "hello@northernwebstudio.ca",
+  "founder": { "@type": "Person" as const, "name": "Scott Bertrand" },
+  "parentOrganization": {
+    "@type": "Organization" as const,
+    "name": "Bertrand Brands",
+    "url": "https://bertrandbrands.ca/bertrand-brands"
+  },
+  "address": {
+    "@type": "PostalAddress" as const,
+    "addressLocality": "Greater Sudbury",
+    "addressRegion": "Ontario",
+    "addressCountry": "CA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates" as const,
+    "latitude": 46.4917,
+    "longitude": -80.9930
+  }
+};
+
 export const AREA_SERVED = [
   {
     "@type": "City" as const,

@@ -1,0 +1,241 @@
+---
+/**
+ * NORTHERN WEB STUDIO — Identity Direction B: "The Sign Shop"
+ * Distinct identity, structural not atmospheric. Matte granite, no glass, no glow,
+ * no gradients. One accent (beacon orange). Heavy grotesque headlines, plain sans body.
+ * Reads as a trade you'd hire, not a design studio. Reuses layout architecture only.
+ * Self-contained, noindex, unlinked. Throwaway exploration surface.
+ */
+import { Image } from 'astro:assets';
+import ncpBefore from '../../assets/work/ncp-before.jpeg';
+import ncpAfter from '../../assets/work/ncp-after.jpeg';
+import scott from '../../assets/work/scott-portrait-smiling.png';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Direction B — The Sign Shop | Northern Web Studio</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@600,700&f[]=switzer@400,500,600&display=swap" />
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      color-scheme:dark;
+      --head:'Clash Grotesk',system-ui,sans-serif;
+      --body:'Switzer',system-ui,sans-serif;
+      --granite:#101413; --granite-2:#171B1A; --line:rgba(240,236,226,.14);
+      --cream:#F1EDE4; --dim:#9BA09C;
+      --beacon:#E8541F;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--granite);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1140px;margin:0 auto;padding:0 40px}
+    @media(max-width:560px){.wrap{padding:0 20px}}
+
+    /* header — a flat plate, hard rules, no blur */
+    .hdr{position:sticky;top:0;z-index:50;background:var(--granite);border-bottom:2px solid var(--cream)}
+    .hdr-in{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+    .lockup{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+    .mark{width:30px;height:30px;flex:0 0 auto;position:relative;background:var(--beacon)}
+    .mark::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid var(--granite)}
+    .wm{font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;line-height:1}
+    .wm small{display:block;font-family:var(--body);font-weight:500;font-size:10px;letter-spacing:.22em;color:var(--dim);margin-top:3px}
+    .nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+    .nav a{color:var(--cream);text-decoration:none}
+    .nav a:hover{color:var(--beacon)}
+    @media(max-width:900px){.nav{display:none}}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:600;font-size:15px;padding:14px 26px;min-height:46px;text-decoration:none;border:2px solid var(--beacon);cursor:pointer;letter-spacing:.01em}
+    .btn.solid{background:var(--beacon);color:#12100F}
+    .btn.solid:hover{background:#F2652F;border-color:#F2652F}
+    .btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
+    .btn.ghost:hover{border-color:var(--cream)}
+    .btn.sm{padding:9px 18px;min-height:0;font-size:14px}
+
+    /* hero — a poster, not a scene */
+    .hero{padding:96px 0 84px;border-bottom:1px solid var(--line)}
+    h1{font-family:var(--head);font-weight:700;font-size:clamp(38px,7.6vw,74px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;max-width:15ch}
+    h1 em{font-style:normal;color:var(--beacon)}
+    .lede{font-size:19px;line-height:1.55;max-width:50ch;margin-top:26px;color:#CFCCC4}
+    .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+    .rule{display:flex;align-items:center;gap:14px;margin-top:40px;font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+    .rule::after{content:"";flex:1;height:1px;background:var(--line)}
+
+    /* bands */
+    .band{padding:92px 0;border-bottom:1px solid var(--line)}
+    .kicker{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--beacon);margin-bottom:16px}
+    h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,4.8vw,44px);line-height:1.04;letter-spacing:-.015em;text-transform:uppercase;max-width:20ch}
+    .sub{font-size:17px;line-height:1.62;color:#CFCCC4;max-width:58ch;margin-top:16px}
+
+    /* offers — work orders, hard-ruled */
+    .offers{display:grid;grid-template-columns:1.45fr 1fr;gap:0;margin-top:44px;border:1px solid var(--line)}
+    @media(max-width:900px){.offers{grid-template-columns:1fr}}
+    .card{padding:34px}
+    .card + .card{border-left:1px solid var(--line)}
+    @media(max-width:900px){.card + .card{border-left:0;border-top:1px solid var(--line)}}
+    .card.flag{background:var(--granite-2);border-top:4px solid var(--beacon);margin-top:-1px}
+    .card h3{font-family:var(--head);font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:-.01em}
+    .card .price{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+    .card ul{list-style:none;margin-top:24px;display:grid;gap:0}
+    .card li{font-size:16px;line-height:1.45;color:#CFCCC4;padding:13px 0 13px 26px;position:relative;border-top:1px solid var(--line)}
+    .card li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:2px;background:var(--beacon)}
+    .card .btn{margin-top:28px}
+
+    /* proof */
+    .exhibits{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:36px;border:1px solid var(--line)}
+    @media(max-width:720px){.exhibits{grid-template-columns:1fr}}
+    figure{margin:0;overflow:hidden}
+    figure + figure{border-left:1px solid var(--line)}
+    @media(max-width:720px){figure + figure{border-left:0;border-top:1px solid var(--line)}}
+    figure img{display:block;width:100%;height:auto}
+    figcaption{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:14px 16px;border-top:1px solid var(--line)}
+
+    /* process */
+    .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:44px;border-top:2px solid var(--cream)}
+    @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.steps{grid-template-columns:1fr}}
+    .step{padding:22px 22px 22px 0}
+    .step + .step{border-left:1px solid var(--line);padding-left:22px}
+    @media(max-width:900px){.step + .step{border-left:0}}
+    .step .n{font-family:var(--head);font-weight:700;font-size:30px;color:var(--beacon);line-height:1}
+    .step strong{display:block;font-family:var(--head);font-weight:600;font-size:17px;text-transform:uppercase;margin-top:12px}
+    .step p{font-size:15px;line-height:1.5;color:var(--dim);margin-top:6px}
+
+    /* about */
+    .about{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center}
+    @media(max-width:720px){.about{grid-template-columns:1fr;gap:26px}}
+    .about img{width:100%;height:auto;border:1px solid var(--line)}
+    .phone{display:inline-block;margin-top:20px;font-family:var(--head);font-weight:700;font-size:26px;color:var(--cream);text-decoration:none;border-bottom:3px solid var(--beacon);padding-bottom:2px}
+
+    .close{padding:100px 0}
+    .foot{padding:32px 0 64px;border-top:1px solid var(--line);font-size:13px;color:#7C817D}
+    .foot .wrap{display:flex;flex-wrap:wrap;gap:10px 16px}
+    .foot a{color:inherit}
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="lockup" href="#"><span class="mark"></span><span class="wm">Northern Web Studio<small>SUDBURY, ONTARIO</small></span></a>
+      <nav class="nav">
+        <a href="#foundation">Website Foundation</a>
+        <a href="#care">Website Care</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn solid sm">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>We build <em>professional websites</em> for Northern Ontario businesses.</h1>
+      <p class="lede">That's the whole business. One complete website package, a fixed quote, and someone in Sudbury who picks up the phone.</p>
+      <div class="cta">
+        <a class="btn solid" href="#contact">Get a quote</a>
+        <a class="btn ghost" href="tel:+17054133705">Call (705) 413-3705</a>
+      </div>
+      <p class="rule">No retainers · No packages to compare · No sales team</p>
+    </div>
+  </section>
+
+  <section class="band" id="foundation">
+    <div class="wrap">
+      <p class="kicker">What we build</p>
+      <h2>One website package. Nothing else to decide.</h2>
+      <p class="sub">You don't need a marketing plan, a branding workshop, or six services bundled together. You need a website that makes your business easy to find, easy to trust, and easy to call.</p>
+      <div class="offers">
+        <div class="card flag">
+          <h3>Website Foundation</h3>
+          <p class="price">By fixed quote · 3–4 weeks</p>
+          <ul>
+            <li>A complete, professional website — built for your business, not dropped into a template</li>
+            <li>Fast on a phone, because that's where your customers are</li>
+            <li>Set up so Google can find you in your town</li>
+            <li>Phone number and contact form working properly on every page</li>
+            <li>Photos, copy, and structure handled — you don't have to write it</li>
+            <li>Launched, tested, and yours to keep</li>
+          </ul>
+          <a class="btn solid" href="#contact">Get a quote</a>
+        </div>
+        <div class="card" id="care">
+          <h3>Website Care</h3>
+          <p class="price">Optional · after launch</p>
+          <ul>
+            <li>Hosting, backups, and updates handled</li>
+            <li>Small changes when the business changes</li>
+            <li>Someone to call when something looks wrong</li>
+          </ul>
+          <a class="btn ghost" href="#contact">Ask about Care</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <p class="kicker">Recent work</p>
+      <h2>NCP Electrical, Greater Sudbury</h2>
+      <p class="sub">A licensed electrical contractor whose website didn't represent the work. Rebuilt from the ground up — clear services, real photos of the crew, and a phone number you can't miss.</p>
+      <div class="exhibits">
+        <figure><Image src={ncpBefore} alt="NCP Electrical's previous website" widths={[560, 1120]} /><figcaption>Before</figcaption></figure>
+        <figure><Image src={ncpAfter} alt="NCP Electrical's rebuilt website" widths={[560, 1120]} /><figcaption>After</figcaption></figure>
+      </div>
+      <p class="sub" style="margin-top:24px">We don't publish traffic or lead numbers we haven't measured. What we can show you is the work.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>Five steps. No surprises.</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><strong>Call</strong><p>Tell me about the business. Fifteen minutes.</p></div>
+        <div class="step"><span class="n">2</span><strong>Quote</strong><p>A fixed price and a date. In writing.</p></div>
+        <div class="step"><span class="n">3</span><strong>Design</strong><p>You see it before it's built.</p></div>
+        <div class="step"><span class="n">4</span><strong>Build</strong><p>I build it. You keep working.</p></div>
+        <div class="step"><span class="n">5</span><strong>Launch</strong><p>Live, tested, and yours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap about">
+      <Image src={scott} alt="Scott Bertrand" widths={[240, 480]} />
+      <div>
+        <p class="kicker">Who you're calling</p>
+        <h2>Scott Bertrand. Sudbury.</h2>
+        <p class="sub">You're not calling a call centre or a sales rep. You're calling the person who will design and build your website — and the same person you'll call if something breaks two years from now.</p>
+        <a class="phone" href="tel:+17054133705">(705) 413-3705</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="contact">
+    <div class="wrap">
+      <p class="kicker">Start here</p>
+      <h2>Let's talk about your website.</h2>
+      <p class="sub">Call, or send a few lines about the business. You'll get a fixed quote and a timeline — not a sales pitch.</p>
+      <div class="cta">
+        <a class="btn solid" href="#">Get a quote</a>
+        <a class="btn ghost" href="tel:+17054133705">Call (705) 413-3705</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 Northern Web Studio</span>
+      <span>·</span>
+      <span>Northern Web Studio is operated by Bertrand Brands.</span>
+      <span>·</span>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </footer>
+</body>
+</html>
