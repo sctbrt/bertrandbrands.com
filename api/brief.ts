@@ -98,12 +98,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  const body = (req.body || {}) as { message?: unknown; lane?: unknown };
+  const body = (req.body || {}) as { message?: unknown; lane?: unknown; situation?: unknown };
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   const lane = typeof body.lane === 'string' ? body.lane : '';
+  const situation = typeof body.situation === 'string' ? body.situation.trim().slice(0, 200) : '';
 
-  if (message.length < 12) {
-    res.status(400).json({ error: 'A sentence or two about the business is all I need, but I need a bit more than that.' });
+  // Either input carries real signal, so only require one of them. Most visitors
+  // pick a situation and type nothing, and that is a perfectly good brief.
+  if (!situation && message.length < 12) {
+    res.status(400).json({ error: 'Pick the closest situation, or tell me a little about the business.' });
     return;
   }
   if (message.length > MAX_INPUT) {
@@ -130,7 +133,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
       messages: [{
         role: 'user',
-        content: `${LANE_HINT[lane] ? LANE_HINT[lane] + '\n\n' : ''}<visitor_description>\n${message}\n</visitor_description>\n\nProduce the working brief.`,
+        content: [
+          LANE_HINT[lane] || '',
+          situation ? `They picked this as closest to their situation: "${situation}"` : '',
+          message
+            ? `<visitor_description>\n${message}\n</visitor_description>`
+            : 'They did not add any free text, so work from the lane and the situation above. Say plainly in the summary that this is based on a little information, and make the three questions do the heavy lifting.',
+          'Produce the working brief.',
+        ].filter(Boolean).join('\n\n'),
       }],
     };
     const response: Anthropic.Beta.BetaMessage = await client.beta.messages.create(params);

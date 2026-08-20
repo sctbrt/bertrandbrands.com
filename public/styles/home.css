@@ -234,3 +234,14 @@ a{color:var(--acc)}a:hover{color:var(--acc-d)}
 .steps{list-style:none;display:flex;flex-direction:column;gap:11px;counter-reset:s}
 .steps li{display:flex;gap:12px;align-items:baseline;font-size:15.5px;color:var(--ink2)}
 .steps .n{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--acc);flex-shrink:0}
+
+/* ===== suggestion dropdown (brief builder) ===== */
+.compose .lab{margin-bottom:-4px}
+.compose .opt{text-transform:none;letter-spacing:0;color:var(--faint)}
+.selwrap{position:relative}
+.selwrap select{width:100%;appearance:none;-webkit-appearance:none;font-family:var(--head);font-size:16.5px;color:var(--ink);
+  background:var(--card);border:1.5px solid var(--line2);border-radius:var(--r);padding:14px 42px 14px 14px;min-height:52px;cursor:pointer}
+.selwrap select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.selwrap select:invalid,.selwrap select option[value=""]{color:var(--faint)}
+.selwrap .chev{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--acc);pointer-events:none}
+.compose textarea{min-height:88px}

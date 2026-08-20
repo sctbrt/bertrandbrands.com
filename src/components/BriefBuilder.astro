@@ -30,27 +30,45 @@ const lanes = [
     id: 'found',
     title: "People can't find me",
     sub: 'no website, or one that does you no favours',
-    seed: 'I run a [trade or business] in Sudbury. Most of my work comes from referrals. My website is out of date and I do not think it brings me any work.',
+    options: [
+      'I have no website at all',
+      'My website is years out of date',
+      'People search for my trade and find competitors, not me',
+      'My site looks wrong on a phone',
+      'I have a Facebook page and nothing else',
+    ],
     icon: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/>',
   },
   {
     id: 'calls',
     title: "I'm losing the calls I get",
     sub: 'quotes lost in texts, voicemail and email',
-    seed: 'I run a [trade or business] in Sudbury. I get enough inquiries, but they come in by text, phone and Facebook and I lose track of them before I quote.',
+    options: [
+      'Requests come in from too many different places',
+      'I lose track of who I have already quoted',
+      'I am too slow getting quotes back out',
+      'Calls go to voicemail and never come back',
+      'I have no idea how many enquiries I actually get',
+    ],
     icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   },
   {
     id: 'admin',
     title: 'The paperwork is eating me',
     sub: 'spreadsheets, memory and sticky notes',
-    seed: 'I run a [trade or business] in Sudbury. The website is fine, but scheduling, job records and invoicing are all done by hand and it is taking my evenings.',
+    options: [
+      'Scheduling is all done by hand',
+      'Invoicing takes my evenings',
+      'Job records live in my head or on paper',
+      'I retype the same information in three places',
+      'Nobody else can pick up the admin if I am away',
+    ],
     icon: '<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>',
   },
 ];
 ---
 
-<div class="bb" id="bb" data-mode="triage" data-formspree={formspreeAction}>
+<div class="bb" id="bb" data-mode="triage" data-formspree={formspreeAction} data-lanes={JSON.stringify(Object.fromEntries(lanes.map((l) => [l.id, l.options])))}>
   <div class="bb-hd">
     <span class="pip" aria-hidden="true"></span>
     <span class="lab">Working brief · about a minute</span>
@@ -63,7 +81,7 @@ const lanes = [
       <div class="triage">
         <p class="tq" id="bbQ">What's the part that isn't working?</p>
         {lanes.map((l) => (
-          <button type="button" class="tri-opt" data-lane={l.id} data-seed={l.seed}>
+          <button type="button" class="tri-opt" data-lane={l.id}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={l.icon} />
             <span class="t"><b>{l.title}</b><span>{l.sub}</span></span>
             <span class="go" aria-hidden="true">→</span>
@@ -73,11 +91,22 @@ const lanes = [
       <p class="fine">Or <a href={phoneHref}>call {phoneLabel}</a> and skip all this.</p>
     </div>
 
-    <!-- 2 · COMPOSE -->
+    <!-- 2 · COMPOSE — the dropdown does the work; typing is optional -->
     <div data-s="compose">
       <div class="compose">
-        <label class="lab" for="bbText">In your words</label>
-        <textarea id="bbText" maxlength="1200" placeholder="A sentence or two about the business is plenty."></textarea>
+        <p class="tq" id="bbLane"></p>
+
+        <label class="lab" for="bbPick">Closest to your situation</label>
+        <div class="selwrap">
+          <select id="bbPick">
+            <option value="">Choose one…</option>
+          </select>
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+
+        <label class="lab" for="bbText">Anything else worth knowing <span class="opt">(optional)</span></label>
+        <textarea id="bbText" maxlength="1200" placeholder="Your trade, roughly how big the business is, anything unusual."></textarea>
+
         <div class="bb-row">
           <button type="button" class="btn quiet back" id="bbBack">← Back</button>
           <button type="button" class="btn pri" id="bbGo">Build my brief</button>
@@ -152,28 +181,47 @@ const lanes = [
 (function(){
   var root=document.getElementById('bb'); if(!root||root.dataset.wired)return; root.dataset.wired='1';
   var FS=root.dataset.formspree, ta=document.getElementById('bbText'), errEl=document.getElementById('bbErr');
-  var lane='', message='', brief=null;
+  var lane='', message='', brief=null, situationSent='';
 
   function mode(m){ root.dataset.mode=m; }
   function err(t){ errEl.textContent=t||''; }
   function focusCard(){ try{ root.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} }
 
+  // Lane options live on the client so picking a lane never costs a round trip.
+  var LANES=JSON.parse(root.dataset.lanes||'{}');
+  var pick=document.getElementById('bbPick'), laneEl=document.getElementById('bbLane');
+
   root.querySelectorAll('[data-lane]').forEach(function(b){
     b.addEventListener('click',function(){
-      lane=b.dataset.lane; ta.value=b.dataset.seed; err(''); mode('compose'); focusCard();
-      setTimeout(function(){ ta.focus(); ta.setSelectionRange(0,0); },60);
+      lane=b.dataset.lane;
+      laneEl.textContent=b.querySelector('.t b').textContent;
+      // Fill the dropdown, not the box. A pre-filled textarea put words in the visitor's
+      // mouth and made them delete before they could write; choosing is opt-in.
+      pick.innerHTML='<option value="">Choose one…</option>';
+      (LANES[lane]||[]).forEach(function(o){
+        var el=document.createElement('option'); el.value=o; el.textContent=o; pick.appendChild(el);
+      });
+      var other=document.createElement('option'); other.value='__other'; other.textContent='Something else'; pick.appendChild(other);
+      pick.value=''; ta.value=''; err(''); mode('compose'); focusCard();
+      setTimeout(function(){ pick.focus(); },60);
     });
   });
   document.getElementById('bbBack').addEventListener('click',function(){ err(''); mode('triage'); focusCard(); });
 
   document.getElementById('bbGo').addEventListener('click',async function(){
     err(''); message=ta.value.trim();
-    if(message.length<12){ err('Tell me a little more than that and I can make it useful.'); ta.focus(); return; }
-    if(/\[trade or business\]/i.test(message)){ err('Swap [trade or business] for what you actually do, then I can be specific.'); ta.focus(); return; }
+    var chosen=pick.value==='__other'?'':pick.value;
+    // Either signal is enough on its own — a picked situation is real information,
+    // so someone who would rather not type still gets a useful brief.
+    if(!chosen && message.length<12){
+      err('Pick the closest situation, or tell me a little about the business.');
+      (pick.value?ta:pick).focus(); return;
+    }
     mode('loading');
     try{
-      var r=await fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:message,lane:lane})});
+      var r=await fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:message,lane:lane,situation:chosen})});
       var d=null; try{ d=await r.json(); }catch(e){}
+      situationSent=chosen;
       if(r.ok&&d&&d.brief){ brief=d.brief; render(brief); mode('brief'); focusCard(); }
       else if(d&&!d.fallback&&(r.status===400||r.status===429)){ mode('compose'); err(d.error||'That did not go through.'); }
       else{ offline(d&&d.error); }
@@ -213,7 +261,7 @@ const lanes = [
       :'(brief builder unavailable — raw note only)';
     var payload={ name:name, email:isEmail?contact:'', phone:isEmail?'':contact, source:source,
       service:brief?brief.scopeLabel:'', lane:lane,
-      message:'VISITOR WROTE:\n'+message+'\n\n'+body,
+      message:'VISITOR SAID:\n'+(situationSent?('• '+situationSent+'\n'):'')+(message||'(no extra detail)')+'\n\n'+body,
       _subject:(brief?'Working Brief':'Homepage note')+' — '+name };
     var ok=false;
     try{ var r=await fetch(FS,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)}); ok=r.ok; }catch(e){}
