@@ -70,8 +70,18 @@ const lanes = [
 
 <div class="bb" id="bb" data-mode="triage" data-formspree={formspreeAction} data-lanes={JSON.stringify(Object.fromEntries(lanes.map((l) => [l.id, l.options])))}>
   <div class="bb-hd">
-    <span class="pip" aria-hidden="true"></span>
-    <span class="lab">Working brief · about a minute</span>
+    <span class="bb-name">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6"/><path d="M9 17h3"/></svg>
+      Brief builder
+    </span>
+    <span class="bb-status" id="bbStatus" data-state="draft">
+      <span class="bb-step" id="bbStep">Step 1 of 3</span>
+      <span class="bb-pill" id="bbPill">
+        <svg class="i-lock" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <svg class="i-check" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>
+        <span id="bbPillText">Nothing sent yet</span>
+      </span>
+    </span>
   </div>
 
   <div class="bb-body">
@@ -88,7 +98,11 @@ const lanes = [
           </button>
         ))}
       </div>
-      <p class="fine">Or <a href={phoneHref}>call {phoneLabel}</a> and skip all this.</p>
+      <p class="fine toolnote">
+        This is a tool on this page, not a message. It drafts a brief for <b>you</b> to read,
+        and nothing reaches Scott until you choose to send it. Prefer to talk?
+        <a href={phoneHref}>Call {phoneLabel}</a>.
+      </p>
     </div>
 
     <!-- 2 · COMPOSE — the dropdown does the work; typing is optional -->
@@ -135,6 +149,8 @@ const lanes = [
         </div>
         <p class="next" id="bN"></p>
         <form class="send" id="bbSend" novalidate>
+          <h4 class="sendh">Happy with it? Now send it to Scott.</h4>
+          <p class="fine" style="margin:-4px 0 2px">This is the point it leaves the page.</p>
           <div class="grid">
             <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required />
             <input type="text" name="contact" placeholder="Email or phone" autocomplete="email" aria-label="Email or phone" required />
@@ -183,7 +199,19 @@ const lanes = [
   var FS=root.dataset.formspree, ta=document.getElementById('bbText'), errEl=document.getElementById('bbErr');
   var lane='', message='', brief=null, situationSent='';
 
-  function mode(m){ root.dataset.mode=m; }
+  var STEP={triage:'Step 1 of 3',compose:'Step 2 of 3',loading:'Step 2 of 3',brief:'Step 3 of 3',offline:'',sent:''};
+  var stepEl=document.getElementById('bbStep'), pillEl=document.getElementById('bbPill'),
+      pillTxt=document.getElementById('bbPillText'), statusEl=document.getElementById('bbStatus');
+  function mode(m){
+    root.dataset.mode=m;
+    stepEl.textContent=STEP[m]||'';
+    // The status is the whole point of the tool framing: it must never claim
+    // something was sent before it was, and must be unmissable once it is.
+    var sent = m==='sent';
+    statusEl.dataset.state = sent ? 'sent' : 'draft';
+    pillTxt.textContent = sent ? 'Sent to Scott' : 'Nothing sent yet';
+    pillEl.setAttribute('aria-live', sent ? 'polite' : 'off');
+  }
   function err(t){ errEl.textContent=t||''; }
   function focusCard(){ try{ root.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} }
 

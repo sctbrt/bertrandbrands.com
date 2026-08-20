@@ -245,3 +245,25 @@ a{color:var(--acc)}a:hover{color:var(--acc-d)}
 .selwrap select:invalid,.selwrap select option[value=""]{color:var(--faint)}
 .selwrap .chev{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--acc);pointer-events:none}
 .compose textarea{min-height:88px}
+
+/* ===== brief builder reads as a TOOL, not a message form =====
+   The status pill is load-bearing trust copy: a visitor tapping a lane must never
+   wonder whether they just contacted someone. It says "nothing sent yet" from the
+   first screen and only flips on the actual hand-off. */
+.bb-hd{justify-content:space-between;flex-wrap:wrap;gap:8px 14px}
+.bb-name{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:600;
+  font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.bb-name svg{color:var(--acc);flex-shrink:0}
+.bb-status{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bb-step{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.bb-step:empty{display:none}
+.bb-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--head);font-size:11.5px;font-weight:500;
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mute);background:var(--card);white-space:nowrap}
+.bb-pill svg{flex-shrink:0;opacity:.75}
+.bb-status[data-state="sent"] .bb-pill{border-color:#3F7A4C;color:#2F6B3C;background:#EAF3EB}
+.toolnote{border-left:2px solid var(--line2);padding-left:12px}
+.sendh{font-family:var(--head);font-size:16px;font-weight:600;color:var(--ink);margin-bottom:2px}
+/* padlock while it's still private; check once it has actually gone */
+.bb-pill .i-check{display:none}
+.bb-status[data-state="sent"] .bb-pill .i-lock{display:none}
+.bb-status[data-state="sent"] .bb-pill .i-check{display:inline}
