@@ -51,8 +51,11 @@ export const bertrandBrands: Brand = {
   email: 'hello@bertrandgroup.ca',
   ogImage: 'https://bertrandbrands.ca/og-image.png',
   ogImageAlt: 'Bertrand Brands | Brand & Web Systems',
-  theme: 'dark',
-  themeColor: '#0a0a0a',
+  // V18: light. The homepage set this direction and the subpages follow it, so the
+  // dark-only lock from V16 is retired. The light palette in tokens.css is aligned
+  // to public/styles/home.css — change them together or the site splits in two.
+  theme: 'light',
+  themeColor: '#F7F6F3',
   appleTitle: 'BG Brands',
   brandAttr: 'bb',
   nav: [

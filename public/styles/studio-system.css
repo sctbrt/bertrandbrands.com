@@ -279,10 +279,10 @@ html[data-theme='dark'] .material-light {
   inset: 0;
   content: '';
   pointer-events: none;
-  background:
-    radial-gradient(circle at 82% 18%, rgba(var(--catalog-rgb, 217, 119, 6), 0.12), transparent 34%),
-    linear-gradient(115deg, transparent 0 46%, color-mix(in srgb, var(--surface-paper) 48%, transparent) 46% 47%, transparent 47% 100%);
-  opacity: 0.85;
+  /* V18 light: the diagonal seam that sat here was a dark-ground device — on paper it
+     reads as a stray pencil line across the hero. Only the warm corner wash survives. */
+  background: radial-gradient(circle at 82% 18%, rgba(var(--catalog-rgb, 201, 123, 30), 0.10), transparent 38%);
+  opacity: 0.9;
 }
 
 html[data-theme='dark'] .catalog-hero::before,

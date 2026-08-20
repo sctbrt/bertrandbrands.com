@@ -91,11 +91,12 @@ const effectiveOgDescription = ogDescription || description;
     (function () {
       if (!themeEnabled) return;
       var html = document.documentElement;
-      // V16 is dark-only. Ignore stored/OS/time-of-day preferences and clear any
-      // legacy 'light' value a returning visitor may still carry from the retired
-      // dual theme, so subpages never resolve to the abandoned light styles.
+      // V18: the brand owns the theme (see src/config/brands.ts) and Bertrand Brands
+      // is light, matching the homepage. Still single-theme, so stored preferences
+      // from the retired V15 dual theme are cleared rather than honoured — a returning
+      // visitor carrying 'dark' must not get half a site in the old palette.
       try { localStorage.removeItem('bb_theme'); } catch (e) {}
-      html.setAttribute('data-theme', 'dark');
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
     })();
   </script>
 
