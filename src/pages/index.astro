@@ -1,159 +1,264 @@
 ---
 /**
- * Northern Web Studio — homepage (V17).
+ * BERTRAND BRANDS — HOMEPAGE (Direction A: "The Brief")
  *
- * NWS owns the site root: northernwebstudio.ca serves this with no rewrite.
- * (The Bertrand Brands homepage moved to /bertrand-brands.)
+ * Replaces the V17 Northern Web Studio root page. NWS is not cancelled in git —
+ * `git show HEAD:src/pages/index.astro` recovers it — but it is no longer the
+ * front door: bertrandbrands.ca serves Bertrand Brands, matching what is live.
  *
- * Sequence is proof-led: say what we sell, show that we've done it, name the person,
- * then ask. One offer, one ask, no catalog.
+ * The bet: this page's job is to start a conversation, so the hero is one.
+ * Triage -> a starter sentence -> a working brief -> send. And a visitor who
+ * would rather just call can do it from anywhere on the page.
+ *
+ * Contract:
+ * - No prices anywhere. Not in copy, not in schema, not in anything the model
+ *   is allowed to say.
+ * - No invented metrics. NCP proof stays framed as "numbers when they exist".
+ * - The phone is reachable at every scroll position (header + sticky mobile bar).
  */
 import { Image } from 'astro:assets';
-import NwsLayout from '../layouts/NwsLayout.astro';
-import { websiteFoundation, websiteCare, nwsProcess } from '../data/nws-offers';
-import { northernWebStudio as brand } from '../config/brands';
-import { NWS_PROVIDER_FULL, AREA_SERVED, schemaGraph } from '../lib/schema';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SkipLink from '../components/SkipLink.astro';
+import VisitorNotify from '../components/VisitorNotify.astro';
+import VersionStamp from '../components/VersionStamp.astro';
+import GesturePrevention from '../components/GesturePrevention.astro';
+import BriefBuilder from '../components/BriefBuilder.astro';
+import { breadcrumbList, schemaGraph, AREA_SERVED } from '../lib/schema';
+import { studioOffers } from '../data/offers';
 import ncpBefore from '../assets/work/ncp-before.jpeg';
 import ncpAfter from '../assets/work/ncp-after.jpeg';
 import scottPortrait from '../assets/work/scott-portrait-smiling.png';
 
+const year = new Date().getFullYear();
+const TEL = 'tel:+17054133705';
+const TEL_LABEL = '705·413·3705';
+
+const scopes = [
+  { o: studioOffers[0], forWho: 'Referral businesses with no site, or one nobody looks at.' },
+  { o: studioOffers[1], forWho: 'Businesses that get inquiries and lose them before quoting.' },
+  { o: studioOffers[2], forWho: 'Operations running on spreadsheets and memory.' },
+];
+
+const faq = [
+  { q: 'How much does it cost?', a: 'Every business needs different things, so there are no packages. You tell me what you need, I scope it, and you get a fixed price in writing before any work starts. No hourly billing and no surprise invoice at the end.' },
+  { q: 'What happens to what I type in the box?', a: 'An assistant drafts a short brief so our first conversation starts further ahead. Nothing is stored or sent to anyone until you press send. It never quotes prices. I do that, in writing, after we talk.' },
+  { q: 'How long does it take?', a: 'Most websites launch in a few weeks. Bigger systems take longer. You get a real date along with your quote, and you always know where things stand.' },
+  { q: 'Do I need to write anything?', a: 'No. I pull what I need from a short call and from what you already have. You approve everything before it goes live.' },
+  { q: 'What happens after launch?', a: 'The same person who built it maintains it. Updates, fixes and changes come back to me, and you keep one number to call.' },
+  { q: 'Do you only work with trades?', a: 'No. I work with Sudbury businesses of all kinds. Trades and service businesses are simply where the deepest proof is.' },
+];
+
 const schema = schemaGraph(
-  { ...NWS_PROVIDER_FULL, areaServed: AREA_SERVED },
+  breadcrumbList([{ name: 'Bertrand Brands', url: 'https://bertrandbrands.ca/' }]),
   {
-    '@type': 'WebSite',
-    name: brand.name,
-    url: brand.origin,
-    publisher: { '@id': `${brand.origin}/#organization` },
-  }
+    '@type': 'ProfessionalService',
+    name: 'Bertrand Brands — Sudbury Website Design & Business Systems',
+    description:
+      'Websites, lead systems and business tools for Sudbury trades and service businesses. One person start to finish, fixed quotes in writing, no hourly billing.',
+    url: 'https://bertrandbrands.ca',
+    email: 'hello@bertrandgroup.ca',
+    telephone: '+17054133705',
+    address: { '@type': 'PostalAddress', addressLocality: 'Greater Sudbury', addressRegion: 'Ontario', addressCountry: 'CA' },
+    geo: { '@type': 'GeoCoordinates', latitude: 46.4917, longitude: -80.993 },
+    areaServed: AREA_SERVED,
+    sameAs: ['https://linkedin.com/in/sudburyon'],
+    founder: { '@type': 'Person', name: 'Scott Bertrand', url: 'https://scottbertrand.com' },
+    knowsAbout: ['Website design', 'Local SEO', 'Customer intake systems', 'Business systems', 'Greater Sudbury service businesses'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Studio engagements',
+      itemListElement: studioOffers.map((o) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: o.name },
+        url: `https://bertrandbrands.ca${o.route}`,
+      })),
+    },
+  },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 );
 ---
 
-<NwsLayout
-  title="Website Design in Sudbury | Northern Web Studio"
-  description="Professional websites for Northern Ontario small businesses. One complete website package, by fixed quote, live in 3–4 weeks. Built in Sudbury."
-  path="/"
+<BaseLayout
+  title="Sudbury Website Design & Business Systems | Bertrand Brands"
+  description="Tell me what isn't working and get a short working brief back in about a minute. Websites and the systems behind them for Sudbury businesses. Fixed quotes in writing."
+  canonical="https://bertrandbrands.ca"
+  ogTitle="Tell me what isn't working. I'll tell you what it actually needs."
+  ogDescription="Websites, lead systems and business tools for Sudbury trades. One person start to finish. Fixed quotes in writing, no hourly billing."
   schemaJson={schema}
+  includeMainCss={false}
 >
-  <section class="nws-hero">
-    <div class="nws-shell">
-      <h1 class="nws-h1">Professional websites for <em>Northern Ontario</em> small businesses.</h1>
-      <p class="nws-lede">
-        One complete website package. A fixed quote, a clear timeline, and someone in Sudbury who picks up the phone.
-      </p>
-      <div class="nws-cta-row">
-        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
-        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
-      </div>
-      <ul class="nws-trust">
-        <li>Built in Sudbury</li>
-        <li>Fixed quote, in writing</li>
-        <li>Live in 3–4 weeks</li>
-      </ul>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/styles/home.css" />
+  </Fragment>
+
+  <SkipLink />
+
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="wm" href="/"><span class="dot" aria-hidden="true"></span>Bertrand Brands</a>
+      <a class="tel" href={TEL} data-cta="header">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="num">{TEL_LABEL}</span>
+      </a>
     </div>
-  </section>
+  </header>
 
-  <section class="nws-band nws-band--tint" id="what-we-build">
-    <div class="nws-shell">
-      <p class="nws-kicker">What we build</p>
-      <h2 class="nws-h2">One website package. Nothing else to decide.</h2>
-      <p class="nws-sub">
-        You don't need a marketing plan, a branding workshop, or six services bundled together. You need a website that
-        makes your business easy to find, easy to trust, and easy to call.
-      </p>
+  <main id="main-content">
 
-      <div class="nws-offers">
-        <div class="nws-card nws-card--flag">
-          <h3 class="nws-h3">{websiteFoundation.name}</h3>
-          <p class="nws-card__terms">{websiteFoundation.terms} · {websiteFoundation.timeline}</p>
-          <ul class="nws-checklist">
-            {websiteFoundation.includes.map((item) => <li>{item}</li>)}
-          </ul>
-          <a class="nws-btn nws-btn--pine nws-btn--wide" href={websiteFoundation.route}>See what's included</a>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="lab acc">Sudbury · brand, web &amp; systems studio</span>
+          <h1 style="margin-top:14px">Tell me what isn't working. I'll tell you <span class="u">what it actually needs.</span></h1>
+          <p class="lede">
+            Pick the one that sounds like you, change a sentence, and get a short working brief back:
+            what you likely need, why, and the three questions I'd ask first. Send it over if it rings
+            true and you'll get a scope and a fixed quote in writing.
+          </p>
         </div>
+        <BriefBuilder phoneHref={TEL} phoneLabel={TEL_LABEL} />
+      </div>
+    </section>
 
-        <div class="nws-card">
-          <h3 class="nws-h3">{websiteCare.name}</h3>
-          <p class="nws-card__terms">{websiteCare.timeline}</p>
-          <ul class="nws-checklist">
-            {websiteCare.includes.slice(0, 3).map((item) => <li>{item}</li>)}
-          </ul>
-          <a class="nws-btn nws-btn--ghost nws-btn--wide" href={websiteCare.route}>About Website Care</a>
+    <!-- SCOPES -->
+    <section class="band sink" id="what">
+      <div class="wrap">
+        <div class="bhd rv">
+          <span class="lab">What I build</span>
+          <h2>Three scopes. That's the whole menu.</h2>
+          <p>Most businesses start with the website. The larger scopes exist for when the problem isn't the website, but the way inquiries, records and daily operations move behind it.</p>
+        </div>
+        <div class="scopes">
+          {scopes.map(({ o, forWho }, i) => (
+            <a class="scope rv" href={o.route} style={`--d:${i * 80}ms`}>
+              <span class="lab">{o.timeline}</span>
+              <h3>{o.name}</h3>
+              <p>{o.headline}</p>
+              <span class="for"><b>For:</b> {forWho}</span>
+              <span class="more">SEE THE SCOPE →</span>
+            </a>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="nws-band" id="work">
-    <div class="nws-shell">
-      <p class="nws-kicker">Recent work</p>
-      <h2 class="nws-h2">NCP Electrical, Greater Sudbury</h2>
-      <p class="nws-sub">
-        A licensed electrical contractor whose website didn't represent the work. Rebuilt from the ground up — clear
-        services, real photos of the crew, and a phone number you can't miss.
-      </p>
+    <!-- PROOF -->
+    <section class="band" id="work">
+      <div class="wrap">
+        <div class="bhd rv"><span class="lab">The work</span><h2>Delivered, and shown honestly.</h2></div>
+        <div class="proof">
+          <div class="rv">
+            <span class="stamp">JOB 26-04 · GREATER SUDBURY</span>
+            <h3>NCP Electrical</h3>
+            <p>Winning work the way good trades businesses do — reputation, referrals and a personal cell number. What they didn't have was a web presence, a clear path for quote requests, or a foundation for the systems behind growth.</p>
+            <p class="quote">Shown with the owner's permission. The site is live, Google has a clearer business to index, and customers have an obvious way to call. Numbers get published when they exist, not before.</p>
+          </div>
+          <div class="shots">
+            <!-- exhibits ship as the ORIGINAL files: UI screenshots full of fine text,
+                 which lossy recompression visibly smears. Do not route through <Image>. -->
+            <figure class="shot rv" style="--d:60ms">
+              <img src={ncpBefore.src} width={ncpBefore.width} height={ncpBefore.height} loading="lazy" alt="Before: NCP Electrical's old website, a coming-soon placeholder with no services or contact path" />
+              <figcaption>BEFORE</figcaption>
+            </figure>
+            <figure class="shot after rv" style="--d:140ms">
+              <img src={ncpAfter.src} width={ncpAfter.width} height={ncpAfter.height} loading="lazy" alt="After: NCP Electrical's new website homepage, showing services, service area and a call button" />
+              <figcaption>AFTER · LIVE 2026</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <div class="nws-exhibits">
-        <figure class="nws-exhibit">
-          <Image src={ncpBefore} alt="NCP Electrical's previous website" widths={[560, 1120]} sizes="(max-width: 720px) 100vw, 50vw" />
-          <figcaption>Before</figcaption>
+    <!-- WHO -->
+    <section class="band sink" id="about">
+      <div class="wrap who">
+        <figure class="port rv">
+          <Image src={scottPortrait} alt="Scott Bertrand, owner of Bertrand Brands in Sudbury, smiling" quality={90} loading="lazy" />
+          <figcaption>SCOTT BERTRAND · SUDBURY</figcaption>
         </figure>
-        <figure class="nws-exhibit">
-          <Image src={ncpAfter} alt="NCP Electrical's rebuilt website" widths={[560, 1120]} sizes="(max-width: 720px) 100vw, 50vw" />
-          <figcaption>After</figcaption>
-        </figure>
+        <div>
+          <span class="lab rv">Who you're calling</span>
+          <h2 class="rv" style="margin-top:10px">You're hiring the person doing the work.</h2>
+          <p class="lede rv">
+            A brand is more than a logo. It's the name people recognise, the promise underneath it,
+            the website where they decide whether you're real, what it's like to actually deal with
+            you, and the systems that let you keep that promise every time. I build those as one
+            decision, and I'm the one who builds it.
+          </p>
+          <div class="rules">
+            <div class="rule rv"><h3>One person, start to finish</h3><p>No account managers and no handoff. When a scope genuinely needs a specialist I bring one in and stay accountable for the result.</p></div>
+            <div class="rule rv" style="--d:70ms"><h3>Async by default</h3><p>Meetings are checkpoints, not the job. Most of the work moves by email and text, so you keep your day.</p></div>
+            <div class="rule rv" style="--d:140ms"><h3>Fixed scope, fixed quote</h3><p>The scope and the price are in writing before anything starts. No hourly meter running in the background.</p></div>
+            <div class="rule rv" style="--d:210ms"><h3>Built to keep working</h3><p>Systems, not one-off deliverables. The point is that it still runs a year from now.</p></div>
+          </div>
+          <div class="acts rv">
+            <a class="btn sec" href={TEL} data-cta="about">Call {TEL_LABEL}</a>
+            <a class="btn quiet" href="mailto:hello@bertrandgroup.ca">hello@bertrandgroup.ca</a>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <p class="nws-sub">
-        We don't publish traffic or lead numbers we haven't measured. What we can show you is the work.
-      </p>
-      <div class="nws-cta-row">
-        <a class="nws-btn nws-btn--ghost" href="/work">See the full project</a>
+    <!-- FAQ -->
+    <section class="band" id="faq">
+      <div class="wrap">
+        <div class="bhd rv"><span class="lab">Questions</span><h2>The things people ask first.</h2></div>
+        <div class="faq">
+          {faq.map((f, i) => (
+            <details class="rv" style={`--d:${i * 40}ms`}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="nws-band nws-band--tint" id="process">
-    <div class="nws-shell">
-      <p class="nws-kicker">How it works</p>
-      <h2 class="nws-h2">Five steps. No surprises.</h2>
-      <ol class="nws-steps">
-        {nwsProcess.map((step) => (
-          <li class="nws-step">
-            <span class="nws-step__n">{step.n}</span>
-            <strong>{step.name}</strong>
-            <p>{step.short}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="nws-band" id="about">
-    <div class="nws-shell nws-about">
-      <Image src={scottPortrait} alt="Scott Bertrand" widths={[250, 500]} sizes="250px" />
-      <div>
-        <p class="nws-kicker">Who you're calling</p>
-        <h2 class="nws-h2">Scott Bertrand. Sudbury.</h2>
-        <p class="nws-sub">
-          You're not calling a call centre or a sales rep. You're calling the person who will design and build your
-          website — and the same person you'll call if something breaks two years from now.
-        </p>
-        <a class="nws-phone" href={brand.phoneHref}>{brand.phone}</a>
+    <!-- CLOSE -->
+    <section class="close" id="contact">
+      <div class="wrap">
+        <h2>Tell me what needs to <span class="u">work better.</span></h2>
+        <p>Start a brief at the top of the page, or call and skip straight to the conversation. I'll tell you honestly if we're not the right fit.</p>
+        <div class="acts">
+          <a class="btn pri" href="#bb">Start a brief</a>
+          <a class="btn sec" href={TEL} data-cta="close">Call {TEL_LABEL}</a>
+        </div>
+        <div class="meta lab">Bertrand Brands · Greater Sudbury, Ontario</div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section class="nws-close" id="contact">
-    <div class="nws-shell">
-      <p class="nws-kicker">Start here</p>
-      <h2 class="nws-h2">Let's talk about your website.</h2>
-      <p class="nws-sub">
-        Call, or send a few lines about the business. You'll get a fixed quote and a timeline — not a sales pitch.
-      </p>
-      <div class="nws-cta-row">
-        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
-        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
-      </div>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>© {year} Bertrand Brands · a division of Bertrand Group Canada</span>
+      <a href="https://clients.bertrandbrands.ca" rel="noopener noreferrer">Client portal</a>
+      <a href="/privacy">Privacy</a>
     </div>
-  </section>
-</NwsLayout>
+  </footer>
+
+  <!-- the fast lane never leaves the screen on a phone -->
+  <div class="callbar">
+    <a class="btn pri" href={TEL} data-cta="sticky">Call {TEL_LABEL}</a>
+    <a class="btn sec" href="#bb">Start a brief</a>
+  </div>
+
+  <VersionStamp />
+
+  <script is:inline>
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = [].slice.call(document.querySelectorAll('.rv'));
+      if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+      els.forEach(function (e) { if (e.getBoundingClientRect().top <= innerHeight) e.classList.add('in'); else io.observe(e); });
+      // watchdog — content must never be stranded invisible
+      setTimeout(function () { els.forEach(function (e) { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in'); }); }, 2500);
+    })();
+  </script>
+
+  <GesturePrevention />
+  <VisitorNotify />
+</BaseLayout>

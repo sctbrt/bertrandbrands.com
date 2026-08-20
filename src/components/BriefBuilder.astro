@@ -1,0 +1,231 @@
+---
+/**
+ * BriefBuilder — the homepage's front door (Direction A).
+ *
+ * Flow: triage -> compose -> brief -> sent.
+ *
+ * The triage step is load-bearing, not decoration: it kills the blank-page
+ * problem. Tapping a lane pre-fills a real starter sentence the visitor edits,
+ * so nobody ever faces an empty box, and the lane is passed to the model as
+ * context. Anyone who would rather just call has the phone in the header, in
+ * the sticky mobile bar, and beside every submit.
+ *
+ * Handoff: Formspree is the lead of record; /api/notify is the Pushover ping.
+ * Nothing leaves the browser until the visitor presses Send.
+ * Degrades to a plain note when /api/brief is unavailable. No prices, ever.
+ */
+interface Props {
+  formspreeAction?: string;
+  phoneHref?: string;
+  phoneLabel?: string;
+}
+const {
+  formspreeAction = 'https://formspree.io/f/xnjjgoay',
+  phoneHref = 'tel:+17054133705',
+  phoneLabel = '705·413·3705',
+} = Astro.props;
+
+const lanes = [
+  {
+    id: 'found',
+    title: "People can't find me",
+    sub: 'no website, or one that does you no favours',
+    seed: 'I run a [trade or business] in Sudbury. Most of my work comes from referrals. My website is out of date and I do not think it brings me any work.',
+    icon: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/>',
+  },
+  {
+    id: 'calls',
+    title: "I'm losing the calls I get",
+    sub: 'quotes lost in texts, voicemail and email',
+    seed: 'I run a [trade or business] in Sudbury. I get enough inquiries, but they come in by text, phone and Facebook and I lose track of them before I quote.',
+    icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  },
+  {
+    id: 'admin',
+    title: 'The paperwork is eating me',
+    sub: 'spreadsheets, memory and sticky notes',
+    seed: 'I run a [trade or business] in Sudbury. The website is fine, but scheduling, job records and invoicing are all done by hand and it is taking my evenings.',
+    icon: '<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>',
+  },
+];
+---
+
+<div class="bb" id="bb" data-mode="triage" data-formspree={formspreeAction}>
+  <div class="bb-hd">
+    <span class="pip" aria-hidden="true"></span>
+    <span class="lab">Working brief · about a minute</span>
+  </div>
+
+  <div class="bb-body">
+
+    <!-- 1 · TRIAGE -->
+    <div data-s="triage">
+      <div class="triage">
+        <p class="tq" id="bbQ">What's the part that isn't working?</p>
+        {lanes.map((l) => (
+          <button type="button" class="tri-opt" data-lane={l.id} data-seed={l.seed}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={l.icon} />
+            <span class="t"><b>{l.title}</b><span>{l.sub}</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </button>
+        ))}
+      </div>
+      <p class="fine">Or <a href={phoneHref}>call {phoneLabel}</a> and skip all this.</p>
+    </div>
+
+    <!-- 2 · COMPOSE -->
+    <div data-s="compose">
+      <div class="compose">
+        <label class="lab" for="bbText">In your words</label>
+        <textarea id="bbText" maxlength="1200" placeholder="A sentence or two about the business is plenty."></textarea>
+        <div class="bb-row">
+          <button type="button" class="btn quiet back" id="bbBack">← Back</button>
+          <button type="button" class="btn pri" id="bbGo">Build my brief</button>
+        </div>
+        <p class="fine"><b>Nothing is sent yet.</b> You'll see the brief first and decide whether to send it. No prices here — every job gets a fixed quote in writing after we talk.</p>
+      </div>
+    </div>
+
+    <!-- 3 · LOADING -->
+    <div data-s="loading" aria-live="polite">
+      <div class="load"><span class="l"></span><span class="l"></span><span class="l"></span></div>
+      <p class="lab">Reading what you wrote…</p>
+    </div>
+
+    <!-- 4 · BRIEF -->
+    <div data-s="brief">
+      <article class="brief" aria-live="polite">
+        <div class="brief-hd">
+          <h3 id="bH"></h3>
+          <span class="tag" id="bT"></span>
+        </div>
+        <p class="sum" id="bS"></p>
+        <div class="brief-cols">
+          <div><h4>Why this scope</h4><ul id="bW"></ul></div>
+          <div><h4>What Scott would ask first</h4><ul id="bQs"></ul></div>
+        </div>
+        <p class="next" id="bN"></p>
+        <form class="send" id="bbSend" novalidate>
+          <div class="grid">
+            <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required />
+            <input type="text" name="contact" placeholder="Email or phone" autocomplete="email" aria-label="Email or phone" required />
+          </div>
+          <div class="acts">
+            <button class="btn pri" type="submit" id="bbSendBtn">Send this to Scott</button>
+            <a class="btn quiet" href={phoneHref}>Or call {phoneLabel}</a>
+            <button type="button" class="btn quiet" id="bbRedo">Start over</button>
+          </div>
+          <p class="fine">Scott reads every brief himself and replies with a scope and a fixed quote in writing, usually within one business day.</p>
+        </form>
+      </article>
+    </div>
+
+    <!-- 5 · OFFLINE -->
+    <div data-s="offline">
+      <p id="bbOffMsg" class="fine"></p>
+      <form class="send" id="bbOff" novalidate style="margin-top:0;padding-top:0;border-top:0">
+        <div class="grid">
+          <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required />
+          <input type="text" name="contact" placeholder="Email or phone" autocomplete="email" aria-label="Email or phone" required />
+        </div>
+        <div class="acts">
+          <button class="btn pri" type="submit" id="bbOffBtn">Send to Scott</button>
+          <a class="btn quiet" href={phoneHref}>Or call {phoneLabel}</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- 6 · SENT -->
+    <div data-s="sent">
+      <div class="done">
+        <h3>Sent. Scott has it.</h3>
+        <p>You'll get a reply within one business day with a scope and a fixed quote in writing. If it's urgent, call — that number rings a real phone.</p>
+        <div class="acts"><a class="btn sec" href={phoneHref}>Call {phoneLabel}</a></div>
+      </div>
+    </div>
+
+    <p class="err" id="bbErr" role="alert"></p>
+  </div>
+</div>
+
+<script is:inline>
+(function(){
+  var root=document.getElementById('bb'); if(!root||root.dataset.wired)return; root.dataset.wired='1';
+  var FS=root.dataset.formspree, ta=document.getElementById('bbText'), errEl=document.getElementById('bbErr');
+  var lane='', message='', brief=null;
+
+  function mode(m){ root.dataset.mode=m; }
+  function err(t){ errEl.textContent=t||''; }
+  function focusCard(){ try{ root.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} }
+
+  root.querySelectorAll('[data-lane]').forEach(function(b){
+    b.addEventListener('click',function(){
+      lane=b.dataset.lane; ta.value=b.dataset.seed; err(''); mode('compose'); focusCard();
+      setTimeout(function(){ ta.focus(); ta.setSelectionRange(0,0); },60);
+    });
+  });
+  document.getElementById('bbBack').addEventListener('click',function(){ err(''); mode('triage'); focusCard(); });
+
+  document.getElementById('bbGo').addEventListener('click',async function(){
+    err(''); message=ta.value.trim();
+    if(message.length<12){ err('Tell me a little more than that and I can make it useful.'); ta.focus(); return; }
+    if(/\[trade or business\]/i.test(message)){ err('Swap [trade or business] for what you actually do, then I can be specific.'); ta.focus(); return; }
+    mode('loading');
+    try{
+      var r=await fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:message,lane:lane})});
+      var d=null; try{ d=await r.json(); }catch(e){}
+      if(r.ok&&d&&d.brief){ brief=d.brief; render(brief); mode('brief'); focusCard(); }
+      else if(d&&!d.fallback&&(r.status===400||r.status===429)){ mode('compose'); err(d.error||'That did not go through.'); }
+      else{ offline(d&&d.error); }
+    }catch(e){ offline(); }
+  });
+
+  function offline(reason){
+    brief=null;
+    document.getElementById('bbOffMsg').innerHTML='<b>'+(reason||'The brief builder is offline right now.')+'</b> Send Scott what you wrote and he will reply himself.';
+    mode('offline'); focusCard();
+  }
+
+  function render(b){
+    document.getElementById('bH').textContent=b.headline;
+    document.getElementById('bS').textContent=b.summary;
+    document.getElementById('bN').textContent=b.nextStep;
+    var tag=document.getElementById('bT');
+    tag.textContent=b.scopeLabel||''; tag.className='tag'+(b.scope==='unsure'?' unsure':'');
+    [['bW',b.why],['bQs',b.questions]].forEach(function(p){
+      var ul=document.getElementById(p[0]); ul.innerHTML='';
+      (p[1]||[]).forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
+    });
+  }
+
+  document.getElementById('bbRedo').addEventListener('click',function(){ err(''); lane=''; brief=null; ta.value=''; mode('triage'); focusCard(); });
+
+  async function send(form,btn,source){
+    err('');
+    var fd=new FormData(form);
+    var name=(fd.get('name')||'').toString().trim(), contact=(fd.get('contact')||'').toString().trim();
+    if(!name||!contact){ err('Your name and one way to reach you is all I need.'); return; }
+    var label=btn.textContent; btn.disabled=true; btn.textContent='Sending…';
+    var isEmail=contact.indexOf('@')>-1;
+    var body=brief?['WORKING BRIEF','Headline: '+brief.headline,'Scope: '+brief.scopeLabel,'','Summary: '+brief.summary,'',
+      'Why:'].concat((brief.why||[]).map(function(s){return' - '+s;}),['','Questions to ask:'],
+      (brief.questions||[]).map(function(s){return' - '+s;}),['','Next step: '+brief.nextStep]).join('\n')
+      :'(brief builder unavailable — raw note only)';
+    var payload={ name:name, email:isEmail?contact:'', phone:isEmail?'':contact, source:source,
+      service:brief?brief.scopeLabel:'', lane:lane,
+      message:'VISITOR WROTE:\n'+message+'\n\n'+body,
+      _subject:(brief?'Working Brief':'Homepage note')+' — '+name };
+    var ok=false;
+    try{ var r=await fetch(FS,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)}); ok=r.ok; }catch(e){}
+    try{ fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      type:'intake',source:source,name:name,email:isEmail?contact:undefined,phone:isEmail?undefined:contact,
+      service:brief?brief.scopeLabel:undefined,situation:brief?brief.headline:undefined,details:message.slice(0,200)
+    })}).catch(function(){}); }catch(e){}
+    btn.disabled=false; btn.textContent=label;
+    if(ok){ if(window.bbConvert)try{window.bbConvert('lead',source);}catch(e){} mode('sent'); focusCard(); }
+    else{ err('That did not go through. Try once more, or email hello@bertrandgroup.ca — your brief above is safe to copy.'); }
+  }
+  document.getElementById('bbSend').addEventListener('submit',function(e){ e.preventDefault(); send(e.target,document.getElementById('bbSendBtn'),'brief'); });
+  document.getElementById('bbOff').addEventListener('submit',function(e){ e.preventDefault(); send(e.target,document.getElementById('bbOffBtn'),'brief-offline'); });
+})();
+</script>

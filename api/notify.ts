@@ -16,6 +16,10 @@ const SOURCE_LABELS: Record<string, string> = {
   'nws-intake': 'Northern Web Studio — Website Enquiry',
   'nws-care': 'Northern Web Studio — Website Care Enquiry',
 
+  // Homepage working brief — the highest-context lead the site produces.
+  'brief': 'Working Brief — bertrandbrands.ca',
+  'brief-offline': 'Homepage Note (brief builder offline)',
+
   'exploratory-guided-intake': 'Exploratory Intake',
   'website_conversion_snapshot': 'Website Snapshot',
   'brand-clarity-diagnostic-intake': 'Brand Diagnostic',
