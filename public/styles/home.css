@@ -219,3 +219,18 @@ a{color:var(--acc)}a:hover{color:var(--acc-d)}
 .rv{opacity:0;transform:translateY(10px)}
 .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* ===== trade landers (/websites-for-*-sudbury) — same system, demand-capture layout ===== */
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}
+.trust li{position:relative;padding-left:16px;font-family:var(--head);font-size:14px;color:var(--mute)}
+.trust li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1.5px;background:var(--acc)}
+.checks{list-style:none;display:flex;flex-direction:column;gap:13px;max-width:70ch}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--ink2)}
+.checks li svg{color:var(--acc);flex-shrink:0;margin-top:.28em}
+.checks.tight li{font-size:15.5px;gap:10px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,44px);align-items:start}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.colh{font-family:var(--head);font-size:17px;margin-bottom:12px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:11px;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:baseline;font-size:15.5px;color:var(--ink2)}
+.steps .n{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--acc);flex-shrink:0}

@@ -15,10 +15,22 @@ export default defineConfig({
     },
   },
   redirects: {
+    // V18: Bertrand Brands owns the root again. The V17 NWS pages that lived at
+    // /about, /process and /contact are gone; these paths return to homepage
+    // anchors, which is what they were before V17. /process has no section of its
+    // own on the new homepage — "how I work" is the four rules in the About band.
+    '/about': { destination: '/#about', status: 302 },
+    '/process': { destination: '/#about', status: 302 },
+    '/how-it-works': { destination: '/#about', status: 301 },
+    '/contact': { destination: '/#contact', status: 302 },
+
+    // NWS's two offer pages duplicated the Bertrand service pages. One canonical each.
+    '/website-foundation': { destination: '/services/website-foundation', status: 301 },
+    '/website-care': { destination: '/services#support', status: 301 },
+
     // V17: /about, /process and /contact are now REAL Northern Web Studio pages at the
     // site root. The old redirects to the Bertrand homepage anchors are gone — leaving
     // them would have shadowed three of NWS's seven pages.
-    '/how-it-works': { destination: '/process', status: 301 },
 
     // V17: the Bertrand Brands homepage moved off the root to make room for NWS.
     '/bertrand-brands/about': { destination: '/bertrand-brands#about', status: 302 },

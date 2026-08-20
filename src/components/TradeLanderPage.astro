@@ -1,38 +1,48 @@
 ---
 /**
- * TradeLanderPage — the trade-specific demand landers (/websites-for-{trade}-sudbury).
+ * TradeLanderPage — trade-specific demand landers (/websites-for-{trade}-sudbury).
  *
- * V17: rebuilt onto the Northern Web Studio shell. These pages are NWS's answer to a
- * competitor with a decade of per-town SEO pages, so they belong to the brand that
- * actually sells websites — not to the parent.
+ * V18: rebuilt onto the Bertrand Brands homepage system (BaseLayout + home.css)
+ * after Northern Web Studio was retired. These are the site's SEO demand-capture
+ * surface — someone Googling "website for my plumbing business sudbury" lands here.
+ *
+ * They carry the same Working Brief as the homepage on purpose: a lander that only
+ * describes the offer is a brochure, and a visitor who arrived with intent should be
+ * able to act on the page they landed on.
  *
  * Buyer-language SEO is intentional here (§23 demand-capture exemption). The offer is
  * always the Website Foundation; only the trade-facing copy varies (src/data/trades.ts).
  *
- * Honesty guardrail: NCP Electrical is an ELECTRICAL contractor. On the non-electrician
- * pages the proof is framed as a fellow Greater Sudbury trade — never as a result for
- * that trade. Do not let a copy edit blur this.
+ * HONESTY GUARDRAIL — do not let a copy edit blur this: NCP Electrical is an
+ * ELECTRICAL contractor. On the non-electrician pages the proof is framed as a fellow
+ * Greater Sudbury trade, never as a result for that trade. And no traffic or lead
+ * numbers are published anywhere, because none have been measured.
  */
-import { Image } from 'astro:assets';
-import NwsLayout from '../layouts/NwsLayout.astro';
-import { websiteFoundation as offer, nwsProcess } from '../data/nws-offers';
-import { northernWebStudio as brand } from '../config/brands';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SkipLink from '../components/SkipLink.astro';
+import VisitorNotify from '../components/VisitorNotify.astro';
+import GesturePrevention from '../components/GesturePrevention.astro';
+import BriefBuilder from './BriefBuilder.astro';
 import type { TradeLander } from '../data/trades';
-import { breadcrumbList, schemaGraph, NWS_PROVIDER_FULL, AREA_SERVED } from '../lib/schema';
+import { studioOffers } from '../data/offers';
+import { breadcrumbList, schemaGraph, AREA_SERVED } from '../lib/schema';
 import ncpBefore from '../assets/work/ncp-before.jpeg';
 import ncpAfter from '../assets/work/ncp-after.jpeg';
 
-interface Props {
-  trade: TradeLander;
-}
-
+interface Props { trade: TradeLander }
 const { trade } = Astro.props;
+
+const ORIGIN = 'https://bertrandbrands.ca';
+const TEL = 'tel:+17054133705';
+const TEL_LABEL = '705·413·3705';
+const offer = studioOffers[0]; // Website Foundation — always the offer on these pages
 const path = `/${trade.slug}`;
-const url = `${brand.origin}${path}`;
+const url = `${ORIGIN}${path}`;
+const year = new Date().getFullYear();
 
 const schemaJson = schemaGraph(
   breadcrumbList([
-    { name: brand.name, url: brand.origin },
+    { name: 'Bertrand Brands', url: ORIGIN },
     { name: `Websites for ${trade.tradeCap}`, url },
   ]),
   {
@@ -40,108 +50,159 @@ const schemaJson = schemaGraph(
     name: `Website design for Sudbury ${trade.trade}`,
     url,
     description: trade.metaDescription,
-    provider: { ...NWS_PROVIDER_FULL },
+    provider: {
+      '@type': 'ProfessionalService',
+      name: 'Bertrand Brands',
+      url: ORIGIN,
+      telephone: '+17054133705',
+      email: 'hello@bertrandgroup.ca',
+      address: { '@type': 'PostalAddress', addressLocality: 'Greater Sudbury', addressRegion: 'Ontario', addressCountry: 'CA' },
+    },
     areaServed: AREA_SERVED,
     serviceType: `Website design for ${trade.trade} in Greater Sudbury`,
-    // No price / priceCurrency — conversation-first (§1.4).
+    // No price / priceCurrency — conversation-first.
     offers: { '@type': 'Offer', availability: 'https://schema.org/InStock' },
   },
 );
 ---
 
-<NwsLayout
+<BaseLayout
   title={trade.title}
   description={trade.metaDescription}
-  path={path}
+  canonical={url}
   ogTitle={trade.ogTitle}
   ogDescription={trade.ogDescription}
   schemaJson={schemaJson}
+  includeMainCss={false}
 >
-  <section class="nws-hero">
-    <div class="nws-shell">
-      <p class="nws-kicker">{trade.kicker}</p>
-      <h1 class="nws-h1">{trade.headline}</h1>
-      <p class="nws-lede">{trade.heroSummary}</p>
-      <div class="nws-cta-row">
-        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
-        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
-      </div>
-      <ul class="nws-trust">
-        <li>Built in Sudbury</li>
-        <li>Fixed quote, in writing</li>
-        <li>Live in 3–4 weeks</li>
-      </ul>
-    </div>
-  </section>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/styles/home.css" />
+  </Fragment>
 
-  <section class="nws-band nws-band--tint">
-    <div class="nws-shell">
-      <p class="nws-kicker">Recent work</p>
-      <h2 class="nws-h2">{trade.proofHeading}</h2>
-      <p class="nws-sub">{trade.proofFraming}</p>
-      <div class="nws-exhibits">
-        <figure class="nws-exhibit">
-          <Image src={ncpBefore} alt="NCP Electrical's previous website" widths={[560, 1120]} sizes="(max-width: 720px) 100vw, 50vw" />
-          <figcaption>Before</figcaption>
-        </figure>
-        <figure class="nws-exhibit">
-          <Image src={ncpAfter} alt="NCP Electrical's rebuilt website" widths={[560, 1120]} sizes="(max-width: 720px) 100vw, 50vw" />
-          <figcaption>After</figcaption>
-        </figure>
-      </div>
-      <p class="nws-sub">
-        We don't publish traffic or lead numbers we haven't measured. What we can show you is the work.
-      </p>
-    </div>
-  </section>
+  <SkipLink />
 
-  <section class="nws-band">
-    <div class="nws-shell">
-      <p class="nws-kicker">Why {trade.trade} call</p>
-      <h2 class="nws-h2">What the website has to do for you.</h2>
-      <div class="nws-offers" style="grid-template-columns:1fr">
-        <div class="nws-card">
-          <ul class="nws-checklist">
-            {trade.whyCall.map((item) => <li>{item}</li>)}
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="wm" href="/"><span class="dot" aria-hidden="true"></span>Bertrand Brands</a>
+      <a class="tel" href={TEL} data-cta="header">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="num">{TEL_LABEL}</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="lab acc">{trade.kicker}</span>
+          <h1 style="margin-top:14px">{trade.headline}</h1>
+          <p class="lede">{trade.heroSummary}</p>
+          <ul class="trust">
+            <li>Built in Sudbury</li>
+            <li>Fixed quote, in writing</li>
+            <li>Live in {offer.timeline}</li>
           </ul>
         </div>
+        <BriefBuilder phoneHref={TEL} phoneLabel={TEL_LABEL} />
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="nws-band nws-band--tint">
-    <div class="nws-shell">
-      <p class="nws-kicker">What you get</p>
-      <h2 class="nws-h2">{offer.name}. {offer.terms}, {offer.timeline.toLowerCase()}.</h2>
-      <div class="nws-offers">
-        <div class="nws-card nws-card--flag">
-          <h3 class="nws-h3">Included</h3>
-          <ul class="nws-checklist">
-            {offer.includes.map((item) => <li>{item}</li>)}
-          </ul>
-          <a class="nws-btn nws-btn--pine nws-btn--wide" href={offer.route}>See the full package</a>
-        </div>
-        <div class="nws-card">
-          <h3 class="nws-h3">How it works</h3>
-          <ul class="nws-checklist">
-            {nwsProcess.map((step) => <li><strong>{step.name}.</strong> {step.short}</li>)}
-          </ul>
-        </div>
+    <section class="band sink">
+      <div class="wrap">
+        <div class="bhd rv"><span class="lab">Why {trade.trade} call</span><h2>What the website actually has to do.</h2></div>
+        <ul class="checks">
+          {trade.whyCall.map((item, i) => (
+            <li class="rv" style={`--d:${i * 60}ms`}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="nws-close">
-    <div class="nws-shell">
-      <p class="nws-kicker">Start here</p>
-      <h2 class="nws-h2">{trade.closeHeading}</h2>
-      <p class="nws-sub">
-        Call, or send a few lines about the business. You'll get a fixed quote and a timeline — not a sales pitch.
-      </p>
-      <div class="nws-cta-row">
-        <a class="nws-btn nws-btn--amber" href="/contact">Get a quote</a>
-        <a class="nws-btn nws-btn--ghost" href={brand.phoneHref}>Call {brand.phone}</a>
+    <section class="band">
+      <div class="wrap">
+        <div class="bhd rv"><span class="lab">Recent work</span><h2>{trade.proofHeading}</h2><p>{trade.proofFraming}</p></div>
+        <div class="shots rv">
+          <figure class="shot">
+            <img src={ncpBefore.src} width={ncpBefore.width} height={ncpBefore.height} loading="lazy" alt="Before: NCP Electrical's old website, a coming-soon placeholder with no services or contact path" />
+            <figcaption>BEFORE</figcaption>
+          </figure>
+          <figure class="shot after">
+            <img src={ncpAfter.src} width={ncpAfter.width} height={ncpAfter.height} loading="lazy" alt="After: NCP Electrical's new website, showing services, service area and a call button" />
+            <figcaption>AFTER · LIVE 2026</figcaption>
+          </figure>
+        </div>
+        <p class="quote rv" style="margin-top:18px">Shown with the owner's permission. No traffic or lead numbers are published here, because none have been measured. What can be shown is the work.</p>
       </div>
+    </section>
+
+    <section class="band sink">
+      <div class="wrap">
+        <div class="bhd rv"><span class="lab">What you get</span><h2>{offer.name}. By fixed quote, live in {offer.timeline}.</h2></div>
+        <div class="two-col">
+          <div class="rv">
+            <h3 class="colh">Included</h3>
+            <ul class="checks tight">
+              {offer.outcomes.map((item) => (
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg><span>{item}</span></li>
+              ))}
+            </ul>
+            <a class="btn sec" href={offer.route} style="margin-top:16px">See the full scope</a>
+          </div>
+          <div class="rv" style="--d:80ms">
+            <h3 class="colh">How it works</h3>
+            <ol class="steps">
+              {offer.process.map((step, i) => (
+                <li><span class="n">{String(i + 1).padStart(2, '0')}</span><span>{step}</span></li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="close">
+      <div class="wrap">
+        <h2>{trade.closeHeading}</h2>
+        <p>Start a brief at the top of the page, or call and skip straight to the conversation. You'll get a scope and a fixed quote in writing, not a sales pitch.</p>
+        <div class="acts">
+          <a class="btn pri" href="#bb">Start a brief</a>
+          <a class="btn sec" href={TEL} data-cta="close">Call {TEL_LABEL}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>© {year} Bertrand Brands · a division of Bertrand Group Canada</span>
+      <a href="/">Home</a>
+      <a href="/work">Work</a>
+      <a href="/privacy">Privacy</a>
     </div>
-  </section>
-</NwsLayout>
+  </footer>
+
+  <div class="callbar">
+    <a class="btn pri" href={TEL} data-cta="sticky">Call {TEL_LABEL}</a>
+    <a class="btn sec" href="#bb">Start a brief</a>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = [].slice.call(document.querySelectorAll('.rv'));
+      if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+      els.forEach(function (e) { if (e.getBoundingClientRect().top <= innerHeight) e.classList.add('in'); else io.observe(e); });
+      setTimeout(function () { els.forEach(function (e) { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in'); }); }, 2500);
+    })();
+  </script>
+
+  <GesturePrevention />
+  <VisitorNotify />
+</BaseLayout>

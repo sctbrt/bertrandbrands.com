@@ -1,75 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Bertrand Brands — bertrandbrands.ca (the parent company).
-  V17: the homepage moved to /bertrand-brands so Northern Web Studio could take the root.
-  The four trade landers moved to Northern Web Studio and now live in
-  /sitemap-northern-web-studio.xml — they are NOT listed here.
+  Bertrand Brands sitemap.
+  V18: the homepage is back at the root, and the four trade landers are Bertrand
+  pages again, so they are listed here. Northern Web Studio is retired; its sitemap
+  is gone. Pages left out on purpose: confirmations, questionnaire, portal, privacy,
+  legacy tier routes, and the /explore comps.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bertrandbrands.ca/bertrand-brands</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://bertrandbrands.ca/</loc>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bertrandbrands.ca/bertrand-brands/work</loc>
-    <lastmod>2026-07-14</lastmod>
+    <loc>https://bertrandbrands.ca/websites-for-electricians-sudbury</loc>
+    <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bertrandbrands.ca/websites-for-plumbers-sudbury</loc>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bertrandbrands.ca/websites-for-hvac-companies-sudbury</loc>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bertrandbrands.ca/websites-for-general-contractors-sudbury</loc>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://bertrandbrands.ca/services</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bertrandbrands.ca/services/website-foundation</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bertrandbrands.ca/services/lead-system</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bertrandbrands.ca/services/business-systems</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bertrandbrands.ca/work</loc>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bertrandbrands.ca/sudbury</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bertrandbrands.ca/bpos</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bertrandbrands.ca/therakeep</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bertrandbrands.ca/intake</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://bertrandbrands.ca/scottbertrand</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://bertrandbrands.ca/bpos</loc>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bertrandbrands.ca/therakeep</loc>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

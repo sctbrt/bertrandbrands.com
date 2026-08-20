@@ -2,14 +2,8 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/sitemap.xml",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?northernwebstudio\\.ca"
-        }
-      ],
-      "destination": "/sitemap-northern-web-studio.xml",
+      "source": "/bertrand-brands",
+      "destination": "/",
       "permanent": true
     },
     {

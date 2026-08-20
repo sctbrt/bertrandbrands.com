@@ -1,15 +1,15 @@
-# Northern Web Studio — northernwebstudio.ca
-# Professional website design for small businesses in Greater Sudbury and Northern Ontario.
-#
-# Northern Web Studio is operated by Bertrand Brands (bertrandbrands.ca), the parent
-# company. Both brands are served from one deployment, so both sitemaps are listed;
-# each should be submitted to its own Search Console property.
+# Bertrand Brands — bertrandbrands.ca
+# Brand, web and systems studio in Greater Sudbury, Ontario.
 
 User-agent: *
 Allow: /
 
-# Sitemaps
-Sitemap: https://northernwebstudio.ca/sitemap-northern-web-studio.xml
+# Throwaway design explorations — never for indexing.
+Disallow: /explore/
+Disallow: /brand-explore/
+Disallow: /brand-assets/
+
+# Sitemap
 Sitemap: https://bertrandbrands.ca/sitemap-bertrand-brands.xml
 
 # LLM-friendly summary
