@@ -1,14 +1,38 @@
 # CLAUDE.md - Bertrand Brands
 
-## Version 17.0.0 (Current)
+## Version 18.0.0 (Current)
 
-> **V17 — NORTHERN WEB STUDIO (governing; supersedes conflicting guidance below).** Bertrand Brands is now the **parent/holding company**, not the customer-facing brand. The public business is **Northern Web Studio** (`northernwebstudio.ca`) — professional websites for Northern Ontario small businesses, selling exactly one flagship offer (**Website Foundation**) plus one optional continuation (**Website Care**). Everything else Bertrand has built (lead systems, business systems, B·POS, TheraKeep, AI/automation) is **hidden from public navigation but kept in the codebase**, re-enableable later. Read §28 before making any design, copy, routing, or architecture decision.
+> **V18 — THE WORKING BRIEF (governing; supersedes V16 §27 and V17 §28 wherever they conflict).**
+> Adopted Aug 2026 after Scott cancelled every non-live version and rebuilt from the live v14.1
+> site. The facts that govern now:
 >
-> **Key structural fact:** **NWS owns the site root.** `/`, `/website-foundation`, `/website-care`, `/work`, `/process`, `/about`, `/contact` and the four trade landers are Northern Web Studio. **Bertrand Brands moved to `/bertrand-brands`.** This is not a rewrite trick — the NWS URL is correct because it genuinely is the root. Do not "restore" the Bertrand homepage to `/`.
+> 1. **Bertrand Brands owns the site root again.** Northern Web Studio is retired from the live
+>    surface: its root pages are deleted or redirected, its sitemap is gone, and the four trade
+>    landers are Bertrand pages that carry the brief builder. NWS remains recoverable in git
+>    history only. Do not resurrect it without Scott saying so.
+> 2. **Light, not dark.** The V16 dark-only lock is retired. `bertrandBrands.theme = 'light'`
+>    (src/config/brands.ts); the palette is warm paper #F7F6F3 / ink #1A1A1A / amber #C97B1E,
+>    defined in BOTH public/styles/home.css (homepage, landers) and the light block of
+>    public/styles/tokens.css (services/work/intake) — **change them together or the site splits.**
+>    Scope colours are semantic: amber = Website Foundation, violet #7C3AED = Lead System,
+>    blue #2563EB = Business Systems (offers.ts accents). They never appear off their own scope.
+> 3. **The homepage hero is the Working Brief** (src/components/BriefBuilder.astro +
+>    POST /api/brief, Claude Opus 5). Triage lanes -> situation dropdown -> optional text ->
+>    structured brief -> send via Formspree + Pushover. The endpoint NEVER outputs prices
+>    (prompt rule + server-side scrub) and degrades to a plain note form when unavailable.
+>    After ANY edit to the SYSTEM prompt in api/brief.ts, run scripts/eval-brief.mjs.
+> 4. **Conversation-first pricing still holds sitewide** (V16's rule survives V18): no public
+>    figures in copy, schema, or anything the model can say.
+> 5. The phone is reachable at every scroll position (header, sticky mobile bar, beside every
+>    submit). Honesty guardrails unchanged: no invented metrics, NCP framed as a fellow trade
+>    on non-electrician landers.
+>
+> Historical context: §27 (V15/V16) and §28 (V17) below describe RETIRED directions. Read them
+> as history, not instructions.
 
 This document is the **Bertrand Brands** studio site guide. For full ecosystem context, see `/Users/scottbertrand/Sites/Personal/scottbertrand.com/CLAUDE.md` (note: the ecosystem doc is several versions stale — where the two conflict, THIS document wins for this repo).
 
-> **V16 OVERHAUL — local preview, not yet deployed (as of Jul 10, 2026):** goal — **make bertrandbrands.ca produce clients.** §27 is the governing constitution (strategy, locked verdicts, phase plan). Track A (conversion + proof) deployed as v14.1.0. **Two V16 course-corrections supersede the V15 direction and win where they conflict with the body of this doc:** (1) **Dark-only** — the V15 dual light/dark theme is abandoned; the site ships dark only (see §27.2 Move 2). (2) **Conversation-first pricing** — public prices are removed sitewide; services are scope-led with "get a quote / call the studio" (see §1.4). Read §27 before making design, copy, or architecture decisions.
+> (A V16 overhaul note stood here; superseded by the V18 header above.)
 
 ---
 
@@ -1216,6 +1240,7 @@ Added `contain: layout style` to:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 18.0.0 | Aug 2026 | V18: Working Brief homepage at the root (AI intake, Claude Opus 5), NWS retired from live surface, sitewide light port, scope colours semantic, adversarial prompt eval + harness, share-surface assets, six-lens polish pass, NCP assets reshot from live site |
 | 4.2.0 | Jan 2026 | Focus Studio color tokens, mobile typography |
 | 5.0.0 | Jan 2026 | Performance polish pass: 30fps throttling, reduced blur, CSS containment, improved touch targets |
 | 5.1.0 | Jan 2026 | Service architecture update: renamed offerings, added Business Clarity Call, updated pricing tables |
