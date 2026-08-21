@@ -267,3 +267,38 @@ a{color:var(--acc)}a:hover{color:var(--acc-d)}
 .bb-pill .i-check{display:none}
 .bb-status[data-state="sent"] .bb-pill .i-lock{display:none}
 .bb-status[data-state="sent"] .bb-pill .i-check{display:inline}
+
+/* ===== the scope colours return (V18.1) =====
+   Amber, violet and blue were never decoration: they are the three scopes' own
+   colours, still live on the service pages (offers.ts accents -> --catalog-accent).
+   The homepage now foreshadows them — semantically, never three-in-one-component.
+   Amber stays THE site accent; violet and blue appear only on their own scope's
+   surfaces. */
+
+/* scope cards: a coloured hairline + eyebrow; colour completes on hover */
+.scope{--sc:var(--acc);position:relative;overflow:hidden}
+.scope::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2.5px;border-radius:0 0 3px 3px;
+  background:var(--sc);opacity:.55;transition:opacity .18s,left .25s,right .25s}
+.scope:hover{border-color:var(--sc)}
+.scope:hover::before{opacity:1;left:0;right:0}
+.scope .lab{color:color-mix(in srgb, var(--sc) 78%, var(--ink))}
+.scope .more{color:var(--sc)}
+
+/* triage lanes mirror their scope's colour */
+.tri-opt{--lane:var(--acc)}
+.tri-opt svg{color:var(--lane)}
+.tri-opt:hover{border-color:var(--lane);background:color-mix(in srgb, var(--lane) 7%, var(--card))}
+.tri-opt .go{color:var(--lane)}
+
+/* the brief's scope tag wears the scope's colour */
+.tag--website-foundation{background:var(--acc)}
+.tag--lead-system{background:#7C3AED}
+.tag--business-systems{background:#2563EB}
+.tag--unsure{background:transparent;color:var(--acc-d);border:1.5px solid var(--acc)}
+
+/* the V16 "one light" thread, retuned for paper: one hairline on the tool's head */
+.bb-hd{position:relative}
+.bb-hd::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,#C97B1E,#7C3AED 52%,#2563EB);opacity:.5;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}

@@ -131,7 +131,7 @@ const schema = schemaGraph(
         </div>
         <div class="scopes">
           {scopes.map(({ o, forWho }, i) => (
-            <a class="scope rv" href={o.route} style={`--d:${i * 80}ms`}>
+            <a class="scope rv" href={o.route} style={`--d:${i * 80}ms;--sc:${o.accent}`}>
               <span class="lab">{o.timeline}</span>
               <h3>{o.name}</h3>
               <p>{o.headline}</p>

@@ -28,6 +28,7 @@ const {
 const lanes = [
   {
     id: 'found',
+    color: '#C97B1E',
     title: "People can't find me",
     sub: 'no website, or one that does you no favours',
     options: [
@@ -41,6 +42,7 @@ const lanes = [
   },
   {
     id: 'calls',
+    color: '#7C3AED',
     title: "I'm losing the calls I get",
     sub: 'quotes lost in texts, voicemail and email',
     options: [
@@ -54,6 +56,7 @@ const lanes = [
   },
   {
     id: 'admin',
+    color: '#2563EB',
     title: 'The paperwork is eating me',
     sub: 'spreadsheets, memory and sticky notes',
     options: [
@@ -91,7 +94,7 @@ const lanes = [
       <div class="triage">
         <p class="tq" id="bbQ">What's the part that isn't working?</p>
         {lanes.map((l) => (
-          <button type="button" class="tri-opt" data-lane={l.id}>
+          <button type="button" class="tri-opt" data-lane={l.id} style={`--lane:${l.color}`}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={l.icon} />
             <span class="t"><b>{l.title}</b><span>{l.sub}</span></span>
             <span class="go" aria-hidden="true">→</span>
@@ -267,7 +270,7 @@ const lanes = [
     document.getElementById('bS').textContent=b.summary;
     document.getElementById('bN').textContent=b.nextStep;
     var tag=document.getElementById('bT');
-    tag.textContent=b.scopeLabel||''; tag.className='tag'+(b.scope==='unsure'?' unsure':'');
+    tag.textContent=b.scopeLabel||''; tag.className='tag tag--'+b.scope;
     [['bW',b.why],['bQs',b.questions]].forEach(function(p){
       var ul=document.getElementById(p[0]); ul.innerHTML='';
       (p[1]||[]).forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
