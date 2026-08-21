@@ -27,6 +27,7 @@ import { breadcrumbList, schemaGraph, AREA_SERVED } from '../lib/schema';
 import { studioOffers } from '../data/offers';
 import ncpBefore from '../assets/work/ncp-before.jpeg';
 import ncpAfter from '../assets/work/ncp-after.jpeg';
+import ncpAfterMobile from '../assets/work/ncp-after-mobile.jpeg';
 import scottPortrait from '../assets/work/scott-portrait-smiling.png';
 
 const year = new Date().getFullYear();
@@ -162,7 +163,10 @@ const schema = schemaGraph(
               <figcaption>BEFORE</figcaption>
             </figure>
             <figure class="shot after rv" style="--d:140ms">
+              <picture>
+              <source media="(max-width: 560px)" srcset={ncpAfterMobile.src} width={ncpAfterMobile.width} height={ncpAfterMobile.height} />
               <img src={ncpAfter.src} width={ncpAfter.width} height={ncpAfter.height} loading="lazy" alt="After: NCP Electrical's new website homepage, showing services, service area and a call button" />
+            </picture>
               <figcaption>AFTER · LIVE 2026</figcaption>
             </figure>
           </div>

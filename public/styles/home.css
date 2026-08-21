@@ -333,8 +333,13 @@ a{color:var(--acc)}a:hover{color:var(--acc-d)}
 /* footer holds the page edges like every band */
 .foot-in{justify-content:space-between}
 
-/* dark proof screenshots: keep them from becoming half-viewport voids on phones */
-@media(max-width:560px){.shot img{max-height:240px;object-fit:cover;object-position:center 22%}}
+/* dark proof screenshots on phones: the BEFORE placeholder stays a capped strip
+   (it is a void by nature); the AFTER is a real phone rendering of the live site
+   and is allowed the height it needs to be read. */
+@media(max-width:560px){
+  .shot:not(.after) img{max-height:240px;object-fit:cover;object-position:center 22%}
+  .shot.after img{max-height:460px;object-fit:cover;object-position:top}
+}
 
 /* sticky call bar: never covers the brief builder (it duplicates its own CTA);
    JS toggles body.bb-inview via IntersectionObserver */
