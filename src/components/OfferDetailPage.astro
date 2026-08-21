@@ -14,6 +14,7 @@ interface Props {
 }
 
 const { offer } = Astro.props;
+const scopeNo = { 'website-foundation': '01', 'lead-system': '02', 'business-systems': '03' }[offer.id] ?? '';
 const currentYear = new Date().getFullYear();
 const localDescriptions: Record<StudioOffer['id'], string> = {
   'website-foundation': 'Sudbury web design for service businesses. A Website Foundation with local SEO groundwork, clear service pages, proof, FAQ, and call path. Fixed scope, quoted after a short call.',
@@ -105,12 +106,13 @@ const schemaJson = schemaGraph(
         <a href="/services" class="studio-back"><span aria-hidden="true">←</span> All services</a>
 
         <div class="offer-sheet__identity">
-          <p class="studio-kicker">{offer.eyebrow}</p>
+          <p class="studio-kicker">Scope {scopeNo} · {offer.name}</p>
         </div>
 
         <div class="offer-sheet__hero-grid">
           <h1>{offer.headline}</h1>
           <div class="offer-sheet__summary">
+            <p class="offer-sheet__name">{offer.name}</p>
             <p>{offer.summary}</p>
             <div class="offer-sheet__commercial">
               <div><span>Investment</span><strong>By fixed quote</strong></div>
@@ -184,14 +186,14 @@ const schemaJson = schemaGraph(
           <ul>
             {offer.bestFor.map((item) => <li>{item}</li>)}
           </ul>
-          <p class="offer-sheet__rail-note">If the fit is unclear, the intake is still the right first step. We will redirect the scope before proposing work.</p>
+          <p class="offer-sheet__rail-note">If the fit is unclear, the intake is still the right first step. Scott will redirect the scope before proposing work.</p>
         </aside>
 
         <div class="offer-sheet__content">
           <section class="work-order">
             <header class="work-order__header">
               <div>
-                <span>Scope 01</span>
+                <span>01 — Deliverables</span>
                 <h2>What this engagement produces</h2>
               </div>
               <span class="work-order__status">Defined deliverables</span>
@@ -206,7 +208,7 @@ const schemaJson = schemaGraph(
           <section class="work-order">
             <header class="work-order__header">
               <div>
-                <span>Scope 02</span>
+                <span>02 — Process</span>
                 <h2>How the work moves</h2>
               </div>
               <span class="work-order__status">Async-first</span>
@@ -224,7 +226,7 @@ const schemaJson = schemaGraph(
           <section class="work-order work-order--boundary">
             <header class="work-order__header">
               <div>
-                <span>Scope 03</span>
+                <span>03 — Boundaries</span>
                 <h2>Boundaries that keep it predictable</h2>
               </div>
               <span class="work-order__status">No open-ended scope</span>
@@ -241,8 +243,8 @@ const schemaJson = schemaGraph(
       <div class="studio-shell offer-intake__grid">
         <div>
           <p class="studio-kicker">Start the scope</p>
-          <h2>Give us the current condition. We will map the next useful move.</h2>
-          <p>No obligation and no discovery call required. We respond within one business day.</p>
+          <h2>Tell me the current condition. I'll map the next useful move.</h2>
+          <p>No obligation and no discovery call required. You'll get a reply within one business day.</p>
         </div>
         <InlineIntakeForm
           serviceName={offer.name}

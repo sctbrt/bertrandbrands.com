@@ -302,3 +302,45 @@ a{color:var(--acc)}a:hover{color:var(--acc-d)}
   background:linear-gradient(90deg,#C97B1E,#7C3AED 52%,#2563EB);opacity:.5;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+
+/* ============================================================================
+   V18.2 — polish pass from the six-lens critique (real findings, not taste)
+   ========================================================================== */
+
+/* CONTRAST TOKEN PASS. The buyer reads on a phone outdoors; nearly all small-caps
+   wayfinding text was sub-AA. Amber stays #C97B1E for display/buttons/borders;
+   small amber TYPE uses the darker text cut. */
+:root{--acc-text:#9A5A10}
+.lab{color:var(--mute)}
+.lab.acc{color:var(--acc-text)}
+.scope .lab{color:color-mix(in srgb, var(--sc) 62%, var(--ink))}
+.scope .more{color:color-mix(in srgb, var(--sc) 70%, var(--ink));font-size:12px}
+.bb-step{color:var(--mute)}
+.bb-pill{color:var(--mute);border-color:#D2CEC5}
+.tag--website-foundation{background:var(--acc-text)}
+/* primary buttons: ink on amber (5.2:1) instead of white on amber (3.3:1) */
+.btn.pri{color:#231603}
+.btn.pri:hover{color:#231603}
+
+/* HERO RE-SEATED. The hero container no longer collapses .wrap, so its left edge
+   sits on the same grid as every band below; the column widens a touch so more of
+   the brief builder clears the fold. */
+.hero-grid{max-width:820px}
+
+/* the portrait frame reads paper (not white) while the image loads */
+.port{background:var(--sink)}
+
+/* footer holds the page edges like every band */
+.foot-in{justify-content:space-between}
+
+/* dark proof screenshots: keep them from becoming half-viewport voids on phones */
+@media(max-width:560px){.shot img{max-height:240px;object-fit:cover;object-position:center 22%}}
+
+/* sticky call bar: never covers the brief builder (it duplicates its own CTA);
+   JS toggles body.bb-inview via IntersectionObserver */
+.callbar{transition:transform .25s ease}
+body.bb-inview .callbar{transform:translateY(110%)}
+
+/* who-section rhythm on phones */
+.who .lede + .lede{margin-top:10px}
+@media(max-width:600px){.rules{gap:18px}}

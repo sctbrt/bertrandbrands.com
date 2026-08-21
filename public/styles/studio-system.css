@@ -3054,3 +3054,23 @@ html[data-experience='web'] .studio-subpage .local-case:hover {
     font-size: clamp(1.85rem, 9vw, 2.75rem);
   }
 }
+
+/* ============================================================================
+   V18.2 — critique fixes for the studio-system pages (services / work / intake)
+   ========================================================================== */
+/* services hero: interior pages stop out-shouting the homepage; balance the rag */
+.offer-sheet__hero h1{font-size:clamp(2.15rem,3.8vw,3rem);line-height:1.1;max-width:20ch;text-wrap:balance}
+.offer-sheet__identity{margin-bottom:1.1rem}
+.offer-sheet__name{font-family:var(--font-heading,inherit);font-weight:650;font-size:1.06rem;letter-spacing:-.01em;margin-bottom:.45rem;color:var(--surface-ink)}
+/* the conversion button becomes the page's most colourful element, not its least */
+button.inline-intake__submit.inline-intake__submit{background:#C97B1E;color:#231603}
+button.inline-intake__submit.inline-intake__submit:hover{background:#9C5E12;color:#231603}
+button.inline-intake__next.inline-intake__next{background:#C97B1E;color:#231603}
+button.inline-intake__next.inline-intake__next:hover{background:#9C5E12;color:#231603}
+/* work page: left-align the section heading; separate the dark exhibits on paper */
+.catalog-section-heading h2{text-align:left}
+.local-case__images{gap:12px}
+.local-case__images img{border:1px solid #DDD9D1;border-radius:8px}
+/* the H1 answers the kicker immediately instead of centring against the tall card */
+.offer-sheet__hero-grid{align-items:start}
+.offer-sheet__hero-grid h1{margin-top:0}

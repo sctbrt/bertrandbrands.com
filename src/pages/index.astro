@@ -107,7 +107,7 @@ const schema = schemaGraph(
 
     <!-- HERO -->
     <section class="hero">
-      <div class="wrap hero-grid">
+      <div class="wrap"><div class="hero-grid">
         <div>
           <span class="lab acc">Sudbury · brand, web &amp; systems studio</span>
           <h1 style="margin-top:14px">Tell me what isn't working. I'll tell you <span class="u">what it actually needs.</span></h1>
@@ -118,7 +118,7 @@ const schema = schemaGraph(
           </p>
         </div>
         <BriefBuilder phoneHref={TEL} phoneLabel={TEL_LABEL} />
-      </div>
+      </div></div>
     </section>
 
     <!-- SCOPES -->
@@ -181,10 +181,12 @@ const schema = schemaGraph(
           <span class="lab rv">Who you're calling</span>
           <h2 class="rv" style="margin-top:10px">You're hiring the person doing the work.</h2>
           <p class="lede rv">
-            A brand is more than a logo. It's the name people recognise, the promise underneath it,
-            the website where they decide whether you're real, what it's like to actually deal with
-            you, and the systems that let you keep that promise every time. I build those as one
-            decision, and I'm the one who builds it.
+            A brand is more than a logo. It's the name people recognise, the promise underneath
+            it, and the website where they decide whether you're real.
+          </p>
+          <p class="lede rv" style="--d:60ms">
+            It's also what it's like to actually deal with you, and the systems that let you keep
+            the promise every time. I build those as one decision, and I'm the one who builds it.
           </p>
           <div class="rules">
             <div class="rule rv"><h3>One person, start to finish</h3><p>No account managers and no handoff. When a scope genuinely needs a specialist I bring one in and stay accountable for the result.</p></div>
@@ -254,6 +256,14 @@ const schema = schemaGraph(
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
       els.forEach(function (e) { if (e.getBoundingClientRect().top <= innerHeight) e.classList.add('in'); else io.observe(e); });
+      // sticky call bar yields while the brief builder is on screen — it must never
+      // cover the very interaction it duplicates
+      var bb = document.getElementById('bb');
+      if (bb) {
+        new IntersectionObserver(function (en) {
+          document.body.classList.toggle('bb-inview', en[0].isIntersecting);
+        }, { threshold: 0.05 }).observe(bb);
+      }
       // watchdog — content must never be stranded invisible
       setTimeout(function () { els.forEach(function (e) { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in'); }); }, 2500);
     })();

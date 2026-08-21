@@ -199,6 +199,14 @@ const schemaJson = schemaGraph(
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
       els.forEach(function (e) { if (e.getBoundingClientRect().top <= innerHeight) e.classList.add('in'); else io.observe(e); });
+      // sticky call bar yields while the brief builder is on screen — it must never
+      // cover the very interaction it duplicates
+      var bb = document.getElementById('bb');
+      if (bb) {
+        new IntersectionObserver(function (en) {
+          document.body.classList.toggle('bb-inview', en[0].isIntersecting);
+        }, { threshold: 0.05 }).observe(bb);
+      }
       setTimeout(function () { els.forEach(function (e) { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in'); }); }, 2500);
     })();
   </script>
