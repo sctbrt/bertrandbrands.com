@@ -94,6 +94,14 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Work -->
+  <url>
+    <loc>https://bertrandbrands.ca/work/ncp-back-office</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Local landing page -->
   <url>
     <loc>https://bertrandbrands.ca/sudbury</loc>

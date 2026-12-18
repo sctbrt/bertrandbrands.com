@@ -1,6 +1,6 @@
 # CLAUDE.md - Bertrand Brands
 
-## Version 14.1.0 (Current)
+## Version 14.2.0 (Current)
 
 This document is the **Bertrand Brands** studio site guide. For full ecosystem context, see `/Users/scottbertrand/Sites/Personal/scottbertrand.com/CLAUDE.md` (note: the ecosystem doc is several versions stale — where the two conflict, THIS document wins for this repo).
 
@@ -188,7 +188,7 @@ Claude must not add tiers, invent offers, or exceed these limits.
    - Intake & Customer Flow
    - Operations & Internal Systems
    - Growth Partnership
-5. **Case Study (#work)** — NCP Electrical flagship, labeled "Job 26-04 · Client Work" (lede → scope chips → before/after exhibit images → Before / The Foundation / The Growth Path)
+5. **Case Study (#work)** — NCP Electrical flagship, labeled "Job 26-04 · Client Work" (lede → scope chips → before/after exhibit images → Before / The Foundation / The Growth Path → "Behind the front door" link block to the Back Office showcase at `/work/ncp-back-office`)
 6. **About (#about)** — Founder section (moved up from position 8 in v14.1 — proof → person → process)
 7. **Process (#process)** — 5-step journey: Diagnose, Design, Build, Systemize, Improve
 8. **Engagement Paths (#paths)** — 3 pathway cards into the tiers:
@@ -342,8 +342,10 @@ A successful implementation:
 │   │   ├── privacy.astro          # Privacy policy
 │   │   ├── maintenance.astro      # Maintenance fallback page
 │   │   ├── test-toggle.astro      # Toggle-animation lab (noindex, unlinked)
-│   │   └── welcome/
-│   │       └── mike-fulcher.astro # Private welcome note (noindex, unlinked)
+│   │   ├── welcome/
+│   │   │   └── mike-fulcher.astro # Private welcome note (noindex, unlinked)
+│   │   └── work/
+│   │       └── ncp-back-office.astro # NCP Electrical | Back Office work showcase (linked from the homepage case study)
 │   └── _legacy/                   # Archived pre-Astro HTML files (not built)
 ├── public/                        # Static assets (served as-is at /)
 │   ├── styles/
@@ -624,7 +626,7 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 1. Direct import: `import VisitorNotify from '../components/VisitorNotify.astro';` + `<VisitorNotify />` before `</BaseLayout>`
 2. Shared layout: `ServiceDetailLayout.astro` and `IntakeLayout.astro` include it automatically
 
-**Current coverage (35/35 pages, verified Jun 12 2026):**
+**Current coverage (36/36 pages, verified Dec 18 2026):**
 
 | Page | Source |
 |------|--------|
@@ -663,6 +665,7 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 | `test-toggle.astro` | Direct |
 | `v15-lab.astro` | Direct |
 | `welcome/mike-fulcher.astro` | Direct |
+| `work/ncp-back-office.astro` | Direct |
 
 **Rule:** When adding a new page, include `<VisitorNotify />` or use a layout that includes it. If a page is missing visitor tracking, it is a bug.
 
@@ -903,6 +906,7 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 - `/care/silver` → Silver plan detail (Blue)
 - `/care/gold` → Gold plan detail (Blue)
 - `/compare` → Side-by-side service tier comparison (Build vs Transform vs Care)
+- `/work/ncp-back-office` → Work showcase: how the NCP Electrical | Back Office system was developed and is still being developed. Linked from the homepage NCP case study (`.case-next` block in `#work`) and listed in the sitemap (published Dec 2026 — Scott confirmed NCP's consent). Screens in `public/assets/work/back-office/` were captured from a local copy of the system running fictional demonstration data — no client records; keep it that way when adding screens.
 - `/sudbury` → Sudbury local campaign landing (Google Ads)
 - `/scottbertrand` → Scott Bertrand cross-promotion
 - `/questionnaire` → Magic-link-gated Brand Discovery Questionnaire (client onboarding, `noindex, nofollow`)
@@ -1243,6 +1247,7 @@ Added `contain: layout style` to:
 | 14.0.1 | Jun 2026 | **V14 dead-code reap (PATCH).** Removed everything orphaned by the v14.0.0 homepage repositioning. (1) `homepage.css`: deleted the entire V11 SERVICE TIER SYSTEM block (~1,125 lines / 35 KB) — `.tier-group` + amber/violet/blue ambient-glow keyframes, `.tier-group__header`, `.offer-grid`, all `.offer-card__*` internals, `.intake-prompt*` + `intakeGradientDrift`, `.tier-selector*` (incl. breathing/arrival/responsive/touch/reduced-motion rules), a stray `.offer-card__exclusions` focus rule in the FAQ block, and all `data-scroll="cascade"` rules (base + scroll-complete + mobile + reduced-motion children). Preserved the `#packages` ≤480px section-spacing rules by relocating them into the V14 responsive block. `.tier-card` base styles in **shared.css untouched** — still used by `sudbury.astro`. (2) Deleted three zero-importer components: `OfferCard.astro`, `TierGroupHeader.astro`, and `BPOSSection.astro` (orphaned since the v13.2.1 B·POS one-pager redesign — verified `/bpos` doesn't import it and uses no `data-scroll`). (3) `index.astro`: removed the three cascade branches from the scroll-reveal IIFE (reduced-motion, already-scrolled-past, and per-frame `update()` stagger loop). (4) `.claude/launch.json`: removed dead `ncp`, `ncp-inv` (pre-reorg script paths), and `canvas-dev` (directory no longer exists) entries — `dev` + `vercel-dev` remain; file re-validated as JSON. Verified: zero references to removed class families across `src/`; `npm run build` green (34 pages); homepage (pillars/case study/paths render identically, 15 scroll reveals active) and `/sudbury` (tier-cards styled from shared.css) checked in preview with clean consoles. Not deployed. |
 | 14.0.2 | Jun 2026 | **CLAUDE.md redefinition for V15 (PATCH, docs).** Adopted the V15 Visual Language Reset as governing direction — new §27 (thesis: "one studio, two lighting conditions"; three moves: mixed-case wordmark, dual light/dark theme, material textures; material roles table; light-mode accent ramp; phase plan + pre-V15 bug gate). Scoped §5.3's living-light hard rule to dark mode only; marked §6.1 tokens as the dark half of future V15 pairs. Accuracy fixes: §22 rewritten to the actual v13.10/V14 header (Menu dropdown pill, dot-logomark.svg, single-span wordmark, portal in footer at `clients.bertrandbrands.ca` — doc previously showed the pre-v13.10 7-link nav and the wrong portal domain); §13 system-build domains corrected to `dash.bertrandbrands.ca`/`clients.bertrandbrands.ca` and ecosystem cross-refs fixed (sections 13–15, not 14–16); §4 tree updated (removed deleted `OfferCard`/`TierGroupHeader`/`BPOSSection`, added `ServiceDetailLayout`/`IntakeLayout` + 9 undocumented pages); §7.4 coverage table 27→34 pages (all verified); §16 gained Product/Utility/Private routes block; §18.5 offer-card note marked removed. Header banner now flags the stale ecosystem CLAUDE.md. `VersionStamp.astro` bumped. Docs-only — no site changes, not deployed. |
 | 14.1.0 | Jun 2026 | **Track A — conversion + proof batch (MINOR).** First batch of the V15 relaunch strategy ("make the site produce clients"). (1) **Phone CTAs fixed**: all five desktop `phone-link__desktop` spans (hero, process CTA, paths footer, contact, footer) converted to real `tel:` anchors; misleading `aria-label="Phone number"` removed (screen readers now hear the digits); `cursor: default; user-select: all` → `cursor: pointer`. (2) **Mobile drawer**: scrim 0.5 → 0.72, glass pill alpha 0.65 → 0.92 (blur no longer load-bearing), and the nested Menu dropdown **flattened** — trigger hidden ≤1024px, section links render directly in the drawer (BaseLayout + shared.css in sync). (3) **Contrast floor**: `--text-subtle` → `--text-muted` on `.phone-cta__note`, `.case-foot__note`, `.process-journey__hint` (also dropped its 0.6 opacity), and the contact mailto (also xs → sm). (4) **44px touch targets**: `.path-card__cta`, `.path-card__detail`, mobile + desktop `.header__dropdown-item`. (5) **NCP proof**: before/after exhibit images added to the case study (`.case-exhibits` grid, `public/assets/work/`, lazy-loaded; consent granted Jun 2026 — see projects/NCP Electrical/showcase/README); case label "Case Study — 001" → **"Job 26-04 · Client Work"** (year-coded job numbering standard — no lifetime-count tell). (6) **About moved up** from position 8 → directly after the case study (proof → person → process). (7) Intro deliberately untouched (Scott: keep once-per-session). Also: discreet "Site by Bertrand Brands" credit added to ncpelectrical.ca footer legal line (NCP repo, deploys with Mike's site). Clears the §27.3 pre-V15 bug gate. Not yet deployed. |
+| 14.2.0 | Dec 2026 | **Back Office work showcase (MINOR).** New page `/work/ncp-back-office` — how the NCP Electrical \| Back Office system was developed and is still being developed: where it started (true job cost), three things the work corrected, the six rules that keep it simple, and what is still in progress. (1) **Page**: self-contained (`.bo-*` classes, tokens only, no `homepage.css` dependency), living amber glow (22s breathe, off under reduced motion), 44px targets, `VisitorNotify` included; wide desktop captures pan horizontally ≤768px. Deliberately no AI mention (§1.6), no job number yet, and nothing about the product angle. (2) **Screens**: seven WebP captures in `public/assets/work/back-office/`, taken from a local copy of the system running fictional demonstration data — no client records. (3) **Homepage**: new `.case-next` "Behind the front door" link block inside the NCP case study (`#work`), between the three columns and the case foot; stacks ≤768px. (4) **Public**: canonical set, listed in `sitemap.xml` (Scott confirmed NCP's consent, Dec 2026). (5) Docs: §1.5, §4 tree, §7.4 coverage → 36/36, §16 route entry. **Known follow-ups (not in this version):** `/compare` footer shows the phone number twice — the `.phone-link__*` toggle rules live only in `homepage.css`; the showcase page carries a local copy as a workaround until they move to `shared.css`. Four Playwright tests (×2 viewports) fail before and after this change: three look for pre-v13.10/v14.0 elements (`.tier-group`, a header-level `Services` link); the homepage console-error check was not diagnosed. Files: `src/pages/work/ncp-back-office.astro` (new), `public/assets/work/back-office/` (new), `src/pages/index.astro`, `public/styles/homepage.css`, `public/sitemap.xml`, `VersionStamp.astro`, `CLAUDE.md`. Goes live when the pull request is merged and deployed. |
 
 ---
 
