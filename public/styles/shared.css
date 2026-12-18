@@ -1440,6 +1440,29 @@
 }
 
 /* ============================================================
+   PHONE LINK — Desktop vs Mobile
+   Pages render two phone elements; show exactly one per width.
+   Lives here (not homepage.css) so every sub-page gets it.
+   Mirrored in BaseLayout critical CSS (this file loads deferred).
+   ============================================================ */
+.phone-link__mobile {
+    display: none !important;
+}
+
+.phone-link__desktop {
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .phone-link__mobile {
+        display: inline-flex !important;
+    }
+    .phone-link__desktop {
+        display: none !important;
+    }
+}
+
+/* ============================================================
    PHONE MODAL (desktop only)
    Intercepts tel: clicks on desktop and shows a copy-friendly
    modal instead of triggering a useless tel: handler.

@@ -2846,28 +2846,6 @@
             }
         }
 
-/* ==========================================================================
-   PHONE LINK — Desktop vs Mobile
-   Desktop: show plain text number. Mobile: show clickable tel: link.
-   ========================================================================== */
-
-.phone-link__mobile {
-    display: none !important;
-}
-
-.phone-link__desktop {
-    cursor: pointer;
-}
-
-@media (max-width: 768px) {
-    .phone-link__mobile {
-        display: inline-flex !important;
-    }
-    .phone-link__desktop {
-        display: none !important;
-    }
-}
-
 /* --- Packages section header override (reduce 8rem gap) --- */
 #packages .section__header {
     margin-bottom: 2.5rem;

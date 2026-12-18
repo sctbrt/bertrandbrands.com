@@ -195,6 +195,13 @@ const effectiveOgDescription = ogDescription || description;
       }
       a { color: inherit; text-decoration: none; }
       .form-honeypot { display: none; }
+      /* Phone link toggle — mirrors shared.css so first paint never shows both numbers */
+      .phone-link__mobile { display: none !important; }
+      .phone-link__desktop { cursor: pointer; }
+      @media (max-width: 768px) {
+        .phone-link__mobile { display: inline-flex !important; }
+        .phone-link__desktop { display: none !important; }
+      }
       .page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
       .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }
       .header {
