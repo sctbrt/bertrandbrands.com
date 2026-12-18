@@ -1350,6 +1350,29 @@
 .header__nav.is-open .header__link--cta-call { display: inline-flex; }
 .header__nav.is-open .header__link--cta-form { display: inline-flex; }
 
+/* ==========================================================================
+   PHONE LINK — Desktop vs Mobile
+   Desktop: show plain text number. Mobile: show clickable tel: link.
+   Mirrored in BaseLayout.astro critical CSS (first paint) — keep in sync.
+   ========================================================================== */
+
+.phone-link__mobile {
+    display: none !important;
+}
+
+.phone-link__desktop {
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .phone-link__mobile {
+        display: inline-flex !important;
+    }
+    .phone-link__desktop {
+        display: none !important;
+    }
+}
+
 /* ============================================================
    MOBILE BUTTON-LIKE CLICKABLES (service pages)
    Make text-only links feel tappable on mobile — back links,

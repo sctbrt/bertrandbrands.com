@@ -348,6 +348,15 @@ const effectiveOgDescription = ogDescription || description;
         z-index: 10001; text-decoration: none;
       }
       .skip-link:focus { top: 1rem; }
+      /* Phone link toggle — desktop number vs mobile tel: link. Critical because
+         shared.css is deferred; without this both numbers show until it applies.
+         Keep in sync with shared.css. */
+      .phone-link__mobile { display: none !important; }
+      .phone-link__desktop { cursor: pointer; }
+      @media (max-width: 768px) {
+        .phone-link__mobile { display: inline-flex !important; }
+        .phone-link__desktop { display: none !important; }
+      }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
