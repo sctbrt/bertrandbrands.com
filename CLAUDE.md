@@ -342,8 +342,10 @@ A successful implementation:
 │   │   ├── privacy.astro          # Privacy policy
 │   │   ├── maintenance.astro      # Maintenance fallback page
 │   │   ├── test-toggle.astro      # Toggle-animation lab (noindex, unlinked)
-│   │   └── welcome/
-│   │       └── mike-fulcher.astro # Private welcome note (noindex, unlinked)
+│   │   ├── welcome/
+│   │   │   └── mike-fulcher.astro # Private welcome note (noindex, unlinked)
+│   │   └── work/
+│   │       └── ncp-back-office.astro # NCP Electrical | Back Office work showcase (DRAFT — noindex, unlinked)
 │   └── _legacy/                   # Archived pre-Astro HTML files (not built)
 ├── public/                        # Static assets (served as-is at /)
 │   ├── styles/
@@ -624,7 +626,7 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 1. Direct import: `import VisitorNotify from '../components/VisitorNotify.astro';` + `<VisitorNotify />` before `</BaseLayout>`
 2. Shared layout: `ServiceDetailLayout.astro` and `IntakeLayout.astro` include it automatically
 
-**Current coverage (35/35 pages, verified Jun 12 2026):**
+**Current coverage (36/36 pages, verified Dec 18 2026):**
 
 | Page | Source |
 |------|--------|
@@ -663,6 +665,7 @@ Every page in `src/pages/` **must** include `VisitorNotify`. No exceptions. This
 | `test-toggle.astro` | Direct |
 | `v15-lab.astro` | Direct |
 | `welcome/mike-fulcher.astro` | Direct |
+| `work/ncp-back-office.astro` | Direct |
 
 **Rule:** When adding a new page, include `<VisitorNotify />` or use a layout that includes it. If a page is missing visitor tracking, it is a bug.
 
@@ -919,6 +922,7 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 - `/test-toggle` → Toggle-animation lab (noindex, unlinked — internal A/B reference)
 - `/v15-lab` → V15 "Shop Drawings" direction lab — Phase 0 of §27 (noindex, unlinked; Day/Night token-pair toggle, real NCP exhibits)
 - `/welcome/mike-fulcher` → Private welcome note for Mike Fulcher (noindex, unlinked; predates `/ncp`, distinct page)
+- `/work/ncp-back-office` → **DRAFT** work showcase: how the NCP Electrical | Back Office system was developed and is still being developed (noindex, unlinked, not in sitemap — pending Scott's review and NCP's consent to show the system publicly). Screens in `public/assets/work/back-office/` were captured from a local copy of the system running fictional demonstration data — no client records. To publish: remove `robots`, add a canonical, link it from the homepage case study, add it to the sitemap.
 
 ### Booking & Confirmation Routes
 - `/booking/schedule` → Calendly inline widget

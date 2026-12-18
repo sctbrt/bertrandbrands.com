@@ -1,0 +1,671 @@
+---
+/**
+ * NCP Electrical | Back Office — work showcase (DRAFT).
+ *
+ * How the back-office system behind NCP Electrical was developed, and is still
+ * being developed: where it started, what the work taught us, the rules that
+ * keep it simple, and what is on the bench.
+ *
+ * DRAFT STATUS: noindex, unlinked, not in the sitemap — pending Scott's review
+ * and NCP's consent to show the system publicly. To publish: remove `robots`,
+ * add a canonical, link it from the homepage case study, add it to the sitemap.
+ *
+ * Every screen in public/assets/work/back-office/ was captured from a local
+ * copy of the system running fictional demonstration data. No client records.
+ *
+ * Self-contained styles (tokens only) — no homepage.css dependency.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeaderUniversal from '../../components/HeaderUniversal.astro';
+import FooterMain from '../../components/FooterMain.astro';
+import SkipLink from '../../components/SkipLink.astro';
+import VisitorNotify from '../../components/VisitorNotify.astro';
+import VersionStamp from '../../components/VersionStamp.astro';
+import GesturePrevention from '../../components/GesturePrevention.astro';
+
+const shots = '/assets/work/back-office';
+---
+
+<BaseLayout
+    title="NCP Electrical | Back Office — Bertrand Brands"
+    description="How we designed the system behind a growing trades business: one place for the work, the money, and the people."
+    ogTitle="NCP Electrical | Back Office"
+    ogDescription="The system behind a growing trades business — and how it was developed."
+    robots="noindex, nofollow"
+>
+    <Fragment slot="head">
+        <style is:inline>
+            /* Header visible immediately on sub-pages */
+            .header { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: translateY(0) !important; }
+            .header__logo-icon { opacity: 1 !important; }
+            .header__wordmark { opacity: 1 !important; }
+
+            /* === Page shell === */
+            .bo-page {
+                position: relative;
+                min-height: 100vh;
+                min-height: 100dvh;
+                padding-top: 120px;
+                overflow-x: clip;
+            }
+
+            .bo-wrap {
+                position: relative;
+                z-index: 1;
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 0 1.5rem var(--space-xl);
+            }
+
+            /* Living amber wash — slow organic breathe (dark-mode ambient rule) */
+            .bo-glow {
+                position: absolute;
+                top: -60px;
+                right: -140px;
+                width: 560px;
+                height: 460px;
+                background: radial-gradient(ellipse 55% 50%, rgba(var(--build-rgb), 0.11) 0%, rgba(var(--build-rgb), 0.05) 32%, rgba(var(--build-rgb), 0.015) 56%, transparent 72%);
+                border-radius: 50%;
+                filter: blur(70px);
+                pointer-events: none;
+                z-index: 0;
+                animation: boGlowBreathe 22s ease-in-out infinite;
+            }
+
+            @keyframes boGlowBreathe {
+                0%, 100% { opacity: 0.8; transform: translate(0, 0) scale(1); border-radius: 50%; }
+                15% { opacity: 0.92; transform: translate(-14px, 12px) scale(1.05); border-radius: 58% 42% 52% 48%; }
+                35% { opacity: 0.7; transform: translate(10px, -8px) scale(0.95); border-radius: 45% 55% 42% 58%; }
+                50% { opacity: 0.88; transform: translate(-18px, 6px) scale(1.02); border-radius: 54% 46% 58% 42%; }
+                70% { opacity: 0.76; transform: translate(6px, 14px) scale(0.97); border-radius: 42% 58% 46% 54%; }
+                85% { opacity: 0.9; transform: translate(-8px, -10px) scale(1.04); border-radius: 56% 44% 48% 52%; }
+            }
+
+            /* === Hero === */
+            .bo-back {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
+                font-size: var(--text-sm);
+                color: var(--text-muted);
+                text-decoration: none;
+                transition: color var(--duration-normal) var(--ease-out);
+            }
+
+            .bo-back:hover { color: var(--text); }
+
+            .bo-label {
+                font-size: var(--text-xs);
+                font-weight: var(--font-medium);
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin: var(--space-sm) 0;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .bo-label::before {
+                content: '';
+                width: 40px;
+                height: 1px;
+                flex-shrink: 0;
+                background: rgba(var(--build-rgb), 0.8);
+            }
+
+            .bo-title {
+                font-family: var(--font-display);
+                font-size: clamp(2rem, 5.2vw, 4rem);
+                font-weight: var(--font-light);
+                line-height: 1.1;
+                letter-spacing: -0.03em;
+                color: var(--text);
+                margin: 0;
+            }
+
+            .bo-title__pipe {
+                color: rgba(var(--slate-rgb), 0.6);
+                font-weight: 200;
+                margin: 0 0.12em;
+            }
+
+            .bo-scope {
+                margin: var(--space-sm) 0 0;
+                font-size: var(--text-lg);
+                line-height: 1.5;
+                color: var(--text-muted);
+                max-width: 52ch;
+            }
+
+            .bo-lede {
+                margin: var(--space-lg) 0 var(--space-md);
+                font-size: clamp(var(--text-lg), 2.2vw, var(--text-2xl));
+                line-height: 1.55;
+                font-weight: var(--font-light);
+                color: var(--text-warm);
+                max-width: 58ch;
+            }
+
+            .bo-chips {
+                list-style: none;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 0;
+                margin: 0 0 var(--space-md);
+            }
+
+            .bo-chips li {
+                font-size: var(--text-2xs);
+                font-weight: var(--font-medium);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--slate);
+                border: 1px solid rgba(var(--slate-rgb), 0.25);
+                border-radius: var(--radius-pill);
+                padding: 0.35rem 0.85rem;
+                white-space: nowrap;
+            }
+
+            /* === Exhibits === */
+            .bo-exhibit { margin: 0; }
+
+            .bo-exhibit__frame {
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                overflow: hidden;
+                background: #1a1817;
+            }
+
+            .bo-exhibit__frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+
+            .bo-exhibit__cap {
+                margin-top: 0.6rem;
+                font-size: var(--text-xs);
+                letter-spacing: 0.06em;
+                line-height: 1.5;
+                color: var(--slate);
+            }
+
+            /* Tall capture — fades out instead of ending on a hard cut */
+            .bo-exhibit__frame--fade {
+                max-height: 560px;
+                -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+                mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+                border-bottom-color: transparent;
+            }
+
+            /* Wide desktop captures: on phones they pan sideways rather than shrink to unreadable */
+            .bo-exhibit__hint { display: none; }
+
+            /* FooterMain's desktop/mobile phone toggle lives in homepage.css, which sub-pages
+               don't load — mirrored here so the footer shows one number, not two. */
+            .phone-link__mobile { display: none !important; }
+            .phone-link__desktop { cursor: pointer; }
+
+            /* === Spec strip — technical meta === */
+            .bo-spec {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: var(--space-sm) var(--space-md);
+                margin: var(--space-md) 0 0;
+                padding: var(--space-sm) 0;
+                border-top: 1px solid var(--border);
+                border-bottom: 1px solid var(--border);
+            }
+
+            .bo-spec dt {
+                font-size: var(--text-2xs);
+                font-weight: var(--font-medium);
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: var(--slate);
+                margin-bottom: 0.3rem;
+            }
+
+            .bo-spec dd {
+                margin: 0;
+                font-size: var(--text-sm);
+                line-height: 1.5;
+                color: var(--text);
+            }
+
+            /* === Sections === */
+            .bo-section { padding-top: var(--space-xl); }
+
+            .bo-eyebrow {
+                font-size: var(--text-xs);
+                font-weight: var(--font-medium);
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--slate);
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                margin: 0 0 var(--space-sm);
+            }
+
+            .bo-eyebrow span { color: var(--accent); }
+
+            .bo-eyebrow::after {
+                content: '';
+                flex: 1;
+                height: 1px;
+                background: linear-gradient(90deg, rgba(var(--slate-rgb), 0.3), transparent);
+            }
+
+            .bo-h2 {
+                font-family: var(--font-display);
+                font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+                font-weight: var(--font-light);
+                line-height: 1.15;
+                letter-spacing: -0.02em;
+                color: var(--text-warm);
+                margin: 0 0 var(--space-md);
+                max-width: 22ch;
+            }
+
+            .bo-body p {
+                font-size: var(--text-base);
+                line-height: 1.7;
+                color: var(--text-muted);
+                margin: 0 0 var(--space-sm);
+                max-width: 56ch;
+            }
+
+            .bo-body p strong {
+                color: var(--text);
+                font-weight: var(--font-medium);
+            }
+
+            .bo-split {
+                display: grid;
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: var(--space-lg);
+                align-items: center;
+            }
+
+            /* === Hairline slabs — lessons + rules === */
+            .bo-slab {
+                display: grid;
+                gap: 1px;
+                background: var(--border);
+                border: 1px solid var(--border);
+                border-radius: var(--wrapper-radius);
+                overflow: hidden;
+            }
+
+            .bo-slab--3 { grid-template-columns: repeat(3, 1fr); }
+
+            .bo-cell {
+                background: var(--bg);
+                padding: var(--space-md);
+            }
+
+            .bo-cell__index {
+                font-size: var(--text-xs);
+                font-weight: var(--font-medium);
+                letter-spacing: 0.18em;
+                color: var(--accent);
+                margin: 0 0 var(--space-sm);
+            }
+
+            .bo-cell__name {
+                font-size: var(--text-xl);
+                font-weight: var(--font-semibold);
+                line-height: 1.3;
+                letter-spacing: -0.01em;
+                color: var(--text-warm);
+                margin: 0 0 0.6rem;
+            }
+
+            .bo-cell__text {
+                font-size: var(--text-sm);
+                line-height: 1.65;
+                color: var(--text-muted);
+                margin: 0;
+            }
+
+            .bo-after-slab { margin-top: var(--space-md); }
+
+            /* === Phone trio === */
+            .bo-phones {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-md);
+                max-width: 880px;
+                margin: var(--space-lg) auto 0;
+            }
+
+            .bo-phones .bo-exhibit__frame { border-radius: 26px; }
+
+            /* === Dot-matrix list === */
+            .bo-list {
+                list-style: none;
+                margin: var(--space-sm) 0 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 0.7rem;
+            }
+
+            .bo-list li {
+                font-size: var(--text-sm);
+                line-height: 1.55;
+                color: var(--text-muted);
+                display: flex;
+                gap: 0.6rem;
+                align-items: baseline;
+            }
+
+            .bo-list li::before {
+                content: '';
+                width: 3px;
+                height: 3px;
+                flex-shrink: 0;
+                background: rgba(var(--build-rgb), 0.65);
+                transform: translateY(-2px);
+            }
+
+            .bo-list__tag {
+                font-size: var(--text-xs);
+                font-weight: var(--font-medium);
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--slate);
+                margin: var(--space-md) 0 0;
+            }
+
+            /* === Foot === */
+            .bo-foot {
+                margin-top: var(--space-xl);
+                padding-top: var(--space-sm);
+                border-top: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-sm);
+                flex-wrap: wrap;
+            }
+
+            .bo-foot__note {
+                font-family: 'Fraunces', Georgia, serif;
+                font-size: var(--text-base);
+                font-weight: var(--font-normal);
+                line-height: 1.5;
+                color: var(--text-muted);
+                margin: 0;
+                max-width: 46ch;
+            }
+
+            .bo-foot__cta {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
+                font-size: var(--text-sm);
+                font-weight: var(--font-medium);
+                letter-spacing: 0.02em;
+                color: var(--accent);
+                text-decoration: none;
+                white-space: nowrap;
+                transition: color var(--duration-normal) var(--ease-out);
+            }
+
+            .bo-foot__cta:hover { color: var(--text); }
+
+            .bo-back:focus-visible,
+            .bo-foot__cta:focus-visible {
+                outline: 2px solid var(--text);
+                outline-offset: 3px;
+                border-radius: 2px;
+            }
+
+            /* === Responsive === */
+            @media (max-width: 1024px) {
+                .bo-split { grid-template-columns: 1fr; gap: var(--space-md); }
+                .bo-split .bo-exhibit { max-width: 460px; }
+                .bo-slab--3 { grid-template-columns: 1fr 1fr; }
+            }
+
+            @media (max-width: 768px) {
+                .bo-page { padding-top: 96px; }
+                .bo-wrap { padding-bottom: var(--space-lg); }
+                .bo-glow { width: 340px; height: 280px; right: -120px; filter: blur(35px); animation-name: boGlowBreatheMobile; animation-duration: 26s; }
+                .bo-lede { margin-top: var(--space-md); }
+                .bo-section { padding-top: var(--space-lg); }
+                .bo-spec { grid-template-columns: 1fr 1fr; }
+                .bo-slab--3 { grid-template-columns: 1fr; }
+                .bo-cell { padding: var(--space-6); }
+
+                .phone-link__mobile { display: inline-flex !important; }
+                .phone-link__desktop { display: none !important; }
+
+                .bo-exhibit__frame--wide {
+                    overflow-x: auto;
+                    -webkit-overflow-scrolling: touch;
+                }
+
+                .bo-exhibit__frame--wide img {
+                    width: 760px;
+                    max-width: none;
+                }
+
+                .bo-exhibit__frame--wide:focus-visible {
+                    outline: 2px solid var(--text);
+                    outline-offset: 3px;
+                }
+
+                .bo-exhibit__hint { display: inline; }
+
+                /* Phones become a swipeable row */
+                .bo-phones {
+                    display: flex;
+                    gap: var(--space-sm);
+                    max-width: none;
+                    margin-top: var(--space-md);
+                    overflow-x: auto;
+                    scroll-snap-type: x proximity;
+                    -webkit-overflow-scrolling: touch;
+                    padding-bottom: 0.5rem;
+                }
+
+                .bo-phones .bo-exhibit {
+                    flex: 0 0 64%;
+                    max-width: 280px;
+                    scroll-snap-align: start;
+                }
+
+                .bo-foot { margin-top: var(--space-lg); }
+            }
+
+            @keyframes boGlowBreatheMobile {
+                0%, 100% { opacity: 0.75; transform: translate(0, 0) scale(1); }
+                50% { opacity: 0.9; transform: translate(-10px, 8px) scale(1.04); }
+            }
+
+            @media (max-width: 480px) {
+                .bo-wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+                .bo-chips li { white-space: normal; }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .bo-glow { animation: none; }
+                .bo-phones { scroll-snap-type: none; }
+            }
+        </style>
+    </Fragment>
+
+    <SkipLink />
+    <HeaderUniversal />
+
+    <main class="bo-page" id="main-content">
+        <div class="bo-glow" aria-hidden="true"></div>
+
+        <div class="bo-wrap">
+            <!-- Hero -->
+            <header>
+                <a href="/?skip#work" class="bo-back">&larr; Work</a>
+                <p class="bo-label">Client Work · In progress since June 2026</p>
+                <h1 class="bo-title" aria-label="NCP Electrical Back Office">NCP Electrical <span class="bo-title__pipe" aria-hidden="true">|</span> Back Office</h1>
+                <p class="bo-scope">One system for the work, the money, and the people — designed so nobody has to study it.</p>
+            </header>
+
+            <p class="bo-lede">The website gave NCP Electrical a front door. This is what sits behind it: one place where jobs, crew hours, materials, quotes, and invoices all live — with the crew’s side sized for a phone in a truck.</p>
+
+            <ul class="bo-chips" aria-label="System scope">
+                <li>Job costing</li>
+                <li>Dispatch</li>
+                <li>Timekeeping</li>
+                <li>Quotes &amp; invoicing</li>
+                <li>Site paperwork</li>
+                <li>Phone-first</li>
+            </ul>
+
+            <figure class="bo-exhibit">
+                <div class="bo-exhibit__frame bo-exhibit__frame--wide" tabindex="0" role="group" aria-label="Office dashboard screen"><img src={`${shots}/office-dashboard.webp`} alt="The office dashboard: today's jobs and who is on each, a short list of items waiting on the owner, one orange button for today's dispatch, and four money figures to the side." width="2000" height="1250" loading="eager" decoding="async" /></div>
+                <figcaption class="bo-exhibit__cap">The office’s morning view — who is where today, and what is waiting on you.<span class="bo-exhibit__hint"> Swipe to see the whole screen.</span></figcaption>
+            </figure>
+
+            <dl class="bo-spec">
+                <div><dt>Started</dt><dd>June 2026</dd></div>
+                <div><dt>Status</dt><dd>In use, still growing</dd></div>
+                <div><dt>Built for</dt><dd>Owner, office, and field crew</dd></div>
+                <div><dt>Runs on</dt><dd>Any phone or desktop</dd></div>
+            </dl>
+
+            <!-- 01 — Where it started -->
+            <section class="bo-section" aria-labelledby="bo-start">
+                <p class="bo-eyebrow"><span>01</span> Where it started</p>
+                <div class="bo-split">
+                    <div class="bo-body">
+                        <h2 class="bo-h2" id="bo-start">One question: what did this job actually cost?</h2>
+                        <p>A box of receptacles bought in March doesn’t cost what the same box costs in April. Most small shops average it out, or guess. We started by making the answer exact.</p>
+                        <p>Every purchase is kept as its own batch, at its own price. When someone logs what they used, the cost is drawn from the oldest stock first and locked to the job. <strong>A price is never stored on a material, and history is never rewritten.</strong></p>
+                        <p>That one decision set the standard for everything after it: the figures have to be right before the screens get to be pleasant.</p>
+                    </div>
+                    <figure class="bo-exhibit">
+                        <div class="bo-exhibit__frame"><img src={`${shots}/material-cost.webp`} alt="Logging 120 receptacles against a job. The cost preview shows 50 at $0.875 and 70 at $1.04, for a total of $116.55." width="924" height="1025" loading="lazy" decoding="async" /></div>
+                        <figcaption class="bo-exhibit__cap">Use 120: the first 50 at the older price, the next 70 at the newer one. $116.55, to the cent.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 02 — What the work taught us -->
+            <section class="bo-section" aria-labelledby="bo-lessons">
+                <p class="bo-eyebrow"><span>02</span> What the work taught us</p>
+                <h2 class="bo-h2" id="bo-lessons">Three things we got wrong first.</h2>
+                <div class="bo-slab bo-slab--3">
+                    <article class="bo-cell">
+                        <p class="bo-cell__index">A</p>
+                        <h3 class="bo-cell__name">The dashboard answered the wrong question.</h3>
+                        <p class="bo-cell__text">The first office screen led with revenue. But an owner who dispatches at dawn and spends the day on the road isn’t asking about revenue at 6:30 — the question is where everyone is. The day leads now. The money sits beside it.</p>
+                    </article>
+                    <article class="bo-cell">
+                        <p class="bo-cell__index">B</p>
+                        <h3 class="bo-cell__name">Not every job starts with a quote.</h3>
+                        <p class="bo-cell__text">The first version assumed quote, then job, then invoice. Much of a contractor’s real work is time-and-materials, and a service call is priced differently again. Jobs were showing a “Quoted” step that never happened. Now the kind of job decides which steps exist.</p>
+                    </article>
+                    <article class="bo-cell">
+                        <p class="bo-cell__index">C</p>
+                        <h3 class="bo-cell__name">Orange was doing nine jobs.</h3>
+                        <p class="bo-cell__text">An audit found the accent colour in 517 places, meaning nine different things. We cut it to one: if it’s orange, it’s yours to do. Cyan means something is running right now. Everything else stays neutral.</p>
+                    </article>
+                </div>
+                <figure class="bo-exhibit bo-after-slab">
+                    <div class="bo-exhibit__frame bo-exhibit__frame--wide" tabindex="0" role="group" aria-label="Crew live screen"><img src={`${shots}/crew-live.webp`} alt="The crew live view: two people on the clock marked with cyan, one person booked but not yet in marked with amber, and an hour-by-hour timeline of the day." width="2000" height="1250" loading="lazy" decoding="async" /></div>
+                    <figcaption class="bo-exhibit__cap">Cyan appears only while a clock is running. Amber means take a look. No orange button here, so nothing is waiting on you.<span class="bo-exhibit__hint"> Swipe to see the whole screen.</span></figcaption>
+                </figure>
+            </section>
+
+            <!-- 03 — The rules that keep it simple -->
+            <section class="bo-section" aria-labelledby="bo-rules">
+                <p class="bo-eyebrow"><span>03</span> The rules that keep it simple</p>
+                <h2 class="bo-h2" id="bo-rules">The system can be deep. Each person’s view of it stays shallow.</h2>
+                <div class="bo-slab bo-slab--3">
+                    <article class="bo-cell">
+                        <p class="bo-cell__index">01</p>
+                        <h3 class="bo-cell__name">A thread, not a map</h3>
+                        <p class="bo-cell__text">Nobody hunts through menus. The job in front of you names the next step — send the quote, bill the progress, get the sign-off — and you approve it.</p>
+                    </article>
+                    <article class="bo-cell">
+                        <p class="bo-cell__index">02</p>
+                        <h3 class="bo-cell__name">Each role sees its slice</h3>
+                        <p class="bo-cell__text">The crew’s side is today’s job, a clock, and what they used. Money stays off their screens unless the owner decides otherwise.</p>
+                    </article>
+                    <article class="bo-cell">
+                        <p class="bo-cell__index">03</p>
+                        <h3 class="bo-cell__name">Off until it’s needed</h3>
+                        <p class="bo-cell__text">Every feature is a switch. The system is only as big as what the business is ready to use this month.</p>
+                    </article>
+                    <article class="bo-cell">
+                        <p class="bo-cell__index">04</p>
+                        <h3 class="bo-cell__name">Plain words</h3>
+                        <p class="bo-cell__text">“Extra work,” not change order. “Fix-it list,” not deficiencies. “Held back till done,” not statutory holdback. The formal terms stay on the paperwork, where they belong.</p>
+                    </article>
+                    <article class="bo-cell">
+                        <p class="bo-cell__index">05</p>
+                        <h3 class="bo-cell__name">One move per screen</h3>
+                        <p class="bo-cell__text">Each screen carries at most one orange button. When two things want it, the one the screen exists for keeps it and the other steps back.</p>
+                    </article>
+                    <article class="bo-cell">
+                        <p class="bo-cell__index">06</p>
+                        <h3 class="bo-cell__name">Enforced, not remembered</h3>
+                        <p class="bo-cell__text">The rules are checked on every change: every screen measured at phone width, every tap target at least 44 pixels, never two orange buttons at once.</p>
+                    </article>
+                </div>
+
+                <div class="bo-phones" aria-label="The crew's side, on a phone">
+                    <figure class="bo-exhibit">
+                        <div class="bo-exhibit__frame"><img src={`${shots}/crew-home.webp`} alt="A crew member's home screen: today's job with its address and one orange button to clock out, then photos, materials, and done." width="780" height="1688" loading="lazy" decoding="async" /></div>
+                        <figcaption class="bo-exhibit__cap">Today’s job, and one move.</figcaption>
+                    </figure>
+                    <figure class="bo-exhibit">
+                        <div class="bo-exhibit__frame"><img src={`${shots}/crew-clock.webp`} alt="The time clock while running: elapsed time, the job name, a red stop sign button, and a meal break button." width="780" height="1688" loading="lazy" decoding="async" /></div>
+                        <figcaption class="bo-exhibit__cap">A stop sign means stop.</figcaption>
+                    </figure>
+                    <figure class="bo-exhibit">
+                        <div class="bo-exhibit__frame"><img src={`${shots}/crew-pick-job.webp`} alt="The site log's first screen asks which job you are at, listing today's job first and the other active jobs below." width="780" height="1688" loading="lazy" decoding="async" /></div>
+                        <figcaption class="bo-exhibit__cap">Pick the job. Everything you record lands on it.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 04 — Still in progress -->
+            <section class="bo-section" aria-labelledby="bo-now">
+                <p class="bo-eyebrow"><span>04</span> Still in progress</p>
+                <div class="bo-split">
+                    <div class="bo-body">
+                        <h2 class="bo-h2" id="bo-now">Ready ahead of need. Adopted at the client’s pace.</h2>
+                        <p>Most of the system exists before NCP needs it. Each part stays switched off until the business is ready for it — so the team learns one thing at a time, not everything at once.</p>
+                        <p>It also connects back to the front door. Quote requests from the NCP website are wired to arrive here as leads, so the public site and the back office work as one foundation.</p>
+                        <p class="bo-list__tag">On the bench</p>
+                        <ul class="bo-list">
+                            <li>Payroll through to net pay — with an accountant’s sign-off before any real run</li>
+                            <li>A formal trail for extra work, from request to approval</li>
+                            <li>A direct hand-off to the accounting software</li>
+                        </ul>
+                    </div>
+                    <figure class="bo-exhibit">
+                        <div class="bo-exhibit__frame bo-exhibit__frame--fade"><img src={`${shots}/modules.webp`} alt="The settings screen listing features as individual on-off switches, each described in a sentence: inventory, job costing, labour and time, site location, site codes, and cost codes." width="780" height="2060" loading="lazy" decoding="async" /></div>
+                        <figcaption class="bo-exhibit__cap">Every feature is a switch, described in plain words.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <div class="bo-foot">
+                <p class="bo-foot__note">Screens show demonstration data, not NCP’s records. We publish numbers when they exist, not before.</p>
+                <a href="/intake" class="bo-foot__cta">Start your foundation review &rarr;</a>
+            </div>
+        </div>
+    </main>
+
+    <FooterMain />
+    <VisitorNotify />
+    <VersionStamp />
+    <GesturePrevention />
+</BaseLayout>
