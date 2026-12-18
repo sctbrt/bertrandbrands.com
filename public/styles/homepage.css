@@ -2849,6 +2849,9 @@
 /* ==========================================================================
    PHONE LINK — Desktop vs Mobile
    Desktop: show plain text number. Mobile: show clickable tel: link.
+   Sub-pages get the same rules from shared.css. This copy stays because
+   shared.css loads deferred; without it the hero shows both phone CTAs
+   until that file arrives. Keep the two in sync.
    ========================================================================== */
 
 .phone-link__mobile {

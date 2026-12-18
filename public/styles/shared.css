@@ -1439,6 +1439,31 @@
 
 }
 
+/* ==========================================================================
+   PHONE LINK — Desktop vs Mobile
+   Desktop: show plain text number. Mobile: show clickable tel: link.
+   Lives here so every page that loads shared.css gets the toggle.
+   homepage.css keeps an identical copy on purpose: this file loads deferred,
+   and the homepage hero needs the toggle at first paint. Keep them in sync.
+   ========================================================================== */
+
+.phone-link__mobile {
+    display: none !important;
+}
+
+.phone-link__desktop {
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .phone-link__mobile {
+        display: inline-flex !important;
+    }
+    .phone-link__desktop {
+        display: none !important;
+    }
+}
+
 /* ============================================================
    PHONE MODAL (desktop only)
    Intercepts tel: clicks on desktop and shows a copy-friendly
