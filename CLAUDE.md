@@ -188,7 +188,7 @@ Claude must not add tiers, invent offers, or exceed these limits.
    - Intake & Customer Flow
    - Operations & Internal Systems
    - Growth Partnership
-5. **Case Study (#work)** — NCP Electrical flagship, labeled "Job 26-04 · Client Work" (lede → scope chips → before/after exhibit images → Before / The Foundation / The Growth Path)
+5. **Case Study (#work)** — NCP Electrical flagship, labeled "Job 26-04 · Client Work" (lede → scope chips → before/after exhibit images → Before / The Foundation / The Growth Path → "Behind the front door" link block to the Back Office showcase at `/work/ncp-back-office`)
 6. **About (#about)** — Founder section (moved up from position 8 in v14.1 — proof → person → process)
 7. **Process (#process)** — 5-step journey: Diagnose, Design, Build, Systemize, Improve
 8. **Engagement Paths (#paths)** — 3 pathway cards into the tiers:
@@ -345,7 +345,7 @@ A successful implementation:
 │   │   ├── welcome/
 │   │   │   └── mike-fulcher.astro # Private welcome note (noindex, unlinked)
 │   │   └── work/
-│   │       └── ncp-back-office.astro # NCP Electrical | Back Office work showcase (DRAFT — noindex, unlinked)
+│   │       └── ncp-back-office.astro # NCP Electrical | Back Office work showcase (linked from the homepage case study)
 │   └── _legacy/                   # Archived pre-Astro HTML files (not built)
 ├── public/                        # Static assets (served as-is at /)
 │   ├── styles/
@@ -906,6 +906,7 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 - `/care/silver` → Silver plan detail (Blue)
 - `/care/gold` → Gold plan detail (Blue)
 - `/compare` → Side-by-side service tier comparison (Build vs Transform vs Care)
+- `/work/ncp-back-office` → Work showcase: how the NCP Electrical | Back Office system was developed and is still being developed. Linked from the homepage NCP case study (`.case-next` block in `#work`) and listed in the sitemap (published Dec 2026 — Scott confirmed NCP's consent). Screens in `public/assets/work/back-office/` were captured from a local copy of the system running fictional demonstration data — no client records; keep it that way when adding screens.
 - `/sudbury` → Sudbury local campaign landing (Google Ads)
 - `/scottbertrand` → Scott Bertrand cross-promotion
 - `/questionnaire` → Magic-link-gated Brand Discovery Questionnaire (client onboarding, `noindex, nofollow`)
@@ -922,7 +923,6 @@ Consistent status colors across all pages using semi-transparent backgrounds wit
 - `/test-toggle` → Toggle-animation lab (noindex, unlinked — internal A/B reference)
 - `/v15-lab` → V15 "Shop Drawings" direction lab — Phase 0 of §27 (noindex, unlinked; Day/Night token-pair toggle, real NCP exhibits)
 - `/welcome/mike-fulcher` → Private welcome note for Mike Fulcher (noindex, unlinked; predates `/ncp`, distinct page)
-- `/work/ncp-back-office` → **DRAFT** work showcase: how the NCP Electrical | Back Office system was developed and is still being developed (noindex, unlinked, not in sitemap — pending Scott's review and NCP's consent to show the system publicly). Screens in `public/assets/work/back-office/` were captured from a local copy of the system running fictional demonstration data — no client records. To publish: remove `robots`, add a canonical, link it from the homepage case study, add it to the sitemap.
 
 ### Booking & Confirmation Routes
 - `/booking/schedule` → Calendly inline widget
