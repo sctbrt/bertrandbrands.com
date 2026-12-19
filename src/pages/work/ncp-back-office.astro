@@ -202,11 +202,6 @@ const shots = '/assets/work/back-office';
             /* Wide desktop captures: on phones they pan sideways rather than shrink to unreadable */
             .bo-exhibit__hint { display: none; }
 
-            /* FooterMain's desktop/mobile phone toggle lives in homepage.css, which sub-pages
-               don't load — mirrored here so the footer shows one number, not two. */
-            .phone-link__mobile { display: none !important; }
-            .phone-link__desktop { cursor: pointer; }
-
             /* === Spec strip — technical meta === */
             .bo-spec {
                 display: grid;
@@ -440,9 +435,6 @@ const shots = '/assets/work/back-office';
                 .bo-spec { grid-template-columns: 1fr 1fr; }
                 .bo-slab--3 { grid-template-columns: 1fr; }
                 .bo-cell { padding: var(--space-6); }
-
-                .phone-link__mobile { display: inline-flex !important; }
-                .phone-link__desktop { display: none !important; }
 
                 .bo-exhibit__frame--wide {
                     overflow-x: auto;
