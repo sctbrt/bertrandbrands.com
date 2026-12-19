@@ -163,13 +163,18 @@ const effectiveOgDescription = ogDescription || description;
 
   {/* Styles — tokens loaded sync (7KB, custom properties), shared deferred (58KB) */}
   {includeMainCss && <link rel="stylesheet" href="/styles/tokens.css" />}
-  {includeMainCss && <link rel="stylesheet" href="/styles/shared.css" media="print" />}
+  {includeMainCss && <link rel="stylesheet" href="/styles/shared.css" media="print" onload="this.media='all'" />}
   {includeMainCss && (
     <script is:inline>
-      /* Defer shared.css — load after first paint, then apply */
+      /* Defer shared.css — load after first paint, then apply.
+         The link's own onload does the switch. This script is the safety net:
+         it waits behind the font stylesheets above, so shared.css can finish
+         loading before it runs — in that case apply it straight away. */
       (function(){
         var s = document.querySelector('link[href="/styles/shared.css"]');
-        if (s) { s.onload = function(){ s.media = 'all'; }; }
+        if (!s) return;
+        function apply(){ s.media = 'all'; }
+        if (s.sheet) { apply(); } else { s.addEventListener('load', apply); }
       })();
     </script>
   )}
