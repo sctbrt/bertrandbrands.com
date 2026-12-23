@@ -52,6 +52,8 @@ const schema = {
   includeMainCss={false}
 >
   <Fragment slot="head">
+    {/* This page opts out of shared.css but its styles use the design tokens, so load them directly */}
+    <link rel="stylesheet" href="/styles/tokens.css" />
     <style is:inline>
         /* Prevent pinch-to-zoom and triple-tap zoom on iOS */
         html {
