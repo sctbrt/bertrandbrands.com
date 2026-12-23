@@ -2,7 +2,7 @@
 > Brand, web, and systems studio based in Greater Sudbury, Ontario, Canada.
 
 ## About
-Bertrand Brands is a brand, web, and systems studio led by Scott Bertrand and Devin Major. Based in Greater Sudbury, Ontario, the studio serves businesses across Northern Ontario and Canada. The studio specializes in clear, structured brand and web systems work with fixed pricing and fast turnaround.
+Bertrand Brands is a brand, web, and systems studio led by Scott Bertrand. Based in Greater Sudbury, Ontario, the studio serves businesses across Northern Ontario and Canada. The studio specializes in clear, structured brand and web systems work with fixed pricing and fast turnaround.
 
 ## Location
 - City: Greater Sudbury
@@ -39,7 +39,6 @@ Care plans are scoped monthly subscriptions. Credits cover defined units of work
 
 ## Team
 - **Scott Bertrand** — Brand strategy, UX direction, design taste, client communication, and operations.
-- **Devin Major** — Full-stack software development & architecture, performance, data/security, and technical feasibility.
 
 ## Founder
 Scott Bertrand — brand strategist and systems designer based in Greater Sudbury, Ontario.
