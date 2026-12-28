@@ -1,0 +1,204 @@
+---
+/**
+ * Bertrand Studio homepage: private preview (Dec 27 2026).
+ *
+ * Built from the approved homepage comp (public/brand-explore/bertrand-studio/home.html) on
+ * board D, "Marked-up manual". Unlinked, noindex, not in the sitemap; nothing here touches the
+ * live Bertrand Brands homepage. Moves to the root only when Scott says so.
+ *
+ * Scott's calls this page carries:
+ * - Client work shows in black and white until you look at it, so the studio's orange never
+ *   fights a client's colours (studio.css, the .marked rules).
+ * - Two doors: a website, and an app for your business. Looking after it is the follow-on,
+ *   not a third door.
+ * - No prices, no invented numbers, and the phone is always in reach.
+ */
+import { Picture } from 'astro:assets';
+import StudioLayout from '../../bertrand-studio/StudioLayout.astro';
+import { ncpDesk, ncpPhone, websiteDrawing, appDrawing, trades, kit } from '../../bertrand-studio/art';
+import { studio } from '../../bertrand-studio/site';
+
+// The NCP screenshots are served as the original files: re-encoding them smears the small interface text.
+import ncpAfter from '../../assets/work/ncp-after.jpeg';
+import ncpAfterMobile from '../../assets/work/ncp-after-mobile.jpeg';
+import ncpBefore from '../../assets/work/ncp-before.jpeg';
+import portrait from '../../assets/work/scott-portrait-smiling.png';
+
+// A one-pixel blank: the hidden figure's <picture> points here, so a phone never downloads the
+// computer screenshot (and the reverse).
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+---
+
+<StudioLayout
+  title={`${studio.name} | ${studio.tagline}`}
+  description="Websites and apps for trades and service businesses, built in Sudbury by one person from the first call to launch day."
+>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>Websites and apps for trades and service businesses.</h1>
+        <p>I build the website, and the tools behind it, for people who work with their hands. One person from the first call to launch day, based in Sudbury.</p>
+        <div class="acts">
+          <a class="btn btn-call" href={studio.phone.href}>Call {studio.phone.label}</a>
+          <a class="tlink" href="#work">See the work</a>
+        </div>
+        <div class="hero-work">
+          <figure class="marked marked--desk">
+            <picture>
+              <source media="(max-width: 639px)" srcset={BLANK} />
+              <img src={ncpAfter.src} width={ncpAfter.width} height={ncpAfter.height} fetchpriority="high" decoding="async"
+                   alt="NCP Electrical's live homepage: a 24/7 emergency phone line in the top bar, the headline From homes to underground mines, and a Start a quote button." />
+            </picture>
+            <Fragment set:html={ncpDesk()} />
+            <figcaption class="sr-only">Notes on the live site: it says what they do in one line; the 24/7 phone line is the first thing you see; there is one clear next step, Start a quote.</figcaption>
+          </figure>
+          <figure class="marked marked--phone">
+            <picture>
+              <source media="(min-width: 640px)" srcset={BLANK} />
+              <img src={ncpAfterMobile.src} width={ncpAfterMobile.width} height={ncpAfterMobile.height} fetchpriority="high" decoding="async"
+                   alt="NCP Electrical's live homepage on a phone: the 24/7 line at the top, the headline, and Call now and Get a quote buttons fixed at the bottom of the screen." />
+            </picture>
+            <Fragment set:html={ncpPhone()} />
+            <figcaption class="sr-only">Notes on the live site: the 24/7 line is the first thing you see; the call button is always in reach at the bottom of the screen.</figcaption>
+          </figure>
+
+          <p class="hero-cap">NCP Electrical, a Greater Sudbury electrical contractor. The orange notes are the decisions that matter, marked on their live site. It shows in black and white until you look at it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="work-h">NCP Electrical went from a coming-soon page to a website people can call from.</h2>
+          <p>A family-run electrical contractor in Greater Sudbury, doing everything from repairs at the house to mine builds. Before the studio, they were winning work on reputation, referrals and a personal cell number.</p>
+        </div>
+
+        <div class="work-foot">
+          <figure class="before">
+            <img src={ncpBefore.src} width={ncpBefore.width} height={ncpBefore.height} loading="lazy" decoding="async"
+                 alt="NCP Electrical's old website: a dark page with the logo and the words Coming soon, and nothing else." />
+            <figcaption><b>Before.</b> A coming-soon page. No services, no phone number, no way to ask for a quote.</figcaption>
+          </figure>
+          <div class="facts">
+            <p>Now the site says what NCP does, where they work and how to reach them, on any screen. It has been live at <a class="tlink" href="https://ncpelectrical.ca" rel="noopener">ncpelectrical.ca</a> since June 2026, and it is shown here with the owner's permission.</p>
+            <p class="honest">No traffic or lead numbers here. They get published once they are measured, not before.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="what" id="what" aria-labelledby="what-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="what-h">Two things, built properly.</h2>
+          <p>A website that gets you calls, and an app that runs the office. Both by fixed quote, and both looked after once they are live.</p>
+        </div>
+
+        <article class="door" aria-labelledby="door-web">
+          <div class="door-head"><h3 id="door-web">A website</h3><p>Every part has a job. Here it is pulled apart so you can see what you are paying for.</p></div>
+          <div class="parts-grid">
+            <figure class="exploded" set:html={websiteDrawing} />
+            <div>
+              <ul class="parts">
+                <li><h4>Header and call button</h4><p>Your number on every screen, one tap to call from a phone.</p></li>
+                <li><h4>Headline and job photos</h4><p>Says what you do in one line, with your real work as proof.</p></li>
+                <li><h4>Services</h4><p>Each service explained in the words customers use, with answers to what they ask first.</p></li>
+                <li><h4>Contact form</h4><p>A short form that sends the job straight to you.</p></li>
+                <li><h4>Domain, hosting and speed</h4><p>Set up, quick to load and ready for Google, with analytics so you can see what is working.</p></li>
+              </ul>
+              <p class="terms"><span>Live in 3 to 4 weeks</span><span>By fixed quote</span><span>Two rounds of changes</span></p>
+              <p class="more">Need quote forms, booking and follow-up that connect? That is a bigger website, usually 5 to 8 weeks.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="door" aria-labelledby="door-app">
+          <div class="door-head"><h3 id="door-app">An app for your business</h3><p>One private place for jobs, customers, tasks and documents, shaped around how you work, in the office and on site.</p></div>
+          <div class="parts-grid parts-grid--flip">
+            <figure class="exploded" set:html={appDrawing} />
+            <div>
+              <ul class="parts">
+                <li><h4>Jobs and customers in one place</h4><p>Every job, customer, note and document together, instead of in texts, binders and memory.</p></li>
+                <li><h4>A dashboard for today</h4><p>What is active, what is due and what changed, at a glance.</p></li>
+                <li><h4>Your crew signs in</h4><p>Simple roles, so each person sees what they need, on a computer or a phone.</p></li>
+                <li><h4>Your words, not the software's</h4><p>Labels and steps named the way your shop already talks.</p></li>
+                <li><h4>Set up and taught</h4><p>Launch help and a walkthrough for your team.</p></li>
+              </ul>
+              <p class="terms"><span>Usually 8 to 16 weeks</span><span>By fixed quote</span><span>Built in stages</span></p>
+            </div>
+          </div>
+        </article>
+
+        <p class="after"><b>After launch:</b> I can stay on to keep either one working, with time set aside each month for updates, fixes and small improvements.</p>
+      </div>
+    </section>
+
+    <section id="who" aria-labelledby="who-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="who-h">Trades first. Every service business welcome.</h2>
+          <p>Most of the work is for people who run a truck, a crew or a shop. If customers call you to get something done, it is for you too.</p>
+        </div>
+        <ul class="trades">
+          {trades.map((t) => <li><Fragment set:html={t.svg} /><span>{t.name}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="what" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="how-h">How it works.</h2>
+          <p>Short, in writing, and mostly by email and text, so you keep your day.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Call or send a note</h3><p>Tell me about the business. I will tell you honestly if I am not the right fit.</p></li>
+          <li><h3>A fixed quote</h3><p>The scope and the price are in writing before anything starts. No hourly meter.</p></li>
+          <li>
+            <h3>I build it, you mark it up</h3>
+            <p>You see the site as it comes together and mark what should change, like a plan.</p>
+            <ul class="kit" aria-label="The markup kit">
+              {kit.map((k) => <li><Fragment set:html={k.svg} /><span>{k.label}</span></li>)}
+            </ul>
+          </li>
+          <li><h3>Launch, then looked after</h3><p>It goes live on your domain, and I can stay on to keep it working.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="wrap about-grid">
+        <Picture
+          src={portrait}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          widths={[480, 840]}
+          width={840}
+          height={1050}
+          sizes="(min-width: 900px) 420px, 100vw"
+          alt="Scott Bertrand, smiling."
+          pictureAttributes={{ class: 'portrait' }}
+        />
+        <div>
+          <h2 id="about-h">You're calling the person who builds it.</h2>
+          <p>I'm Scott Bertrand. I run Bertrand Studio in Sudbury. There are no account managers and no handoffs: the person you talk to is the person building your website. When a job needs a specialist, I bring one in and stay responsible for the result.</p>
+          <p>Bertrand Studio is a division of {studio.parent}.</p>
+          <div class="acts">
+            <a class="btn btn-call" href={studio.phone.href}>Call {studio.phone.label}</a>
+            <a class="tlink" href={`mailto:${studio.email}`}>{studio.email}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" id="contact" aria-labelledby="close-h">
+      <div class="wrap">
+        <h2 id="close-h">Tell me what needs to work better.</h2>
+        <p>Call, or send a note with a line about your business. You will hear back from me, not a form letter.</p>
+        <a class="phone" href={studio.phone.href}>{studio.phone.label}</a><br />
+        <a class="mail tlink" href={`mailto:${studio.email}`}>{studio.email}</a>
+      </div>
+    </section>
+  </main>
+</StudioLayout>

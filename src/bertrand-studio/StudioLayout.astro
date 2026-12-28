@@ -1,0 +1,91 @@
+---
+/**
+ * StudioLayout: the HTML shell for Bertrand Studio (board D, locked Dec 27 2026).
+ *
+ * Deliberately not BaseLayout. That layout carries the Bertrand Brands identity (its brand
+ * config, token sheets, GTM, the view-transitions router). This shell loads exactly: the Adobe
+ * Fonts kit, studio.css, and the page. VisitorNotify is included because every page on the site
+ * reports visits (CLAUDE.md §7.4).
+ *
+ * Preview only: robots defaults to noindex, nofollow, the route is unlinked and not in the sitemap.
+ */
+import './studio.css';
+import VisitorNotify from '../components/VisitorNotify.astro';
+import { markSymbol, faviconHref } from './art';
+import { studio, BASE } from './site';
+
+interface Props {
+  title: string;
+  description: string;
+  robots?: string;
+}
+
+const { title, description, robots = 'noindex, nofollow' } = Astro.props;
+const year = new Date().getFullYear();
+
+// No prices, no URL (the address is not decided yet), no social links (the accounts don't exist yet).
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: studio.name,
+  description: `${studio.tagline}.`,
+  telephone: studio.phone.schema,
+  email: studio.email,
+  areaServed: { '@type': 'City', name: 'Greater Sudbury' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Sudbury', addressRegion: 'ON', addressCountry: 'CA' },
+  parentOrganization: { '@type': 'Organization', name: studio.parent },
+  founder: { '@type': 'Person', name: studio.founder },
+};
+---
+
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content={robots} />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#F5F2EA" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href={faviconHref} type="image/svg+xml" />
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin />
+  <link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs set:html={markSymbol} /></svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="lockup" href={BASE} aria-label={`${studio.name}, home`}>
+        <svg aria-hidden="true"><use href="#mark" /></svg><span class="rule" aria-hidden="true"></span><span class="wm">{studio.name}</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#work">Work</a><a href="#what">What I build</a><a href="#how">How it works</a><a href="#about">About</a>
+      </nav>
+      <a class="hdr-phone" href={studio.phone.href}>{studio.phone.label}</a>
+      <a class="btn btn-call" href={studio.phone.href}>Call the studio</a>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span class="lockup"><svg aria-hidden="true"><use href="#mark" /></svg><span class="wm">{studio.name}</span></span>
+      <span>A division of {studio.parent} · {studio.place} · © {year} · <a href="/privacy">Privacy</a></span>
+    </div>
+  </footer>
+
+  <!-- phone: the call button lives at the bottom, where a thumb reaches -->
+  <nav class="callbar" aria-label="Contact">
+    <a class="btn btn-call" href={studio.phone.href}>Call the studio</a>
+    <a class="btn btn-line" href={`mailto:${studio.email}`}>Email</a>
+  </nav>
+
+  <VisitorNotify />
+</body>
+</html>
