@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Board D: three marks to replace the tag | Bertrand Studio</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<link rel="stylesheet" href="board.css">
+<!-- Brainstorm comp, Dec 27 2026. The hardware tag read as a big-box price tag, so these replace it. -->
+<style>
+  .mk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}
+  .mk-head h1{font-family:'halyard-display',sans-serif;font-weight:700;font-size:44px;line-height:1.05}
+  .mk-head p{max-width:44em;margin-top:10px;font-size:16px;font-family:'aktiv-grotesk',sans-serif}
+  .mk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .mk{background:#F5F2EA;color:#222;padding:24px;display:flex;flex-direction:column;gap:14px;font-family:'aktiv-grotesk',sans-serif}
+  .mk-n{font-family:'halyard-display',sans-serif;font-weight:700;font-size:24px}
+  .mk-n b{color:#FF5B1A;margin-right:6px}
+  .mk p{font-size:15px;line-height:1.5;min-height:3em}
+  .mk .big{display:flex;justify-content:center}
+  .mk-lock{display:flex;align-items:center;gap:14px;border-top:1px solid rgba(0,0,0,.1);padding-top:16px}
+  .mk-lock span.r{width:1px;height:36px;background:#222;opacity:.35}
+  .mk-lock span.w{font-family:'halyard-display',sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:15px}
+  .mk-ic{display:flex;align-items:flex-end;gap:14px}
+  .mk-ic small{font-size:12px;opacity:.6}
+  .mk-old{display:flex;align-items:center;gap:16px;margin-top:18px;font-family:'aktiv-grotesk',sans-serif;font-size:14px;opacity:.75}
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="mk-head">
+    <div>
+      <h1>Board D: three marks to replace the tag</h1>
+      <p>The tag read like a store price tag. Each of these is drawn from the trades instead of retail, and each one means something about how the studio works. No made-up numbers.</p>
+    </div>
+    <nav class="b-nav"><a href="index.html">All boards</a><a href="d-marked-up-manual.html">D. Marked-up manual</a></nav>
+  </header>
+  <section class="mk-grid" id="marks"></section>
+  <div class="mk-old" id="old"></div>
+  <p class="foot">Brainstorm comp, December 27, 2026. Every font is already in the studio&rsquo;s Adobe Fonts kit.</p>
+</main>
+<script>
+(function () {
+  const P = '#F5F2EA', I = '#222222', O = '#FF5B1A', G = '#A9A8A2';
+  const H = "'halyard-display', sans-serif";
+
+  /* 1. Circled: the foreman's orange circle around the one thing that matters */
+  function rng(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function loop(cx, cy, rx, ry, seed, w, col) {
+    const r = rng(seed), P = [], a0 = 200;
+    for (let i = 0; i <= 72; i++) {
+      const a = ((a0 + i * (410 / 72)) * Math.PI) / 180, k = 1 + (i / 72) * 0.09;
+      P.push((cx + rx * k * Math.cos(a) + (r() - .5) * 2).toFixed(1) + ',' + (cy + ry * k * Math.sin(a) + (r() - .5) * 2).toFixed(1));
+    }
+    return `<polyline points="${P.join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 ${cx} ${cy})"/>`;
+  }
+  function circled(sz) {
+    return `<svg viewBox="0 0 300 300" width="${sz}" height="${sz}" role="img" aria-label="Circled B mark">
+      <g stroke="${G}" stroke-width=".7" fill="none"><line x1="20" y1="92" x2="280" y2="92"/><line x1="20" y1="208" x2="280" y2="208"/><line x1="108" y1="40" x2="108" y2="262"/><line x1="196" y1="40" x2="196" y2="262"/></g>
+      <text x="150" y="208" text-anchor="middle" font-family="${H}" font-weight="700" font-size="164" fill="${I}">B</text>
+      ${loop(152, 150, 98, 84, 7, 5, O)}
+    </svg>`;
+  }
+  function circledIcon(px) {
+    return `<svg viewBox="0 0 120 120" width="${px}" height="${px}"><rect width="120" height="120" rx="27" fill="${P}" stroke="rgba(0,0,0,.12)"/>
+      <text x="60" y="83" text-anchor="middle" font-family="${H}" font-weight="700" font-size="66" fill="${I}">B</text>
+      ${loop(61, 60, 40, 35, 7, 4, O)}</svg>`;
+  }
+
+  /* 2. Nameplate: the riveted maker's plate on a tool or a panel */
+  function nameplate(sz) {
+    const rv = (x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="${P}" stroke="${I}" stroke-width="1.4"/><line x1="${x - 4}" y1="${y}" x2="${x + 4}" y2="${y}" stroke="${I}" stroke-width="1.1"/>`;
+    return `<svg viewBox="0 0 300 300" width="${sz}" height="${sz}" role="img" aria-label="Nameplate mark">
+      <g stroke="${G}" stroke-width=".7" fill="none"><line x1="14" y1="80" x2="286" y2="80"/><line x1="14" y1="220" x2="286" y2="220"/><line x1="40" y1="54" x2="40" y2="248"/><line x1="260" y1="54" x2="260" y2="248"/></g>
+      <rect x="40" y="80" width="220" height="140" rx="14" fill="${O}" stroke="${I}" stroke-width="2.2"/>
+      <rect x="41.6" y="78.6" width="219" height="141.6" rx="15" fill="none" stroke="${I}" stroke-width=".8"/>
+      ${rv(62, 102)}${rv(238, 102)}${rv(62, 198)}${rv(238, 198)}
+      <text x="150" y="182" text-anchor="middle" font-family="${H}" font-weight="700" font-size="104" fill="${P}">B</text>
+      <text x="150" y="206" text-anchor="middle" font-family="${H}" font-weight="600" font-size="11" letter-spacing="2.6" fill="${P}">SUDBURY, ON</text>
+    </svg>`;
+  }
+  function nameplateIcon(px) {
+    const rv = (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="${P}"/>`;
+    return `<svg viewBox="0 0 120 120" width="${px}" height="${px}"><rect width="120" height="120" rx="27" fill="${O}"/>
+      ${rv(22, 22)}${rv(98, 22)}${rv(22, 98)}${rv(98, 98)}
+      <text x="60" y="82" text-anchor="middle" font-family="${H}" font-weight="700" font-size="66" fill="${P}">B</text></svg>`;
+  }
+
+  /* 3. Stamp: the rubber stamp on a checked drawing, inked once, slightly off */
+  function stamp(sz, id) {
+    return `<svg viewBox="0 0 300 300" width="${sz}" height="${sz}" role="img" aria-label="Stamp mark">
+      <defs>
+        <filter id="rough${id}" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="1" seed="9" result="m"/>
+          <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="ma"/>
+          <feComposite in="d" in2="ma" operator="in"/>
+        </filter>
+        <path id="top${id}" d="M52 150 A98 98 0 0 1 248 150"/>
+        <path id="bot${id}" d="M38 150 A112 112 0 0 0 262 150"/>
+      </defs>
+      <g transform="rotate(-6 150 150)" filter="url(#rough${id})" fill="${O}">
+        <circle cx="150" cy="150" r="124" fill="none" stroke="${O}" stroke-width="5"/>
+        <circle cx="150" cy="150" r="88" fill="none" stroke="${O}" stroke-width="2.4"/>
+        <text font-family="${H}" font-weight="700" font-size="14" letter-spacing="2.6"><textPath href="#top${id}" startOffset="50%" text-anchor="middle">BERTRAND STUDIO</textPath></text>
+        <text font-family="${H}" font-weight="700" font-size="13" letter-spacing="2.4"><textPath href="#bot${id}" startOffset="50%" text-anchor="middle">SUDBURY &#183; ONTARIO</textPath></text>
+        <text x="150" y="189" text-anchor="middle" font-family="${H}" font-weight="700" font-size="108">B</text>
+      </g>
+    </svg>`;
+  }
+  function stampIcon(px) {
+    return `<svg viewBox="0 0 120 120" width="${px}" height="${px}"><rect width="120" height="120" rx="27" fill="${O}"/>
+      <g transform="rotate(-6 60 60)"><circle cx="60" cy="60" r="44" fill="none" stroke="${P}" stroke-width="3.4"/><circle cx="60" cy="60" r="35" fill="none" stroke="${P}" stroke-width="1.6"/>
+      <text x="60" y="79" text-anchor="middle" font-family="${H}" font-weight="700" font-size="52" fill="${P}">B</text></g></svg>`;
+  }
+
+  const MARKS = [
+    ['1', 'Circled', 'A foreman circles the one thing on a plan that matters. That is the studio\u2019s job: find what matters in a business and make it obvious. From board B.', circled, circledIcon],
+    ['2', 'Maker\u2019s plate', 'Makers riveted their name and town to everything they built, so you knew who stood behind it. Bertrand Studio, Sudbury.', nameplate, nameplateIcon],
+    ['3', 'Inspection stamp', 'A drawing gets stamped once a person has checked it. The promise: nothing goes out until the studio has looked it over.', (s) => stamp(s, 'a' + s), stampIcon]
+  ];
+  document.getElementById('marks').innerHTML = MARKS.map(([n, name, line, big, icon]) => `
+    <div class="mk">
+      <p class="mk-n"><b>${n}</b>${name}</p>
+      <div class="big">${big(250)}</div>
+      <p>${line}</p>
+      <div class="mk-lock">${big(58)}<span class="r"></span><span class="w">Bertrand Studio</span></div>
+      <div class="mk-ic">${icon(72)}${icon(48)}${icon(32)}<small>App icon</small></div>
+    </div>`).join('');
+})();
+</script>
+</body>
+</html>
