@@ -2,15 +2,18 @@
 /**
  * /thanks: where the quote form lands when it is sent without scripts (Formspree's redirect).
  * With scripts on, the form confirms in place and this page is never seen.
+ * Either way the moment is the same: the note is sent, and the aurora comes up to fill the plate.
  */
 import StudioLayout from '../bertrand-studio/StudioLayout.astro';
+import Aurora from '../bertrand-studio/Aurora.astro';
 import { studio, routes } from '../bertrand-studio/site';
 ---
 
 <StudioLayout path="/thanks" title={`Thanks | ${studio.name}`} description="Your note has been sent." robots="noindex, nofollow">
   <main id="main">
-    <section class="small-page">
-      <div class="wrap">
+    <section class="plate plate--tall plate--sent">
+      <Aurora />
+      <div class="plate-in">
         <h1>Got it. Thanks.</h1>
         <p>Your note came straight to me. I'll get back to you within one business day.</p>
         <p>If it can't wait, call <a class="tlink" href={studio.phone.href}>{studio.phone.label}</a>.</p>

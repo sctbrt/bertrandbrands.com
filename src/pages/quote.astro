@@ -23,7 +23,7 @@ import { studio, routes, FORM_ACTION } from '../bertrand-studio/site';
   quoteHref="#form"
 >
   <main id="main">
-    <section class="plate">
+    <section class="plate" id="quote-plate">
       <Aurora />
       <div class="plate-in">
         <h1>Get a quote</h1>
@@ -173,8 +173,11 @@ import { studio, routes, FORM_ACTION } from '../bertrand-studio/site';
         if (window.bbConvert) window.bbConvert('form_submit', 'studio_quote');
         form.hidden = true;
         var sent = el('sent'); sent.hidden = false;
-        el('sent-h').focus();
-        sent.scrollIntoView({ block: 'center' });
+        // The note is sent: the aurora in the title plate comes up again, bigger. Bring the page back to the
+        // top so the plate and the confirmation are seen together.
+        el('quote-plate').classList.add('is-sent');
+        window.scrollTo(0, 0);
+        el('sent-h').focus({ preventScroll: true });
       })
       .catch(function () {
         send.disabled = false; send.textContent = 'Send it';
