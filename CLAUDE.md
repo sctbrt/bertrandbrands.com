@@ -1,12 +1,119 @@
-# CLAUDE.md - Bertrand Brands
+# CLAUDE.md - Bertrand Studio (formerly Bertrand Brands)
 
-## Version 14.2.1 (Current)
+## Version: Bertrand Studio 1.0.0 (launch build, NOT yet deployed)
 
-This document is the **Bertrand Brands** studio site guide. For full ecosystem context, see `/Users/scottbertrand/Sites/Personal/scottbertrand.com/CLAUDE.md` (note: the ecosystem doc is several versions stale — where the two conflict, THIS document wins for this repo).
+> **BERTRAND STUDIO: THE WORKING BRIEF (governing).** Bertrand Brands becomes **Bertrand Studio** on
+> **January 1, 2027** (Scott, Dec 27 2026). The branch `bertrand-studio` is the launch build, made as a
+> clean new version of the live site (Bertrand Brands v14.2.1, a dark V14 site). This section is the
+> truth for the new site. Everything under "HISTORY" further down describes the retired site and wins
+> only where this section is silent AND it is listed in "Still true below".
+>
+> Scott has no coding experience. Explain in plain words, show rendered pictures instead of text menus,
+> and ask one question at a time on design calls.
 
-> **V15 direction adopted (Jun 12, 2026):** the visual language is being reset — mixed-case wordmark, dual light/dark theme, real material textures. V14 remains the deployed/operational truth of this document; **§27 governs all V15 work.** Read §27 before making visual-language decisions.
+### A. What it is
+
+- **Name:** Bertrand Studio. Singular. **Never the initials "BS"** anywhere (logos, file names, handles).
+  A division of Bertrand Group Canada. Greater Sudbury, Ontario. One person: Scott.
+- **Line:** "Websites and apps for trades and service businesses."
+- **Two doors, and only two:** (1) **A website**, live in 3 to 4 weeks (5 to 8 if it has to do more).
+  (2) **An app for your business**, 8 to 16 weeks. Looking after it afterwards is the follow-on, not a
+  third door. B·POS and TheraKeep are out of the site; their old links forward.
+- **Address:** `bertrandstudio.ca`. Phone (705) 413-3705, reachable from every screen (header, the call
+  bar on phones, beside every form). Instagram: @thebertrandstudio.
+- **Proof:** NCP Electrical. Scott built their website AND their Back Office app.
+
+### B. Rules for words (the checks in `tests/` enforce the starred ones)
+
+- * **No public prices.** Not in copy, not in page data for search engines. "By fixed quote" plus a timeline.
+- **No invented numbers.** No traffic, lead or revenue figures that were not measured.
+- * **NCP honesty.** NCP Electrical is an electrician: on the plumber, contractor and HVAC pages it is "a
+  fellow Sudbury trade", never a result for that trade. NCP had **nothing online** before Scott; the
+  coming-soon page was Scott's own holding page. Never call the NCP site a "rebuild". Back Office screens
+  show demonstration data only. The NCP van and truck pictures are AI renders: never show them as work.
+- **How Scott talks:** first person, plain, short. No eyebrow labels above headings. * No em dashes.
+- **No photo of Scott.**
+- **"Everything must have meaning"** (Scott). No decoration, numbering or label that tells the reader nothing.
+
+### C. The look (board D, "Marked-up manual", locked Dec 27 2026)
+
+- Shop paper, graphite ink, **one safety-orange pen**. The mark is a circled B.
+- **Every page opens on a paper rounded title plate** (`.plate`) with the aurora in its top right corner, and closes on the same aurora after dark, over the phone-number band (`.close-aurora`). Scott, Dec 28 2026: the flat orange plate was "overbearing"; "use the aurora as a motif for the rest of the design philosophy." The drawing is made at build time in `src/bertrand-studio/aurora.js` (orange curtain, with a fainter violet-to-blue curtain behind). Two roles: **the pen** (circled B, underlines, handwritten notes) stays flat safety orange; **the aurora** is the light, and is the only place gradients, violet or blue appear. One orange button per screen, and it is the call. Buttons are pills.
+- **Client work is black and white until you look at it** (`.marked img, .cw img`): colour on hover on a
+  computer, and by itself as it scrolls to mid-screen on a phone. Never recolour a client's brand.
+- **Type** (Adobe Fonts kit `dmk8daz`): Forma DJR for headings, buttons and numbers; Halyard Display for
+  the wordmark and the mark only; Aktiv Grotesk for body; Questa Sans italic for handwritten notes.
+  Never Inter.
+- **Colours live in CSS variables** at the top of `src/bertrand-studio/studio.css`. The palette is not
+  final (a "workwear navy" was proposed, not chosen), so never write a colour value anywhere else.
+- **Motion** (Scott asked for "spunky animations", Dec 27): the website drawing starts as a closed stack
+  and springs apart when scrolled to, labels ticking in, the pen circling the call button last
+  (`WebsiteDrawing.astro`, motion in studio.css). **Rule for any new motion:** the page ships the finished,
+  visible state; a script may close or hide something only at the moment it is able to animate it, so
+  with no script, motion turned off, or on paper, nothing is ever missing. Show Scott one animation
+  before adding the next.
+
+### D. Where things are
+
+| What | Where |
+|------|-------|
+| Name, phone, routes, nav | `src/bertrand-studio/site.ts` (change facts here, nowhere else) |
+| Page shell: head, header, Menu, footer, call bar, visitor ping | `src/bertrand-studio/StudioLayout.astro` |
+| All styling | `src/bertrand-studio/studio.css` |
+| Drawings, the mark, pen notes (plain SVG made at build time) | `src/bertrand-studio/art.ts`, which runs `drawings.js` |
+| Shared pieces | `NcpMarked.astro`, `Close.astro`, `WebsiteDrawing.astro`, `TradePage.astro` + `trade-pages.ts` |
+| Pages | `src/pages/`: `index`, `websites`, `apps`, `work/ncp-electrical`, `quote`, four `websites-for-*-sudbury`, `privacy`, `thanks`, `404` |
+| Old links | `astro.config.ts` (every retired page forwards to its closest new page) |
+| Old domain | `studio-forward.js`, used by `middleware.js` |
+| Icons and the share picture | `node scripts/studio-icons.mjs` (needs the dev server running) |
+| Checks | `tests/` |
+
+Vanilla Astro 5, static, on Vercel. No UI framework. The quote form posts to Formspree, pings Scott's
+phone through `/api/notify` (source `studio-quote`), and confirms on the page without leaving it.
+Analytics load only on `bertrandstudio.ca`.
+
+### E. The move from the old address (do not "tidy" this)
+
+- One Vercel project answers on `bertrandstudio.ca`, `bertrandbrands.ca` and `brands.bertrandgroup.ca`.
+  `studio-forward.js` sends the old domains (and `www`) to `bertrandstudio.ca`, path kept.
+  **Deploying this build starts that forward straight away.**
+- **Private client pages stay on `bertrandbrands.ca` on purpose:** `/ncp`, `/welcome/*`, `/questionnaire*`,
+  `/booking*`, `/payment-confirmed`, `/snapshot-confirmed`, `/pricing`, `/maintenance`. Links already sent
+  to clients point there and their sign-in cookies are set for that domain (`api/_lib/cookies.ts`, `APP_URL`).
+  They still wear the old Bertrand Brands look (`BaseLayout.astro`, `shared.css`, `homepage.css`,
+  `tokens.css`, `VersionStamp.astro`). Moving or restyling them is a separate job Scott has not asked for.
+- Never touch the email (MX) records of `bertrandbrands.ca`.
+
+### F. Working on it
+
+```bash
+npm run dev -- --port 4323          # preview (launch config "studio-launch")
+BASE_URL=http://localhost:4323 npm test   # the checks, on computer and phone sizes
+npm run build
+```
+
+The checks cover: every page's rules (one heading, nothing off the side of the screen, no broken pictures,
+phone number present, no prices, no old name), the quote form (with pretend sending), the Menu and call
+bar, the drawing animation, and every forward. **Run them before saying anything is done.**
+
+**Nothing goes live without Scott's typed go-ahead.** That covers commit, push, merge and deploy, each
+one asked for separately. This site only goes live by a manual publish, and Vercel allows 100 a day.
+After launch Scott visits `bertrandstudio.ca/?owner` once so his own visits are not counted, then updates
+his Google Business Profile, ads, and the footer credit on NCP's site.
+
+### G. Still true below (everything else below is history)
+
+§1.1 roles and boundaries · §1.2 deployment protocol (bump the version here on every deploy) · §1.3 BRIGHTS
+and "structure reduces anxiety" · §1.6 AI is never the product · §1.7 decision rules · §7.4 Pushover
+(geolocation, source attribution, owner exclusion; every page must ping, which `StudioLayout` does) ·
+§10 environment variables · §11 security · §24 Calendly · §25 API endpoints · §26 the client questionnaire.
 
 ---
+
+# HISTORY: Bertrand Brands v14.2.1 and earlier
+
+> Kept for the private client pages and the API, which did not change. The pricing, tiers, dark theme,
+> glows, glass, headers, routes and page lists described from here on are **retired**. Do not build from them.
 
 ## 1. Operating Context
 
@@ -1203,6 +1310,7 @@ Added `contain: layout style` to:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| Studio 1.0.0 | Jan 2027 (built Dec 27 2026, not yet deployed) | **Bertrand Brands becomes Bertrand Studio.** Clean new site built from the live v14.2.1: homepage, Websites, Apps, NCP Electrical (website and Back Office app), Get a quote, four trade pages, privacy, thanks, page not found. Board D look (shop paper, one safety-orange pen, orange title plates, client work black and white until looked at). Every retired page forwards (astro.config.ts); the old domains forward to bertrandstudio.ca (studio-forward.js) except the private client pages. Old public pages, components and tests removed; 94 new checks in tests/. New icons and share picture. Website drawing pulls apart on scroll. See the governing brief at the top. |
 | 4.2.0 | Jan 2026 | Focus Studio color tokens, mobile typography |
 | 5.0.0 | Jan 2026 | Performance polish pass: 30fps throttling, reduced blur, CSS containment, improved touch targets |
 | 5.1.0 | Jan 2026 | Service architecture update: renamed offerings, added Business Clarity Call, updated pricing tables |

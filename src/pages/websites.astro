@@ -1,0 +1,178 @@
+---
+/**
+ * /websites: the first of the two doors.
+ *
+ * The facts here (4 to 6 pages, two rounds of changes, 3 to 4 weeks, what is separate) are the
+ * Website Foundation scope Scott has quoted since June 2026. Do not add to them or invent new ones.
+ * No prices anywhere: the quote comes after a short call.
+ */
+import StudioLayout from '../bertrand-studio/StudioLayout.astro';
+import Aurora from '../bertrand-studio/Aurora.astro';
+import NcpMarked from '../bertrand-studio/NcpMarked.astro';
+import Close from '../bertrand-studio/Close.astro';
+import { tick } from '../bertrand-studio/art';
+import WebsiteDrawing from '../bertrand-studio/WebsiteDrawing.astro';
+import { studio, routes } from '../bertrand-studio/site';
+
+// Named the way the drawing labels them, so the words and the picture match.
+const parts = [
+  { name: 'Header', text: 'Your name and your number sit at the top of every screen. On a phone the number is a button, so calling you takes one tap.' },
+  { name: 'Headline', text: 'The first line says what you do and where you do it. Beside it are photos of your own work.' },
+  { name: 'Services', text: 'Each service gets a plain explanation that answers what people usually ask you on the phone, so they call about the right job.' },
+  { name: 'Contact form', text: 'A short quote form that comes straight to you. It asks only for what you need to call someone back.' },
+  { name: 'Hosting', text: 'Underneath it all, I look after the domain, the hosting, the analytics and getting it ready for Google.' },
+];
+
+const included = [
+  'Four to six pages, designed and built for your business',
+  'Built for phones first, because that is where most people will see it',
+  'Your services, proof of your work, common questions and a clear way to call',
+  'A quote form that reaches you',
+  'Set up for Google searches in your area, with analytics',
+  'Help shaping the words, and a tidy-up of the logo and colours you have',
+];
+
+const faqs = [
+  { q: 'What does it cost?', a: 'It depends on the job, so I quote it after a short call. The quote is fixed and in writing before any work starts, and there is no hourly billing.' },
+  { q: 'How long does it take?', a: 'A website usually takes 3 to 4 weeks. If it also needs connected quote forms, booking and follow-up, plan on 5 to 8 weeks.' },
+  { q: 'What do you need from me?', a: 'Your logo if you have one, photos of your work, and some time to tell me about the business. I shape the words with you, so you are not handed a blank page to fill in.' },
+  { q: 'Do I have to be in Sudbury?', a: 'No. I am in Sudbury, and the whole job can be done by phone, email and text.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Website design',
+  name: 'Websites for trades and service businesses',
+  provider: { '@id': `${studio.origin}/#studio` },
+  areaServed: [{ '@type': 'City', name: 'Greater Sudbury' }, { '@type': 'AdministrativeArea', name: 'Northern Ontario' }],
+  url: `${studio.origin}${routes.websites}`,
+};
+---
+
+<StudioLayout
+  path={routes.websites}
+  title={`Website design in Sudbury for trades and service businesses | ${studio.name}`}
+  description="Websites for Sudbury trades and service businesses. Your number at the top of every screen, a plain page for each service and a short quote form. Fixed quote, usually live in 3 to 4 weeks."
+  ogTitle="A website for your trade or service business"
+  schema={[serviceSchema, faqSchema]}
+>
+  <main id="main">
+    <section class="plate">
+      <Aurora />
+      <div class="plate-in">
+        <h1>A website for your trade or service business</h1>
+        <p>It says what you do, shows your real work and puts your number where a thumb can reach it. Most are live in 3 to 4 weeks, on a fixed quote.</p>
+        <div class="acts">
+          <a class="btn btn-ink" href={studio.phone.href}>Call {studio.phone.label}</a>
+          <a class="tlink" href={`${routes.quote}?need=website`}>Get a quote</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="apart-h">
+      <div class="wrap split">
+        <WebsiteDrawing class="split-art" />
+        <div>
+          <h2 id="apart-h">Here's one pulled apart</h2>
+          <ul class="parts">
+            {parts.map((p) => <li><h3>{p.name}</h3><p>{p.text}</p></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="get-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="get-h">What you get</h2>
+          <p>One clear job with a fixed quote. You see it as it comes together, and you get two rounds of changes.</p>
+        </div>
+        <div class="scope">
+          <div>
+            <h3>In the job</h3>
+            <ul class="lines lines--got">
+              {included.map((line) => <li><Fragment set:html={tick} /><span>{line}</span></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Separate jobs</h3>
+            <ul class="lines lines--sep">
+              <li><b>Photos.</b> I work with the pictures you have. A photo shoot is a separate job.</li>
+              <li><b>A new logo or full brand.</b> I can do it, and I quote it by itself.</li>
+              <li><b>Software for the office.</b> That's <a class="tlink" href={routes.apps}>an app</a>, the other thing I build.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="more-h">
+      <div class="wrap split split--flip">
+        <div class="sec-head">
+          <h2 id="more-h">If the website has to do more</h2>
+          <p>Some businesses need more than a way to be found and called. If you're losing requests between the first message and the follow-up, the same website can carry more behind it.</p>
+          <p>That's a bigger job, more like 5 to 8 weeks, and it's quoted the same way: fixed, in writing, before work starts.</p>
+        </div>
+        <ul class="parts">
+          <li><h3>A longer quote or booking form</h3><p>It asks the questions you'd ask on the phone, so a request arrives with what you need to price it.</p></li>
+          <li><h3>Requests sorted for you</h3><p>Each one lands in one list, sent to the right person, with nothing lost in a text thread.</p></li>
+          <li><h3>A reply that goes out by itself</h3><p>The customer hears back right away that you got it, and a reminder follows if nobody has answered.</p></li>
+          <li><h3>A count of where requests come from</h3><p>So you can see what's working. Software fees from other companies, and running ads, are separate.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="proof-h">
+      <div class="wrap proof">
+        <div class="proof-copy">
+          <h2 id="proof-h">The one I built for NCP Electrical</h2>
+          <p>A family-run electrical contractor in Greater Sudbury with nothing online when I started. The site has been live since June 2026.</p>
+          <p><a class="tlink" href={routes.work}>See the whole job</a></p>
+        </div>
+        <div><NcpMarked /></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="go-h">
+      <div class="wrap how-grid">
+        <div class="how-head">
+          <h2 id="go-h">How the weeks go</h2>
+          <p>Most of it happens by email and text, so you're not giving up a day for meetings.</p>
+        </div>
+        <ol class="steps">
+          <li><p>You tell me about the business: what you do, who calls you, and what you want more of. You send the logo and photos you have.</p></li>
+          <li><p>I plan the pages and the look, and show you before I build anything.</p></li>
+          <li><p>I build it and you mark it up. You get two rounds of changes.</p></li>
+          <li><p>It goes live on your domain, set up for Google and for people on their phones.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="tone" id="after" aria-labelledby="after-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="after-h">After it's live</h2>
+          <p>A website needs looking after: updates, small changes, a new page when you add a service. If you want, I stay on with time set aside for you each month. You send what you need by email or text, I work through it, and I tell you what changed.</p>
+          <p>It's optional. The website is yours to run either way.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-h">
+      <div class="wrap">
+        <h2 id="faq-h">Questions people ask</h2>
+        <div class="faq">
+          {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      </div>
+    </section>
+
+    <Close />
+  </main>
+</StudioLayout>

@@ -11,6 +11,7 @@ const isRateLimited = createRateLimiter(60_000, 10);
 
 // Source labels for intake notification titles
 const SOURCE_LABELS: Record<string, string> = {
+  'studio-quote': 'Quote Request',
   'exploratory-guided-intake': 'Exploratory Intake',
   'website_conversion_snapshot': 'Website Snapshot',
   'brand-clarity-diagnostic-intake': 'Brand Diagnostic',
@@ -143,8 +144,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       if (location) notificationMessage += `\n📌 ${location}`;
       if (device) notificationMessage += `\n${device}`;
 
-      notificationTitle = 'Visitor on BG Brands';
-      notificationUrl = `https://bertrandbrands.ca${page || '/'}`;
+      notificationTitle = 'Visitor on Bertrand Studio';
+      notificationUrl = `https://bertrandstudio.ca${page || '/'}`;
       notificationUrlTitle = 'View Page';
       priority = -1; // Silent — no sound, no popup
       sound = undefined;
@@ -194,8 +195,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       if (service) notificationMessage += `\nService: ${service.substring(0, 200)}`;
       if (message) notificationMessage += `\n\n${message.substring(0, 200)}${message.length > 200 ? '...' : ''}`;
 
-      notificationTitle = 'BG Brands Inquiry';
-      notificationUrl = 'https://bertrandbrands.ca/#contact';
+      notificationTitle = 'Bertrand Studio Inquiry';
+      notificationUrl = 'https://bertrandstudio.ca/quote';
       notificationUrlTitle = 'View Contact Form';
       priority = 0; // Normal priority
       sound = 'pushover';

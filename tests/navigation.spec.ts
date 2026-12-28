@@ -1,55 +1,73 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Navigation', () => {
-  test('homepage loads', async ({ page }) => {
-    const response = await page.goto('/');
-    expect(response?.status()).toBe(200);
-  });
+/** Getting around: the header on a computer, the Menu and the call bar on a phone. */
+const isPhone = (width?: number) => (width ?? 1280) < 700;
 
-  test('tier hub pages load', async ({ page }) => {
-    for (const path of ['/build', '/transform', '/care']) {
-      const response = await page.goto(path);
-      expect(response?.status()).toBe(200);
-    }
-  });
+test('on a computer the header has the pages, the phone number and Get a quote', async ({ page }) => {
+  test.skip(isPhone(page.viewportSize()?.width), 'computer layout');
+  await page.goto('/apps');
+  const nav = page.locator('.hdr .nav');
+  await expect(nav.getByRole('link', { name: 'Websites' })).toHaveAttribute('href', '/websites');
+  await expect(nav.getByRole('link', { name: 'Apps' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.hdr a[href="tel:+17054133705"]').first()).toBeVisible();
+  await page.locator('.hdr .hdr-quote').click();
+  await expect(page).toHaveURL(/\/quote$/);
+});
 
-  test('detail pages load', async ({ page }) => {
-    const pages = [
-      '/build/starter-onepage',
-      '/build/starter-multipage',
-      '/build/fullsite-booking',
-      '/transform/foundation-growth',
-      '/transform/smb-platform',
-      '/transform/brand-platform',
-      '/care/bronze',
-      '/care/silver',
-      '/care/gold',
-    ];
-    for (const path of pages) {
-      const response = await page.goto(path);
-      expect(response?.status()).toBe(200);
-    }
-  });
+test('on a phone the pages are behind Menu, which opens and closes', async ({ page }) => {
+  test.skip(!isPhone(page.viewportSize()?.width), 'phone layout');
+  await page.goto('/websites', { waitUntil: 'networkidle' });
+  await expect(page.locator('.hdr .nav')).toBeHidden();
+  const menu = page.locator('.menu');
+  await page.locator('.menu summary').click();
+  await expect(menu).toHaveAttribute('open', '');
+  await expect(page.locator('.menu-panel a')).toHaveCount(6);
+  await page.keyboard.press('Escape');
+  await expect(menu).not.toHaveAttribute('open', '');
+  await page.locator('.menu summary').click();
+  await page.locator('.menu-panel a', { hasText: 'Apps' }).click();
+  await expect(page).toHaveURL(/\/apps$/);
+});
 
-  test('intake page loads', async ({ page }) => {
-    const response = await page.goto('/intake');
-    expect(response?.status()).toBe(200);
-  });
+test('on a phone the call bar stays on screen with Call and Get a quote', async ({ page }) => {
+  test.skip(!isPhone(page.viewportSize()?.width), 'phone layout');
+  await page.goto('/');
+  const bar = page.locator('.callbar');
+  await expect(bar).toHaveCSS('position', 'fixed');
+  await expect(bar.locator('a[href="tel:+17054133705"]')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(bar.getByRole('link', { name: 'Get a quote' })).toBeVisible();
+});
 
-  test('intake accepts tier params', async ({ page }) => {
-    await page.goto('/intake?tier=amber&offer=starter-onepage');
-    await expect(page).toHaveTitle(/Intake|Quote/i);
-  });
+test('the keyboard reaches a skip link first', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.locator(':focus')).toHaveText(/skip/i);
+});
 
-  test('confirmation pages load', async ({ page }) => {
-    for (const path of ['/payment-confirmed', '/booking-confirmed', '/snapshot-confirmed', '/thanks']) {
-      const response = await page.goto(path);
-      expect(response?.status()).toBe(200);
-    }
-  });
+test('the homepage links through to every other page', async ({ page }) => {
+  await page.goto('/');
+  for (const href of ['/websites', '/apps', '/work/ncp-electrical', '/quote', '/privacy',
+    '/websites-for-electricians-sudbury', '/websites-for-plumbers-sudbury', '/websites-for-general-contractors-sudbury', '/websites-for-hvac-companies-sudbury']) {
+    expect(await page.locator(`a[href="${href}"]`).count(), href).toBeGreaterThan(0);
+  }
+});
 
-  test('404 page renders', async ({ page }) => {
-    const response = await page.goto('/nonexistent-page-xyz');
-    expect(response?.status()).toBe(404);
-  });
+test('the website drawing starts closed and pulls apart when it is scrolled to', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const drawing = page.locator('.pull');
+  await expect(drawing).toHaveClass(/is-shut/);
+  await drawing.scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.querySelector('.pull')!.scrollIntoView({ block: 'center' }));
+  await expect(drawing).toHaveClass(/is-live/);
+  await expect(drawing).not.toHaveClass(/is-shut/);
+  // every label ends up showing
+  for (const word of await drawing.locator('.x-word').all()) await expect(word).toHaveCSS('opacity', '1');
+});
+
+test('with motion turned off the website drawing is simply open', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/websites', { waitUntil: 'networkidle' });
+  await expect(page.locator('.pull')).not.toHaveClass(/is-shut|is-live/);
+  await expect(page.locator('.pull .x-word')).toHaveCount(5);
 });

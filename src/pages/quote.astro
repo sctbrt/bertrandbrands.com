@@ -1,0 +1,186 @@
+---
+/**
+ * /quote: the short form. It replaces the old /intake page.
+ *
+ * Where a request goes (same plumbing the live site has used since 2026):
+ *   1. Formspree emails it to the studio.
+ *   2. /api/notify pings Scott's phone (source "studio-quote").
+ *   3. The Google Ads and Analytics lead conversion is counted.
+ * With scripts off, the form still posts straight to Formspree and lands on /thanks.
+ *
+ * Links can pre-pick an answer: /quote?need=website or ?need=app, and ?trade=plumbers from a trade page.
+ * No prices on this page. The quote comes after a short call.
+ */
+import StudioLayout from '../bertrand-studio/StudioLayout.astro';
+import Aurora from '../bertrand-studio/Aurora.astro';
+import { studio, routes, FORM_ACTION } from '../bertrand-studio/site';
+---
+
+<StudioLayout
+  path={routes.quote}
+  title={`Get a quote | ${studio.name}`}
+  description="Tell me a little about your business and what you need. I'll get back to you within one business day with a few questions, then a fixed quote in writing."
+  quoteHref="#form"
+>
+  <main id="main">
+    <section class="plate">
+      <Aurora />
+      <div class="plate-in">
+        <h1>Get a quote</h1>
+        <p>Tell me a little about the business and what you need. It takes about a minute, and I'll get back to you within one business day.</p>
+      </div>
+    </section>
+
+    <section aria-label="Quote form">
+      <div class="wrap quote-grid">
+        <div id="form">
+          <form class="form" id="quote-form" action={FORM_ACTION} method="POST" novalidate>
+            <input type="hidden" name="_subject" value="Quote request from bertrandstudio.ca" />
+            <input type="hidden" name="_next" value={`${studio.origin}/thanks`} />
+            <input type="hidden" name="trade" id="f-trade" value="" />
+            <p class="hp" aria-hidden="true"><label>Leave this one empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+
+            <div class="field" data-field="name">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" />
+              <p class="err" id="e-name">Please add your name.</p>
+            </div>
+
+            <div class="field" data-field="phone">
+              <label for="f-phone">Phone number</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone" />
+              <p class="err" id="e-phone">Please add a phone number with the area code.</p>
+            </div>
+
+            <div class="field" data-field="email">
+              <label for="f-email">Email <span class="opt">(if you'd like a reply there)</span></label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email" />
+              <p class="err" id="e-email">That email doesn't look right. Please check it.</p>
+            </div>
+
+            <fieldset class="field" data-field="need">
+              <legend>What do you need?</legend>
+              <div class="choices">
+                <label><input type="radio" name="need" value="A website" /> A website</label>
+                <label><input type="radio" name="need" value="An app for my business" /> An app for my business</label>
+                <label><input type="radio" name="need" value="Not sure yet" checked /> Not sure yet</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field" data-field="reach">
+              <legend>Best way to reach you</legend>
+              <div class="choices choices--row">
+                <label><input type="radio" name="contact_pref" value="Call" checked /> Call me</label>
+                <label><input type="radio" name="contact_pref" value="Text" /> Text me</label>
+                <label><input type="radio" name="contact_pref" value="Email" /> Email me</label>
+              </div>
+            </fieldset>
+
+            <div class="field" data-field="notes">
+              <label for="f-notes">Anything else? <span class="opt">(you can skip this)</span></label>
+              <p class="hint" id="h-notes">The business name, what you do, or what made you look today.</p>
+              <textarea id="f-notes" name="notes" rows="4" maxlength="2000" aria-describedby="h-notes"></textarea>
+            </div>
+
+            <p class="form-err" id="form-err" role="alert"></p>
+            <button class="btn btn-call send" type="submit" id="f-send">Send it</button>
+            <p class="form-note">I only use your details to reply to you. <a class="tlink" href={routes.privacy}>Privacy</a></p>
+          </form>
+
+          <div class="sent" id="sent" hidden>
+            <h2 id="sent-h" tabindex="-1">Got it. Thanks.</h2>
+            <p>Your note came straight to me. I'll get back to you within one business day.</p>
+            <p>If it can't wait, call <a class="tlink" href={studio.phone.href}>{studio.phone.label}</a>.</p>
+          </div>
+        </div>
+
+        <aside class="quote-side" aria-labelledby="next-h">
+          <h2 id="next-h">What happens next</h2>
+          <ol class="steps">
+            <li><p>I read it and get back to you within one business day, the way you asked.</p></li>
+            <li><p>We talk for a few minutes about the business and what you need. If I'm not the right fit, I'll tell you straight.</p></li>
+            <li><p>I send a fixed quote in writing. Nothing starts until you say yes.</p></li>
+          </ol>
+          <div class="side-call">
+            <p>Rather talk now?</p>
+            <a class="num" href={studio.phone.href}>{studio.phone.label}</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</StudioLayout>
+
+<script is:inline define:vars={{ phoneLabel: studio.phone.label }}>
+(function () {
+  var form = document.getElementById('quote-form');
+  if (!form) return;
+  var q = new URLSearchParams(location.search);
+
+  // Pre-pick the answer the link asked for.
+  var needs = { website: 'A website', app: 'An app for my business' };
+  var want = needs[q.get('need')];
+  if (want) form.querySelectorAll('input[name="need"]').forEach(function (r) { r.checked = r.value === want; });
+  var trade = (q.get('trade') || '').replace(/[^a-z-]/gi, '').slice(0, 40);
+  if (trade) document.getElementById('f-trade').value = trade;
+
+  var el = function (id) { return document.getElementById(id); };
+  var field = function (name) { return form.querySelector('[data-field="' + name + '"]'); };
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function mark(name, bad, message) {
+    var f = field(name), input = f.querySelector('input, textarea');
+    f.classList.toggle('bad', bad);
+    if (input) input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    if (bad && message) f.querySelector('.err').textContent = message;
+    return bad;
+  }
+
+  function check() {
+    var name = el('f-name').value.trim(), phone = el('f-phone').value.replace(/\D/g, ''), email = el('f-email').value.trim();
+    var byEmail = form.querySelector('input[name="contact_pref"]:checked').value === 'Email';
+    var bad = [];
+    if (mark('name', !name)) bad.push('f-name');
+    if (mark('phone', phone.length < 10)) bad.push('f-phone');
+    if (byEmail && !email) { mark('email', true, 'Please add your email so I can reply there.'); bad.push('f-email'); }
+    else if (mark('email', !!email && !EMAIL.test(email), "That email doesn't look right. Please check it.")) bad.push('f-email');
+    if (bad.length) el(bad[0]).focus();
+    return !bad.length;
+  }
+
+  // Clear a field's error as soon as the person starts fixing it.
+  ['name', 'phone', 'email'].forEach(function (n) {
+    el('f-' + n).addEventListener('input', function () { mark(n, false); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = el('form-err'), send = el('f-send');
+    err.classList.remove('on');
+    if (!check()) return;
+    var data = Object.fromEntries(new FormData(form).entries());
+    if (data._gotcha) return;            // a robot filled the hidden box
+    delete data._next;
+    send.disabled = true; send.textContent = 'Sending\u2026';
+
+    fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(function (res) {
+        if (!res.ok) throw new Error('send failed');
+        // Ping the studio's phone. If this fails the email has still arrived, so it never blocks.
+        fetch('/api/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+          body: JSON.stringify({ type: 'intake', source: 'studio-quote', name: data.name, email: data.email, phone: data.phone,
+            service: data.need, details: 'Reach by: ' + data.contact_pref, description: data.notes, context: data.trade ? 'From the ' + data.trade + ' page' : '' }) }).catch(function () {});
+        if (window.bbConvert) window.bbConvert('form_submit', 'studio_quote');
+        form.hidden = true;
+        var sent = el('sent'); sent.hidden = false;
+        el('sent-h').focus();
+        sent.scrollIntoView({ block: 'center' });
+      })
+      .catch(function () {
+        send.disabled = false; send.textContent = 'Send it';
+        err.textContent = "That didn't send. Please try again, or call " + phoneLabel + '.';
+        err.classList.add('on');
+      });
+  });
+})();
+</script>

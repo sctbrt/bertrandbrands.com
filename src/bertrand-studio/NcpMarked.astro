@@ -1,0 +1,42 @@
+---
+/**
+ * NCP Electrical's live homepage with the studio's notes on it: the computer screenshot on a
+ * computer, the phone screenshot on a phone. Used wherever a page points at the NCP website.
+ *
+ * The screenshots are served as the original files: re-encoding them smears the small interface
+ * text. They show in black and white until looked at (studio.css, the .marked rules).
+ */
+import { ncpDesk, ncpPhone } from './art';
+import ncpAfter from '../assets/work/ncp-after.jpeg';
+import ncpAfterMobile from '../assets/work/ncp-after-mobile.jpeg';
+
+interface Props {
+  /** True for the first picture on a page, so it loads right away. */
+  eager?: boolean;
+}
+const { eager = false } = Astro.props;
+
+// A one-pixel blank: the hidden figure's <picture> points here, so a phone never downloads the
+// computer screenshot (and the reverse).
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const load = eager ? { fetchpriority: 'high' as const } : { loading: 'lazy' as const };
+---
+
+<figure class="marked marked--desk">
+  <picture>
+    <source media="(max-width: 639px)" srcset={BLANK} />
+    <img src={ncpAfter.src} width={ncpAfter.width} height={ncpAfter.height} {...load} decoding="async"
+         alt="NCP Electrical's live homepage: a 24/7 emergency phone line in the top bar, the headline From homes to underground mines, and a Start a quote button." />
+  </picture>
+  <Fragment set:html={ncpDesk()} />
+  <figcaption class="sr-only">Notes on the live site: it says what they do in one line; the 24/7 phone line is the first thing you see; there is one clear next step, Start a quote.</figcaption>
+</figure>
+<figure class="marked marked--phone">
+  <picture>
+    <source media="(min-width: 640px)" srcset={BLANK} />
+    <img src={ncpAfterMobile.src} width={ncpAfterMobile.width} height={ncpAfterMobile.height} {...load} decoding="async"
+         alt="NCP Electrical's live homepage on a phone: the 24/7 line at the top, the headline, and Call now and Get a quote buttons fixed at the bottom of the screen." />
+  </picture>
+  <Fragment set:html={ncpPhone()} />
+  <figcaption class="sr-only">Notes on the live site: the 24/7 line is the first thing you see; the call button is always in reach at the bottom of the screen.</figcaption>
+</figure>

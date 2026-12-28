@@ -1,0 +1,30 @@
+---
+/**
+ * The website drawing, which pulls apart when it is scrolled to.
+ *
+ * The figure holds the finished, open drawing (art.ts). The small script inside it runs as soon as the
+ * figure has been read, before it is painted: if it is able to animate, it closes the stack, and opens
+ * it once when a good part of the drawing is on screen. If the script never runs, or the visitor has
+ * motion turned off, nothing is closed and the open drawing is what they see. The motion is in studio.css.
+ *
+ * The script sits inside the figure so the page's layout sees the same elements either way.
+ */
+import { websiteDrawing } from './art';
+
+interface Props { class?: string }
+const { class: place = '' } = Astro.props;
+---
+<figure class:list={[place, 'pull']}><Fragment set:html={websiteDrawing} /><script is:inline>
+(function (fig) {
+  if (!fig || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  fig.classList.add('is-shut');
+  // Open when three quarters of the drawing is on screen, clear of the call bar that sits along the bottom on a phone.
+  var seen = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    seen.disconnect();
+    fig.classList.add('is-live');
+    fig.classList.remove('is-shut');
+  }, { threshold: 0.75, rootMargin: '0px 0px -12% 0px' });
+  seen.observe(fig);
+})(document.currentScript.parentElement);
+</script></figure>

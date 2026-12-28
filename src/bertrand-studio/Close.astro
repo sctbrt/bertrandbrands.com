@@ -1,0 +1,22 @@
+---
+/**
+ * The last thing on every page: the phone number, as big as it goes, with the quote form as the
+ * other way in. The phone leads because calling is how these customers prefer to start.
+ */
+import { studio, routes } from './site';
+import { auroraNight } from './aurora.js';
+
+interface Props {
+  heading?: string;
+}
+const { heading = 'The easiest way is to call' } = Astro.props;
+---
+
+<section class="close" id="contact" aria-labelledby="close-h">
+  <div class="close-aurora" aria-hidden="true" set:html={auroraNight} />
+  <div class="wrap">
+    <h2 id="close-h">{heading}</h2>
+    <a class="phone" href={studio.phone.href}>{studio.phone.label}</a>
+    <p>Or <a class="mail tlink" href={routes.quote}>send a few details</a> and I'll get back to you within one business day. Either way, I'm the one who answers.</p>
+  </div>
+</section>

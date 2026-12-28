@@ -1,0 +1,115 @@
+---
+/**
+ * One trade page. The words come from trade-pages.ts; this file is the layout all four share.
+ * The offer is always a website (the first door). Read the honesty rules in trade-pages.ts
+ * before changing any wording here.
+ */
+import StudioLayout from './StudioLayout.astro';
+import Aurora from './Aurora.astro';
+import NcpMarked from './NcpMarked.astro';
+import Close from './Close.astro';
+import { tick } from './art';
+import WebsiteDrawing from './WebsiteDrawing.astro';
+import { studio, routes } from './site';
+import { getTradePage } from './trade-pages';
+
+interface Props {
+  slug: string;
+}
+const t = getTradePage(Astro.props.slug);
+const path = `/${t.slug}`;
+const quote = `${routes.quote}?need=website&trade=${t.key}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: `Website design for ${t.trade}`,
+    name: t.h1,
+    provider: { '@id': `${studio.origin}/#studio` },
+    areaServed: { '@type': 'City', name: 'Greater Sudbury' },
+    url: `${studio.origin}${path}`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${studio.origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Websites', item: `${studio.origin}${routes.websites}` },
+      { '@type': 'ListItem', position: 3, name: t.h1, item: `${studio.origin}${path}` },
+    ],
+  },
+];
+---
+
+<StudioLayout path={path} title={t.title} description={t.description} ogTitle={t.h1} schema={schema} quoteHref={quote}>
+  <main id="main">
+    <section class="plate">
+      <Aurora />
+      <div class="plate-in">
+        <h1>{t.h1}</h1>
+        <p>{t.lede}</p>
+        <div class="acts">
+          <a class="btn btn-ink" href={studio.phone.href}>Call {studio.phone.label}</a>
+          <a class="tlink" href={quote}>Get a quote</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="does-h">
+      <div class="wrap split split--flip">
+        <div class="sec-head">
+          <h2 id="does-h">What a website does for {t.one}</h2>
+          <p>Most of your work comes from referrals and people who already know your name. The website is where those people go to check you out before they call.</p>
+        </div>
+        <ul class="parts" style="margin-top: 0">
+          {t.points.map((p) => <li><h3>{p.h}</h3><p>{p.p}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="build-h">
+      <div class="wrap split">
+        <WebsiteDrawing class="split-art" />
+        <div>
+          <h2 id="build-h">What I'd build</h2>
+          <p class="big-p muted" style="margin-top: 1rem">Four to six pages, designed for your business and built for phones first. For {t.one}, that usually means:</p>
+          <ul class="lines lines--got">
+            {t.pages.map((line) => <li><Fragment set:html={tick} /><span>{line}</span></li>)}
+          </ul>
+          <p class="big-p" style="margin-top: 1.75rem">It usually takes 3 to 4 weeks, on a fixed quote, with two rounds of changes. I look after the domain, the hosting and getting it ready for Google.</p>
+          <p><a class="tlink more" href={routes.websites}>Everything a website includes</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="proof-h">
+      <div class="wrap proof">
+        <div class="proof-copy">
+          <h2 id="proof-h">{t.proofHeading}</h2>
+          <p>{t.proof}</p>
+          <p class="honest">You won't find traffic or lead numbers here. I'll share those once they've been measured properly.</p>
+          <p><a class="tlink" href={routes.work}>See the whole job</a></p>
+        </div>
+        <div><NcpMarked /></div>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="go-h">
+      <div class="wrap how-grid">
+        <div class="how-head">
+          <h2 id="go-h">How it goes</h2>
+          <p>Most of it happens by email and text, so you're not giving up a day on the tools for meetings.</p>
+        </div>
+        <ol class="steps">
+          <li><p>You call or send a note about the business. If I'm not the right fit, I'll tell you straight.</p></li>
+          <li><p>I send a fixed quote. It spells out what you get and what it costs, in writing, before any work starts.</p></li>
+          <li><p>I build it and you mark it up, the same way you'd mark up a plan.</p></li>
+          <li><p>It goes live on your domain. If you want, I stay on afterward to keep it working.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <Close heading={t.closeHeading} />
+  </main>
+</StudioLayout>

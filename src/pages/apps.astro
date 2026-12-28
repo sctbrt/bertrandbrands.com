@@ -1,0 +1,156 @@
+---
+/**
+ * /apps: the second of the two doors.
+ *
+ * NCP's Back Office is the real example. Every screen shown is the app running made-up demo
+ * names and numbers, never NCP's records (consent recorded Dec 2026). Keep it that way.
+ * The scope facts (stages, 8 to 16 weeks, what is separate) are the Custom Business Systems
+ * scope Scott has quoted since June 2026. No prices anywhere.
+ */
+import StudioLayout from '../bertrand-studio/StudioLayout.astro';
+import Aurora from '../bertrand-studio/Aurora.astro';
+import Close from '../bertrand-studio/Close.astro';
+import { tick } from '../bertrand-studio/art';
+import { studio, routes } from '../bertrand-studio/site';
+
+const shots = '/assets/work/back-office';
+
+const included = [
+  'A private sign-in for you and your team, where each person sees only their part',
+  'A home screen that shows today: the work on the go, and what is waiting on you',
+  'Customers, jobs, documents and notes kept together, so nothing lives in one person\u2019s phone',
+  'Your own words on the screen, not software words',
+  'Training for your team, and written instructions to keep',
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Custom business software',
+  name: 'Apps for trades and service businesses',
+  provider: { '@id': `${studio.origin}/#studio` },
+  areaServed: [{ '@type': 'City', name: 'Greater Sudbury' }, { '@type': 'AdministrativeArea', name: 'Northern Ontario' }],
+  url: `${studio.origin}${routes.apps}`,
+};
+---
+
+<StudioLayout
+  path={routes.apps}
+  title={`Custom apps for trades and service businesses in Sudbury | ${studio.name}`}
+  description="A private app for your business: jobs, customers, crew hours and paperwork in one place, on the office computer and on your crew's phones. Built in stages, on a fixed quote."
+  ogTitle="An app for your business"
+  schema={[serviceSchema]}
+>
+  <main id="main">
+    <section class="plate">
+      <Aurora />
+      <div class="plate-in">
+        <h1>An app for your business</h1>
+        <p>One private place for the jobs, the customers, the hours and the paperwork. It runs on the office computer and on your crew's phones, and it's built around how your business already works.</p>
+        <div class="acts">
+          <a class="btn btn-ink" href={studio.phone.href}>Call {studio.phone.label}</a>
+          <a class="tlink" href={`${routes.quote}?need=app`}>Get a quote</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why-h">
+      <div class="wrap split split--flip">
+        <div class="sec-head">
+          <h2 id="why-h">It replaces the texts, the binders and the memory</h2>
+        </div>
+        <div>
+          <p class="big-p">A lot of trades run the office on group texts, a binder in the truck and whatever the owner can remember. It works until the business grows, and then things start slipping: a job nobody billed, hours nobody wrote down, a customer who called twice.</p>
+          <p class="big-p">An app puts it all in one place. The owner sees who's where today. The crew sees their job and nothing else. What gets recorded on site shows up in the office without anyone retyping it.</p>
+          <p class="big-p">It opens in a web browser, on the office computer and on your crew's phones. There's nothing to download from an app store.</p>
+          <p class="big-p muted">If you don't need one yet, I'll tell you straight.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="ncp-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="ncp-h">Here's the one I built for NCP Electrical</h2>
+          <p>NCP is a family-run electrical contractor in Greater Sudbury. Their app is called the Back Office. It's been in use since June 2026 and I'm still building it.</p>
+        </div>
+        <figure class="screen cw" style="margin-top: clamp(2rem, 4vw, 3rem)">
+          <div class="pan" tabindex="0" role="group" aria-label="App screen. Scroll sideways to see all of it.">
+            <img src={`${shots}/office-dashboard.webp`} width="2000" height="1250" loading="lazy" decoding="async"
+               alt="The Back Office on a computer: the office's morning view, with today's jobs, who is on each one, and what is waiting for the owner's OK." />
+          </div>
+          <figcaption>The office's morning view: who is where today, and what's waiting on the owner. <span class="pan-hint">Swipe to see the whole screen.</span></figcaption>
+        </figure>
+        <div class="phones cw">
+          <figure>
+            <img src={`${shots}/crew-home.webp`} width="780" height="1688" loading="lazy" decoding="async"
+                 alt="The crew's home screen on a phone: today's job and its address, a large Clock out button, and buttons for photos, materials and done." />
+            <figcaption>The crew's side: today's job, and one thing to do next.</figcaption>
+          </figure>
+          <figure>
+            <img src={`${shots}/crew-pick-job.webp`} width="780" height="1688" loading="lazy" decoding="async"
+                 alt="A phone screen asking Which job are you at, with today's job first and the other jobs on the go listed under it." />
+            <figcaption>Pick the job. Everything you record lands on it.</figcaption>
+          </figure>
+          <figure>
+            <img src={`${shots}/crew-clock.webp`} width="780" height="1688" loading="lazy" decoding="async"
+                 alt="The time clock on a phone, running, with a large red stop sign button and a Meal break button." />
+            <figcaption>The clock. A stop sign means stop.</figcaption>
+          </figure>
+        </div>
+        <p class="demo-note">Every screen here shows made-up names and numbers, not NCP's records. <a class="tlink" href={`${routes.work}#app`}>Read how it was built</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="in-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="in-h">What goes in yours</h2>
+          <p>Yours won't look like NCP's, because your business doesn't run like theirs. It starts with the part that hurts most and grows from there.</p>
+        </div>
+        <div class="scope">
+          <div>
+            <h3>In the first build</h3>
+            <ul class="lines lines--got">
+              {included.map((line) => <li><Fragment set:html={tick} /><span>{line}</span></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Later, or separate</h3>
+            <ul class="lines lines--sep">
+              <li><b>Bigger pieces.</b> Payroll, stock and hand-offs to accounting software come as later stages, once the core is in daily use.</li>
+              <li><b>Running costs.</b> The hosting, storage and sign-in services the app runs on are billed separately.</li>
+              <li><b>A public website.</b> That's <a class="tlink" href={routes.websites}>the other thing I build</a>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="stages-h">
+      <div class="wrap how-grid">
+        <div class="how-head">
+          <h2 id="stages-h">How it gets built</h2>
+          <p>In stages, usually over 8 to 16 weeks, on a fixed quote. The quote is set once I understand how the business runs.</p>
+        </div>
+        <ol class="steps">
+          <li><p>I learn how the work moves through your business today: who takes the call, who books the job, where the paperwork ends up.</p></li>
+          <li><p>I map out the parts and show you a working model you can click through, before the real build starts.</p></li>
+          <li><p>I build the core in stages. Your team starts using each piece as it's ready, so nobody has to learn everything at once.</p></li>
+          <li><p>It goes live. I train the team, and I stay close while it settles in.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="after" aria-labelledby="after-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="after-h">After it's live</h2>
+          <p>An app is never really finished, because the business keeps changing. Most owners keep me on with time set aside each month, for fixes and for the next piece when they're ready for it.</p>
+        </div>
+      </div>
+    </section>
+
+    <Close heading="Not sure you need one? Call and ask" />
+  </main>
+</StudioLayout>

@@ -1,0 +1,209 @@
+---
+/**
+ * /work/ncp-electrical: the one job on the site, told in full. The website first, then the app.
+ *
+ * Rules this page keeps (Scott):
+ * - NCP had nothing online before. The "Coming soon" page was Scott's own holding page, put up
+ *   while he built the real site. Never call the site a rebuild or a redesign.
+ * - Back Office screens show made-up demo names and numbers only, never NCP's records
+ *   (consent recorded Dec 2026; showcase consent for the website granted Jun 12 2026).
+ * - No traffic, lead or money figures. None have been measured properly yet.
+ * - The facts about the app come from the write-up published Dec 2026. Do not add new ones.
+ */
+import StudioLayout from '../../bertrand-studio/StudioLayout.astro';
+import Aurora from '../../bertrand-studio/Aurora.astro';
+import NcpMarked from '../../bertrand-studio/NcpMarked.astro';
+import Close from '../../bertrand-studio/Close.astro';
+import { studio, routes } from '../../bertrand-studio/site';
+import ncpBefore from '../../assets/work/ncp-before.jpeg';
+
+const shots = '/assets/work/back-office';
+
+const wrong = [
+  { h: 'The first screen answered the wrong question', p: 'It led with revenue. But an owner who sends the crew out at dawn isn\u2019t asking about revenue at 6:30. He\u2019s asking where everyone is. Now the day comes first and the money sits beside it.' },
+  { h: 'Not every job starts with a quote', p: 'The first version assumed quote, then job, then invoice. A lot of a contractor\u2019s real work is time and materials, and a service call is priced differently again. Now the kind of job decides which steps it has.' },
+  { h: 'Orange was doing nine jobs', p: 'I counted the accent colour in 517 places, meaning nine different things. I cut it to one. If it\u2019s orange, it\u2019s yours to do. Light blue means a clock is running right now. Everything else stays quiet.' },
+];
+
+const rules = [
+  { h: 'The job tells you the next step', p: 'Nobody hunts through menus. The job in front of you names what comes next, like send the quote or get the sign-off, and you OK it.' },
+  { h: 'Each person sees their part', p: 'The crew\u2019s side is today\u2019s job, a clock and what they used. Money stays off their screens unless the owner decides otherwise.' },
+  { h: 'Off until it\u2019s needed', p: 'Every feature is a switch. The app is only as big as what the business is ready to use this month.' },
+  { h: 'Plain words', p: '\u201cExtra work\u201d, not change order. \u201cFix-it list\u201d, not deficiencies. The formal terms stay on the paperwork, where they belong.' },
+  { h: 'One thing to do per screen', p: 'Each screen has at most one orange button. When two things want it, the one the screen is for keeps it.' },
+  { h: 'Checked, not remembered', p: 'These rules are tested on every change: every screen measured at phone width, every button big enough for a thumb.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'NCP Electrical: the website and the app',
+  about: { '@type': 'Organization', name: 'NCP Electrical', url: 'https://ncpelectrical.ca' },
+  author: { '@type': 'Person', name: studio.founder },
+  publisher: { '@id': `${studio.origin}/#studio` },
+  mainEntityOfPage: `${studio.origin}${routes.work}`,
+};
+---
+
+<StudioLayout
+  path={routes.work}
+  title={`NCP Electrical: the website and the app | ${studio.name}`}
+  description="NCP Electrical is a family-run electrical contractor in Greater Sudbury. I built their website, then the app their office and crew run on. Here is how both went."
+  ogTitle="NCP Electrical: the website and the app"
+  schema={[schema]}
+>
+  <main id="main">
+    <section class="plate">
+      <Aurora />
+      <div class="plate-in">
+        <h1>NCP Electrical</h1>
+        <p>A family-run electrical contractor in Greater Sudbury. I built their website first, then the app their office and crew run on.</p>
+        <dl class="facts">
+          <div><dt>The website</dt><dd>Live since June 2026</dd></div>
+          <div><dt>The app</dt><dd>In use, still growing</dd></div>
+          <div><dt>Built for</dt><dd>Owner, office and crew</dd></div>
+          <div><dt>Where</dt><dd>Greater Sudbury</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="website" aria-labelledby="site-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="site-h">The website</h2>
+          <p>NCP does everything from repairs at the house to mine builds. When I started with them, they had nothing online: no website and nothing to find in a search. The work came from reputation, referrals and a personal cell number.</p>
+        </div>
+        <div style="margin-top: clamp(2rem, 4vw, 3rem)"><NcpMarked eager /></div>
+        <p class="hero-cap">The live site, with my notes on the parts that matter. It stays black and white until you look at it, so my orange doesn't fight theirs.</p>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="first-h">
+      <div class="wrap work-grid">
+        <h2 id="first-h">First a holding page, then the real thing</h2>
+        <figure class="before">
+          <img src={ncpBefore.src} width={ncpBefore.width} height={ncpBefore.height} loading="lazy" decoding="async"
+               alt="The holding page put up for NCP Electrical at the start: a dark page with the logo and the words Coming soon." />
+          <figcaption><b>Step one.</b> The holding page I put up so their name led somewhere while I built the real site.</figcaption>
+        </figure>
+        <div class="story">
+          <p>The site says what they do in the first line, keeps the 24/7 number at the top of every screen, and gives people one clear thing to do next: start a quote.</p>
+          <p>Behind the first page, each of their eight services has a page to itself, from panel upgrades and EV chargers to generators and emergency calls. There are pages for their mining work and the areas they cover, and plain guides to the questions customers ask, like what a panel upgrade costs and how the permits work.</p>
+          <p>It's been live at <a class="tlink" href="https://ncpelectrical.ca" rel="noopener">ncpelectrical.ca</a> since June 2026, and the owner said I could show it here.</p>
+          <p class="honest">You won't find traffic or lead numbers here. I'll share those once they've been measured properly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="app" aria-labelledby="app-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="app-h">Then the app</h2>
+          <p>The website gave NCP a front door. The app is what sits behind it: one place where the jobs, the crew's hours, the materials, the quotes and the invoices all live. They call it the Back Office. I started it in June 2026, it's in use, and I'm still building it.</p>
+        </div>
+        <figure class="screen cw" style="margin-top: clamp(2rem, 4vw, 3rem)">
+          <div class="pan" tabindex="0" role="group" aria-label="App screen. Scroll sideways to see all of it.">
+            <img src={`${shots}/office-dashboard.webp`} width="2000" height="1250" loading="lazy" decoding="async"
+               alt="The Back Office on a computer: the office's morning view, with today's jobs, who is on each one, and what is waiting for the owner's OK." />
+          </div>
+          <figcaption>The office's morning view: who is where today, and what's waiting on the owner. <span class="pan-hint">Swipe to see the whole screen.</span></figcaption>
+        </figure>
+        <p class="demo-note">Every app screen on this page shows made-up names and numbers, not NCP's records.</p>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="cost-h">
+      <div class="wrap split">
+        <figure class="split-art screen screen--narrow cw">
+          <img src={`${shots}/material-cost.webp`} width="924" height="1025" loading="lazy" decoding="async"
+               alt="A materials screen from the app: 120 of an item used on a job, the first 50 costed at the older price and the next 70 at the newer price, with the total worked out to the cent." />
+          <figcaption>Use 120: the first 50 at the older price, the next 70 at the newer one.</figcaption>
+        </figure>
+        <div>
+          <h2 id="cost-h">It started with one question: what did this job actually cost?</h2>
+          <p class="big-p" style="margin-top: 1.5rem">A box of receptacles bought in March doesn't cost what the same box costs in April. Most small shops average it out, or guess. I started by making the answer exact.</p>
+          <p class="big-p">Every purchase is kept as its own batch, at its own price. When someone logs what they used, the cost comes off the oldest stock first and is locked to that job. Nothing gets rewritten afterward.</p>
+          <p class="big-p">That one decision set the standard for the rest: the figures have to be right before the screens get to be nice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="wrong-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="wrong-h">Three things I got wrong first</h2>
+          <p>The app got better by being used. These are the three biggest changes the real work forced.</p>
+        </div>
+        <div class="trio">
+          {wrong.map((w) => <div><h3>{w.h}</h3><p>{w.p}</p></div>)}
+        </div>
+        <figure class="screen cw" style="margin-top: clamp(2.5rem, 5vw, 4rem)">
+          <div class="pan" tabindex="0" role="group" aria-label="App screen. Scroll sideways to see all of it.">
+            <img src={`${shots}/crew-live.webp`} width="2000" height="1250" loading="lazy" decoding="async"
+               alt="The crew view on a computer, showing who is clocked in on which job right now. The running clocks are marked in light blue and there is no orange button on the screen." />
+          </div>
+          <figcaption>Who's on the clock right now. Light blue shows only while a clock is running. There's no orange button here, so nothing is waiting on you. <span class="pan-hint">Swipe to see the whole screen.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="rules-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="rules-h">The rules that keep it simple</h2>
+          <p>The app can do a lot. What each person sees of it stays small.</p>
+        </div>
+        <div class="trio trio--six">
+          {rules.map((r) => <div><h3>{r.h}</h3><p>{r.p}</p></div>)}
+        </div>
+        <div class="phones cw">
+          <figure>
+            <img src={`${shots}/crew-home.webp`} width="780" height="1688" loading="lazy" decoding="async"
+                 alt="The crew's home screen on a phone: today's job and its address, a large Clock out button, and buttons for photos, materials and done." />
+            <figcaption>Today's job, and one thing to do.</figcaption>
+          </figure>
+          <figure>
+            <img src={`${shots}/crew-pick-job.webp`} width="780" height="1688" loading="lazy" decoding="async"
+                 alt="A phone screen asking Which job are you at, with today's job first and the other jobs on the go listed under it." />
+            <figcaption>Pick the job. Everything you record lands on it.</figcaption>
+          </figure>
+          <figure>
+            <img src={`${shots}/crew-clock.webp`} width="780" height="1688" loading="lazy" decoding="async"
+                 alt="The time clock on a phone, running, with a large red stop sign button and a Meal break button." />
+            <figcaption>A stop sign means stop.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="bench-h">
+      <div class="wrap split split--flip">
+        <div>
+          <h2 id="bench-h">Still on the bench</h2>
+          <p class="big-p" style="margin-top: 1.5rem">Most of the app exists before NCP needs it. Each part stays switched off until the business is ready for it, so the team learns one thing at a time.</p>
+          <p class="big-p">It also connects back to the website. Quote requests from ncpelectrical.ca arrive in the app, so the front door and the office work as one.</p>
+        </div>
+        <ul class="parts" style="margin-top: 0">
+          <li><h3>Payroll, through to net pay</h3><p>With an accountant's sign-off before any real pay run.</p></li>
+          <li><h3>A paper trail for extra work</h3><p>From the customer's request to their approval.</p></li>
+          <li><h3>A hand-off to the accounting software</h3><p>So nobody types the same invoice twice.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tone" aria-labelledby="next-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="next-h">Want one of these for your business?</h2>
+          <p>The two things I built for NCP are the two things I build.</p>
+          <div class="acts">
+            <a class="btn btn-line" href={routes.websites}>A website</a>
+            <a class="btn btn-line" href={routes.apps}>An app for your business</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Close />
+  </main>
+</StudioLayout>

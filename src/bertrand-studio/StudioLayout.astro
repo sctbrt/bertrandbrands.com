@@ -1,0 +1,202 @@
+---
+/**
+ * StudioLayout: the HTML shell for every public Bertrand Studio page (board D, locked Dec 27 2026).
+ *
+ * Deliberately not BaseLayout. That layout carries the old Bertrand Brands identity and is kept
+ * only for the handful of private client pages that still use it. This shell loads exactly: the
+ * Adobe Fonts kit, studio.css, and the page.
+ *
+ * Rules this shell enforces for every page:
+ * - The phone is reachable at every scroll position: header on a computer, call bar on a phone.
+ * - Every page reports visits (VisitorNotify), and every phone or email tap is counted.
+ * - Google Analytics and Ads load only on the real address (site.ts, analytics.hosts).
+ */
+import './studio.css';
+import VisitorNotify from '../components/VisitorNotify.astro';
+import { markSymbol } from './art';
+import { studio, routes, nav, tradeLinks, analytics } from './site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page's own path, e.g. "/websites". Used for the canonical address and the current nav link. */
+  path: string;
+  robots?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  /** Extra structured data for this page, added after the studio's own. */
+  schema?: Record<string, unknown>[];
+  /** The phone call bar's second button. The quote page points it at its own form. */
+  quoteHref?: string;
+}
+
+const { title, description, path, robots = 'index, follow', ogTitle = title, ogDescription = description, schema = [], quoteHref = routes.quote } = Astro.props;
+const year = new Date().getFullYear();
+const canonical = studio.origin + (path === '/' ? '/' : path);
+const ogImage = `${studio.origin}/og-bertrand-studio.png`;
+
+// No prices anywhere in structured data (conversation-first pricing).
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${studio.origin}/#studio`,
+  name: studio.name,
+  description: `${studio.tagline}.`,
+  url: `${studio.origin}/`,
+  image: ogImage,
+  telephone: studio.phone.schema,
+  email: studio.email,
+  areaServed: [{ '@type': 'City', name: 'Greater Sudbury' }, { '@type': 'AdministrativeArea', name: 'Northern Ontario' }],
+  address: { '@type': 'PostalAddress', addressLocality: 'Sudbury', addressRegion: 'ON', addressCountry: 'CA' },
+  parentOrganization: { '@type': 'Organization', name: studio.parent, url: 'https://bertrandgroup.ca' },
+  founder: { '@type': 'Person', name: studio.founder },
+};
+
+const isCurrent = (href: string) => href === path;
+---
+
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content={robots} />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="author" content={studio.founder} />
+  <meta name="theme-color" content="#F5F2EA" />
+  <meta name="color-scheme" content="light" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={studio.name} />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={ogTitle} />
+  <meta property="og:description" content={ogDescription} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`${studio.name}: ${studio.tagline}.`} />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content={studio.name} />
+
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin />
+  <link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(business)} />
+  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+  {/* Analytics: only on the real address. bbConvert() is safe to call anywhere; it does nothing off the real address. */}
+  <script is:inline define:vars={{ analytics }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    var live = analytics.hosts.indexOf(location.hostname) !== -1;
+    if (live) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + analytics.ads;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', analytics.ads);
+      gtag('config', analytics.ga);
+    }
+    /* A lead: the quote form was sent. */
+    window.bbConvert = function (type, label) {
+      window.dataLayer.push({ event: 'bb_convert', bb_type: type, bb_label: label });
+      if (!live) return;
+      gtag('event', 'generate_lead', { event_category: type, event_label: label });
+      gtag('event', 'conversion', { send_to: analytics.leadLabel, value: 1.0, currency: 'CAD' });
+    };
+    /* A phone or email tap, anywhere on the page. */
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[href]');
+      if (!link) return;
+      var href = link.getAttribute('href') || '';
+      var phone = href.indexOf('tel:') === 0;
+      if (!phone && href.indexOf('mailto:') !== 0) return;
+      window.dataLayer.push({ event: phone ? 'phone_click' : 'email_click' });
+      if (live) gtag('event', 'conversion', { send_to: analytics.contactLabel });
+    });
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs set:html={markSymbol} /></svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="lockup" href={routes.home} aria-label={`${studio.name}, home`}>
+        <svg aria-hidden="true"><use href="#mark" /></svg><span class="rule" aria-hidden="true"></span><span class="wm">{studio.name}</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="hdr-phone" href={studio.phone.href}>{studio.phone.label}</a>
+      <a class="btn btn-ink hdr-quote" href={routes.quote}>Get a quote</a>
+      {/* Phones and narrow screens: the same links behind one plain word. Works without scripts. */}
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav class="menu-panel" aria-label="Menu">
+          {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          <a href={routes.quote} aria-current={isCurrent(routes.quote) ? 'page' : undefined}>Get a quote</a>
+          <a class="menu-phone" href={studio.phone.href}>Call {studio.phone.label}</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-id">
+        <span class="lockup"><svg aria-hidden="true"><use href="#mark" /></svg><span class="wm">{studio.name}</span></span>
+        <p>{studio.tagline}. <br />{studio.place}.</p>
+        <p><a href={studio.phone.href}>{studio.phone.label}</a><br /><a href={`mailto:${studio.email}`}>{studio.email}</a></p>
+      </div>
+      <nav class="foot-col" aria-label="Site">
+        <a href={routes.websites}>Websites</a>
+        <a href={routes.apps}>Apps</a>
+        <a href={routes.work}>Work: NCP Electrical</a>
+        <a href={routes.quote}>Get a quote</a>
+      </nav>
+      <nav class="foot-col" aria-label="Websites by trade">
+        {tradeLinks.map((t) => <a href={t.href}>Websites for {t.label.toLowerCase().replace('hvac', 'HVAC')}</a>)}
+      </nav>
+    </div>
+    <div class="wrap foot-legal">
+      <span>A division of {studio.parent} · © {year}</span>
+      <span><a href={routes.privacy}>Privacy</a> · <a href={studio.portal} rel="noopener">Client sign-in</a></span>
+    </div>
+  </footer>
+
+  <!-- phone: the call button lives at the bottom, where a thumb reaches -->
+  <nav class="callbar" aria-label="Contact">
+    <a class="btn btn-call" href={studio.phone.href}>Call the studio</a>
+    <a class="btn btn-line" href={quoteHref}>Get a quote</a>
+  </nav>
+
+  <script is:inline>
+    /* The phone menu closes when you pick a link, tap outside it, or press Escape. */
+    (function () {
+      var menu = document.querySelector('.menu');
+      if (!menu) return;
+      document.addEventListener('click', function (e) {
+        if (!menu.open) return;
+        if (!menu.contains(e.target) || (e.target.closest && e.target.closest('.menu-panel a'))) menu.open = false;
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+      });
+    })();
+  </script>
+  <VisitorNotify />
+</body>
+</html>

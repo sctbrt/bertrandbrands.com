@@ -1,62 +1,47 @@
-# Bertrand Brands | Brand & Web Systems
-> Brand, web, and systems studio based in Greater Sudbury, Ontario, Canada.
+# Bertrand Studio
+> Websites and apps for trades and service businesses, built in Greater Sudbury, Ontario, Canada.
 
 ## About
-Bertrand Brands is a brand, web, and systems studio led by Scott Bertrand and Devin Major. Based in Greater Sudbury, Ontario, the studio serves businesses across Northern Ontario and Canada. The studio specializes in clear, structured brand and web systems work with fixed pricing and fast turnaround.
+Bertrand Studio is run by Scott Bertrand in Sudbury, Ontario. One person does the work, from the first call to launch day. The studio builds two things: websites, and private apps that run a business's office and crew. It is a division of Bertrand Group Canada. Until January 2027 the studio was called Bertrand Brands (bertrandbrands.ca).
 
-## Location
-- City: Greater Sudbury
-- Province: Ontario
-- Country: Canada
-- Service area: Northern Ontario and all of Canada
+## Contact
 - Phone: 705-413-3705
 - Email: hello@bertrandgroup.ca
-- Website: https://bertrandbrands.ca
-- LinkedIn: https://linkedin.com/in/sudburyon
+- Website: https://bertrandstudio.ca
+- Location: Greater Sudbury, Ontario, Canada
+- Service area: Greater Sudbury and Northern Ontario. Work is done by phone, email and text, so clients do not need to be local.
 
-## Services
+## What the studio builds
 
-### B Build (Quick builds with fixed pricing)
-- **Starter Site — One-Page + Contact** — $750 CAD, 7-10 days. Single-page marketing site with contact form. 1 revision round.
-- **Starter Site — Multi-Page + Contact** — Scoped pricing, 2-3 weeks. Multi-page marketing website with contact form. 2 revision rounds.
-- **Full Site — Multi-Page + Booking** — Scoped pricing, 3-4 weeks. Full-featured website with booking integration. 2 revision rounds.
+### A website
+- For trades and service businesses: electricians, plumbers, general contractors, HVAC companies, renovators, carpenters and similar.
+- Four to six pages, built for phones first: what the business does, proof of its work, a page for each service, and a short quote form.
+- The business's phone number is at the top of every screen.
+- Includes the domain, hosting, analytics and set-up for Google.
+- Usually 3 to 4 weeks, on a fixed quote, with two rounds of changes.
+- A bigger version with connected quote forms, booking and follow-up usually takes 5 to 8 weeks.
+- Details: https://bertrandstudio.ca/websites
 
-All Build offers are async-first with no required meetings.
+### An app for your business
+- A private app for the office and the crew: jobs, customers, hours and paperwork in one place, on a computer and on phones.
+- Built around how the business already works, in stages, usually over 8 to 16 weeks, on a fixed quote.
+- Details: https://bertrandstudio.ca/apps
 
-### B Transform (Strategic, discovery-led engagements)
-- **Website Foundation + Growth System** — Scoped pricing, 4-8 weeks. Website build with growth system infrastructure. 2-4 meetings.
-- **SMB Platform Development** — Scoped pricing, 6-12 weeks. Full small business platform development. 2-4 meetings.
-- **Brand Design + Platform Development** — Scoped pricing, 8-16 weeks. End-to-end brand and digital platform. 2-4 meetings.
+### After launch
+- Optional ongoing support with time set aside each month for updates and fixes.
 
-Transform engagements use private pricing and begin with a discovery process.
+## Pricing
+Every job is quoted after a short call. Quotes are fixed and in writing before work starts. There is no hourly billing. Prices are not published.
 
-### B Care (Ongoing monthly support)
-- **Bronze** — $249/mo CAD. Routine updates and quick fixes. Response within 1 business day. 4 credits/month.
-- **Silver** — $649/mo CAD. Monthly improvements, landing page iteration, and optimization. Response same or next business day. 10 credits/month.
-- **Gold** — By application. Priority partnership with faster turnaround. Same business day response. 24 credits/month. Limited availability.
+## Work
+- NCP Electrical, a family-run electrical contractor in Greater Sudbury. The studio built their website (live since June 2026 at https://ncpelectrical.ca) and the Back Office app their office and crew use.
+- Write-up: https://bertrandstudio.ca/work/ncp-electrical
 
-Care plans are scoped monthly subscriptions. Credits cover defined units of work (Micro = 1 credit, Standard = 2 credits, Advanced = 4 credits). Anything outside plan scope becomes a fixed-scope Build quote.
+## Pages for specific trades
+- https://bertrandstudio.ca/websites-for-electricians-sudbury
+- https://bertrandstudio.ca/websites-for-plumbers-sudbury
+- https://bertrandstudio.ca/websites-for-general-contractors-sudbury
+- https://bertrandstudio.ca/websites-for-hvac-companies-sudbury
 
-## Team
-- **Scott Bertrand** — Brand strategy, UX direction, design taste, client communication, and operations.
-- **Devin Major** — Full-stack software development & architecture, performance, data/security, and technical feasibility.
-
-## Founder
-Scott Bertrand — brand strategist and systems designer based in Greater Sudbury, Ontario.
-- Personal site: https://scottbertrand.com
-- LinkedIn: https://linkedin.com/in/sudburyon
-
-## Key Differentiators
-- Fixed scope and clear pricing on all studio work (no hourly billing)
-- Based in Sudbury, Ontario — local expertise with Canada-wide availability
-- Systems-first approach to brand and web work
-- Fast turnaround: most Build work delivered in 7-10 business days
-- Phone-first communication via Beside AI receptionist
-- Async-first policy: meetings are escalators, not defaults
-
-## How to Get Started
-- Call: 705-413-3705
-- Intake form: https://bertrandbrands.ca/intake
-- Build offers: https://bertrandbrands.ca/build
-- Transform offers: https://bertrandbrands.ca/transform
-- Care plans: https://bertrandbrands.ca/care
+## How to start
+Call 705-413-3705, or send a few details at https://bertrandstudio.ca/quote. Replies come within one business day.
