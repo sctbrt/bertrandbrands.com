@@ -4,19 +4,44 @@
     {
       "name": "dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 4321
     },
     {
       "name": "dev-preview",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "4322"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4322"
+      ],
       "port": 4322
+    },
+    {
+      "name": "ncp-practice",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/scottbertrand/Sites/Bertrand Group/Bertrand Brands/projects/NCP Electrical/80 Website & Apps/ncp-inventory",
+        "run",
+        "practice"
+      ],
+      "port": 3210
     },
     {
       "name": "vercel-dev",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["vercel", "dev", "--listen", "3000"],
+      "runtimeArgs": [
+        "vercel",
+        "dev",
+        "--listen",
+        "3000"
+      ],
       "port": 3000
     }
   ]
