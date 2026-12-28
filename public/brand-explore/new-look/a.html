@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A. Lining | Bertrand Brands new look</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<!--
+  Direction A, "Lining". Brainstorm comp, Dec 2026. Not wired into the site.
+
+  Idea: bespoke tailoring. A good suit is quiet outside and personal inside.
+  Bertrand Brands works from the inside out (Scott runs NCP's office), so the
+  page is the cloth and the lining is where the inside work shows.
+
+  Colour: worsted navy #1B2333, deep navy #121826, chalk #ECE9E1,
+  chalk muted #A7ADB8. The lining silk is the brand trio: amber #C97B1E,
+  violet #7C3AED, blue #2563EB.
+  Type: Orpheus Pro (display, 1920s tailoring era) and Questa Sans (body),
+  both already in Adobe kit dmk8daz.
+  Boldness is spent once: the lapels part to show the lining.
+-->
+<style>
+:root{
+  --cloth:#1B2333; --cloth-deep:#121826; --chalk:#ECE9E1; --chalk-2:#A7ADB8;
+  --chalk-line:rgba(236,233,225,.42);
+  --amber:#C97B1E; --violet:#7C3AED; --blue:#2563EB;
+  --display:"orpheuspro", Georgia, serif;
+  --body:"questa-sans", "Helvetica Neue", Arial, sans-serif;
+  --wrap:min(1180px, calc(100% - 48px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color:var(--chalk);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased;background:var(--cloth)}
+body{background:
+  repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0 1px, transparent 1px 5px),
+  repeating-linear-gradient(-45deg, rgba(0,0,0,.09) 0 1px, transparent 1px 5px),
+  var(--cloth)}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--chalk);outline-offset:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:28px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand svg{width:22px;height:30px;fill:var(--chalk)}
+.brand span{font:400 23px/1 var(--display);letter-spacing:.005em}
+.top nav{display:flex;gap:32px;font-size:16px}
+.top nav a{text-decoration:none;color:var(--chalk-2)}
+.top nav a:hover{color:var(--chalk)}
+
+/* Hero */
+.hero{padding:clamp(56px,9vw,128px) 0 clamp(64px,8vw,112px)}
+.fit{display:inline-block;max-width:100%}
+.measure{position:relative;height:24px;margin-bottom:22px;display:flex;justify-content:center;align-items:center}
+.measure::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--chalk-line)}
+.measure::after{content:"";position:absolute;inset:0;border-inline:1px solid var(--chalk-line)}
+.measure span{position:relative;background:var(--cloth);padding:0 14px;font:italic 400 17px/1 var(--display);color:var(--chalk-2)}
+h1{font:400 clamp(50px,8.6vw,124px)/.98 var(--display);letter-spacing:-.012em}
+@media (min-width:761px){h1{white-space:nowrap}}
+.lede{max-width:34em;margin-top:36px;font-size:20px;line-height:1.6;color:var(--chalk)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--chalk);color:var(--cloth-deep);text-decoration:none;font-weight:700;font-size:17px;border-radius:2px}
+.btn:hover{background:#fff}
+.quiet{font-size:17px;text-underline-offset:6px;text-decoration-thickness:1px;color:var(--chalk-2)}
+.quiet:hover{color:var(--chalk)}
+
+/* Lapels part to show the lining */
+.lapels{display:block;width:100%;height:clamp(110px,14vw,220px)}
+.button{position:absolute;left:50%;top:calc(clamp(110px,14vw,220px) - 16px);width:30px;height:30px;margin-left:-15px;border-radius:50%;
+  background:radial-gradient(circle at 38% 38%,var(--chalk) 0 2px,transparent 2.5px),radial-gradient(circle at 62% 38%,var(--chalk) 0 2px,transparent 2.5px),
+  radial-gradient(circle at 38% 62%,var(--chalk) 0 2px,transparent 2.5px),radial-gradient(circle at 62% 62%,var(--chalk) 0 2px,transparent 2.5px),#141a27;
+  box-shadow:0 0 0 1.5px rgba(236,233,225,.55), 0 6px 14px rgba(5,8,16,.5)}
+.lining{position:relative;color:#fff;padding:0 0 clamp(80px,9vw,140px);
+  background:
+    radial-gradient(120% 80% at 22% 0%, rgba(255,255,255,.16), transparent 55%),
+    repeating-linear-gradient(98deg, rgba(255,255,255,.045) 0 1px, transparent 1px 120px),
+    linear-gradient(rgba(12,16,28,.30), rgba(12,16,28,.30)),
+    linear-gradient(112deg, var(--amber) 0%, #A9561E 22%, var(--violet) 55%, var(--blue) 92%)}
+.lining .wrap{padding-top:clamp(28px,4vw,56px)}
+.lining h2{font:400 clamp(38px,5.2vw,72px)/1.04 var(--display);max-width:13em;text-wrap:balance}
+.lining > .wrap > p{max-width:36em;margin-top:24px;font-size:20px;color:rgba(255,255,255,.92)}
+
+/* Inner pocket: the one client */
+.pocket{position:relative;margin-top:clamp(48px,6vw,80px);background:var(--cloth-deep);color:var(--chalk);
+  display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,56px);align-items:center;
+  padding:clamp(28px,4vw,52px);border-radius:3px;box-shadow:0 24px 60px -24px rgba(5,8,16,.7)}
+.pocket::before{content:"";position:absolute;inset:10px;border:1px dashed var(--chalk-line);border-radius:2px;pointer-events:none}
+.pocket::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--cloth);border-radius:3px 3px 0 0}
+.pocket img{width:100%;height:auto;display:block;border-radius:2px}
+.pocket h3{font:400 34px/1.1 var(--display)}
+.pocket .result{font:italic 400 24px/1.3 var(--display);color:#fff;margin-top:14px}
+.pocket p{margin-top:16px;color:var(--chalk-2)}
+.pocket a{display:inline-block;margin-top:22px;text-underline-offset:6px;color:var(--chalk);font-weight:700}
+
+/* Fitting sheet */
+.sheet{padding:clamp(80px,9vw,140px) 0}
+.sheet h2,.talk h2{font:400 clamp(38px,5vw,68px)/1.04 var(--display)}
+.sheet .intro{max-width:36em;margin-top:20px;font-size:20px;color:var(--chalk-2)}
+.items{margin-top:56px;border-top:1px solid var(--chalk-line)}
+.item{display:flex;align-items:baseline;gap:18px;padding:22px 0;border-bottom:1px solid rgba(236,233,225,.14)}
+.item dt{font:400 30px/1.2 var(--display);white-space:nowrap}
+.item i{flex:1;border-bottom:1px dotted var(--chalk-line);transform:translateY(-6px);min-width:24px}
+.item dd{max-width:26em;color:var(--chalk-2);text-align:right}
+
+/* Close */
+.talk{padding:0 0 clamp(80px,9vw,140px)}
+.talk p{max-width:34em;margin-top:20px;font-size:20px;color:var(--chalk-2)}
+.talk .lines{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:36px}
+.talk .lines a{font:400 clamp(26px,3vw,38px)/1.2 var(--display);text-decoration:none;border-bottom:1px solid var(--chalk-line);padding-bottom:4px}
+.talk .lines a:hover{border-color:var(--chalk)}
+footer{border-top:1px solid rgba(236,233,225,.14);padding:28px 0 40px;color:var(--chalk-2);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .top nav{gap:18px;font-size:15px}
+  .top nav a:not(:last-child){display:none}
+  .pocket{grid-template-columns:1fr}
+  .item{flex-direction:column;gap:6px}
+  .item i{display:none}
+  .item dd{text-align:left}
+  .measure span{font-size:15px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dotb" viewBox="112 56 288 400"><circle cx="144" cy="88" r="22"/><circle cx="200" cy="88" r="22"/><circle cx="256" cy="88" r="22"/><circle cx="312" cy="88" r="22"/><circle cx="144" cy="144" r="22"/><circle cx="200" cy="144" r="22"/><circle cx="312" cy="144" r="22"/><circle cx="368" cy="144" r="22"/><circle cx="144" cy="200" r="22"/><circle cx="200" cy="200" r="22"/><circle cx="312" cy="200" r="22"/><circle cx="368" cy="200" r="22"/><circle cx="144" cy="256" r="22"/><circle cx="200" cy="256" r="22"/><circle cx="256" cy="256" r="22"/><circle cx="312" cy="256" r="22"/><circle cx="144" cy="312" r="22"/><circle cx="200" cy="312" r="22"/><circle cx="312" cy="312" r="22"/><circle cx="368" cy="312" r="22"/><circle cx="144" cy="368" r="22"/><circle cx="200" cy="368" r="22"/><circle cx="312" cy="368" r="22"/><circle cx="368" cy="368" r="22"/><circle cx="144" cy="424" r="22"/><circle cx="200" cy="424" r="22"/><circle cx="256" cy="424" r="22"/><circle cx="312" cy="424" r="22"/></symbol>
+</svg>
+
+<header class="wrap top">
+  <a class="brand" href="#"><svg aria-hidden="true"><use href="#dotb"/></svg><span>Bertrand Brands</span></a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#how">How I work</a><a href="#talk">Get in touch</a></nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="fit">
+      <div class="measure" aria-hidden="true"><span>cut for one business</span></div>
+      <h1>Business development,<br> made to fit.</h1>
+    </div>
+    <p class="lede">No packages and no templates. I learn how your business actually runs, then build the plan, the brand and the everyday pieces around it.</p>
+    <div class="actions">
+      <a class="btn" href="#talk">Book a first conversation</a>
+      <a class="quiet" href="#work">See the work</a>
+    </div>
+  </section>
+
+
+  <section class="lining" id="work">
+    <svg class="lapels" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,0 1440,0 720,200" fill="#1B2333"/>
+      <line x1="0" y1="14" x2="720" y2="186" stroke="rgba(236,233,225,.5)" stroke-dasharray="7 7" vector-effect="non-scaling-stroke"/>
+      <line x1="1440" y1="14" x2="720" y2="186" stroke="rgba(236,233,225,.5)" stroke-dasharray="7 7" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="button" aria-hidden="true"></span>
+    <div class="wrap">
+      <h2>The inside is where it is made.</h2>
+      <p>A good suit looks simple from across the room. The work is in the lining and the canvas, the parts nobody sees. A business is the same. I start inside, with the quotes, the phone calls, the hiring and the office. Then I make the outside match.</p>
+
+      <article class="pocket">
+        <img src="img/ncp-site.jpg" alt="The NCP Electrical website homepage" width="1400" height="875">
+        <div>
+          <h3>NCP Electrical</h3>
+          <p class="result">From no brand to 3 to 5 leads a week.</p>
+          <p>I run NCP’s office, so I built its brand from the inside: the identity, the website, the trucks and the quotes. Every piece gets used every day.</p>
+          <a href="#">Read the case study</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sheet" id="how">
+    <h2>Cut for your business</h2>
+    <p class="intro">Every engagement is put together from what your business needs. Usually some of these, rarely all at once.</p>
+    <dl class="items">
+      <div class="item"><dt>The plan</dt><i></i><dd>What to fix first, and what to leave alone.</dd></div>
+      <div class="item"><dt>The brand</dt><i></i><dd>Name, mark, colours and the way you sound.</dd></div>
+      <div class="item"><dt>Graphic design</dt><i></i><dd>Trucks, signs, uniforms and print.</dd></div>
+      <div class="item"><dt>The website</dt><i></i><dd>And the Google listing that sends people to it.</dd></div>
+      <div class="item"><dt>The paperwork</dt><i></i><dd>Quotes, invoices and rate sheets customers actually read.</dd></div>
+      <div class="item"><dt>Hiring</dt><i></i><dd>Job posts, a careers page and the first week.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap talk" id="talk">
+    <h2>Start with one conversation.</h2>
+    <p>Tell me what your business is and what isn’t working. If I can help, I’ll tell you how and what it costs. If I can’t, I’ll say so.</p>
+    <div class="lines">
+      <a href="mailto:hello@bertrandgroup.ca">hello@bertrandgroup.ca</a>
+      <a href="tel:+17054133705">(705) 413-3705</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Bertrand Brands, Greater Sudbury, Ontario</span><span>Part of Bertrand Group</span></div></footer>
+</body>
+</html>

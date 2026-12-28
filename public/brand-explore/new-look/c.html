@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>C. Letter | Bertrand Brands new look</title>
+<link rel="stylesheet" href="https://use.typekit.net/dmk8daz.css">
+<link rel="stylesheet" href="https://use.typekit.net/efw7sxi.css">
+<!--
+  Direction C, "Letter". Brainstorm comp, Dec 2026. Not wired into the site.
+
+  Idea: bespoke means one person talking to one owner. The homepage is a
+  letter from Scott on Bertrand Brands letterhead. No sections, no cards,
+  no sales page. Margin notes carry the facts beside the paragraph they
+  belong to.
+
+  Colour: desk #E4E6E9, letter white #FFFFFF, blue black ink #1F2940,
+  pencil #5E6472, margin rule #D5D8DE. The letterhead mark keeps the brand
+  trio: amber #C97B1E, violet #7C3AED, blue #2563EB.
+  Type: Freight Text Pro for the whole letter (lab kit efw7sxi), Halyard
+  Display caps for the letterhead wordmark only (kit dmk8daz, today's
+  wordmark face).
+  Boldness is spent once: the format itself. The letter is the design.
+-->
+<style>
+:root{
+  --desk:#E4E6E9; --paper:#FFFFFF; --ink:#1F2940; --pencil:#5E6472; --margin:#D5D8DE;
+  --amber:#C97B1E; --violet:#7C3AED; --blue:#2563EB;
+  --text:"freight-text-pro", Georgia, serif; --wordmark:"halyard-display", "Helvetica Neue", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--desk);color:var(--ink);font:400 21px/1.62 var(--text);-webkit-font-smoothing:antialiased;font-variant-numeric:oldstyle-nums}
+a{color:inherit}
+h1{font:inherit}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.outside{width:min(1120px, calc(100% - 32px));margin:0 auto;display:flex;justify-content:flex-end;gap:28px;padding:22px 4px;font-size:17px}
+.outside a{text-decoration:none;color:var(--pencil)}
+.outside a:hover{color:var(--ink)}
+
+.letter{width:min(1120px, calc(100% - 32px));margin:0 auto 72px;background:var(--paper);
+  padding:clamp(28px,6vw,80px) clamp(22px,7vw,96px) clamp(40px,6vw,88px);
+  box-shadow:0 1px 0 rgba(31,41,64,.06), 0 40px 70px -40px rgba(31,41,64,.38)}
+
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.lockup{display:flex;align-items:center;gap:16px;text-decoration:none}
+.lockup svg{width:34px;height:47px}
+.lockup span{font:600 17px/1 var(--wordmark);letter-spacing:.2em;text-transform:uppercase}
+.address{font-size:16px;line-height:1.5;color:var(--pencil);text-align:right;font-style:normal}
+.rule{height:2px;margin:28px 0 56px;background:linear-gradient(90deg,var(--amber),var(--violet) 50%,var(--blue))}
+
+.date{color:var(--pencil);margin-bottom:36px}
+.row{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:0 72px}
+.row + .row{margin-top:1.05em}
+.row > p{max-width:620px}
+.salute{font-size:24px}
+.note{border-left:1px solid var(--margin);padding-left:24px;font-size:17px;line-height:1.5;color:var(--pencil);font-style:italic;align-self:start}
+.note strong{font-style:normal;color:var(--ink);font-weight:700}
+.note ul{list-style:none;margin-top:6px}
+.note li{font-style:normal}
+@media (min-width:861px){.note{height:0;overflow:visible}}
+.note img{display:block;width:100%;max-width:240px;height:auto;border-radius:2px;margin-bottom:10px}
+.note .portrait{max-width:150px}
+
+.sign{margin-top:44px}
+.sign .name{font:italic 400 40px/1.1 var(--text);letter-spacing:-.005em}
+.sign .role{font-size:17px;color:var(--pencil);margin-top:6px}
+
+.ps{margin-top:40px;max-width:620px}
+.ps a{text-underline-offset:4px}
+
+.reply{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:56px;padding-top:36px;border-top:1px solid var(--margin)}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;background:var(--ink);color:#fff;text-decoration:none;font:700 19px/1 var(--text);border-radius:3px}
+.btn:hover{background:#111a2e}
+.reply span{color:var(--pencil);font-size:18px}
+.reply a.tel{color:var(--ink);text-underline-offset:4px}
+
+@media (max-width:860px){
+  .row{grid-template-columns:1fr}
+  .note{margin-top:14px;margin-bottom:6px}
+  .address{text-align:left}
+  html{font-size:19px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="trio" gradientUnits="userSpaceOnUse" x1="112" y1="56" x2="400" y2="456">
+      <stop offset="0" stop-color="#C97B1E"/><stop offset=".5" stop-color="#7C3AED"/><stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <symbol id="dotb" viewBox="112 56 288 400"><g fill="url(#trio)"><circle cx="144" cy="88" r="22"/><circle cx="200" cy="88" r="22"/><circle cx="256" cy="88" r="22"/><circle cx="312" cy="88" r="22"/><circle cx="144" cy="144" r="22"/><circle cx="200" cy="144" r="22"/><circle cx="312" cy="144" r="22"/><circle cx="368" cy="144" r="22"/><circle cx="144" cy="200" r="22"/><circle cx="200" cy="200" r="22"/><circle cx="312" cy="200" r="22"/><circle cx="368" cy="200" r="22"/><circle cx="144" cy="256" r="22"/><circle cx="200" cy="256" r="22"/><circle cx="256" cy="256" r="22"/><circle cx="312" cy="256" r="22"/><circle cx="144" cy="312" r="22"/><circle cx="200" cy="312" r="22"/><circle cx="312" cy="312" r="22"/><circle cx="368" cy="312" r="22"/><circle cx="144" cy="368" r="22"/><circle cx="200" cy="368" r="22"/><circle cx="312" cy="368" r="22"/><circle cx="368" cy="368" r="22"/><circle cx="144" cy="424" r="22"/><circle cx="200" cy="424" r="22"/><circle cx="256" cy="424" r="22"/><circle cx="312" cy="424" r="22"/></g></symbol>
+</svg>
+
+<nav class="outside" aria-label="Main"><a href="#work">Work</a><a href="#how">How I work</a><a href="#reply">Write to Scott</a></nav>
+
+<main class="letter">
+  <header class="head">
+    <a class="lockup" href="#"><svg aria-hidden="true"><use href="#dotb"/></svg><span>Bertrand Brands</span></a>
+    <address class="address">Greater Sudbury, Ontario<br>hello@bertrandgroup.ca<br>(705) 413-3705</address>
+  </header>
+  <div class="rule" aria-hidden="true"></div>
+
+  <p class="date">December 2026</p>
+
+  <div class="row">
+    <h1 class="salute">To the owner,</h1>
+    <aside class="note"><img class="portrait" src="img/scott.jpg" alt="Scott Bertrand" width="560" height="700">Scott, in Sudbury.</aside>
+  </div>
+
+  <div class="row">
+    <p>You are good at the work. That is usually why the rest of the business got built in a hurry: a logo from the early days, quotes typed up between jobs, a website someone set up once, a job post copied from a template.</p>
+  </div>
+  <div class="row"><p>None of that is a failing. It is just what happens when the work comes first.</p></div>
+
+  <div class="row" id="how">
+    <p>I’m Scott Bertrand. I help businesses in Northern Ontario sort out the rest. Sometimes that is a plan: what to fix first and what to leave alone. Sometimes it is design: the name, the mark, the trucks, the signs, the website. Usually it is both, because the two only work together.</p>
+    <aside class="note"><strong>What I take on</strong>
+      <ul><li>The plan</li><li>Brand identity</li><li>Graphic design and print</li><li>Websites and Google</li><li>Quotes and paperwork</li><li>Hiring</li></ul>
+    </aside>
+  </div>
+
+  <div class="row">
+    <p>I don’t sell packages. Every business runs differently, so the work is shaped around yours. I start by learning how it actually runs: who answers the phone, how quotes go out, why people stay or leave.</p>
+  </div>
+
+  <div class="row" id="work">
+    <p>I work this way because I live it. I run the office at NCP Electrical, a Sudbury contractor, and I built its brand from the logo to the trucks to the quotes. It went from no brand at all to 3 to 5 new leads a week.</p>
+    <aside class="note"><img src="img/ncp-site.jpg" alt="The NCP Electrical website homepage" width="1400" height="875">ncpelectrical.ca, one piece of the NCP brand.</aside>
+  </div>
+
+  <div class="row"><p>If any of this sounds like your business, write back. Tell me what it is and what isn’t working. If I can help, I’ll tell you how and what it costs. If I can’t, I’ll tell you that too.</p></div>
+
+  <div class="sign">
+    <p>Talk soon,</p>
+    <p class="name">Scott Bertrand</p>
+    <p class="role">Bertrand Brands, Greater Sudbury</p>
+  </div>
+
+  <p class="ps">P.S. The whole NCP story, with pictures of the trucks and the paperwork, is written up here: <a href="#">read the case study</a>.</p>
+
+  <div class="reply" id="reply">
+    <a class="btn" href="mailto:hello@bertrandgroup.ca">Write back</a>
+    <span>or call <a class="tel" href="tel:+17054133705">(705) 413-3705</a></span>
+  </div>
+</main>
+</body>
+</html>

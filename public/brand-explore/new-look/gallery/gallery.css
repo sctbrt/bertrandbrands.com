@@ -1,0 +1,261 @@
+/*
+  Gallery, developed. Bertrand Brands new look, round 3. Dec 2026.
+  Brainstorm comp, not wired into the site. One stylesheet shared by the
+  three sample pages (home, case study, brand sheet) so the look is proven
+  as a system and not as one page.
+
+  The rules of the look:
+  1. Bertrand Brands is black and white. The only colour on a page is the
+     client's work.
+  2. One light weight of one typeface, set very large, against very small
+     plain text. Nothing in between.
+  3. Everything shown sits on a plate (a flat backdrop) with a two part
+     caption: what it is, and who it is for.
+  4. Dots belong to the mark. They are not used as decoration elsewhere.
+  5. One movement per page: the mark prints in, dot by dot, once.
+  6. Client work opens the page. On the homepage the mark signs the page
+     off at the close.
+  7. Plates hang like a gallery wall: different sizes, tops that do not
+     line up, plenty of white. On a case study each group of plates still
+     sits under the words it belongs to.
+
+  Colour: white #FFFFFF, black #000000, plate #EDEDEB, dark plate #0B0C0E,
+  rule #D9D9D6, caption grey #6B6B6B.
+  Type: Aktiv Grotesk Thin (display), Aktiv Grotesk (text), Halyard Display
+  caps (wordmark only). All in Adobe Fonts kit dmk8daz.
+  Layout: 12 columns, left aligned, generous white.
+*/
+:root{
+  --black:#000; --white:#fff; --plate:#EDEDEB; --plate-dark:#0B0C0E; --rule:#D9D9D6; --grey:#6B6B6B;
+  --thin:"aktiv-grotesk-thin","aktiv-grotesk","Helvetica Neue",Arial,sans-serif;
+  --text:"aktiv-grotesk","Helvetica Neue",Arial,sans-serif;
+  --wordmark:"halyard-display","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,3.2vw,44px);
+  --gap:24px;
+  --bar:68px;
+  --xl:clamp(46px,6.6vw,100px);
+  --l:clamp(34px,4.4vw,66px);
+  --m:clamp(26px,3vw,44px);
+  --space:clamp(88px,11vw,168px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--white);color:var(--black);font:400 16px/1.6 var(--text);-webkit-font-smoothing:antialiased;scroll-padding-top:var(--bar)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:1px solid var(--black);outline-offset:4px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:var(--pad);top:12px;z-index:30;background:var(--white);padding:8px 12px}
+
+/* Type */
+.xl,.l,.m{font-family:var(--thin);font-weight:200;letter-spacing:-.035em;text-wrap:balance}
+.xl{font-size:var(--xl);line-height:1}
+.l{font-size:var(--l);line-height:1.04}
+.m{font-size:var(--m);line-height:1.1;letter-spacing:-.03em}
+.small{font-size:13px;line-height:1.5}
+.grey{color:var(--grey)}
+.lead{font-size:18px;line-height:1.55;max-width:30em}
+p + p{margin-top:1em}
+
+/* Bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;height:var(--bar);padding-inline:var(--pad);background:var(--white)}
+.wordmark{font:600 13px/1 var(--wordmark);letter-spacing:.26em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.bar nav ul{display:flex;gap:30px;list-style:none;font-size:14px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover,.bar nav a[aria-current]{text-decoration:underline}
+.menu-btn{display:none;font:inherit;font-size:14px;background:none;border:0;color:inherit;cursor:pointer;min-height:44px;padding:0 0 0 16px}
+.sheet{position:fixed;inset:0;z-index:19;background:var(--white);padding:calc(var(--bar) + 28px) var(--pad) 32px;display:none;flex-direction:column;justify-content:space-between;overflow:auto}
+.sheet ul{list-style:none}
+.sheet li a{display:block;font:200 44px/1.25 var(--thin);letter-spacing:-.035em;text-decoration:none}
+.sheet .lines{display:grid;gap:6px;font-size:17px}
+body.menu-open{overflow:hidden}
+body.menu-open .sheet{display:flex}
+
+/* Grid */
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gap);padding-inline:var(--pad)}
+.section{padding-block:0 var(--space)}
+.c1-5{grid-column:1 / span 5} .c1-6{grid-column:1 / span 6} .c1-7{grid-column:1 / span 7} .c1-8{grid-column:1 / span 8}
+.c1-9{grid-column:1 / span 9} .c1-10{grid-column:1 / span 10} .c1-4{grid-column:1 / span 4} .all{grid-column:1 / -1}
+.c7-12{grid-column:7 / span 6} .c6-12{grid-column:6 / span 7} .c5-12{grid-column:5 / span 8} .c9-12{grid-column:9 / span 4} .c8-12{grid-column:8 / span 5}
+.s4{grid-column:span 4} .s6{grid-column:span 6} .s3{grid-column:span 3} .s8{grid-column:span 8}
+.end{align-self:end} .right{justify-self:end}
+
+/* Plates */
+figure{min-width:0}
+.plate{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--plate);aspect-ratio:4/5}
+.plate--dark{background:var(--plate-dark);color:var(--white)}
+.plate--black{background:var(--black);color:var(--white)}
+.plate--white{background:var(--white);box-shadow:inset 0 0 0 1px var(--rule)}
+.plate--wide{aspect-ratio:1536/566}
+.plate--32{aspect-ratio:3/2} .plate--43{aspect-ratio:4/3} .plate--1610{aspect-ratio:16/10} .plate--11{aspect-ratio:1/1} .plate--209{aspect-ratio:20/9}
+.plate > img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate > img.inset{width:72%;height:auto}
+.plate > img.screen{width:82%;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.06),0 24px 60px -30px rgba(0,0,0,.35)}
+.plate > img.phone{position:absolute;top:9%;left:50%;height:82%;width:auto;transform:translateX(-50%);border-radius:14px}
+.plate > img.under{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.plate > img.over{position:relative;width:52%;height:auto}
+.plate .mono{filter:grayscale(1) contrast(1.06)}
+.plate .tocome{font-size:13px;color:var(--grey);text-align:center;max-width:16em;padding:16px}
+figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:13px;line-height:1.4}
+figcaption span:last-child{color:var(--grey);text-align:right}
+.stack{margin-top:clamp(32px,4.4vw,64px)}
+.stack-s{margin-top:clamp(20px,2.4vw,32px)}
+
+/* The mark */
+.b{display:block;width:38%;height:auto;aspect-ratio:288/400;fill:currentColor}
+@keyframes print{from{opacity:0}to{opacity:1}}
+.b.print circle{animation:print .01s linear both;animation-delay:calc(var(--i) * 34ms + 200ms)}
+@media (prefers-reduced-motion:reduce){.b.print circle{animation:none}}
+
+/* Rows: the index, the facts, the results, the other work */
+.rows{border-top:1px solid var(--black)}
+.rows > div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px 24px;padding:16px 0 18px;border-bottom:1px solid var(--rule)}
+.rows dt{font:200 var(--m)/1.08 var(--thin);letter-spacing:-.03em}
+.rows dd{color:var(--grey);font-size:14px;text-align:right}
+.rows--facts > div{grid-template-columns:9em minmax(0,1fr);padding:14px 0 16px}
+.rows--facts dt{font:400 13px/1.6 var(--text);letter-spacing:0;color:var(--grey);padding-top:2px}
+.rows--facts dd{color:var(--black);font-size:16px;text-align:left}
+.rows--figures > div{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.rows--figures dt{font-size:var(--l)}
+.rows--figures dd{text-align:left;font-size:16px;color:var(--black);max-width:26em}
+
+/* Links that act */
+.actions{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px;font-size:15px}
+.lines{display:flex;flex-wrap:wrap;gap:6px 44px;margin-top:36px}
+.lines a{font:200 var(--m)/1.2 var(--thin);letter-spacing:-.03em;text-decoration-thickness:1px;text-underline-offset:8px}
+
+/* Foot */
+.foot{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:22px var(--pad) 32px;border-top:1px solid var(--rule);font-size:13px;color:var(--grey)}
+.foot ul{display:flex;gap:24px;list-style:none}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+@media (max-width:860px){
+  :root{--bar:60px}
+  .bar nav{display:none}
+  .menu-btn{display:block}
+  .cols > *{grid-column:1 / -1}
+  .rows > div,.rows--figures > div{grid-template-columns:1fr;gap:4px}
+  .rows dd{text-align:left}
+  .rows--facts > div{grid-template-columns:1fr;gap:0}
+  .right{justify-self:start}
+  .m-gap{margin-top:28px}
+  .m-first{order:-1}
+  .lead{font-size:17px}
+  .plate--wide{aspect-ratio:3/2}
+}
+
+/* Home, first version (set aside Dec 14 2026, kept as home-first.html): the opening */
+.hero{align-items:end;padding-bottom:var(--space)}
+.hero-txt{padding-bottom:30px}
+.hero-txt .lead{margin-top:30px}
+.hero-plate{aspect-ratio:auto;height:calc(100svh - var(--bar) - 58px);min-height:460px;max-height:940px}
+.hero-plate .b{width:auto;height:54%}
+.sheet .lines-s{display:grid;gap:6px;font-size:17px}
+@media (max-width:860px){
+  .hero-plate{height:auto;min-height:0;aspect-ratio:1/1}
+  .hero-txt{padding-bottom:0;margin-top:36px}
+  .hero-plate .b{height:58%}
+}
+
+/* Case study */
+.case-top{padding-top:clamp(40px,7vw,104px);padding-bottom:clamp(36px,4.4vw,64px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--gap);border-top:1px solid var(--black);padding-top:16px}
+.facts dt{font-size:13px;color:var(--grey)}
+.facts dd{margin-top:2px;max-width:22em}
+.fig-fill{display:flex;flex-direction:column}
+.fig-fill .plate{flex:1;aspect-ratio:auto;min-height:0}
+h3.m + .lead{align-self:start}
+@media (max-width:860px){
+  .facts{grid-template-columns:1fr;gap:14px 0}
+  .fig-fill .plate{flex:none;aspect-ratio:4/5}
+  .m-gap-s{margin-top:16px}
+}
+
+/* Case study: figures, and a lone plate that lines up with the text */
+.rows--figures dt{font-size:clamp(30px,3.6vw,52px);white-space:nowrap}
+.under-text{grid-column:6 / span 4}
+
+/* Brand sheet */
+.lockup{display:flex;align-items:center;gap:18px}
+.lockup .b{width:auto;height:52px}
+.lockup span{font:600 clamp(13px,1.35vw,19px)/1 var(--wordmark);letter-spacing:.26em;text-transform:uppercase;white-space:nowrap}
+.rows--spec > div{align-items:center}
+.rows--spec dt.l{font-size:var(--l)}
+.rows--spec dt.reg{font:400 18px/1.5 var(--text);letter-spacing:0}
+.rows--spec dt.wm{font:600 14px/1.5 var(--wordmark);letter-spacing:.26em;text-transform:uppercase}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
+.cards{display:grid;gap:7%;width:60%}
+.card{container-type:inline-size;position:relative;aspect-ratio:3.5/2;background:var(--white);color:var(--black);box-shadow:0 22px 44px -26px rgba(0,0,0,.4);padding:8%;display:flex;flex-direction:column;justify-content:space-between}
+.card--black{background:var(--black);color:var(--white);align-items:center;justify-content:center}
+.card--black .b{width:auto;height:46%}
+.card-wm{font:600 3.3cqw/1 var(--wordmark);letter-spacing:.26em;text-transform:uppercase}
+.card-name{font:200 10cqw/1 var(--thin);letter-spacing:-.035em;margin-top:auto}
+.card-lines{font-size:3.7cqw;line-height:1.5;margin-top:4cqw}
+.doc{container-type:inline-size;width:54%;aspect-ratio:8.5/11;background:var(--white);box-shadow:0 22px 44px -26px rgba(0,0,0,.4);padding:5%;display:flex;flex-direction:column}
+.doc-wm{font:600 3.4cqw/1 var(--wordmark);letter-spacing:.26em;text-transform:uppercase}
+.doc-title{font:200 15cqw/1 var(--thin);letter-spacing:-.035em;margin-top:auto}
+.doc-foot{font-size:3.6cqw;margin-top:6cqw;color:var(--grey)}
+.avatar{width:48%;aspect-ratio:1;border-radius:50%;background:var(--black);color:var(--white);display:grid;place-items:center}
+.avatar .b{width:auto;height:50%}
+.sig{display:flex;align-items:flex-start;gap:22px;font-size:16px;line-height:1.55}
+.sig .b{width:28px;height:auto;margin-top:4px}
+.sig strong{font-weight:700}
+@media (max-width:860px){
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .under-text{grid-column:1 / -1}
+  .rows--figures dt{white-space:normal}
+  .fig-fill .plate.plate--white{aspect-ratio:4/3}
+}
+
+/* Real work only: the wide identity plate */
+.plate > img.over--lockup{width:58%}
+.plate > img.over--mono{width:26%}
+@media (max-width:860px){
+  .plate--209{aspect-ratio:3/2}
+  .plate > img.over--lockup{width:80%}
+  .plate > img.over--mono{width:52%}
+}
+
+/* Home. Client work opens the page, the plates hang like a gallery wall
+   (different sizes, tops that do not line up), and the mark signs the page
+   off at the close. */
+.open{padding:0 var(--pad) var(--space)}
+.open-plate{aspect-ratio:auto;height:calc(100svh - var(--bar) - 316px);min-height:320px;max-height:760px}
+.plate.open-plate > img.over--lockup{width:46%}
+.open-txt{padding-inline:0;align-items:end;margin-top:clamp(28px,3.4vw,48px)}
+.open-txt .actions{margin-top:22px}
+.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:clamp(44px,5.4vw,80px);align-items:start;padding-inline:var(--pad);margin-top:clamp(40px,5vw,72px)}
+.w-a{grid-column:1 / span 7}
+.w-b{grid-column:9 / span 4;margin-top:clamp(56px,9vw,132px)}
+.w-c{grid-column:3 / span 3;margin-top:calc(-1 * clamp(40px,9vw,136px))}
+.w-d{grid-column:7 / span 4;margin-top:clamp(24px,4.4vw,64px)}
+.signoff .lines{margin-top:36px}
+@media (max-width:860px){
+  .open-plate{height:auto;min-height:0;max-height:none;aspect-ratio:1/1}
+  .plate.open-plate > img.over--lockup{width:78%}
+  .open-txt{margin-top:28px}
+  .wall{grid-template-columns:minmax(0,1fr);row-gap:36px}
+  .wall > figure{grid-column:1;margin-top:0}
+  .w-b,.w-d{width:76%;justify-self:end}
+  .w-c{width:58%}
+}
+
+/* Walls on other pages (Dec 14 2026: the case study matches the homepage).
+   Where each plate hangs is set on the plate itself, so no two groups hang
+   the same way: a column class, then drop or drop-s to lower its top.
+   On a phone the plates alternate full width, right and left. */
+.wall{grid-auto-flow:row dense}
+.wall--tight{margin-top:clamp(28px,3.4vw,48px)}
+.group{margin-top:clamp(72px,9vw,136px)}
+.c1-3{grid-column:1 / span 3} .c2-8{grid-column:2 / span 7} .c7-9{grid-column:7 / span 3}
+.c8-11{grid-column:8 / span 4} .c10-12{grid-column:10 / span 3}
+.drop{margin-top:clamp(56px,9vw,132px)}
+.drop-s{margin-top:clamp(24px,4.4vw,64px)}
+.plate > img.inset--wide{width:80%}
+.open .facts{margin-top:clamp(36px,4.4vw,64px)}
+@media (max-width:860px){
+  .wall > .m-right{width:76%;justify-self:end}
+  .wall > .m-small{width:58%}
+  .group{margin-top:64px}
+}
