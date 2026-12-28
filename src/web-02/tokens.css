@@ -1,0 +1,242 @@
+/* ============================================================
+   BB-Web-02 design tokens
+   Source of truth: BB-Fixed-Constraints-02 Colour v0.1 (transcribed via
+   BB-Web-02 Section 4). If the two disagree, the constraints doc wins.
+   Scoped to the BB-Web-02 page tree only. Not loaded by the rest of the site.
+   Copy rule: no em dashes or en dashes anywhere in this tree.
+   ============================================================ */
+
+:root {
+  /* ---- Colour: surfaces ---- */
+  --surface-base: #0a0a0a;   /* page background, never pure black */
+  --surface-1: #161618;      /* cards, offer tiles */
+  --surface-2: #1c1c1e;      /* raised elements, nav on scroll */
+
+  /* ---- Colour: borders ---- */
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* ---- Colour: text ---- */
+  --text-primary: #fafafa;
+  --text-muted: #a3a3a3;
+  --text-subtle: #737373;
+
+  /* ---- Colour: brand trio ----
+     // D6 unconfirmed
+     Fixed Constraints 02 was not available on disk at Gate 0. These are the
+     V18 scope colours from src/data/offers.ts, the most recent committed
+     trio. Two other sets exist in the repo (V16 spectral and the V14 tier
+     accents). Replace all three lines from the constraints doc when confirmed. */
+  --brand-amber: #C97B1E;    /* emphasis, primary action */
+  --brand-violet: #7C3AED;   /* interactive accent: links, hover, focus ring */
+  --brand-blue: #2563EB;     /* system and precision states, status tags */
+  --brand-amber-rgb: 201, 123, 30;
+  --brand-violet-rgb: 124, 58, 237;
+  --brand-blue-rgb: 37, 99, 235;
+
+  /* ---- Colour: functional states (outside the trio, form use only) ---- */
+  --state-success: #22c55e;
+  --state-error: #ef4444;
+
+  /* ---- Gradient: one moment per view, angle locked ---- */
+  --gradient-brand: linear-gradient(135deg, var(--brand-amber), var(--brand-violet), var(--brand-blue));
+  /* Horizontal variant for the offer card edges: three cards in a row each
+     show one third, and together they rebuild the band. */
+  --gradient-brand-h: linear-gradient(90deg, var(--brand-amber), var(--brand-violet), var(--brand-blue));
+
+  /* ---- Typography ----
+     D7 amended Sep 13 2026: eyebrow and section labels moved off the mono to
+     Fraunces (self hosted). Mono stays for status tags, numerals, footer meta. */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-label: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --text-label-serif: 1.0625rem;
+  --leading-label-serif: 1.4;
+  --weight-display: 600;
+  --weight-body: 400;
+  --weight-mono: 400;
+
+  --text-hero: clamp(2.25rem, 5vw, 4.5rem);
+  --leading-hero: 1.05;
+  --text-h2: clamp(1.75rem, 3vw, 2.75rem);
+  --leading-h2: 1.15;
+  --text-body-lg: 1.125rem;
+  --leading-body-lg: 1.6;
+  --text-body: 1rem;
+  --leading-body: 1.6;
+  --text-label: 0.75rem;
+  --leading-label: 1.4;
+  --tracking-mono: 0.08em;
+
+  /* ---- Spacing and layout ---- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 48px;
+  --space-2xl: 96px;
+  --space-3xl: 144px;
+  --container-max: 1120px;
+  --container-pad: 24px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 80ms;
+  --dur-base: 150ms;
+  --dur-slow: 300ms;
+  --dur-glow: 600ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-pad: 48px;
+  }
+}
+
+/* Responsive section rhythm per Section 7 */
+:root {
+  --section-gap: 56px;
+}
+@media (min-width: 768px) {
+  :root { --section-gap: 72px; }
+}
+@media (min-width: 1025px) {
+  :root { --section-gap: var(--space-2xl); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-glow: 0ms;
+  }
+}
+
+/* ---- Self hosted label face ---- */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin.woff2') format('woff2');
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--surface-base);
+  color: var(--text-primary);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  background: var(--surface-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  margin: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-mono);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-size: var(--text-label-serif);
+  line-height: var(--leading-label-serif);
+  font-variation-settings: 'opsz' 14, 'SOFT' 50;
+  color: var(--text-muted);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--brand-violet);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -100px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  z-index: 100;
+}
+.skip-link:focus { top: var(--space-md); }
+
+/* ---- Sections (homepage, Work page, case study) ----
+   Section divider: the gradient hairline, the small signature that repeats.
+   Half the gap above and below the hairline, so content never touches it. */
+.section { position: relative; padding-block: calc(var(--section-gap) / 2); }
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 2 * var(--container-pad), var(--container-max) - 2 * var(--container-pad));
+  height: 1px;
+  translate: -50% 0;
+  background: var(--gradient-brand);
+  opacity: 0.7;
+}
+.section__heading {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  letter-spacing: -0.01em;
+  max-width: 24ch;
+  margin: 0 0 var(--space-xl);
+}
+
+/* ---- Print exception (BB-Fixed-Constraints-02): light paper, dark ink, so
+   pages and the case study PDF print cleanly on any printer. The brand trio
+   and the gradient hairline stay as they are. Confirm with Scott at Gate 4. ---- */
+@page { size: letter portrait; margin: 0.5in; }
+@media print {
+  :root {
+    --surface-base: #ffffff;
+    --surface-1: #ffffff;
+    --surface-2: #f2f2f3;
+    --border-subtle: rgba(0, 0, 0, 0.14);
+    --border-strong: rgba(0, 0, 0, 0.24);
+    --text-primary: #111111;
+    --text-muted: #3d3d40;
+    --text-subtle: #66666b;
+    --container-pad: 0px;
+    --section-gap: 40px;
+  }
+  html { color-scheme: light; }
+  .nav, .skip-link { display: none !important; }
+}

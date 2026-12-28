@@ -1,0 +1,141 @@
+---
+/**
+ * BB-Web-02 Addendum A: the Work page. Featured client work first (NCP
+ * Electrical is the only one at launch; the list takes more later), then the
+ * group's concepts and in-house work from the proof list, each tagged, none
+ * called client work. Preview route until Gate 5.
+ *
+ * Gate 1: layout in place, the NCP picture is a grey box until Gate 4.
+ */
+import Web02Layout from '../../../web-02/Web02Layout.astro';
+import Nav from '../../../web-02/components/Nav.astro';
+import Footer from '../../../web-02/components/Footer.astro';
+import CaseImage from '../../../web-02/components/CaseImage.astro';
+import ProofCard from '../../../web-02/components/ProofCard.astro';
+import StatusTag from '../../../web-02/components/StatusTag.astro';
+import { nav, workPage, proof } from '../../../web-02/content';
+import { link } from '../../../web-02/paths';
+import { checkClientTags, checkPrivate } from '../../../web-02/checks';
+
+checkPrivate('workPage', workPage);
+checkClientTags([...workPage.featured.map((f) => ({ ...f, tag: 'Client' })), ...proof.cards]);
+
+const others = proof.cards.filter((c) => c.tag !== 'Client');
+---
+
+<Web02Layout title={workPage.title} description={workPage.intro}>
+  <Nav links={nav.links} cta={nav.cta} current="/work" />
+
+  <main id="main">
+    <header class="container work-head">
+      <h1 class="work-head__title">{workPage.heading}</h1>
+      <p class="work-head__intro">{workPage.intro}</p>
+    </header>
+
+    <div class="container">
+      <ul class="featured" role="list">
+        {workPage.featured.map((f) => (
+          <li class="feature">
+            <a class="feature__media" href={link(f.href)} tabindex="-1" aria-hidden="true">
+              <CaseImage code={f.image} eager sizes="(min-width: 1025px) 600px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" />
+            </a>
+            <div class="feature__body">
+              <div class="feature__head">
+                <h2 class="feature__name"><a href={link(f.href)}>{f.name}</a></h2>
+                <StatusTag kind="Client" />
+              </div>
+              <p class="feature__summary">{f.summary}</p>
+              <ul class="feature__tags" role="list" aria-label="Scope">
+                {f.tags.map((t) => <li class="mono">{t}</li>)}
+              </ul>
+              <a class="feature__link" href={link(f.href)}>{f.linkLabel}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <section class="section others" aria-labelledby="h-others">
+      <div class="container">
+        <h2 class="others__heading" id="h-others">{workPage.othersHeading}</h2>
+        <div class="others__grid">
+          {others.map((card) => <ProofCard card={card} />)}
+        </div>
+        <p class="mono others__note">{proof.disclaimer}</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Web02Layout>
+
+<style>
+  .work-head { padding-block: var(--space-xl); }
+  .work-head__title {
+    font-size: var(--text-hero);
+    line-height: var(--leading-hero);
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-md);
+  }
+  .work-head__intro {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    color: var(--text-muted);
+    max-width: 52ch;
+    margin: 0;
+  }
+
+  /* Featured work: one card per client project. */
+  .featured { list-style: none; margin: 0 0 var(--section-gap); padding: 0; display: grid; gap: var(--space-xl); }
+  .feature {
+    display: grid;
+    background: var(--surface-1);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .feature__media { display: block; text-decoration: none; }
+  .feature__media :global(.case-img) { border-radius: 0; }
+  .feature__body { display: grid; gap: var(--space-md); align-content: start; padding: var(--space-lg) var(--space-md); }
+  .feature__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+  .feature__name { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.01em; margin: 0; }
+  .feature__name a { color: inherit; text-decoration: none; }
+  .feature__name a:hover { text-decoration: underline; text-decoration-color: var(--brand-violet); text-underline-offset: 4px; }
+  .feature__summary { margin: 0; color: var(--text-muted); font-size: var(--text-body-lg); line-height: var(--leading-body-lg); }
+  .feature__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+  .feature__tags li {
+    padding: 2px var(--space-sm);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+  }
+  .feature__link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-primary);
+    font-weight: var(--weight-display);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-violet);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .feature__link:hover { text-decoration-thickness: 2px; }
+
+  /* Concepts and in-house work */
+  .others__heading { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 var(--space-lg); }
+  .others__grid { display: grid; gap: var(--space-lg); }
+  .others__note { color: var(--text-subtle); margin: var(--space-lg) 0 0; max-width: 60ch; text-transform: none; letter-spacing: 0; }
+
+  @media (min-width: 768px) {
+    .work-head { padding-block: var(--space-2xl) var(--space-xl); }
+    .feature__body { padding: var(--space-xl) var(--space-lg); }
+    .others__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1025px) {
+    .feature { grid-template-columns: 7fr 5fr; align-items: stretch; }
+    .feature__media :global(.case-img) { height: 100%; }
+    .others__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

@@ -1,0 +1,146 @@
+---
+/**
+ * Hero. Owns the page's one large gradient moment: an ambient glow of three
+ * blurred fields, amber top right, violet mid, blue lower right, sitting
+ * behind and beside the headline, never as a fill under text. Fades in over
+ * 600ms on load and drifts on a 20s loop. Static under reduced motion.
+ */
+import Button from './Button.astro';
+interface Props {
+  eyebrow: string;
+  headline: string;
+  subhead: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+}
+const { eyebrow, headline, subhead, primaryCta, secondaryCta } = Astro.props;
+---
+
+<section class="hero" id="top">
+  <div class="hero__glow" aria-hidden="true">
+    <span class="hero__field hero__field--amber"></span>
+    <span class="hero__field hero__field--violet"></span>
+    <span class="hero__field hero__field--blue"></span>
+  </div>
+  <div class="container hero__inner">
+    <p class="label hero__eyebrow">{eyebrow}</p>
+    <h1 class="hero__headline">{headline}</h1>
+    <p class="hero__subhead">{subhead}</p>
+    <div class="hero__ctas">
+      <Button label={primaryCta.label} href={primaryCta.href} variant="primary" />
+      <Button label={secondaryCta.label} href={secondaryCta.href} variant="text" />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The hero starts at the top of the page and runs up behind the sticky
+     nav (64px), so the glow has no hard edge where the nav ends. */
+  .hero {
+    --nav-h: 64px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: calc(-1 * var(--nav-h));
+    padding-block: calc(var(--space-2xl) + var(--nav-h)) var(--space-2xl);
+  }
+  @media (min-width: 1025px) {
+    .hero { padding-block: calc(var(--space-3xl) + var(--nav-h)) var(--space-3xl); }
+  }
+
+  .hero__inner { position: relative; max-width: calc(var(--container-max) - 160px); }
+  .hero__eyebrow { margin: 0 0 var(--space-md); }
+  .hero__headline {
+    font-size: var(--text-hero);
+    line-height: var(--leading-hero);
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+    margin: 0 0 var(--space-lg);
+  }
+  .hero__subhead {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    color: var(--text-muted);
+    max-width: 58ch;
+    margin: 0 0 var(--space-xl);
+  }
+  .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+
+  /* ---- The glow ---- */
+  .hero__glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    animation: hero-glow-in var(--dur-glow) ease-out forwards;
+  }
+  .hero__field {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(48px);
+    will-change: transform;
+    animation-duration: 20s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  /* Mobile first: the fields sit larger and brighter on a phone, where the
+     viewport is narrow and the blur eats more of them. */
+  .hero__field--amber {
+    width: 90vw; height: 90vw; max-width: 620px; max-height: 620px;
+    top: -40vw; right: -30vw;
+    background: radial-gradient(closest-side, rgba(var(--brand-amber-rgb), 0.7), rgba(var(--brand-amber-rgb), 0) 72%);
+    animation-name: hero-drift-a;
+  }
+  .hero__field--violet {
+    width: 84vw; height: 84vw; max-width: 560px; max-height: 560px;
+    top: 4vw; right: -44vw;
+    background: radial-gradient(closest-side, rgba(var(--brand-violet-rgb), 0.65), rgba(var(--brand-violet-rgb), 0) 72%);
+    animation-name: hero-drift-v;
+  }
+  .hero__field--blue {
+    width: 80vw; height: 80vw; max-width: 520px; max-height: 520px;
+    top: 50vw; right: -46vw;
+    background: radial-gradient(closest-side, rgba(var(--brand-blue-rgb), 0.65), rgba(var(--brand-blue-rgb), 0) 72%);
+    animation-name: hero-drift-b;
+  }
+  @media (min-width: 768px) {
+    .hero__field { filter: blur(70px); }
+    .hero__field--amber { background: radial-gradient(closest-side, rgba(var(--brand-amber-rgb), 0.55), rgba(var(--brand-amber-rgb), 0) 72%); }
+    .hero__field--violet { background: radial-gradient(closest-side, rgba(var(--brand-violet-rgb), 0.5), rgba(var(--brand-violet-rgb), 0) 72%); }
+    .hero__field--blue { background: radial-gradient(closest-side, rgba(var(--brand-blue-rgb), 0.5), rgba(var(--brand-blue-rgb), 0) 72%); }
+    .hero__field--amber { top: -260px; right: -80px; }
+    .hero__field--violet { top: -40px; right: -200px; }
+    .hero__field--blue { top: 220px; right: -180px; }
+  }
+  @media (min-width: 1025px) {
+    .hero__field--amber { top: -280px; right: 40px; }
+    .hero__field--violet { top: -20px; right: -160px; }
+    .hero__field--blue { top: 260px; right: -120px; }
+  }
+
+  @keyframes hero-glow-in { to { opacity: 1; } }
+  /* Each field walks a small triangle and returns, so a linear loop never jumps. */
+  @keyframes hero-drift-a {
+    0%   { transform: translate(0, 0); }
+    33%  { transform: translate(-3%, 4%); }
+    66%  { transform: translate(2%, 6%); }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes hero-drift-v {
+    0%   { transform: translate(0, 0); }
+    33%  { transform: translate(4%, -3%); }
+    66%  { transform: translate(-3%, 3%); }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes hero-drift-b {
+    0%   { transform: translate(0, 0); }
+    33%  { transform: translate(-4%, -2%); }
+    66%  { transform: translate(3%, -5%); }
+    100% { transform: translate(0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__glow { animation: none; opacity: 1; }
+    .hero__field { animation: none; }
+  }
+</style>

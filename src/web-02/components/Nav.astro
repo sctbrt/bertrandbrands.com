@@ -1,0 +1,63 @@
+---
+import Mark from './Mark.astro';
+import Button from './Button.astro';
+import { link } from '../paths';
+interface Props {
+  links: { href: string; label: string; onPhone?: boolean }[];
+  cta: { href: string; label: string };
+  /** The link for the page being shown, e.g. '/work', so it reads as current. */
+  current?: string;
+}
+const { links, cta, current } = Astro.props;
+const phoneLinks = links.filter((l) => l.onPhone);
+---
+
+<header class="nav">
+  <div class="container nav__row">
+    <a class="nav__logo" href={link('#top')}><Mark size={28} /></a>
+    <nav class="nav__links" aria-label="Sections">
+      <ul>
+        {links.map((l) => <li><a href={link(l.href)} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="nav__phone">
+      {phoneLinks.map((l) => <a class="nav__phone-link" href={link(l.href)} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a>)}
+      <Button class="nav__cta" label={cta.label} href={link(cta.href)} variant="primary" size="sm" />
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+  }
+  .nav__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    gap: var(--space-lg);
+  }
+  .nav__logo { display: inline-flex; padding: var(--space-sm); margin-left: calc(-1 * var(--space-sm)); border-radius: var(--radius-sm); }
+  .nav__links { display: none; }
+  .nav__links ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-lg); }
+  .nav__links a,
+  .nav__phone-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: var(--text-body);
+    padding: var(--space-sm) 0;
+  }
+  .nav__links a[aria-current],
+  .nav__phone-link[aria-current] { color: var(--text-primary); }
+  .nav__phone { display: flex; align-items: center; gap: var(--space-lg); }
+  .nav__phone-link { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (min-width: 768px) {
+    .nav__links { display: block; }
+    .nav__phone { display: none; }
+  }
+</style>

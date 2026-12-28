@@ -1,0 +1,55 @@
+---
+import type { ProofCardContent } from '../content';
+import StatusTag from './StatusTag.astro';
+import { link } from '../paths';
+interface Props { card: ProofCardContent; }
+const { card } = Astro.props;
+if (!card.tag) {
+  throw new Error(`[web-02] ProofCard "${card.name}" has no status tag. Every card must say Client, Concept, or In-house.`);
+}
+const href = card.href ? link(card.href) : undefined;
+---
+
+<article class="proof">
+  {card.thumbnail
+    ? <img class="proof__thumb" src={card.thumbnail} alt="" loading="lazy" />
+    : <div class="proof__thumb proof__thumb--empty" aria-hidden="true"><span class="mono">{card.name}</span></div>}
+  <div class="proof__body">
+    <div class="proof__head">
+      <h3 class="proof__name">{href ? <a href={href}>{card.name}</a> : card.name}</h3>
+      <StatusTag kind={card.tag} />
+    </div>
+    <p class="proof__desc">{card.descriptor}</p>
+  </div>
+</article>
+
+<style>
+  .proof {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .proof__thumb { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .proof__thumb--empty {
+    display: flex; align-items: flex-end;
+    padding: var(--space-md);
+    background: var(--surface-2);
+    color: var(--text-subtle);
+  }
+  .proof__body { display: grid; gap: var(--space-sm); padding: var(--space-md); }
+  .proof__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+  .proof__name { font-size: 1.125rem; line-height: 1.3; margin: 0; }
+  .proof__name a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--brand-violet);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .proof__name a:hover { text-decoration-thickness: 2px; }
+  .proof__desc { margin: 0; color: var(--text-muted); }
+  @media (min-width: 768px) { .proof__body { padding: var(--space-lg); } }
+</style>

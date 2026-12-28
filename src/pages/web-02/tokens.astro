@@ -1,0 +1,148 @@
+---
+/**
+ * BB-Web-02 token specimen (was the Gate 0 page). Kept at /web-02/tokens for reference.
+ *
+ * Preview route only. The redesign is built here, gate by gate, and moves to
+ * the site root at Gate 5 with Scott's go live. Nothing on this route is
+ * linked from the live site and it is noindex.
+ *
+ * What this page shows at Gate 0 is a token specimen: every CSS variable from
+ * Section 4 rendered once, so the approval question ("do the tokens match the
+ * constraints doc") can be answered on a phone. Gate 1 replaces it with the
+ * section skeleton.
+ */
+import Web02Layout from '../../web-02/Web02Layout.astro';
+
+const GATE = '0';
+
+const surfaces = [
+  ['surface-base', '#0a0a0a'],
+  ['surface-1', '#161618'],
+  ['surface-2', '#1c1c1e'],
+];
+const text = [
+  ['text-primary', '#fafafa'],
+  ['text-muted', '#a3a3a3'],
+  ['text-subtle', '#737373'],
+];
+const trio = [
+  ['brand-amber', 'D6 unconfirmed'],
+  ['brand-violet', 'D6 unconfirmed'],
+  ['brand-blue', 'D6 unconfirmed'],
+];
+---
+
+<Web02Layout title="BB-Web-02, Gate 0" description="Bertrand Brands redesign, build preview.">
+  <main id="main" class="container specimen">
+    <p class="mono meta">BB-Web-02 / Gate {GATE} / Setup <span class="draft">Draft</span></p>
+
+    <section aria-labelledby="s-surfaces">
+      <h2 id="s-surfaces" class="mono label">Surfaces</h2>
+      <ul class="swatches">
+        {surfaces.map(([name, hex]) => (
+          <li class="swatch" style={`background: var(--${name})`}>
+            <span class="mono">{name}</span>
+            <span class="mono muted">{hex}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="s-text">
+      <h2 id="s-text" class="mono label">Text</h2>
+      <ul class="swatches">
+        {text.map(([name, hex]) => (
+          <li class="swatch on-surface" style={`color: var(--${name})`}>
+            <span class="mono">{name}</span>
+            <span class="mono">{hex}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="s-trio">
+      <h2 id="s-trio" class="mono label">Brand trio</h2>
+      <ul class="swatches">
+        {trio.map(([name, note]) => (
+          <li class="swatch" style={`background: var(--${name}); color: var(--surface-base)`}>
+            <span class="mono">{name}</span>
+            <span class="mono">{note}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="gradient-bar" aria-hidden="true"></div>
+      <p class="mono muted">gradient 135deg, one moment per view</p>
+    </section>
+
+    <section aria-labelledby="s-type">
+      <h2 id="s-type" class="mono label">Type (D7 working assumption)</h2>
+      <p class="mono muted">Bertrand Brands, Greater Sudbury</p>
+      <p class="hero">A placeholder hero at text-hero, Space Grotesk 600.</p>
+      <p class="h2">A section heading at text-h2.</p>
+      <p class="body-lg muted">Body large at 1.125rem, 1.6 line height, text-muted.</p>
+      <p>Body at 1rem, 1.6 line height, text-primary. Plain, operator to operator, short sentences.</p>
+      <p class="mono subtle">01 / Section label at text-label, JetBrains Mono, 0.08em tracking</p>
+    </section>
+
+    <section aria-labelledby="s-space">
+      <h2 id="s-space" class="mono label">Spacing and radius</h2>
+      <ul class="spacing">
+        {['xs','sm','md','lg','xl','2xl','3xl'].map(s => (
+          <li><span class="bar" style={`width: var(--space-${s})`}></span><span class="mono muted">space-{s}</span></li>
+        ))}
+      </ul>
+      <div class="radii">
+        <div class="r r-sm mono muted">radius-sm</div>
+        <div class="r r-md mono muted">radius-md</div>
+      </div>
+    </section>
+  </main>
+</Web02Layout>
+
+<style>
+  .specimen { padding-block: var(--space-xl) var(--space-3xl); }
+  .specimen > section { margin-top: var(--section-gap); }
+  .meta { color: var(--text-subtle); margin: 0; }
+  .draft {
+    display: inline-block;
+    margin-left: var(--space-sm);
+    padding: 2px var(--space-sm);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--brand-amber);
+  }
+  .label { color: var(--text-subtle); margin-bottom: var(--space-md); }
+  .muted { color: var(--text-muted); }
+  .subtle { color: var(--text-subtle); }
+  .swatches {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: var(--space-md);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) { .swatches { grid-template-columns: repeat(3, 1fr); } }
+  .swatch {
+    display: flex; justify-content: space-between; gap: var(--space-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    min-height: 72px;
+    align-items: flex-end;
+  }
+  .swatch.on-surface { background: var(--surface-base); }
+  .gradient-bar {
+    margin-top: var(--space-md);
+    height: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--gradient-brand);
+  }
+  .hero { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-hero); line-height: var(--leading-hero); margin: var(--space-sm) 0 var(--space-md); letter-spacing: -0.02em; }
+  .h2 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-h2); line-height: var(--leading-h2); margin: 0 0 var(--space-md); }
+  .body-lg { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); margin: 0 0 var(--space-sm); }
+  .spacing { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+  .spacing li { display: flex; align-items: center; gap: var(--space-md); }
+  .bar { display: inline-block; height: 8px; background: var(--brand-violet); border-radius: 2px; }
+  .radii { display: flex; gap: var(--space-md); margin-top: var(--space-lg); }
+  .r { padding: var(--space-md); background: var(--surface-1); border: 1px solid var(--border-subtle); }
+  .r-sm { border-radius: var(--radius-sm); }
+  .r-md { border-radius: var(--radius-md); }
+</style>

@@ -1,0 +1,109 @@
+---
+/**
+ * Button. Primary is white with the gradient hover glow (approved Sep 13
+ * 2026): a conic field, amber to violet to blue, clipped to a halo around the
+ * button, blurred, and slowly turning. It fades in on hover, keyboard focus,
+ * and press (so a tap on a phone shows it too). Plain white at rest. No solo
+ * colour anywhere on the site: the gradient is the only colour.
+ */
+interface Props {
+  label: string;
+  href: string;
+  variant?: 'primary' | 'secondary' | 'text';
+  size?: 'md' | 'sm';
+  class?: string;
+  /** Makes the link a download, saved under this file name. */
+  download?: string;
+}
+const { label, href, variant = 'primary', size = 'md', class: className = '', download } = Astro.props;
+---
+
+<a class:list={['btn', `btn--${variant}`, `btn--${size}`, className]} href={href} download={download}>
+  {variant === 'primary' && <span class="btn__glow" aria-hidden="true"></span>}
+  <span class="btn__label">{label}</span>
+</a>
+
+<style>
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    padding: 0 var(--space-lg);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-weight: var(--weight-display);
+    font-size: var(--text-body);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn--sm { min-height: 40px; padding: 0 var(--space-md); }
+  .btn__label { position: relative; z-index: 1; }
+
+  /* Primary: white face on its own layer, glow beneath it. */
+  .btn--primary { background: transparent; color: var(--surface-base); }
+  .btn--primary::after {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    border-radius: var(--radius-sm);
+    background: var(--text-primary);
+    transition: background var(--dur-base) var(--ease-out);
+  }
+  .btn--primary:hover::after { background: #ffffff; }
+  .btn--primary:active { scale: 0.98; transition: scale var(--dur-fast) var(--ease-out); }
+
+  .btn__glow {
+    position: absolute; inset: -10px; z-index: -1;
+    border-radius: 14px;
+    overflow: hidden;
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity var(--dur-glow) ease-out;
+  }
+  .btn__glow::before {
+    content: '';
+    position: absolute; left: 50%; top: 50%;
+    width: 170%; aspect-ratio: 1 / 1;
+    translate: -50% -50%;
+    background: conic-gradient(from 0deg,
+      var(--brand-amber), var(--brand-violet), var(--brand-blue), var(--brand-amber));
+    animation: btn-glow-drift 9s linear infinite;
+    animation-play-state: paused;
+  }
+  .btn--primary:hover .btn__glow,
+  .btn--primary:focus-visible .btn__glow,
+  .btn--primary:active .btn__glow { opacity: 0.75; }
+  .btn--primary:hover .btn__glow::before,
+  .btn--primary:focus-visible .btn__glow::before,
+  .btn--primary:active .btn__glow::before { animation-play-state: running; }
+  @keyframes btn-glow-drift { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+  .btn--secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    transition: background var(--dur-base) var(--ease-out);
+  }
+  .btn--secondary:hover { background: var(--surface-1); }
+
+  .btn--text {
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-violet);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .btn--text:hover { text-decoration-thickness: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn__glow { transition: none; }
+    .btn__glow::before { animation: none; }
+    .btn--primary:active { scale: none; }
+  }
+</style>

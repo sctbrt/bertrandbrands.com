@@ -1,0 +1,61 @@
+---
+/**
+ * Web02Layout: the HTML shell for the BB-Web-02 redesign.
+ *
+ * Deliberately not BaseLayout. That layout carries GTM, Typekit, the view
+ * transitions router, and the sitewide token sheets. BB-Web-02 Section 8 says
+ * no third party scripts at v1 and Section 4 says tokens come from one place,
+ * so this shell loads exactly: a single fonts stylesheet, tokens.css, the page.
+ *
+ * Fonts: Google Fonts stylesheet at Gate 0 (single stylesheet, display=swap).
+ * Self hosting is a Gate 5 item; see the Gate 0 note.
+ */
+import '../web-02/tokens.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Preview routes stay out of the index until Gate 5. */
+  robots?: string;
+  /** Site path of the picture shown when the page is shared. */
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = '',
+  robots = 'noindex, nofollow',
+  ogImage,
+} = Astro.props;
+const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400&display=swap';
+---
+
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="color-scheme" content="dark" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <meta name="robots" content={robots} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  {description && <meta property="og:description" content={description} />}
+  {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+  {ogImageUrl && <meta name="twitter:card" content="summary_large_image" />}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href={fontsHref} />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <slot />
+</body>
+</html>

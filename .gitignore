@@ -32,3 +32,8 @@ playwright-report/
 # Claude session worktrees (orphaned by 2026-06 Sites reorg; gitdir pointers are dead)
 .claude/worktrees/
 .playwright-mcp/
+
+# BB-Web-02: Scott's original images. Never committed or served, since they
+# can carry hidden camera and location details. Only the cleaned copies in
+# public/assets/work/ ship. The README in the folder is kept.
+web-02-originals/*/

@@ -1,0 +1,51 @@
+---
+/**
+ * The gap. Four defaults the reader should recognize as their own, then the
+ * line that names them. Numbers in mono, items in display type, the closing
+ * line in display white so it lands as a verdict.
+ */
+interface Props { items: string[]; closing: string; }
+const { items, closing } = Astro.props;
+---
+
+<ol class="gap">
+  {items.map((text, i) => (
+    <li class="gap__item">
+      <span class="mono gap__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <span class="gap__text">{text}</span>
+    </li>
+  ))}
+</ol>
+<p class="gap__closing">{closing}</p>
+
+<style>
+  .gap { list-style: none; margin: 0; padding: 0; display: grid; }
+  .gap__item {
+    display: grid;
+    gap: var(--space-sm);
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .gap__item:last-child { border-bottom: 1px solid var(--border-subtle); }
+  .gap__num { color: var(--text-subtle); padding-top: 0.35em; }
+  .gap__text {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: clamp(1.375rem, 2.4vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    max-width: 30ch;
+  }
+  .gap__closing {
+    margin: var(--space-xl) 0 0;
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.3;
+    color: var(--text-primary);
+    max-width: 30ch;
+  }
+  @media (min-width: 768px) {
+    .gap__item { grid-template-columns: 4rem 1fr; align-items: start; gap: var(--space-md); }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+/**
+ * The dotted B, static and monochrome. Same 5 x 7 grid as DotLogo, without
+ * the scatter animation. White on dark only. No fills, tints, glows, shadows.
+ */
+interface Props {
+  /** Rendered height in px. Width follows the 5:7 grid. */
+  size?: number;
+  /** Decorative repeats (footer) are hidden from assistive tech. */
+  decorative?: boolean;
+  class?: string;
+}
+const { size = 28, decorative = false, class: className = '' } = Astro.props;
+
+const GRID = [
+  [1,1,1,1,0],
+  [1,1,0,1,1],
+  [1,1,0,1,1],
+  [1,1,1,1,0],
+  [1,1,0,1,1],
+  [1,1,0,1,1],
+  [1,1,1,1,0],
+];
+const CELL = 10;
+const R = 3.6;
+const dots: { cx: number; cy: number }[] = [];
+GRID.forEach((row, r) => row.forEach((on, c) => {
+  if (on) dots.push({ cx: c * CELL + CELL / 2, cy: r * CELL + CELL / 2 });
+}));
+const width = Math.round((size * 5) / 7);
+---
+
+<svg
+  class:list={['mark', className]}
+  width={width}
+  height={size}
+  viewBox={`0 0 ${5 * CELL} ${7 * CELL}`}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : 'Bertrand Brands'}
+  aria-hidden={decorative ? 'true' : undefined}
+  focusable="false"
+>
+  {dots.map((d) => <circle cx={d.cx} cy={d.cy} r={R} fill="currentColor" />)}
+</svg>
+
+<style>
+  .mark { display: block; color: var(--text-primary); }
+</style>

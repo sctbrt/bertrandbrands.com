@@ -1,0 +1,368 @@
+---
+/**
+ * BB-Web-02 Addendum A: the NCP Electrical case study. Eight blocks, top to
+ * bottom, mobile first. Every word comes from caseStudy in content.ts, the
+ * same copy the PDF is made from. Preview route until Gate 5.
+ *
+ * The PDF (npm run web02:pdf) is this page printed: the print rules at the
+ * bottom turn it into light Letter pages with the quick facts and results on
+ * page 1, and the email and page address on the last. Images stay labelled
+ * grey boxes until Scott's pictures are placed.
+ */
+import Web02Layout from '../../../web-02/Web02Layout.astro';
+import Nav from '../../../web-02/components/Nav.astro';
+import Footer from '../../../web-02/components/Footer.astro';
+import Mark from '../../../web-02/components/Mark.astro';
+import Button from '../../../web-02/components/Button.astro';
+import CaseImage from '../../../web-02/components/CaseImage.astro';
+import { site, nav, caseStudy as cs, ncpImages, mailto } from '../../../web-02/content';
+import { link, caseStudyPdf } from '../../../web-02/paths';
+import { checkPrivate } from '../../../web-02/checks';
+import { largestJpg } from '../../../web-02/images';
+import { caseStudyStamp, checkPdfCurrent } from '../../../web-02/pdf';
+
+checkPrivate('caseStudy', cs);
+checkPrivate('ncpImages', ncpImages);
+const pdfStamp = caseStudyStamp();
+checkPdfCurrent(pdfStamp);
+
+/* The image column is about 7/12 of the 1024px content width on desktop. */
+const partSizes = '(min-width: 1025px) 600px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)';
+---
+
+<Web02Layout title={cs.title} description={cs.description} ogImage={largestJpg(cs.shareImage)}>
+  <Nav links={nav.links} cta={nav.cta} current="/work" />
+
+  <main id="main" class="cs" data-pdf-stamp={pdfStamp}>
+    <!-- Print only: who the PDF is from. -->
+    <div class="container print-only masthead" aria-hidden="true">
+      <Mark size={26} decorative />
+      <span class="masthead__name">{site.name}</span>
+      <span class="mono masthead__place">{site.place}</span>
+    </div>
+
+    <!-- 1. Hero -->
+    <header class="container cs-hero">
+      <p class="label cs-hero__eyebrow">{cs.hero.eyebrow}</p>
+      <h1 class="cs-hero__title">{cs.hero.headline}</h1>
+      <CaseImage
+        code={cs.hero.image}
+        eager
+        sizes="(min-width: 1120px) 1024px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)"
+      />
+    </header>
+
+    <!-- 2. Quick facts -->
+    <div class="container b-facts">
+      <dl class="facts">
+        {cs.facts.map((f) => (
+          <div class="facts__item">
+            <dt class="mono facts__label">{f.label}</dt>
+            <dd class="facts__value">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- 3. The starting point -->
+    <section class="section b-start" aria-labelledby="h-starting">
+      <div class="container">
+        <h2 class="section__heading" id="h-starting">{cs.startingPoint.heading}</h2>
+        <div class="prose">
+          {cs.startingPoint.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Working from the inside: the pull out, wider and larger -->
+    <section class="section b-inside" aria-labelledby="h-inside">
+      <div class="container">
+        <h2 class="section__heading" id="h-inside">{cs.inside.heading}</h2>
+        <div class="pullout">
+          {cs.inside.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. What I built -->
+    <section class="section b-built" aria-labelledby="h-built">
+      <div class="container">
+        <h2 class="section__heading" id="h-built">{cs.built.heading}</h2>
+        <div class="parts">
+          {cs.built.parts.map((part, i) => (
+            <article class:list={['part', { 'part--flip': i % 2 === 1, 'part--single': part.images.length === 1 }]}>
+              <div class="part__text">
+                <h3 class="part__title">{part.heading}</h3>
+                <p class="part__body">{part.body}</p>
+              </div>
+              <div class="part__media">
+                {part.images.map((code) => <CaseImage code={code} sizes={partSizes} />)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Results -->
+    <section class="section b-results" aria-labelledby="h-results">
+      <div class="container">
+        <h2 class="section__heading" id="h-results">{cs.results.heading}</h2>
+        <ul class="stats" role="list">
+          {cs.results.stats.map((s) => (
+            <li class="stat">
+              <p class="stat__figure">{s.figure}</p>
+              <p class="stat__line">{s.line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Call to action -->
+    <section class="section b-cta" aria-labelledby="h-cta">
+      <div class="container">
+        <h2 class="section__heading" id="h-cta">{cs.cta.heading}</h2>
+        <p class="cta__body">{cs.cta.body}</p>
+        <div class="cta__buttons">
+          <Button label={cs.cta.primary.label} href={mailto(cs.cta.primary.emailTopic)} variant="primary" />
+          <Button
+            label={cs.cta.secondary.label}
+            href={link(caseStudyPdf.href)}
+            download={caseStudyPdf.fileName}
+            variant="secondary"
+          />
+        </div>
+        <!-- Print only: the PDF's last page carries the email (D8) and this page's address. -->
+        <dl class="print-only contact">
+          <div>
+            <dt class="mono">{cs.cta.primary.label}</dt>
+            <dd><a href={mailto(cs.cta.primary.emailTopic)}>{site.email}</a></dd>
+          </div>
+          <div>
+            <dt class="mono">{cs.pdf.urlLabel}</dt>
+            <dd><a href={`https://${cs.pdf.url}`}>{cs.pdf.url}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 8. Next link -->
+    <div class="container next">
+      <a class="next__link" href={link(cs.next.href)}>{cs.next.label}</a>
+    </div>
+  </main>
+
+  <Footer />
+</Web02Layout>
+
+<style>
+  /* ---- 1. Hero ---- */
+  .cs-hero { padding-block: var(--space-xl) var(--space-lg); }
+  .cs-hero__eyebrow { margin: 0 0 var(--space-md); }
+  .cs-hero__title {
+    font-size: clamp(2rem, 4.6vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 20ch;
+    margin: 0 0 var(--space-xl);
+  }
+
+  /* ---- 2. Quick facts: two columns on a phone, four across on desktop ---- */
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg) var(--space-md);
+    margin: 0;
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+  .facts__item { display: grid; gap: var(--space-xs); align-content: start; }
+  .facts__label { color: var(--text-subtle); }
+  .facts__value { margin: 0; color: var(--text-primary); }
+
+  /* ---- 3. Reading column ---- */
+  .prose { max-width: 62ch; }
+  .prose p {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    color: var(--text-muted);
+    margin: 0 0 var(--space-md);
+  }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* ---- 4. The pull out: wider than the reading column, larger type,
+     a gradient rule down its left edge ---- */
+  .pullout {
+    padding-left: var(--space-lg);
+    border-left: 2px solid transparent;
+    border-image: var(--gradient-brand) 1;
+  }
+  .pullout p {
+    font-family: var(--font-display);
+    font-size: clamp(1.3125rem, 2.4vw, 1.875rem);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    /* Measured in its own larger type, so it runs wider than the 62ch body column. */
+    max-width: 40ch;
+    margin: 0 0 var(--space-lg);
+    color: var(--text-primary);
+  }
+  .pullout p + p { color: var(--text-muted); }
+  .pullout p:last-child { margin-bottom: 0; }
+
+  /* ---- 5. What I built: text and images alternate sides on desktop ---- */
+  .parts { display: grid; gap: var(--space-2xl); }
+  .part { display: grid; gap: var(--space-lg); }
+  .part__title { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 var(--space-md); }
+  .part__body {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    color: var(--text-muted);
+    max-width: 48ch;
+    margin: 0;
+  }
+  .part__media { display: grid; gap: var(--space-md); }
+
+  /* ---- 6. Results ---- */
+  .stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-md);
+  }
+  .stat {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    padding: var(--space-lg) var(--space-md);
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .stat p { margin: 0; }
+  .stat__figure {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .stat__line { color: var(--text-muted); }
+
+  /* ---- 7. Call to action ---- */
+  .cta__body {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    color: var(--text-muted);
+    max-width: 58ch;
+    margin: 0 0 var(--space-xl);
+  }
+  .cta__buttons { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+
+  /* ---- 8. Next link ---- */
+  .next { padding-block: var(--space-lg) var(--space-xl); }
+  .next__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-violet);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .next__link:hover { text-decoration-thickness: 2px; }
+
+  /* Print only blocks: the PDF masthead and closing contact. */
+  .print-only { display: none; }
+
+  @media (min-width: 480px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 768px) {
+    .cs-hero { padding-top: var(--space-2xl); }
+    .pullout { padding-left: var(--space-xl); }
+    .stat { padding: var(--space-xl) var(--space-lg); }
+  }
+  @media (min-width: 1025px) {
+    .facts { grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); }
+    .part {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .part--flip { grid-template-columns: 7fr 5fr; }
+    .part--flip .part__text { order: 2; }
+    /* The text stays beside its pictures while they scroll past. */
+    .part__text { position: sticky; top: 96px; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ---- Print: the PDF. Light tokens come from tokens.css. Same words and
+     order as the page, except the results move up beside the quick facts so
+     page 1 tells the whole story. The download button and the back link are
+     web only; the last page shows the email and the page address instead. ---- */
+  @media print {
+    :global(.footer) { display: none; }
+    .print-only { display: block; }
+
+    .cs { display: flex; flex-direction: column; }
+    /* Every block full width: the screen's centring margins would shrink them. */
+    .cs > * { width: 100%; max-width: none; margin-inline: 0; }
+    .masthead { order: 0; }
+    .cs-hero { order: 1; }
+    .b-facts { order: 2; }
+    .b-results { order: 3; }
+    .b-start { order: 4; break-before: page; }
+    .b-inside { order: 5; }
+    .b-built { order: 6; }
+    .b-cta { order: 7; break-inside: avoid; }
+    .next, .cta__buttons { display: none; }
+
+    .section__heading { font-size: 1.5rem; margin-bottom: var(--space-md); max-width: none; break-after: avoid; }
+
+    .masthead { display: flex; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-md); }
+    .masthead__name { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 0.9375rem; }
+    .masthead__place { margin-left: auto; color: var(--text-subtle); }
+
+    .cs-hero { padding: var(--space-sm) 0 0; }
+    .cs-hero__eyebrow { margin-bottom: var(--space-xs); }
+    .cs-hero__title { font-size: 2rem; max-width: none; margin-bottom: var(--space-md); text-wrap: balance; }
+
+    .facts { grid-template-columns: repeat(4, 1fr); gap: var(--space-md); padding-block: var(--space-md); }
+    .facts__value { font-size: 0.8125rem; line-height: 1.45; }
+
+    .b-results { padding-top: var(--space-sm); }
+    .b-results::before { display: none; }
+    .b-results .section__heading { font-size: 1.125rem; margin-bottom: var(--space-sm); }
+    .stats { grid-template-columns: repeat(4, 1fr); gap: var(--space-sm); }
+    .stat { padding: var(--space-md) var(--space-sm) var(--space-sm); border-radius: var(--radius-sm); break-inside: avoid; }
+    .stat__figure { font-size: 1.375rem; }
+    .stat__line { font-size: 0.8125rem; line-height: 1.4; }
+
+    .prose p, .part__body, .cta__body { font-size: 0.9375rem; line-height: 1.55; }
+    .pullout { padding-left: var(--space-lg); }
+    .pullout p { font-size: 1.25rem; max-width: none; margin-bottom: var(--space-md); }
+
+    .parts { gap: var(--space-lg); }
+    .part { display: block; break-inside: avoid; }
+    .part__text { position: static; }
+    .part__title { font-size: 1.125rem; margin-bottom: var(--space-xs); }
+    .part__body { max-width: none; }
+    /* Pictures in a row, each as wide as its shape needs so the row lines up
+       at one height. */
+    .part__media { display: flex; gap: var(--space-sm); margin-top: var(--space-sm); }
+    .part__media > :global(.case-img) { flex: var(--ar) 1 0; min-width: 0; }
+    /* A single tall picture sits beside its text instead. */
+    .part--single { display: grid; grid-template-columns: 1fr 0.8fr; gap: var(--space-lg); align-items: start; }
+    .part--single .part__media { margin-top: 0; }
+
+    .cta__body { max-width: none; margin-bottom: var(--space-lg); }
+    .contact { display: grid; grid-template-columns: auto 1fr; gap: var(--space-sm) var(--space-lg); margin: 0; }
+    .contact div { display: contents; }
+    .contact dt { color: var(--text-subtle); align-self: baseline; }
+    .contact dd { margin: 0; font-size: 1.125rem; }
+    .contact a { color: inherit; text-decoration: none; }
+  }
+</style>

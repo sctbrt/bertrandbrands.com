@@ -1,0 +1,172 @@
+---
+/**
+ * BB-Web-02, the V20 homepage. Preview route until Gate 5 moves it to /.
+ *
+ * Gate 3: two audiences and the three offer cards built out. The offer card
+ * top edges are the third gradient use. Proof and Start are still at their
+ * Gate 1 skeleton styling. Nav scroll state and reveal motion are Gate 5.
+ *
+ * Addendum A: the NCP case study teaser takes the top slot of Proof, with the
+ * group's concepts and in-house work below it. The employer brand offer links
+ * to the case study too, and Work is in the nav.
+ */
+import Web02Layout from '../../web-02/Web02Layout.astro';
+import Nav from '../../web-02/components/Nav.astro';
+import Hero from '../../web-02/components/Hero.astro';
+import SectionLabel from '../../web-02/components/SectionLabel.astro';
+import GapList from '../../web-02/components/GapList.astro';
+import TwoColumn from '../../web-02/components/TwoColumn.astro';
+import OfferCard from '../../web-02/components/OfferCard.astro';
+import ProofCard from '../../web-02/components/ProofCard.astro';
+import CaseImage from '../../web-02/components/CaseImage.astro';
+import StatusTag from '../../web-02/components/StatusTag.astro';
+import Button from '../../web-02/components/Button.astro';
+import Footer from '../../web-02/components/Footer.astro';
+import { site, nav, hero, gap, twoAudiences, help, proof, start, mailto } from '../../web-02/content';
+import { checkClientTags, checkPrivate } from '../../web-02/checks';
+import { link } from '../../web-02/paths';
+
+checkPrivate('proof.teaser', proof.teaser);
+checkClientTags([{ ...proof.teaser, name: 'NCP Electrical', tag: 'Client' }, ...proof.cards]);
+const teaser = proof.teaser;
+---
+
+<Web02Layout
+  title={`${site.name}, ${site.place}`}
+  description={hero.subhead}
+>
+  <Nav links={nav.links} cta={nav.cta} />
+
+  <main id="main">
+    <Hero {...hero} />
+
+    <section class="section" id="gap" aria-labelledby="h-gap">
+      <div class="container">
+        <SectionLabel index={gap.index} label={gap.label} />
+        <h2 class="section__heading" id="h-gap">{gap.heading}</h2>
+        <GapList items={gap.items} closing={gap.closing} />
+      </div>
+    </section>
+
+    <section class="section" id="two-audiences" aria-labelledby="h-two">
+      <div class="container">
+        <SectionLabel index={twoAudiences.index} label={twoAudiences.label} />
+        <h2 class="section__heading" id="h-two">{twoAudiences.heading}</h2>
+        <TwoColumn left={twoAudiences.left} right={twoAudiences.right} closing={twoAudiences.closing} />
+      </div>
+    </section>
+
+    <section class="section" id="help" aria-labelledby="h-help">
+      <div class="container">
+        <SectionLabel index={help.index} label={help.label} />
+        <h2 class="section__heading" id="h-help">{help.heading}</h2>
+        <div class="offers">
+          {help.offers.map((offer, i) => (
+            <OfferCard offer={offer} ctaPrefix={help.ctaPrefix} href={mailto(offer.name)} index={i} count={help.offers.length} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proof" aria-labelledby="h-proof">
+      <div class="container">
+        <SectionLabel index={proof.index} label={proof.label} />
+        <h2 class="section__heading" id="h-proof">{proof.heading}</h2>
+        <article class="teaser">
+          <a class="teaser__media" href={link(teaser.link.href)} tabindex="-1" aria-hidden="true">
+            <CaseImage code={teaser.image} sizes="(min-width: 1120px) 1024px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" />
+          </a>
+          <div class="teaser__body">
+            <div class="teaser__head">
+              <p class="label teaser__eyebrow">{teaser.eyebrow}</p>
+              <StatusTag kind="Client" />
+            </div>
+            <h3 class="teaser__headline">{teaser.headline}</h3>
+            <div class="teaser__more">
+              <p class="teaser__line">{teaser.line}</p>
+              <a class="teaser__link" href={link(teaser.link.href)}>{teaser.link.label}</a>
+            </div>
+          </div>
+        </article>
+        <div class="proof-grid">
+          {proof.cards.map((card) => <ProofCard card={card} />)}
+        </div>
+        <p class="mono proof-note">{proof.disclaimer}</p>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="h-start">
+      <div class="container">
+        <SectionLabel index={start.index} label={start.label} />
+        <h2 class="section__heading" id="h-start">{start.heading}</h2>
+        <p class="start__body">{start.body}</p>
+        <Button label={start.cta.label} href={mailto()} variant="primary" />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Web02Layout>
+
+<style>
+  /* .section and .section__heading live in tokens.css, shared with /work. */
+  .offers { display: grid; gap: var(--space-lg); }
+  /* The NCP teaser: the top slot of Proof. The 3:2 truck shows cropped wide. */
+  .teaser {
+    margin: 0 0 var(--space-xl);
+    background: var(--surface-1);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .teaser__media { display: block; text-decoration: none; }
+  .teaser__media :global(.case-img) { --crop: 16 / 9; border-radius: 0; }
+  .teaser__body { display: grid; gap: var(--space-md); padding: var(--space-lg) var(--space-md); }
+  .teaser__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+  .teaser__eyebrow { margin: 0; }
+  .teaser__headline {
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    max-width: 22ch;
+    margin: 0;
+  }
+  .teaser__more { display: grid; gap: var(--space-sm); }
+  .teaser__line { margin: 0; color: var(--text-muted); font-size: var(--text-body-lg); line-height: var(--leading-body-lg); max-width: 44ch; }
+  .teaser__link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-primary);
+    font-weight: var(--weight-display);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-violet);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .teaser__link:hover { text-decoration-thickness: 2px; }
+  .proof-grid { display: grid; gap: var(--space-lg); }
+  .proof-note { color: var(--text-subtle); margin: var(--space-lg) 0 0; max-width: 60ch; text-transform: none; letter-spacing: 0; }
+  .start__body {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    color: var(--text-muted);
+    max-width: 52ch;
+    margin: 0 0 var(--space-xl);
+  }
+  @media (min-width: 768px) {
+    .offers { grid-template-columns: 1fr 1fr; }
+    .offers > :global(:first-child) { grid-column: 1 / -1; }
+    .proof-grid { grid-template-columns: 1fr 1fr; }
+    .teaser__body { padding: var(--space-xl) var(--space-lg); }
+  }
+  @media (min-width: 1025px) {
+    .offers { grid-template-columns: repeat(3, 1fr); }
+    .offers > :global(:first-child) { grid-column: auto; }
+    .proof-grid { grid-template-columns: repeat(3, 1fr); }
+    .teaser__media :global(.case-img) { --crop: 21 / 9; }
+    .teaser__body { grid-template-columns: 7fr 5fr; column-gap: var(--space-xl); align-items: end; }
+    .teaser__head { grid-column: 1 / -1; }
+  }
+</style>

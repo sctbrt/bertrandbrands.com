@@ -1,0 +1,9 @@
+---
+/** Decorative. The h2 that follows carries the semantics. */
+interface Props { index: string; label: string; }
+const { index, label } = Astro.props;
+---
+<p class="label section-label" aria-hidden="true">{index} / {label}</p>
+<style>
+  .section-label { margin: 0 0 var(--space-sm); }
+</style>

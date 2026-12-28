@@ -1,0 +1,83 @@
+---
+/**
+ * One NCP image by its code (IMG-01 to IMG-08). Once the image script has
+ * placed it, a WebP picture with a JPEG fallback at the right width for the
+ * screen. Until then, a grey box of the same shape, labelled so Scott can
+ * see which picture goes where.
+ *
+ * A page can show a picture cropped to another shape by setting --crop on
+ * it, e.g. the homepage teaser shows the 3:2 truck cropped wide.
+ */
+import { ncpImages, type ImageCode } from '../content';
+import { placedImage } from '../images';
+
+interface Props {
+  code: ImageCode;
+  /** How wide the image shows, for the browser to pick a file. */
+  sizes?: string;
+  /** Only for the first image on a page; every other one loads as you scroll. */
+  eager?: boolean;
+  class?: string;
+}
+const { code, sizes = '100vw', eager = false, class: className = '' } = Astro.props;
+const def = ncpImages[code];
+const img = placedImage(code);
+const [rw, rh] = def.ratio.split(':').map(Number);
+/* --ratio sets the shape; --ar (width over height) lets a print row size
+   pictures of different shapes to the same height. */
+const shape = `--ratio: ${rw} / ${rh}; --ar: ${(rw / rh).toFixed(4)}`;
+const srcset = (ext: string) => img!.widths.map((w) => `${img!.base}-${w}.${ext} ${w}w`).join(', ');
+---
+
+{img ? (
+  <picture class:list={['case-img', className]} style={shape}>
+    <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+    <img
+      src={`${img.base}-${img.widths[img.widths.length - 1]}.jpg`}
+      srcset={srcset('jpg')}
+      sizes={sizes}
+      alt={def.alt}
+      width={img.width}
+      height={img.height}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      decoding="async"
+    />
+  </picture>
+) : (
+  <div class:list={['case-img', 'case-img--empty', className]} style={shape}>
+    <p class="mono case-img__code">{code}</p>
+    <p class="case-img__shows">{def.shows}</p>
+    <p class="mono case-img__spec">{def.file}, {def.ratio}, {def.min[0]} x {def.min[1]} px</p>
+  </div>
+)}
+
+<style>
+  .case-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--crop, var(--ratio));
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .case-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .case-img--empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    border: 1px dashed var(--border-strong);
+    color: var(--text-subtle);
+  }
+  .case-img--empty p { margin: 0; }
+  .case-img__code { color: var(--text-muted); }
+  .case-img__shows { max-width: 40ch; font-size: 0.875rem; line-height: 1.4; }
+  .case-img__spec { text-transform: none; letter-spacing: 0; }
+  @media print {
+    .case-img { break-inside: avoid; border-radius: var(--radius-sm); }
+    .case-img--empty { padding: var(--space-sm) var(--space-md); }
+  }
+</style>

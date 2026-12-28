@@ -1,0 +1,106 @@
+---
+/**
+ * Offer card. The third gradient use: each card's top edge shows one third
+ * of the amber to violet to blue band, by its position in the row. Three
+ * cards side by side read as one continuous line; stacked on a phone they
+ * read as three steps of it. Hover lifts the card 2px and strengthens the
+ * border. Featured gets the strong border at rest, at most one.
+ */
+import type { Offer } from '../content';
+import Button from './Button.astro';
+import { link } from '../paths';
+interface Props { offer: Offer; ctaPrefix: string; href: string; index: number; count: number; }
+const { offer, ctaPrefix, href, index, count } = Astro.props;
+
+const MAX = 5;
+const deliverables = offer.deliverables.slice(0, MAX);
+if (offer.deliverables.length > MAX) {
+  console.warn(`[web-02] OfferCard "${offer.name}": ${offer.deliverables.length} deliverables supplied, rendering the first ${MAX}.`);
+}
+/* background-position for a band sized count x 100%: 0% shows the start, 100% the end */
+const segment = count > 1 ? (index / (count - 1)) * 100 : 0;
+---
+
+<article
+  class:list={['offer', { 'offer--featured': offer.featured }]}
+  id={`offer-${offer.id}`}
+  style={`--seg: ${segment}%; --seg-count: ${count}`}
+>
+  <div class="offer__head">
+    <h3 class="offer__name">{offer.name}</h3>
+    <p class="offer__summary">{offer.summary}</p>
+  </div>
+  <ul class="offer__list">
+    {deliverables.map((d) => <li>{d}</li>)}
+  </ul>
+  <p class="offer__for"><span class="label offer__for-label">For</span> {offer.for}</p>
+  {offer.seeAlso && <p class="offer__see"><a href={link(offer.seeAlso.href)}>{offer.seeAlso.label}</a></p>}
+  <div class="offer__foot">
+    {offer.price && <p class="mono offer__price">{offer.price}</p>}
+    <Button label={`${ctaPrefix} ${offer.name}`} href={href} variant="text" />
+  </div>
+</article>
+
+<style>
+  .offer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--space-lg) var(--space-md);
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color var(--dur-slow) var(--ease-out), translate var(--dur-slow) var(--ease-out);
+  }
+  .offer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background-image: var(--gradient-brand-h);
+    background-size: calc(var(--seg-count) * 100%) 100%;
+    background-position: var(--seg) 0;
+  }
+  .offer--featured { border-color: var(--border-strong); }
+  .offer:hover { border-color: var(--border-strong); translate: 0 -2px; }
+
+  .offer__head { display: grid; gap: var(--space-sm); }
+  .offer__name { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
+  .offer__summary { margin: 0; color: var(--text-muted); }
+
+  .offer__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-sm); }
+  .offer__list li { position: relative; padding-left: var(--space-md); }
+  .offer__list li::before {
+    content: '';
+    position: absolute; left: 0; top: 0.65em;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--text-subtle);
+  }
+
+  .offer__for { margin: 0; color: var(--text-muted); }
+  .offer__for-label { color: var(--text-subtle); margin-right: var(--space-xs); }
+
+  .offer__see { margin: 0; }
+  .offer__see a {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-violet);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .offer__see a:hover { color: var(--text-primary); text-decoration-thickness: 2px; }
+
+  .offer__foot {
+    margin-top: auto;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border-subtle);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: var(--space-sm) var(--space-md);
+  }
+  .offer__price { color: var(--text-primary); margin: 0; }
+
+  @media (min-width: 768px) { .offer { padding: var(--space-xl) var(--space-lg); } }
+  @media (prefers-reduced-motion: reduce) { .offer { transition: none; } .offer:hover { translate: none; } }
+</style>

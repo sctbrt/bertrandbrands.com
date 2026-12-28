@@ -1,0 +1,22 @@
+---
+/**
+ * Real text, never colour alone. Monochrome by the Sep 2026 colour decision:
+ * the trio lives in the gradient, not in solo tags.
+ */
+import type { ProofTag } from '../content';
+interface Props { kind: ProofTag; }
+const { kind } = Astro.props;
+---
+<span class:list={['mono', 'tag', `tag--${kind.toLowerCase()}`]}>{kind}</span>
+<style>
+  .tag {
+    display: inline-block;
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .tag--client { color: var(--text-primary); }
+</style>

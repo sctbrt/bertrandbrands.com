@@ -1,0 +1,53 @@
+---
+/**
+ * Two audiences. Side by side on desktop, stacked below. Each column is a
+ * card with a serif index so the reader can count them, then the closing
+ * line names the gap between the two.
+ */
+interface Col { title: string; body: string; }
+interface Props { left: Col; right: Col; closing: string; }
+const { left, right, closing } = Astro.props;
+const cols = [left, right];
+---
+
+<div class="two">
+  {cols.map((col, i) => (
+    <div class="two__col">
+      <p class="label two__index" aria-hidden="true">Audience {i + 1}</p>
+      <h3 class="two__title">{col.title}</h3>
+      <p class="two__body">{col.body}</p>
+    </div>
+  ))}
+</div>
+<p class="two__closing">{closing}</p>
+
+<style>
+  .two { display: grid; gap: var(--space-lg); }
+  .two__col {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+    padding: var(--space-lg) var(--space-md);
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .two__index { margin: 0; color: var(--text-subtle); }
+  .two__title {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .two__body { margin: 0; color: var(--text-muted); font-size: var(--text-body-lg); line-height: var(--leading-body-lg); }
+  .two__closing {
+    margin: var(--space-xl) 0 0;
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.3;
+    max-width: 30ch;
+  }
+  @media (min-width: 768px) { .two__col { padding: var(--space-xl) var(--space-lg); } }
+  @media (min-width: 1025px) { .two { grid-template-columns: 1fr 1fr; } }
+</style>

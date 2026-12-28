@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/check-dashes.mjs && node scripts/web-02-privacy.mjs && astro build",
     "preview": "astro preview",
     "db:init": "tsx scripts/init-db.js",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-    "test:ui": "playwright test --ui"
+    "test:ui": "playwright test --ui",
+    "check:dashes": "node scripts/check-dashes.mjs",
+    "check:privacy": "node scripts/web-02-privacy.mjs",
+    "web02:images": "tsx scripts/web-02-images.mjs",
+    "web02:pdf": "node scripts/web-02-pdf.mjs"
   },
   "author": "Scott Bertrand",
   "license": "UNLICENSED",
