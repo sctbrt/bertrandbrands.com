@@ -196,6 +196,19 @@ const isCurrent = (href: string) => href === path;
         if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
       });
     })();
+
+    /* Phone: while a client's app screen is in view, the call button steps back from orange to the aurora's
+       violet, so it isn't competing with the orange inside the client's app. */
+    (function () {
+      var bar = document.querySelector('.callbar'), shots = document.querySelectorAll('.cw');
+      if (!bar || !shots.length || !('IntersectionObserver' in window)) return;
+      var seen = new Set();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+        bar.classList.toggle('is-cool', seen.size > 0);
+      }, { rootMargin: '-15% 0px -15% 0px' });
+      shots.forEach(function (s) { io.observe(s); });
+    })();
   </script>
   <VisitorNotify />
 </body>

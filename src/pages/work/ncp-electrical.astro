@@ -11,6 +11,7 @@
  * - The facts about the app come from the write-up published Dec 2026. Do not add new ones.
  */
 import StudioLayout from '../../bertrand-studio/StudioLayout.astro';
+import Cool from '../../bertrand-studio/Cool.astro';
 import Aurora from '../../bertrand-studio/Aurora.astro';
 import NcpMarked from '../../bertrand-studio/NcpMarked.astro';
 import Close from '../../bertrand-studio/Close.astro';
@@ -95,7 +96,8 @@ const schema = {
       </div>
     </section>
 
-    <section id="app" aria-labelledby="app-h">
+    <section id="app" class="has-cool" aria-labelledby="app-h">
+      <Cool />
       <div class="wrap">
         <div class="sec-head">
           <h2 id="app-h">Then the app</h2>
@@ -112,7 +114,8 @@ const schema = {
       </div>
     </section>
 
-    <section class="tone" aria-labelledby="cost-h">
+    <section class="has-cool tone" aria-labelledby="cost-h">
+      <Cool />
       <div class="wrap split">
         <figure class="split-art screen screen--narrow cw">
           <img src={`${shots}/material-cost.webp`} width="924" height="1025" loading="lazy" decoding="async"
@@ -128,7 +131,8 @@ const schema = {
       </div>
     </section>
 
-    <section aria-labelledby="wrong-h">
+    <section class="has-cool" aria-labelledby="wrong-h">
+      <Cool />
       <div class="wrap">
         <div class="sec-head">
           <h2 id="wrong-h">Three things I got wrong first</h2>
@@ -147,7 +151,8 @@ const schema = {
       </div>
     </section>
 
-    <section class="tone" aria-labelledby="rules-h">
+    <section class="has-cool tone" aria-labelledby="rules-h">
+      <Cool />
       <div class="wrap">
         <div class="sec-head">
           <h2 id="rules-h">The rules that keep it simple</h2>

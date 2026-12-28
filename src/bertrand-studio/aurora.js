@@ -116,3 +116,13 @@ export const aurora =
 export const auroraNight = aurora
   .replace(/<g fill="url\(#au-lite\)"[^>]*>(?:<path[^>]*\/>)*<\/g>/, '')
   .replace(/au-(front|back|deep|lite|cool|fine|soft)/g, 'aun-$1');
+
+/** The cool curtain by itself: the violet and blue that hang behind the orange, with the orange taken away. It goes
+    behind a client's app screens when they show in colour, so the only orange in view is the client's (Scott, Dec 28).
+    Its own ids, so it can share a page with the other two. */
+export const auroraCool = aurora
+  .replace(/<g class="au-back"><g fill="url\(#au-back\)".*?<\/g><\/g>(?=<g class="au-back au-cool">)/, '')
+  .replace(/<g class="au-front">.*<\/g>(?=<\/svg>)/, '')
+  .replace(/<linearGradient id="au-(front|back|deep|lite)".*?<\/linearGradient>/g, '')
+  .replace(/class="au-back au-cool"/, 'class="auc-curtain"')
+  .replace(/au-(cool|fine|soft)/g, 'auc-$1');

@@ -1,0 +1,9 @@
+---
+/**
+ * The cool curtain: the aurora's violet and blue with the orange taken away. It hangs behind a client's app
+ * screens, which show in their own colours, so the studio's orange is never beside the client's.
+ * Put it first inside a section that has class "has-cool". Decoration only.
+ */
+import { auroraCool } from './aurora.js';
+---
+<div class="cool" aria-hidden="true" set:html={auroraCool} />

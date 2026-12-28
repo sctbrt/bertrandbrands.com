@@ -92,11 +92,21 @@ for (const path of [
   });
 }
 
-test('client work is black and white until you point at it', async ({ page }) => {
-  test.skip((page.viewportSize()?.width ?? 0) < 700, 'pointing is a computer thing');
+test("a client's app screens show in their own colours", async ({ page }) => {
   await page.goto('/apps', { waitUntil: 'networkidle' });
   const img = page.locator('.screen.cw img').first();
   await img.scrollIntoViewIfNeeded();
-  await img.hover();
-  await expect(img).toHaveCSS('filter', /grayscale\(0\)/);
+  await expect(img).toHaveCSS('filter', 'none');
+});
+
+test('on a phone the call button turns violet while an app screen is in view', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) > 640, 'phone layout');
+  await page.goto('/apps', { waitUntil: 'networkidle' });
+  const call = page.locator('.callbar .btn-call');
+  await expect(page.locator('.callbar')).not.toHaveClass(/is-cool/);
+  await page.locator('.phones.cw').scrollIntoViewIfNeeded();
+  await expect(page.locator('.callbar')).toHaveClass(/is-cool/);
+  await expect(call).toHaveCSS('background-color', 'rgb(124, 58, 237)');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page.locator('.callbar')).not.toHaveClass(/is-cool/);
 });
