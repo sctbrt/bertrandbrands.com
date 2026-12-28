@@ -100,12 +100,13 @@ export const aurora =
   '<stop offset=".6" stop-color="#EEEAE0" stop-opacity=".4"/><stop offset="1" stop-color="#EEEAE0" stop-opacity="0"/></linearGradient>' +
   '<linearGradient id="au-cool" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".9"/><stop offset=".25" stop-color="#8B5CF6" stop-opacity=".8"/><stop offset=".6" stop-color="#3B6FF0" stop-opacity=".5"/><stop offset=".85" stop-color="#7FA2FF" stop-opacity=".2"/><stop offset="1" stop-color="#7FA2FF" stop-opacity="0"/></linearGradient>' +
   '<filter id="au-fine" x="-8%" y="-8%" width="116%" height="116%"><feGaussianBlur stdDeviation="1.5 0.6"/></filter>' +
+  '<filter id="au-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5 14"/></filter>' +
   '</defs>' +
-  '<g class="au-back"><g fill="url(#au-back)">' + back + '</g><g fill="url(#au-back)" filter="url(#au-fine)">' + backRays + '</g></g>' +
-  '<g class="au-back au-cool"><g fill="url(#au-cool)">' + bands(bBody, 6, 'c') + '</g><g fill="url(#au-cool)" filter="url(#au-fine)">' + bRays + '</g></g>' +
+  '<g class="au-back"><g fill="url(#au-back)" filter="url(#au-soft)">' + back + '</g><g fill="url(#au-back)" filter="url(#au-fine)">' + backRays + '</g></g>' +
+  '<g class="au-back au-cool"><g fill="url(#au-cool)">' + bands(bBody, 12, 'c') + '</g><g fill="url(#au-cool)" filter="url(#au-fine)">' + bRays + '</g></g>' +
   '<g class="au-front">' +
-  '<g fill="url(#au-front)">' + bands(body, 8, 'a') + '</g>' +
-  '<g fill="url(#au-front)" filter="url(#au-fine)">' + bands(rays, 5, 'b') + '</g>' +
+  '<g fill="url(#au-front)">' + bands(body, 18, 'a') + '</g>' +
+  '<g fill="url(#au-front)" filter="url(#au-fine)">' + bands(rays, 12, 'b') + '</g>' +
   '<g fill="url(#au-deep)" filter="url(#au-fine)">' + deep + '</g>' +
   '<g fill="url(#au-lite)" filter="url(#au-fine)">' + lite + '</g></g>' +
   '</svg>';
@@ -114,4 +115,4 @@ export const aurora =
     paper-coloured glints, which only make sense on paper. */
 export const auroraNight = aurora
   .replace(/<g fill="url\(#au-lite\)"[^>]*>(?:<path[^>]*\/>)*<\/g>/, '')
-  .replace(/au-(front|back|deep|lite|cool|fine)/g, 'aun-$1');
+  .replace(/au-(front|back|deep|lite|cool|fine|soft)/g, 'aun-$1');

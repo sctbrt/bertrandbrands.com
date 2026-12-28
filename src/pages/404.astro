@@ -1,20 +1,22 @@
 ---
-/** Page not found. Plain, and it points at the three places people were most likely looking for. */
+/** Page not found. It opens like every other page, and points at the places people were most likely looking for. */
 import StudioLayout from '../bertrand-studio/StudioLayout.astro';
+import Aurora from '../bertrand-studio/Aurora.astro';
 import { studio, routes } from '../bertrand-studio/site';
 ---
 
 <StudioLayout path="/404" title={`Page not found | ${studio.name}`} description="That page isn't here." robots="noindex, follow">
   <main id="main">
-    <section class="small-page">
-      <div class="wrap">
+    <section class="plate plate--tall">
+      <Aurora />
+      <div class="plate-in">
         <h1>That page isn't here</h1>
         <p>It may have moved when the studio changed its name to Bertrand Studio. These are the places most people are looking for.</p>
         <div class="acts">
           <a class="btn btn-line" href={routes.websites}>Websites</a>
           <a class="btn btn-line" href={routes.apps}>Apps</a>
           <a class="btn btn-line" href={routes.work}>The work</a>
-          <a class="tlink" href={routes.home}>Homepage</a>
+          <a class="btn btn-line" href={routes.home}>Homepage</a>
         </div>
         <p>Or call <a class="tlink" href={studio.phone.href}>{studio.phone.label}</a>.</p>
       </div>

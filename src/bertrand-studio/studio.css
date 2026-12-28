@@ -29,7 +29,10 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625r
 img, svg { display: block; max-width: 100%; }
 figure { margin: 0; }
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.04; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+/* The letters are set tight, which also closes the gap between words ("A website" read as "Awebsite"), so the
+   word gap is opened back up. Small headings get looser letters too: tight tracking only suits big type. */
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.04; letter-spacing: -.02em; word-spacing: .06em; margin: 0; text-wrap: balance; }
+h3 { letter-spacing: -.01em; }
 p { margin: 0; text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
@@ -240,7 +243,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 /* the closing band is the night sky: the same aurora after dark, hanging over the phone number */
 .close { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: var(--paper); }
 .close .wrap { position: relative; z-index: 1; }
-.close-aurora { position: absolute; z-index: 0; top: 0; right: 0; width: 46%; height: 135%; pointer-events: none; opacity: .9; mix-blend-mode: screen;
+.close-aurora { position: absolute; z-index: 0; top: 0; right: 0; width: 50%; height: 106%; pointer-events: none; opacity: .9; mix-blend-mode: screen;
   /* it fades in from the far end and from the top edge, so it reads as light in the sky and not as a cut-off picture */
   -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 34%); mask-image: linear-gradient(to left, #000 35%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 34%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
@@ -294,6 +297,8 @@ h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 .foot .lockup { color: var(--ink); }
 .foot .lockup svg { width: 32px; height: 32px; }
 .foot-id p { margin-top: .9rem; }
+.foot-id p a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot-legal a { display: inline-flex; align-items: center; min-height: 44px; }
 .foot a { color: var(--ink-2); text-underline-offset: 3px; }
 .foot a:hover { color: var(--ink); }
 .foot-col { display: grid; align-content: start; }
@@ -390,6 +395,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 .parts, .lines { list-style: none; margin: 1.5rem 0 0; padding: 0; }
 .parts > li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
 .parts > li:first-child, .lines > li:first-child { border-top: 2px solid var(--ink); }
+.parts .parts-note { font-size: .9375rem; color: var(--ink-2); }
 .parts h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .parts p { margin-top: .45rem; color: var(--ink-2); max-width: 34rem; }
 
@@ -425,6 +431,9 @@ h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
   .pan::-webkit-scrollbar { display: none; }
   .screen .pan img { width: 760px; max-width: none; border-radius: 0; box-shadow: none; }
   .pan-hint { display: inline; }
+  /* a label on the picture itself: without it a screen cut off at the edge reads as a broken image */
+  .screen:has(.pan) { position: relative; }
+  .screen:has(.pan)::after { content: "Swipe \2192"; position: absolute; top: .6rem; right: .6rem; padding: .35rem .7rem; border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 .8125rem/1 var(--text); box-shadow: 0 2px 10px rgba(0, 0, 0, .35); pointer-events: none; }
 }
 .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); margin-top: clamp(2rem, 4vw, 3rem); }
 .phones img { width: 100%; height: auto; border-radius: clamp(12px, 2vw, 22px); outline: 3px solid var(--ink); background: #111; }
@@ -491,7 +500,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 .side-call .num { display: inline-block; margin-top: .35rem; font: 700 clamp(1.75rem, 3vw, 2.25rem)/1 var(--head); letter-spacing: -.02em; text-decoration: none; border-bottom: 4px solid var(--accent); padding-bottom: .2rem; }
 
 /* plain documents (privacy) and small standalone pages (thanks, page not found) */
-.doc { max-width: 44rem; }
+.doc > * { max-width: 44rem; }   /* narrow lines, but starting at the same left edge as the title plate */
 .doc h2 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); margin-top: 2.75rem; }
 .doc p, .doc ul { margin-top: .85rem; }
 .doc ul { padding-left: 1.2rem; }
@@ -505,24 +514,28 @@ h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
    and dimming a little after its neighbour, at three different paces so it never repeats in an obvious way.
    Slight on purpose. Visitors who ask for less motion get the still drawing. */
 @media (prefers-reduced-motion: no-preference) {
-  .au-band { animation: au-shimmer 13s ease-in-out infinite; animation-delay: calc(var(--i) * -1.6s); }
-  .au-band-b { animation-duration: 8s; animation-delay: calc(var(--i) * -2.3s); }
-  .au-band-c { animation-name: au-shimmer-cool; animation-duration: 17s; animation-delay: calc(var(--i) * -2.8s); }
+  .au-band { animation: au-shimmer 13s ease-in-out infinite; animation-delay: calc(var(--i) * -.72s); }
+  .au-band-b { animation-duration: 8s; animation-delay: calc(var(--i) * -.95s); }
+  .au-band-c { animation-name: au-shimmer-cool; animation-duration: 17s; animation-delay: calc(var(--i) * -1.4s); }
   @keyframes au-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .68; } }
   @keyframes au-shimmer-cool { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 }
 
 /* When a page opens, the light comes toward you (Scott, Dec 28: "grew outwards towards the viewer from the
-   blue purple to the orange"). The far violet and blue curtain shows first, small and faint; then the orange
-   one behind it; then the big orange curtain grows out of them toward the near corner. Plays once. It sits on
-   the layers inside each curtain, so it never fights the drift or the scroll movement on the curtains themselves. */
+   blue purple to the orange"). It builds the way a real aurora does, not like a picture being zoomed: the rays
+   light up one narrow band after another along the curtain, starting at the far violet and blue end and
+   finishing with the nearest, brightest orange. Nothing is scaled or slid: scaling a band squares off its top
+   and reads as blocks, and a whole curtain growing reads as a zoom. Light only. The fine detail fades in over the top. Plays once. */
 @media (prefers-reduced-motion: no-preference) {
-  .aurora .au-back > g, .aurora .au-front > g { transform-box: fill-box; animation: au-come 1.5s cubic-bezier(.2, .7, .2, 1) backwards; }
-  .aurora .au-cool > g { transform-origin: 0% 0%; animation-name: au-come-far; animation-duration: 1.1s; animation-delay: .1s; }
-  .aurora .au-back:not(.au-cool) > g { transform-origin: 30% 0%; animation-delay: .7s; }
-  .aurora .au-front > g { transform-origin: 20% 0%; animation-duration: 1.9s; animation-delay: 1.1s; }
-  @keyframes au-come-far { from { opacity: 0; transform: scale(.7); } }
-  @keyframes au-come { from { opacity: 0; transform: scale(.42); } }
+  .aurora .au-band { animation: au-shimmer 13s ease-in-out infinite, au-grow 1.3s ease-out backwards;
+    animation-delay: calc(var(--i) * -.72s), calc(.7s + var(--i) * .085s); }
+  .aurora .au-band-b { animation-duration: 8s, 1.5s; animation-delay: calc(var(--i) * -.95s), calc(.9s + var(--i) * .12s); }
+  .aurora .au-band-c { animation-name: au-shimmer-cool, au-grow; animation-duration: 17s, 1.2s; animation-delay: calc(var(--i) * -1.4s), calc(.05s + var(--i) * .07s); }
+  /* the layers that are not cut into bands (soft far rays, deep embers, pale glints) simply fade in behind */
+  .aurora .au-back > g:not(:has(.au-band)), .aurora .au-front > g:not(:has(.au-band)) { animation: au-fade 1.6s ease-out backwards; animation-delay: .5s; }
+  .aurora .au-front > g:not(:has(.au-band)) { animation-delay: 1.9s; }
+  @keyframes au-grow { from { opacity: 0; } }
+  @keyframes au-fade { from { opacity: 0; } }
 }
 
 /* The note is sent. On the thank-you page the plate is the page, and its aurora fills more of it. On the quote
@@ -533,6 +546,10 @@ h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 @media (min-width: 761px) { .plate--tall.plate--sent .aurora { width: 58%; } }
 @media (min-width: 1001px) { .plate.is-sent .aurora { width: 52%; height: 125%; } }
 @media (prefers-reduced-motion: no-preference) {
-  .plate.is-sent .aurora .au-back > g, .plate.is-sent .aurora .au-front > g { animation-name: au-come-again; }
-  @keyframes au-come-again { from { opacity: 0; transform: scale(.42); } }
+  /* a new animation name is what makes the browser play the arrival again */
+  .plate.is-sent .aurora .au-band { animation-name: au-shimmer, au-grow-again; }
+  .plate.is-sent .aurora .au-band-c { animation-name: au-shimmer-cool, au-grow-again; }
+  .plate.is-sent .aurora .au-back > g:not(:has(.au-band)), .plate.is-sent .aurora .au-front > g:not(:has(.au-band)) { animation-name: au-fade-again; }
+  @keyframes au-grow-again { from { opacity: 0; } }
+  @keyframes au-fade-again { from { opacity: 0; } }
 }

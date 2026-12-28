@@ -96,8 +96,8 @@ export function ncpDesk() {
   const p = pen(11), W = 3.4, S = 34, Y = 170;
   return `<svg viewBox="0 0 1440 1070" aria-hidden="true" focusable="false">` +
     p.label(60, 66, 'Says what they do in one line', S) + p.arrow(96, 88, 76, Y + 272, W, 0.14) +
-    p.label(600, 56, '24/7 line, first thing you see', S) + p.arrow(820, 76, 900, Y - 2, W) + p.loop(921, Y + 18, 80, 18, W) +
-    p.label(1180, 50, 'One clear', S) + p.label(1180, 90, 'next step', S) + p.arrow(1250, 110, 1258, Y + 38, W, -0.1) + p.loop(1259, Y + 81, 98, 34, W) +
+    p.label(600, 56, '24/7 line, first thing you see', S) + p.arrow(820, 76, 900, Y - 2, W) + p.loop(921, Y + 18, 62, 17, W) +
+    p.label(1180, 50, 'One clear', S) + p.label(1180, 90, 'next step', S) + p.arrow(1250, 110, 1258, Y + 38, W, -0.1) + p.loop(1260, Y + 81, 84, 31, W) +
     `</svg>`;
 }
 /** Phone: viewBox 780 x 2010, the screenshot (780 x 1600) sits at y = 170, one note above and one below. */
